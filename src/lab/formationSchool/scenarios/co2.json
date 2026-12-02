@@ -1,0 +1,103 @@
+{
+  "v": 1,
+  "id": "co2",
+  "formula": "CO₂",
+  "name": { "ru": "Углекислый газ", "uz": "Karbonat angidrid", "en": "Carbon dioxide" },
+  "cls": "oxide",
+  "archetype": "covalentFromElements",
+  "variant": "linearDouble",
+  "equation": {
+    "text": "C + O₂ → CO₂",
+    "cond": "t°",
+    "arrow": { "step": "pairs", "at": 3.6 },
+    "final": { "step": "final", "at": 0.5 }
+  },
+  "reactants": [
+    { "f": "C", "n": 1, "state": "s", "label": { "ru": "углерод · уголь", "uz": "uglerod · koʻmir", "en": "carbon · coal" } },
+    { "f": "O₂", "n": 1, "state": "g", "label": { "ru": "кислород · газ", "uz": "kislorod · gaz", "en": "oxygen · gas" } }
+  ],
+  "products": [{ "f": "CO₂", "n": 1, "state": "g" }],
+  "focus": {},
+  "final": { "kind": "gas", "molecule": "CO₂", "angle": 180 },
+  "steps": [
+    {
+      "id": "reactants", "dur": 5.8,
+      "title": { "ru": "Что вступает в реакцию", "uz": "Reaksiyaga nima kirishadi", "en": "What reacts" },
+      "text": {
+        "ru": "Уголь состоит в основном из углерода. Когда он горит, атомы углерода соединяются с кислородом воздуха — газом из молекул O₂.",
+        "uz": "Koʻmir asosan ugleroddan iborat. U yonganda uglerod atomlari havodagi kislorod — O₂ molekulalaridan iborat gaz bilan birikadi.",
+        "en": "Coal is mostly carbon. When it burns, carbon atoms combine with oxygen from the air — a gas made of O₂ molecules."
+      }
+    },
+    {
+      "id": "shells", "dur": 6,
+      "title": { "ru": "Строение атомов", "uz": "Atomlarning tuzilishi", "en": "Structure of the atoms" },
+      "text": {
+        "ru": "У атома углерода на внешнем слое 4 электрона, у атома кислорода — 6. До восьми углероду не хватает четырёх, кислороду — двух.",
+        "uz": "Uglerod atomining tashqi qavatida 4 ta, kislorod atomida 6 ta elektron bor. Sakkiztagacha uglerodga toʻrttasi, kislorodga ikkitasi yetishmaydi.",
+        "en": "A carbon atom has 4 electrons in its outer shell, an oxygen atom has 6. Carbon is four short of eight, oxygen is two short."
+      }
+    },
+    {
+      "id": "pairs", "dur": 6.5,
+      "title": { "ru": "Общие электронные пары", "uz": "Umumiy elektron juftlar", "en": "Shared electron pairs" },
+      "text": {
+        "ru": "Углерод образует с каждым атомом кислорода по две общие пары — двойную связь. У всех трёх атомов теперь по 8 внешних электронов.",
+        "uz": "Uglerod har bir kislorod atomi bilan ikkitadan umumiy juft — qoʻsh bogʻ hosil qiladi. Endi uchala atomda ham 8 tadan tashqi elektron.",
+        "en": "Carbon forms two shared pairs with each oxygen atom — a double bond. Now all three atoms have 8 outer electrons each."
+      }
+    },
+    {
+      "id": "polar", "dur": 5,
+      "title": { "ru": "Полярная связь", "uz": "Qutbli bogʻ", "en": "Polar bond" },
+      "text": {
+        "ru": "Кислород притягивает электроны сильнее углерода, поэтому общие пары смещены к нему. Такая связь — <b>ковалентная полярная</b>.",
+        "uz": "Kislorod elektronlarni ugleroddan kuchliroq tortadi, shuning uchun umumiy juftlar unga tomon siljigan. Bunday bogʻ — <b>kovalent qutbli bogʻ</b>.",
+        "en": "Oxygen pulls electrons harder than carbon, so the shared pairs shift towards it. This bond is <b>polar covalent</b>."
+      }
+    },
+    {
+      "id": "shape", "dur": 6,
+      "title": { "ru": "Форма молекулы", "uz": "Molekulaning shakli", "en": "Shape of the molecule" },
+      "text": {
+        "ru": "Молекула CO₂ линейная: O=C=O, угол 180°. Заряды расположены симметрично, поэтому в целом молекула неполярна.",
+        "uz": "CO₂ molekulasi chiziqli: O=C=O, burchak 180°. Zaryadlar simmetrik joylashgan, shuning uchun molekula umuman qutbsiz.",
+        "en": "The CO₂ molecule is linear: O=C=O, angle 180°. The charges are symmetric, so the molecule as a whole is non-polar."
+      }
+    },
+    {
+      "id": "final", "dur": 6,
+      "title": { "ru": "Итог", "uz": "Xulosa", "en": "Summary" },
+      "text": {
+        "ru": "Углекислый газ состоит из отдельных молекул, которые слабо притягиваются друг к другу, — поэтому при обычных условиях это газ.",
+        "uz": "Karbonat angidrid bir-biriga kuchsiz tortiladigan alohida molekulalardan iborat — shuning uchun oddiy sharoitda u gaz.",
+        "en": "Carbon dioxide is made of separate molecules that attract each other only weakly — so under normal conditions it is a gas."
+      }
+    }
+  ],
+  "chips": [
+    { "step": "polar", "at": 2.5, "text": { "ru": "ковалентная полярная связь", "uz": "kovalent qutbli bogʻ", "en": "polar covalent bond" } },
+    { "step": "shape", "at": 2.1, "text": { "ru": "молекулярное строение", "uz": "molekulyar tuzilish", "en": "molecular structure" } },
+    { "step": "final", "at": 0.9, "text": { "ru": "газ при 25 °C", "uz": "25 °C da gaz", "en": "gas at 25 °C" } }
+  ],
+  "notes": [
+    {
+      "steps": ["shells", "pairs", "polar"], "at": 1.4, "until": -0.1,
+      "text": { "ru": "Схема: размеры атомов и слоёв условны", "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli", "en": "Diagram: sizes of atoms and shells are not to scale" }
+    },
+    {
+      "steps": ["shape", "final"], "at": 0.5, "until": 0,
+      "text": { "ru": "Модель: молекулы увеличены в миллионы раз", "uz": "Model: molekulalar millionlab marta kattalashtirilgan", "en": "Model: molecules are magnified millions of times" }
+    }
+  ],
+  "labels": {
+    "each8": { "ru": "электронов на внешнем слое — у каждого атома", "uz": "ta elektron — har bir atomning tashqi qavatida", "en": "electrons in the outer shell — for each atom" }
+  },
+  "facts": { "state25": "gas", "color": { "ru": "бесцветный газ", "uz": "rangsiz gaz", "en": "colourless gas" } },
+  "unique": {
+    "beat": "coalToLine",
+    "text": { "ru": "Атом углерода покидает кусочек угля и встаёт между двумя кислородами — молекула прямая, 180°", "uz": "Uglerod atomi koʻmir boʻlagidan ajralib, ikki kislorod orasiga turadi — molekula toʻgʻri chiziq, 180°", "en": "A carbon atom leaves a piece of coal and sits between two oxygens — the molecule is a straight line, 180°" }
+  },
+  "textbook": { "grade": 8 },
+  "checks": { "sharedPairs": 4, "angle": 180 }
+}

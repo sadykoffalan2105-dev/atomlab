@@ -1,7 +1,9 @@
-import { useEffect, useMemo, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { primaryReactionForCompound } from '../../chemistry/schoolReactionBank'
+import { hasSchoolScenario } from '../../lab/formationSchool/registry.gen'
+import { loadFormationSchoolPlayer, preloadFormationSchool } from '../../lab/formationSchool/player/preload'
 import { schoolSceneLinkForCompound } from '../../lab/schoolSceneLinks'
 import { obtainingMethodsOf, obtainingStepLabLink, type ObtainingLabLink } from '../../lab/obtainingLabLinks'
 import { compoundById } from '../../data/compounds'
@@ -11,11 +13,28 @@ import { getCompoundLocaleStrings, type CompoundLocaleStrings } from '../../i18n
 import type { MessageKey } from '../../i18n/useT'
 import { useT } from '../../i18n/useT'
 import type { CompoundCategory, CompoundDef } from '../../types/chemistry'
+import { CanvasErrorBoundary } from '../common/CanvasErrorBoundary'
 import { CatalogMoleculeHero } from './CatalogMoleculeHero'
 import { FormationCaptions } from './formation/FormationPanel'
 import { useFormation } from './formation/useFormation'
 import { useDialogFocus } from './useDialogFocus'
 import styles from './CompoundDetailModal.module.css'
+import formationStyles from './formation/FormationPanel.module.css'
+
+/** Новый плеер «Как образуется» (школьный стиль, src/lab/formationSchool) — чанк грузится только по нажатию. */
+const FormationSchoolPlayer = lazy(loadFormationSchoolPlayer)
+
+/** Затемнение во весь экран, пока грузится чанк плеера (не загрузился — клик или Esc закрывают). */
+function SchoolPlayerShade({ onClose }: { onClose?: () => void }) {
+  return createPortal(
+    <div
+      aria-hidden="true"
+      onClick={onClose}
+      style={{ position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(3, 6, 16, 0.72)', cursor: onClose ? 'pointer' : 'progress' }}
+    />,
+    document.body,
+  )
+}
 
 const METAL_LIKE = new Set([
   'Li',
@@ -204,6 +223,17 @@ export function CompoundDetailModal({
   const cardRef = useDialogFocus(compoundId != null)
   // «Как образуется»: модель строения в 3D карточки (частицы → заряды / валентности → сборка → готово).
   const formation = useFormation(detail && detail !== 'missing' ? compoundId : null)
+  // У веществ со школьным сценарием «▶ Как образуется» открывает новый плеер (оверлей); у остальных — показ выше.
+  const schoolFormation = compoundId != null && hasSchoolScenario(compoundId)
+  const [playerFor, setPlayerFor] = useState<string | null>(null)
+  const [playerCard, setPlayerCard] = useState(compoundId)
+  if (playerCard !== compoundId) {
+    // другая карточка или карточка закрыта — плеер не открывается сам при следующем показе
+    setPlayerCard(compoundId)
+    setPlayerFor(null)
+  }
+  const playerOpen = playerFor != null && playerFor === compoundId
+  const closePlayer = useCallback(() => setPlayerFor(null), [])
 
   const titleId = 'compound-detail-title'
 
@@ -391,12 +421,26 @@ export function CompoundDetailModal({
             </div>
             <div className={styles.previewCol}>
               <div className={styles.previewWrap} aria-label={t('compound.preview3d')}>
-                <CatalogMoleculeHero compoundId={compoundId} formation={formation} />
+                {/* пока открыт плеер, 3D карточки не рисуется: один WebGL-контекст на экране, без двойной нагрузки */}
+                {playerOpen ? null : <CatalogMoleculeHero compoundId={compoundId} formation={formation} />}
                 <span className={styles.previewBadge} aria-hidden>
                   3D
                 </span>
               </div>
-              <FormationCaptions compoundId={compoundId} control={formation} locale={locale} obtainingSection={t('compound.obtainingSteps')} />
+              {schoolFormation ? (
+                <button
+                  type="button"
+                  className={formationStyles.playBtn}
+                  onClick={() => setPlayerFor(compoundId)}
+                  onPointerEnter={() => preloadFormationSchool(compoundId)}
+                  aria-haspopup="dialog"
+                  data-formation-school-play=""
+                >
+                  {t('compound.formationSchool.play')}
+                </button>
+              ) : (
+                <FormationCaptions compoundId={compoundId} control={formation} locale={locale} obtainingSection={t('compound.obtainingSteps')} />
+              )}
               <section className={styles.section}>
                 <h3 className={styles.metaLabel}>{t('compound.composition')}</h3>
                 <CompositionTiles
@@ -409,6 +453,13 @@ export function CompoundDetailModal({
           </div>
         </div>
       </div>
+      {playerOpen ? (
+        <CanvasErrorBoundary maxAutoRetry={0} fallback={<SchoolPlayerShade onClose={closePlayer} />}>
+          <Suspense fallback={<SchoolPlayerShade />}>
+            <FormationSchoolPlayer id={compoundId} onClose={closePlayer} />
+          </Suspense>
+        </CanvasErrorBoundary>
+      ) : null}
     </DetailModalPortal>
   )
 }

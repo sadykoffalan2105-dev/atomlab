@@ -415,6 +415,7 @@ export const messagesEn: Record<MessageKey, string> = {
   'compound.schoolReaction': 'School reaction',
   'compound.openInReactions': 'Open in Reactions',
   'compound.watchFormation': '▶ Watch how it forms',
+  'compound.formationSchool.play': '▶ How it forms',
   'compound.schoolReactionAria': 'Open school reaction in the catalog',
   'compound.preview3d': 'Three-dimensional model',
   'compound.labExampleAria': 'How the substance is obtained',

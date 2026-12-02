@@ -1,0 +1,100 @@
+{
+  "v": 1,
+  "id": "tb_cl2",
+  "formula": "Cl₂",
+  "name": { "ru": "Хлор", "uz": "Xlor", "en": "Chlorine" },
+  "cls": "simple",
+  "archetype": "simpleFromAtoms",
+  "variant": "diatomicSingle",
+  "equation": {
+    "text": "Cl + Cl → Cl₂",
+    "cond": null,
+    "on": [
+      { "step": "atom", "at": 0.4 }, { "step": "two", "at": 0.4 }, { "step": "two", "at": 0.6 },
+      { "step": "pair", "at": 3.5 }, { "step": "pair", "at": 3.5 }
+    ],
+    "final": { "step": "final", "at": 0.6 }
+  },
+  "reactants": [{ "f": "Cl", "n": 1, "state": "g" }, { "f": "Cl", "n": 1, "state": "g" }],
+  "products": [{ "f": "Cl₂", "n": 1, "state": "g" }],
+  "focus": {},
+  "final": { "kind": "gas", "molecule": "Cl₂" },
+  "steps": [
+    {
+      "id": "atom", "dur": 5.8,
+      "title": { "ru": "Атом хлора", "uz": "Xlor atomi", "en": "The chlorine atom" },
+      "text": {
+        "ru": "В атоме хлора 17 электронов. На внешнем слое их семь — до завершённого слоя из восьми не хватает одного.",
+        "uz": "Xlor atomida 17 ta elektron bor. Tashqi qavatda ular yettita — sakkiztalik tugallangan qavatgacha bittasi yetishmaydi.",
+        "en": "A chlorine atom has 17 electrons. Seven are in the outer shell — one short of a complete shell of eight."
+      }
+    },
+    {
+      "id": "two", "dur": 5.5,
+      "title": { "ru": "Встречаются два атома", "uz": "Ikki atom uchrashadi", "en": "Two atoms meet" },
+      "text": {
+        "ru": "У каждого атома хлора шесть внешних электронов образуют три пары, а седьмой — неспаренный.",
+        "uz": "Har bir xlor atomida oltita tashqi elektron uchta juft hosil qiladi, yettinchisi esa juftlashmagan.",
+        "en": "In each chlorine atom, six outer electrons form three pairs, and the seventh one is unpaired."
+      }
+    },
+    {
+      "id": "pair", "dur": 6,
+      "title": { "ru": "Общая электронная пара", "uz": "Umumiy elektron juft", "en": "A shared electron pair" },
+      "text": {
+        "ru": "Атомы объединяют неспаренные электроны в общую пару. Она принадлежит обоим — у каждого теперь 8 внешних электронов.",
+        "uz": "Atomlar juftlashmagan elektronlarini umumiy juftga birlashtiradi. U ikkalasiga tegishli — endi har birida 8 ta tashqi elektron.",
+        "en": "The atoms join their unpaired electrons into a shared pair. It belongs to both — each now has 8 outer electrons."
+      }
+    },
+    {
+      "id": "nonpolar", "dur": 5,
+      "title": { "ru": "Неполярная связь", "uz": "Qutbsiz bogʻ", "en": "Non-polar bond" },
+      "text": {
+        "ru": "Атомы одинаковые и притягивают общую пару с одинаковой силой. Такая связь — <b>ковалентная неполярная</b>.",
+        "uz": "Atomlar bir xil va umumiy juftni bir xil kuch bilan tortadi. Bunday bogʻ — <b>kovalent qutbsiz bogʻ</b>.",
+        "en": "The atoms are identical and pull the shared pair equally hard. This bond is <b>non-polar covalent</b>."
+      }
+    },
+    {
+      "id": "molecule", "dur": 5.5,
+      "title": { "ru": "Молекула", "uz": "Molekula", "en": "The molecule" },
+      "text": {
+        "ru": "Получилась молекула Cl₂: два атома хлора, соединённые одинарной связью.",
+        "uz": "Cl₂ molekulasi hosil boʻldi: bir karrali bogʻ bilan birikkan ikkita xlor atomi.",
+        "en": "The result is a Cl₂ molecule: two chlorine atoms joined by a single bond."
+      }
+    },
+    {
+      "id": "final", "dur": 6,
+      "title": { "ru": "Итог", "uz": "Xulosa", "en": "Summary" },
+      "text": {
+        "ru": "Хлор — простое вещество: жёлто-зелёный газ с резким запахом. Он ядовит, но в малых дозах им обеззараживают воду.",
+        "uz": "Xlor — oddiy modda: oʻtkir hidli sariq-yashil gaz. U zaharli, lekin oz miqdorda suvni zararsizlantirish uchun ishlatiladi.",
+        "en": "Chlorine is a simple substance: a yellow-green gas with a sharp smell. It is toxic, but small doses disinfect drinking water."
+      }
+    }
+  ],
+  "chips": [
+    { "step": "nonpolar", "at": 2.7, "text": { "ru": "ковалентная неполярная связь", "uz": "kovalent qutbsiz bogʻ", "en": "non-polar covalent bond" } },
+    { "step": "molecule", "at": 1.9, "text": { "ru": "молекулярное строение", "uz": "molekulyar tuzilish", "en": "molecular structure" } },
+    { "step": "final", "at": 1.0, "text": { "ru": "газ при 25 °C", "uz": "25 °C da gaz", "en": "gas at 25 °C" } }
+  ],
+  "notes": [
+    {
+      "steps": ["atom", "two", "pair", "nonpolar"], "at": 2.4, "until": -0.1,
+      "text": { "ru": "Схема: размеры атома и слоёв условны", "uz": "Sxema: atom va qavatlarning oʻlchami shartli", "en": "Diagram: sizes of the atom and its shells are not to scale" }
+    },
+    {
+      "steps": ["molecule", "final"], "at": 0.5, "until": 0,
+      "text": { "ru": "Модель: молекулы увеличены в миллионы раз", "uz": "Model: molekulalar millionlab marta kattalashtirilgan", "en": "Model: molecules are magnified millions of times" }
+    }
+  ],
+  "facts": { "state25": "gas", "bp": "−34 °C", "color": { "ru": "жёлто-зелёный газ", "uz": "sariq-yashil gaz", "en": "yellow-green gas" } },
+  "unique": {
+    "beat": "equalShare",
+    "text": { "ru": "Два одинаковых атома делят общую пару поровну — связь неполярная", "uz": "Ikki bir xil atom umumiy juftni teng boʻlishadi — bogʻ qutbsiz", "en": "Two identical atoms share the pair equally — the bond is non-polar" }
+  },
+  "textbook": { "grade": 8 },
+  "checks": { "sharedPairs": 1 }
+}

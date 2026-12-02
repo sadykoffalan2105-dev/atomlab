@@ -1,0 +1,230 @@
+// Каркасы и цепи: network — каркас кварца (тетраэдры SiO₄ соединены вершинами; координаты — генератор quartz из
+// crystalData.ts), chain — цепь тетраэдров с общими вершинами (CrO₃, (HPO₃)ₙ, H₂SiO₃, цепи силикатов SiO₃²⁻ с
+// катионами рядом), layer — слой V₂O₅ (схема: квадратные пирамиды VO₅). Рост — по счёту звеньев: pose({count: 1 → 3 → 7}).
+import { getCrystal } from '../../../chemistry/data/crystalData'
+import { chargeOf } from '../engine/equation'
+import { elStyle } from '../engine/palette'
+import type { Atom, Stage } from '../engine/index'
+import { parseElems, qText } from './ions'
+import { Struct } from './struct'
+import type { SAtomDef, SBondDef, SPart } from './struct'
+import { add, angleAt, centroid, cross, dist, frac2, hexa, len, mul, norm, rotAxis, sub } from './vec'
+import type { V3 } from './vec'
+
+type Unit = { center: number; atoms: number[] }
+/** звенья → частицы Struct: атомы звена — центр и ещё не взятые соседние O (общий O — у звена, что раньше) */
+function unitsToStruct(S: Stage, kind: string, defs: SAtomDef[], bonds: SBondDef[], units: Unit[], unitNb: number[][], f: string, center: number, extra: { adopt?: Map<number, Atom> } = {}): Struct {
+  const parts: Omit<SPart, 'shell' | 'order' | 'seed'>[] = units.map((u, i) => ({ i, f, role: 'unit', charge: 0, c: defs[u.center].p, atoms: u.atoms, nb: unitNb[i], key: (i * 0.37) % 1 }))
+  return new Struct(S, kind, defs, parts, bonds, { center, partner: -1, adopt: extra.adopt })
+}
+/** порядок звеньев по графу от центра: затравка → соседи → … */
+function bfsOrder(n: number, nb: number[][], start: number): number[] {
+  const seen = new Set([start]), out = [start]
+  for (let k = 0; k < out.length; k++) for (const y of nb[out[k]]) if (!seen.has(y)) { seen.add(y); out.push(y) }
+  for (let i = 0; i < n; i++) if (!seen.has(i)) out.push(i)
+  return out
+}
+
+// ---------------------------------------------------------------- каркас кварца
+export type NetworkOpts = {
+  /** генератор crystalData (пока — quartz) */
+  gen?: string
+  /** сколько тетраэдров (по умолчанию 9) */
+  units?: number
+  /** Si–O в сцене (по умолчанию 1,05) */
+  d?: number
+}
+export type Network = Struct & { /** число Si и O во фрагменте и угол Si–O–Si (проверка) */ counts: { Si: number; O: number }; bridgeAngle: number }
+export function network(S: Stage, o: NetworkOpts = {}): Network {
+  const cr = getCrystal(o.gen ?? 'quartz')!
+  const cell = hexa(cr.cellPm.a / 100, cr.cellPm.c! / 100)
+  const si: V3[] = [], ox: V3[] = []
+  const o0 = frac2(cell, cr.basis![0].frac)
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) for (let k = -3; k <= 3; k++) for (const b of cr.basis!) {
+    const p = sub(frac2(cell, [b.frac[0] + i, b.frac[1] + j, b.frac[2] + k]), o0)
+    if (len(p) > 11) continue
+    ;(b.el === 'Si' ? si : ox).push(p)
+  }
+  const dSiO = 1.7
+  // связи Si–O и соседство тетраэдров через мостиковый O
+  const oOf = si.map((s) => ox.map((q, k) => (dist(s, q) < dSiO ? k : -1)).filter((k) => k >= 0))
+  const siOfO = new Map<number, number[]>()
+  oOf.forEach((ks, i) => ks.forEach((k) => siOfO.set(k, [...(siOfO.get(k) ?? []), i])))
+  const nbSi = si.map((_, i) => [...new Set(oOf[i].flatMap((k) => (siOfO.get(k) ?? []).filter((x) => x !== i)))])
+  const start = si.findIndex((p) => len(p) < 1e-6)
+  const order = bfsOrder(si.length, nbSi, start).filter((i) => oOf[i].length === 4).slice(0, o.units ?? 9)
+  // масштаб: Si–O (160,5 пм) → d
+  const k = (o.d ?? 1.05) / (cr.cationAnionPm / 100)
+  const defs: SAtomDef[] = [], bonds: SBondDef[] = [], units: Unit[] = []
+  const oIdx = new Map<number, number>()
+  const cen = centroid(order.map((i) => si[i]))
+  for (const i of order) {
+    const u: Unit = { center: defs.length, atoms: [defs.length] }
+    defs.push({ el: 'Si', p: mul(sub(si[i], cen), k), r: elStyle('Si').r * 0.62, part: units.length, label: true })
+    for (const q of oOf[i]) {
+      if (!oIdx.has(q)) { oIdx.set(q, defs.length); u.atoms.push(defs.length); defs.push({ el: 'O', p: mul(sub(ox[q], cen), k), r: elStyle('O').r * 0.62, part: units.length, label: true }) }
+      bonds.push({ a: u.center, b: oIdx.get(q)!, order: 1, kind: 'bond' })
+    }
+    units.push(u)
+  }
+  const unitNb = order.map((i) => nbSi[i].map((j) => order.indexOf(j)).filter((x) => x >= 0))
+  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, 'SiO₄', 0) as Network
+  st.labelsDefault = 0
+  // проверки: у каждого Si 4 атома O; мостиковый O — у двух Si; угол Si–O–Si = 143,7° (Levien 1980)
+  const bridge = [...siOfO.entries()].find(([, s]) => s.length === 2 && order.includes(s[0]) && order.includes(s[1]))
+  st.bridgeAngle = bridge ? angleAt(ox[bridge[0]], si[bridge[1][0]], si[bridge[1][1]]) : 0
+  st.counts = { Si: units.length, O: oIdx.size }
+  console.assert(order.every((i) => oOf[i].length === 4) && Math.abs(st.bridgeAngle - 143.7) < 0.6, `network: тетраэдры SiO₄ и угол Si–O–Si ${st.bridgeAngle.toFixed(1)}°`)
+  return st
+}
+
+// ---------------------------------------------------------------- цепь тетраэдров
+export type ChainOpts = {
+  /** звено: «SiO₄», «CrO₄», «PO₄» */
+  unit?: string
+  /** число звеньев (по умолчанию 4) */
+  links?: number
+  /** концевые O: «O–H» (H₂SiO₃, HPO₃ — по одному OH на звено у HPO₃), «O⁻» (силикаты), «O=» (CrO₃) */
+  side?: 'O–H' | 'O⁻' | 'O='
+  /** катионы рядом с цепью (Na⁺ у Na₂SiO₃): формула и число на звено */
+  cation?: { f: string; n: number }
+  /** M–O в сцене (по умолчанию 1,15) */
+  d?: number
+}
+/** угол M–O–M мостика (градусы): Si 140, P 130, Cr 125 */
+const BRIDGE: Record<string, number> = { Si: 140, P: 130, Cr: 125, Mn: 125, V: 130 }
+export function chain(S: Stage, o: ChainOpts = {}): Struct {
+  const M = parseElems(o.unit ?? 'SiO₄')[0].el, n = o.links ?? 4, L = o.d ?? 1.15
+  const phi = ((BRIDGE[M] ?? 135) * Math.PI) / 180, tet = (109.47 * Math.PI) / 180
+  // плоская зигзаг-цепь O–M–O–M…: на M поворот на 180° − 109,5°, на мостике O — на 180° − φ; стороны поворотов
+  // чередуются (+α, −β, −α, +β), поэтому цепь в целом прямая
+  const al = Math.PI - tet, be = Math.PI - phi
+  const step = (p: V3, ang: number): V3 => [p[0] + Math.cos(ang) * L, p[1] + Math.sin(ang) * L, 0]
+  const Mp: V3[] = [], Ob: V3[] = [[0, 0, 0]]
+  let dir = 0, pos = step([0, 0, 0], 0)
+  for (let k = 0; k < n; k++) {
+    Mp.push(pos)
+    dir += (k % 2 ? -1 : 1) * al
+    const ob = step(pos, dir)
+    Ob.push(ob)
+    if (k < n - 1) { dir += (k % 2 ? 1 : -1) * be; pos = step(ob, dir) }
+  }
+  // направление цепи — по оси x, центр — в середине
+  const ax: V3 = n > 1 ? norm(sub(Mp[n - 1], Mp[0])) : [1, 0, 0], rot = (p: V3): V3 => [p[0] * ax[0] + p[1] * ax[1], -p[0] * ax[1] + p[1] * ax[0], p[2]]
+  const cen = centroid(Mp)
+  const MP = Mp.map((p) => rot(sub(p, cen))), OB = Ob.map((p) => rot(sub(p, cen)))
+  const defs: SAtomDef[] = [], bonds: SBondDef[] = [], units: Unit[] = []
+  const side = o.side ?? (M === 'Cr' ? 'O=' : M === 'Si' ? 'O⁻' : 'O–H')
+  const rr = (el: string): number => elStyle(el).r * 0.7
+  const obIdx: number[] = []
+  for (let i = 0; i < n; i++) {
+    const u: Unit = { center: defs.length, atoms: [defs.length] }
+    defs.push({ el: M, p: MP[i], r: rr(M), part: i, label: true })
+    // мостики слева (только у первого звена) и справа
+    for (const bi of i === 0 ? [0, 1] : [i + 1]) {
+      obIdx[bi] = defs.length; u.atoms.push(defs.length); defs.push({ el: 'O', p: OB[bi], r: rr('O'), part: i, label: true })
+    }
+    bonds.push({ a: u.center, b: obIdx[i], order: 1, kind: 'bond' }, { a: u.center, b: obIdx[i + 1], order: 1, kind: 'bond' })
+    // два концевых O: в плоскости, перпендикулярной плоскости мостиков, по биссектрисе наружу
+    const u1 = norm(sub(OB[i], MP[i])), u2 = norm(sub(OB[i + 1], MP[i])), b = norm(add(u1, u2)), nn = norm(cross(u1, u2))
+    const half = tet / 2
+    for (const sg of [1, -1]) {
+      const dir3 = norm(add(mul(b, -Math.cos(half)), mul(nn, sg * Math.sin(half))))
+      const op = add(MP[i], mul(dir3, L * (side === 'O=' ? 0.9 : 1)))
+      const oi = defs.length
+      u.atoms.push(oi)
+      const dbl = side === 'O=' || (M === 'P' && sg === 1)
+      defs.push({ el: 'O', p: op, r: rr('O'), part: i, label: true, q: side === 'O⁻' ? '−' : undefined })
+      bonds.push({ a: u.center, b: oi, order: dbl ? 2 : 1, kind: 'bond' })
+      // O–H: у H₂SiO₃ — оба концевых O, у HPO₃ — один (второй — P=O)
+      if (side === 'O–H' && !dbl) {
+        const hi = defs.length
+        const hp = add(op, mul(norm(add(dir3, mul(b, -0.35))), L * 0.62))
+        u.atoms.push(hi); defs.push({ el: 'H', p: hp, r: elStyle('H').r * 0.7, part: i, label: true })
+        bonds.push({ a: oi, b: hi, order: 1, kind: 'bond' })
+      }
+    }
+    units.push(u)
+  }
+  // катионы рядом с цепью: по n на звено, у концевых O⁻ (сверху и снизу цепи)
+  if (o.cation) {
+    const z = chargeOf(o.cation.f), el = parseElems(o.cation.f)[0].el
+    for (let i = 0; i < n; i++) for (let c = 0; c < o.cation.n; c++) {
+      const sg = c % 2 ? -1 : 1
+      const p: V3 = [MP[i][0] + (c > 1 ? 0.9 : 0), MP[i][1] - L * 2.1, sg * L * 1.6]
+      units[i].atoms.push(defs.length)
+      defs.push({ el, p, r: 0.24 + 0.0022 * 102, part: i, label: true, q: qText(z) })
+    }
+  }
+  const unitNb = units.map((_, i) => [i - 1, i + 1].filter((x) => x >= 0 && x < n))
+  const mid = Math.floor((n - 1) / 2)
+  const st = unitsToStruct(S, 'chain:' + M, defs, bonds, units, unitNb, (o.unit ?? 'SiO₄'), mid)
+  // проверки: у каждого M — 4 атома O (тетраэдр), углы O–M–O мостиков 109,5°, M–O–M = φ
+  const ok = units.every((u, i) => bonds.filter((b) => b.kind === 'bond' && (b.a === u.center || b.b === u.center)).length === 4 && Math.abs(angleAt(MP[i], OB[i], OB[i + 1]) - 109.47) < 0.5)
+  const okB = n < 2 || Math.abs(angleAt(OB[1], MP[0], MP[1]) - (phi * 180) / Math.PI) < 0.5
+  console.assert(ok && okB, `chain ${M}: тетраэдры и углы мостиков`)
+  // состав цепи: M : O (без концевых мостиков фрагмента) = 1 : 3 — у CrO₃, HPO₃, H₂SiO₃, SiO₃²⁻
+  const nO = defs.filter((x) => x.el === 'O').length - 1
+  console.assert(nO === 3 * n, `chain ${M}: на звено 3 атома O (нужно ${3 * n}, есть ${nO})`)
+  return st
+}
+
+// ---------------------------------------------------------------- слой V₂O₅ (схема)
+/**
+ * Слой V₂O₅ (схема, Kimyo: «слоистое строение»): квадратные пирамиды VO₅ на плоской сетке основания. Пирамиды
+ * идут «лесенкой» (общие рёбра, вершины поочерёдно вверх и вниз), лесенки соединены общими углами. У каждого V:
+ * 1 концевой O (V=O), 1 O-мостик между лесенками (на 2 атома V) и 3 O, общих для трёх атомов V → V : O = 1 : 2,5.
+ */
+export function layer(S: Stage, o: { stairs?: number; per?: number; q?: number } = {}): Struct {
+  const q = o.q ?? 1.75, nS = o.stairs ?? 3, per = o.per ?? 4
+  const sq: Array<{ i: number; j: number; up: boolean; s: number }> = []
+  for (let s = 0; s < nS; s++) for (let m = 0; m < per / 2; m++) {
+    const sh: [number, number] = [2 * (s - (nS - 1) / 2), -(s - (nS - 1) / 2)]
+    sq.push({ i: m - 1 + sh[0], j: m + sh[1], up: false, s }, { i: m + sh[0], j: m + sh[1], up: true, s })
+  }
+  // узлы основания (общие у соседних квадратов)
+  const key = (x: number, y: number): string => `${x},${y}`
+  const verts = new Map<string, { x: number; y: number; n: number }>()
+  for (const c of sq) for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+    const k = key(c.i + dx, c.j + dy), v = verts.get(k)
+    if (v) v.n++
+    else verts.set(k, { x: c.i + dx, y: c.j + dy, n: 1 })
+  }
+  // лесенки вдоль диагонали → поворот на 45°, центр — в середине
+  const cx = sq.reduce((s, c) => s + c.i + 0.5, 0) / sq.length, cy = sq.reduce((s, c) => s + c.j + 0.5, 0) / sq.length
+  const R45 = rotAxis([0, 0, 1], -Math.PI / 4)
+  const P = (x: number, y: number, z: number): V3 => { const r = R45([(x - cx) * q, (y - cy) * q, 0]); return [r[0], r[2] + z, r[1]] }
+  const defs: SAtomDef[] = [], bonds: SBondDef[] = [], units: Unit[] = []
+  const vIdx = new Map<string, number>()
+  const order = sq.map((_, i) => i).sort((a, b) => Math.hypot(sq[a].i + 0.5 - cx, sq[a].j + 0.5 - cy) - Math.hypot(sq[b].i + 0.5 - cx, sq[b].j + 0.5 - cy))
+  // V над основанием; V=O короче связей с основанием (158 пм против 178–202 пм)
+  const rV = elStyle('V').r * 0.6, rO = elStyle('O').r * 0.62, hV = 0.29 * q, hO = hV + 0.635 * q
+  for (const si of order) {
+    const c = sq[si], ui = units.length, z = c.up ? 1 : -1
+    const u: Unit = { center: defs.length, atoms: [defs.length] }
+    defs.push({ el: 'V', p: P(c.i + 0.5, c.j + 0.5, z * hV), r: rV, part: ui, label: true })
+    const ap = defs.length
+    u.atoms.push(ap); defs.push({ el: 'O', p: P(c.i + 0.5, c.j + 0.5, z * hO), r: rO, part: ui, label: true })
+    bonds.push({ a: u.center, b: ap, order: 2, kind: 'bond' })
+    for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+      const k = key(c.i + dx, c.j + dy)
+      if (!vIdx.has(k)) { vIdx.set(k, defs.length); u.atoms.push(defs.length); defs.push({ el: 'O', p: P(c.i + dx, c.j + dy, 0), r: rO, part: ui, label: true }) }
+      bonds.push({ a: u.center, b: vIdx.get(k)!, order: 1, kind: 'bond' })
+    }
+    units.push(u)
+  }
+  const unitNb = order.map((si) => order.map((sj, n) => ({ sj, n })).filter(({ sj }) => sj !== si && Math.abs(sq[sj].i - sq[si].i) <= 1 && Math.abs(sq[sj].j - sq[si].j) <= 1).map(({ n }) => n))
+  const st = unitsToStruct(S, 'layer:V₂O₅', defs, bonds, units, unitNb, 'VO₅', 0)
+  st.labelsDefault = 0
+  // проверки: у каждого V 5 атомов O; внутри лесенки общие O — у трёх V, угол между лесенками — у двух
+  const shared = [...verts.values()].map((v) => v.n)
+  console.assert(units.every((u) => bonds.filter((b) => b.a === u.center).length === 5) && shared.every((n) => n <= 3) && shared.some((n) => n === 3),
+    'layer V₂O₅: пирамиды VO₅ и общие атомы O')
+  return st
+}
+
+/** число атомов элемента в частицах Struct (для подсчётов «на один Si — два O») */
+export function countEl(st: Struct, el: string, parts?: number[]): number {
+  const ps = parts ?? st.parts.map((p) => p.i)
+  return ps.reduce((s, i) => s + st.parts[i].atoms.filter((a) => st.defs[a].el === el).length, 0)
+}

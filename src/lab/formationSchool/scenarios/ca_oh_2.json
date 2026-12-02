@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "id": "ca_oh_2",
+  "formula": "Ca(OH)₂",
+  "name": { "ru": "Гидроксид кальция", "uz": "Kalsiy gidroksid", "en": "Calcium hydroxide" },
+  "cls": "base",
+  "archetype": "oxideWater",
+  "variant": "basicOxideWater",
+  "equation": {
+    "text": "CaO + H₂O → Ca(OH)₂",
+    "cond": null,
+    "arrow": { "step": "bond", "at": 1.9 },
+    "final": { "step": "final", "at": 0.5 }
+  },
+  "reactants": [
+    { "f": "CaO", "n": 1, "state": "s", "label": { "ru": "оксид кальция · CaO", "uz": "kalsiy oksid · CaO", "en": "calcium oxide · CaO" } },
+    { "f": "H₂O", "n": 1, "state": "l", "label": { "ru": "вода · H₂O", "uz": "suv · H₂O", "en": "water · H₂O" } }
+  ],
+  "products": [{ "f": "Ca(OH)₂", "n": 1, "state": "s" }],
+  "focus": {},
+  "final": { "kind": "layer", "lattice": "CdI2", "cn": 6 },
+  "steps": [
+    {
+      "id": "reactants", "dur": 5.8,
+      "title": { "ru": "Что вступает в реакцию", "uz": "Reaksiyaga nima kirishadi", "en": "What reacts" },
+      "text": {
+        "ru": "Оксид кальция CaO — негашёная известь. Он состоит из ионов Ca²⁺ и O²⁻. К нему приливают воду.",
+        "uz": "Kalsiy oksid CaO — soʻndirilmagan ohak. U Ca²⁺ va O²⁻ ionlaridan iborat. Unga suv quyiladi.",
+        "en": "Calcium oxide CaO is quicklime. It is made of Ca²⁺ and O²⁻ ions. Water is poured onto it."
+      }
+    },
+    {
+      "id": "meet", "dur": 6,
+      "title": { "ru": "Ион кислорода и молекула воды", "uz": "Kislorod ioni va suv molekulasi", "en": "Oxide ion meets water" },
+      "text": {
+        "ru": "У иона O²⁻ восемь внешних электронов и заряд 2−. Он притягивает положительно заряженное ядро атома водорода из молекулы воды.",
+        "uz": "O²⁻ ionida sakkizta tashqi elektron va 2− zaryad bor. U suv molekulasidagi vodorod atomining musbat yadrosini tortadi.",
+        "en": "The O²⁻ ion has eight outer electrons and a 2− charge. It attracts the positive nucleus of a hydrogen atom in a water molecule."
+      }
+    },
+    {
+      "id": "proton", "dur": 6.5,
+      "title": { "ru": "Переход иона водорода", "uz": "Vodorod ionining oʻtishi", "en": "A hydrogen ion moves" },
+      "text": {
+        "ru": "Ядро атома водорода — ион H⁺ — переходит от молекулы воды к иону O²⁻. Образуются два гидроксид-иона OH⁻.",
+        "uz": "Vodorod atomining yadrosi — H⁺ ioni — suv molekulasidan O²⁻ ioniga oʻtadi. Ikkita gidroksid-ion OH⁻ hosil boʻladi.",
+        "en": "The nucleus of a hydrogen atom — an H⁺ ion — moves from the water molecule to the O²⁻ ion. Two hydroxide ions OH⁻ form."
+      }
+    },
+    {
+      "id": "bond", "dur": 6,
+      "title": { "ru": "Гидроксид кальция", "uz": "Kalsiy gidroksid", "en": "Calcium hydroxide" },
+      "text": {
+        "ru": "Ион Ca²⁺ притягивает два иона OH⁻ — это ионная связь. Известь «гасится»: смесь сильно разогревается.",
+        "uz": "Ca²⁺ ioni ikkita OH⁻ ionini tortadi — bu ion bogʻ. Ohak «soʻndiriladi»: aralashma qattiq qiziydi.",
+        "en": "The Ca²⁺ ion attracts two OH⁻ ions — this is an ionic bond. The lime is “slaked”: the mixture gets very hot."
+      }
+    },
+    {
+      "id": "crystal", "dur": 6,
+      "title": { "ru": "Кристалл", "uz": "Kristall", "en": "The crystal" },
+      "text": {
+        "ru": "В кристалле слой ионов Ca²⁺ лежит между двумя слоями ионов OH⁻. Каждый ион кальция окружён шестью гидроксид-ионами.",
+        "uz": "Kristallda Ca²⁺ ionlari qatlami ikki qatlam OH⁻ ionlari orasida yotadi. Har bir kalsiy ionini oltita gidroksid-ion oʻrab turadi.",
+        "en": "In the crystal a layer of Ca²⁺ ions lies between two layers of OH⁻ ions. Each calcium ion is surrounded by six hydroxide ions."
+      }
+    },
+    {
+      "id": "final", "dur": 6,
+      "title": { "ru": "Итог", "uz": "Xulosa", "en": "Summary" },
+      "text": {
+        "ru": "Гидроксид кальция — основание: в воде он даёт ионы OH⁻, и фенолфталеин становится малиновым. В быту это гашёная известь.",
+        "uz": "Kalsiy gidroksid — asos: suvda OH⁻ ionlarini beradi va fenolftalein malinarang tusga kiradi. Turmushda bu soʻndirilgan ohak.",
+        "en": "Calcium hydroxide is a base: in water it gives OH⁻ ions, and phenolphthalein turns crimson. At home it is called slaked lime."
+      }
+    }
+  ],
+  "chips": [
+    { "step": "bond", "at": 3.1, "text": { "ru": "ионная связь Ca²⁺ и OH⁻", "uz": "Ca²⁺ va OH⁻ orasida ion bogʻ", "en": "ionic bond between Ca²⁺ and OH⁻" } },
+    { "step": "bond", "at": 4.5, "text": { "ru": "в ионе OH⁻ — ковалентная полярная", "uz": "OH⁻ ionida — kovalent qutbli bogʻ", "en": "inside OH⁻ — polar covalent" } },
+    { "step": "final", "at": 1.1, "text": { "ru": "малорастворимое основание", "uz": "kam eriydigan asos", "en": "slightly soluble base" } }
+  ],
+  "notes": [
+    {
+      "steps": ["meet", "proton"], "at": 1.4, "until": -0.1,
+      "text": { "ru": "Схема: размеры частиц и слоёв условны", "uz": "Sxema: zarrachalar va qavatlarning oʻlchami shartli", "en": "Diagram: sizes of particles and shells are not to scale" }
+    },
+    {
+      "steps": ["crystal", "final"], "at": 0.9, "until": 0,
+      "text": { "ru": "Модель: показан маленький фрагмент одного слоя кристалла", "uz": "Model: kristallning bitta qatlamidan kichik boʻlak koʻrsatilgan", "en": "Model: a small piece of one layer of the crystal is shown" }
+    }
+  ],
+  "labels": {
+    "heat": { "ru": "выделяется тепло", "uz": "issiqlik ajraladi", "en": "heat is released" },
+    "o2ion": { "ru": "ион O²⁻: 8 протонов, 10 электронов", "uz": "O²⁻ ioni: 8 ta proton, 10 ta elektron", "en": "O²⁻ ion: 8 protons, 10 electrons" },
+    "hydroxide": { "ru": "гидроксид-ион", "uz": "gidroksid-ion", "en": "hydroxide ion" },
+    "water": { "ru": "молекула воды H₂O", "uz": "suv molekulasi H₂O", "en": "water molecule H₂O" }
+  },
+  "facts": { "state25": "solid", "color": { "ru": "белый порошок", "uz": "oq kukun", "en": "white powder" } },
+  "unique": {
+    "beat": "slakingHeat",
+    "text": { "ru": "Ион O²⁻ отнимает у воды ион H⁺, и известь «гасится» с сильным разогревом", "uz": "O²⁻ ioni suvdan H⁺ ionini tortib oladi va ohak qattiq qizib «soʻndiriladi»", "en": "The O²⁻ ion takes an H⁺ ion from water, and the lime is “slaked” with a burst of heat" }
+  },
+  "textbook": { "grade": 8 },
+  "checks": { "ions": ["Ca²⁺", "OH⁻"], "cn": 6, "protonsTransferred": 1 }
+}

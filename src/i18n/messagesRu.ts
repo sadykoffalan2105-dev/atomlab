@@ -412,6 +412,7 @@ export const messagesRu = {
   'compound.schoolReaction': 'Школьная реакция',
   'compound.openInReactions': 'Открыть в «Реакции»',
   'compound.watchFormation': '▶ Смотреть, как образуется',
+  'compound.formationSchool.play': '▶ Как образуется',
   'compound.schoolReactionAria': 'Открыть школьную реакцию в каталоге',
   'compound.preview3d': 'Трёхмерная модель вещества',
   'compound.labExampleAria': 'Получение вещества',

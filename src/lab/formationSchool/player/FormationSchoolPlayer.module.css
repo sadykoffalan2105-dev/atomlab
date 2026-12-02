@@ -1,0 +1,514 @@
+/* Плеер «Как образуется»: оверлей поверх карточки каталога. Цвета — токены сцены (--bg1, --ink, --accent …,
+   ставятся на корень из engine/palette), шрифт — Onest движка. Раскладки: wide / side / column (layout.ts). */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: rgba(3, 6, 16, 0.8);
+  /* как в эскизе (stage.html): у :root приложения line-height 145 % от 9 px наследуется числом 13 px
+     и обрезает крупные подписи кадра (название в шапке), плюс свой letter-spacing */
+  line-height: normal;
+  letter-spacing: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
+  animation: fsPlayerIn 0.18s ease-out;
+}
+
+.overlay[data-theme='light'] {
+  background: rgba(16, 24, 40, 0.62);
+}
+
+.overlay:fullscreen {
+  background: var(--bg2);
+}
+
+.overlay *,
+.overlay *::before,
+.overlay *::after {
+  box-sizing: border-box;
+}
+
+@keyframes fsPlayerIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg2);
+  box-shadow:
+    0 30px 80px -20px rgba(2, 6, 23, 0.65),
+    0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.fs .box {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.side .main {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+/* ——— кадр ——— */
+.stageWrap {
+  position: relative;
+  flex: none;
+  background: var(--bg1);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: default;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: fsPlayerSpin 0.9s linear infinite;
+}
+
+@keyframes fsPlayerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.statusBtn {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chipink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ——— подпись шага вне кадра (узкий кадр: слот Hud движка) ——— */
+.slot {
+  display: none;
+  min-width: 0;
+}
+
+.side .slot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 12px 16px 12px 14px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--bg1);
+}
+
+.column .slot {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 4px 8px;
+}
+
+.side .slot :global(.fs-capslot),
+.column .slot :global(.fs-capslot) {
+  width: 100%;
+  text-align: left;
+}
+
+.side .slot :global(.fs-capslot) {
+  padding: 0;
+}
+
+.side .slot :global(.fs-capslot .t) {
+  font-size: 17px;
+}
+
+.side .slot :global(.fs-capslot .x) {
+  margin-top: 6px;
+  font-size: 14.5px;
+}
+
+.column .slot :global(.fs-capslot) {
+  padding: 12px 14px 4px;
+}
+
+.column .slot :global(.fs-capslot .t) {
+  font-size: 18px;
+}
+
+.column .slot :global(.fs-capslot .x) {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* ——— панель управления ——— */
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 60px;
+  padding: 0 12px;
+  background: var(--bg1);
+  border-top: 1px solid var(--line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink2);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn:hover {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btnMain {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg1);
+}
+
+.btnMain:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  color: var(--bg1);
+}
+
+.btn:focus-visible,
+.seg:focus-visible,
+.sp:focus-visible,
+.statusBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.time {
+  flex: none;
+  min-width: 78px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* сегменты шагов: ширина — по длительности шага */
+.segs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+}
+
+.seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 14px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+  transition: height 0.15s ease;
+}
+
+.segOn .track,
+.seg:hover .track {
+  height: 8px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 3;
+  max-width: 300px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(4px);
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease,
+    visibility 0s linear 0.12s;
+}
+
+.tip b {
+  margin-right: 6px;
+  color: color-mix(in srgb, var(--accent) 55%, var(--bg1));
+}
+
+.tip sub,
+.tip sup,
+.slot sub,
+.slot sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.tipStart {
+  left: 0;
+  transform: translateY(4px);
+}
+
+.tipEnd {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
+}
+
+.seg:hover .tip,
+.seg:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+}
+
+.seg:hover .tipStart,
+.seg:focus-visible .tipStart,
+.seg:hover .tipEnd,
+.seg:focus-visible .tipEnd {
+  transform: none;
+}
+
+.speeds {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 12px;
+  background: var(--chip);
+}
+
+.sp {
+  min-width: 46px;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--chipink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.sp:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.spOn,
+.spOn:hover {
+  background: var(--accent);
+  color: var(--bg1);
+}
+
+/* ——— телефон (column): кадр сверху, подпись под ним, крупная панель внизу ——— */
+.column {
+  align-items: stretch;
+  justify-content: stretch;
+  background: var(--bg2);
+}
+
+.column.overlay[data-theme='light'] {
+  background: var(--bg2);
+}
+
+.column .box {
+  flex: 1 1 auto;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.column .main {
+  flex: 1 1 auto;
+}
+
+.column .bar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 8px;
+  height: auto;
+  padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+.column .segs {
+  order: -1;
+  flex: 1 1 100%;
+  height: 40px;
+  gap: 6px;
+}
+
+/* размеры от ширины экрана: на 360–430 px вторая строка (⏮ ⏯ скорость ⛶ ✕) помещается целиком */
+.column .btn {
+  width: clamp(40px, 11.5vw, 48px);
+  height: clamp(40px, 11.5vw, 48px);
+}
+
+.column .btnMain {
+  width: clamp(48px, 13.5vw, 56px);
+  height: clamp(48px, 13.5vw, 56px);
+}
+
+/* скорость забирает остаток строки (основа 0 — строка не переносится из-за неё) */
+.column .speeds {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.column .sp {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0 2px;
+  font-size: clamp(12.5px, 3.6vw, 14px);
+}
+
+@media (max-width: 349px) {
+  .column .fsBtn {
+    display: none;
+  }
+}
+
+.column .time {
+  display: none;
+}
+
+.column .tip {
+  display: none;
+}
+
+.side .time {
+  display: none;
+}
+
+/* скрыто для глаз, но читается программами экранного доступа */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .spinner {
+    animation: none;
+  }
+
+  .btn,
+  .track,
+  .tip {
+    transition: none;
+  }
+}

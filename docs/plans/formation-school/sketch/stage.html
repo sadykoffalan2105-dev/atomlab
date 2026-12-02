@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Как образуется — эскиз</title>
+<style>
+  @font-face { font-family: 'Onest'; src: url('fonts/Onest.ttf') format('truetype'); font-weight: 100 900; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: 'Onest', 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+  body.light { --bg1: #ffffff; --bg2: #eef2f9; --ink: #101828; --ink2: #344054; --muted: #667085; --line: #d0d7e3; --accent: #2563eb;
+    --chip: #e9effd; --chipink: #1d4ed8; --pos: #dc2626; --neg: #2563eb; --card: rgba(255,255,255,0.0); --dim: #b6bfcd; --ok: #15803d; }
+  body.dark { --bg1: #0c1226; --bg2: #121b36; --ink: #f2f5ff; --ink2: #d5ddf0; --muted: #98a6c4; --line: #2c3a5c; --accent: #6aa8ff;
+    --chip: #1b2a52; --chipink: #a9c8ff; --pos: #ff7b7b; --neg: #6aa8ff; --card: rgba(255,255,255,0.0); --dim: #4a5878; --ok: #4ade80; }
+  #frame { position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: radial-gradient(1100px 620px at 50% 44%, var(--bg1) 0%, var(--bg1) 38%, var(--bg2) 100%); color: var(--ink); }
+  #gl { position: absolute; inset: 0; width: 1280px; height: 720px; }
+  #labels, #hud { position: absolute; inset: 0; pointer-events: none; }
+  .lab { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity; line-height: 1.15; }
+  .lab.sym { font-weight: 800; text-align: center; letter-spacing: -0.01em; }
+  .lab.sym small { display: block; font-size: 0.52em; font-weight: 700; opacity: 0.92; margin-top: -0.05em; letter-spacing: 0; }
+  .lab.q { font-weight: 800; }
+  .lab.q.pos { color: var(--pos); } .lab.q.neg { color: var(--neg); }
+  .lab.sub { font-weight: 600; font-size: 19px; color: var(--ink2); text-align: center; }
+  .lab.sub b { color: var(--accent); font-weight: 800; }
+  .lab.sub .s { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+  .lab.free { font-weight: 600; color: var(--ink2); text-align: center; }
+  .lab.free.muted { color: var(--muted); font-weight: 500; }
+  .lab.free.big { font-weight: 300; color: var(--dim); }
+  .lab.free.tag { font-weight: 700; color: var(--accent); }
+  .lab.free.box { background: var(--chip); color: var(--chipink); padding: 7px 14px; border-radius: 10px; font-weight: 700; }
+  .lab.free.pos { color: var(--pos); font-weight: 800; } .lab.free.neg { color: var(--neg); font-weight: 800; }
+  .lab i.dot { display: inline-block; width: 0.78em; height: 0.78em; border-radius: 50%; vertical-align: -0.06em; margin-right: 0.35em; }
+  sub, sup { font-size: 0.66em; line-height: 0; }
+
+  .hdr { position: absolute; left: 46px; top: 30px; }
+  .hdr .k { font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .hdr .n { margin-top: 5px; display: flex; align-items: center; gap: 12px; }
+  .hdr .n b { font-size: 27px; font-weight: 800; letter-spacing: -0.01em; }
+  .hdr .n span.f { font-size: 27px; font-weight: 700; color: var(--accent); }
+  .chipc { font-size: 13.5px; font-weight: 700; padding: 5px 12px; border-radius: 20px; background: var(--chip); color: var(--chipink); }
+  .eq { position: absolute; right: 46px; top: 34px; font-size: 25px; font-weight: 700; display: flex; gap: 9px; align-items: baseline; transform-origin: 100% 50%; }
+  .eq span { transition: none; }
+  .eq .arr { position: relative; padding: 0 5px; }
+  .eq .arr em { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: -7px; white-space: nowrap; font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .chips { position: absolute; right: 46px; top: 84px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .chips div { font-size: 14.5px; font-weight: 700; padding: 6px 13px; border-radius: 20px; background: var(--chip); color: var(--chipink); }
+  .cap { position: absolute; left: 50%; bottom: 44px; width: 1020px; margin-left: -510px; text-align: center; }
+  .cap .t { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+  .cap .x { margin-top: 7px; font-size: 19.5px; font-weight: 500; color: var(--ink2); line-height: 1.36; }
+  .cap .x b { font-weight: 700; color: var(--ink); }
+  .prog { position: absolute; left: 50%; bottom: 20px; display: flex; gap: 7px; transform: translateX(-50%); }
+  .prog i { width: 40px; height: 4px; border-radius: 3px; background: var(--line); overflow: hidden; display: block; }
+  .prog i b { display: block; height: 100%; background: var(--accent); width: 0; }
+  .note { position: absolute; left: 46px; bottom: 16px; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .intro { position: absolute; left: 0; right: 0; top: 235px; text-align: center; }
+  .intro .k { font-size: 17px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .intro .n { margin-top: 12px; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; }
+  .intro .f { margin-top: 8px; font-size: 40px; font-weight: 700; color: var(--accent); }
+  .intro .c { display: inline-block; margin-top: 18px; font-size: 17px; }
+</style>
+</head>
+<body class="light">
+<div id="frame">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+  <div id="hud">
+    <div class="hdr" id="hdr"><div class="k">Как образуется</div><div class="n"><b id="hName"></b><span class="f" id="hForm"></span><span class="chipc" id="hCls"></span></div></div>
+    <div class="eq" id="eq"></div>
+    <div class="chips" id="chips"></div>
+    <div class="cap" id="cap"><div class="t" id="capT"></div><div class="x" id="capX"></div></div>
+    <div class="prog" id="prog"></div>
+    <div class="note" id="note"></div>
+    <div class="intro" id="intro"><div class="k">Как образуется</div><div class="n" id="iName"></div><div class="f" id="iForm"></div><div class="chipc c" id="iCls"></div></div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

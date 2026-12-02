@@ -415,6 +415,7 @@ export const messagesUz: Record<MessageKey, string> = {
   'compound.schoolReaction': 'Maktab reaksiyasi',
   'compound.openInReactions': '«Reaksiyalar»da ochish',
   'compound.watchFormation': '▶ Qanday hosil boʻlishini koʻrish',
+  'compound.formationSchool.play': '▶ Qanday hosil boʻladi',
   'compound.schoolReactionAria': 'Maktab reaksiyasini katalogda ochish',
   'compound.preview3d': 'Uch o\'lchamli model',
   'compound.labExampleAria': 'Moddani olish',
