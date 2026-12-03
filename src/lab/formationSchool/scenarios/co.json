@@ -1,0 +1,297 @@
+{
+  "v": 1,
+  "id": "co",
+  "formula": "CO",
+  "name": {
+    "ru": "Оксид углерода(II) (угарный газ)",
+    "uz": "Uglerod(II) oksidi",
+    "en": "Carbon monoxide"
+  },
+  "cls": "oxide",
+  "archetype": "covalentFromElements",
+  "variant": "diatomic-triple-donor",
+  "equation": {
+    "text": "2C + O₂ → 2CO",
+    "cond": "t°",
+    "arrow": {
+      "step": "pairs",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "C",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "углерод · раскалённый уголь",
+        "uz": "uglerod · choʻgʻlangan koʻmir",
+        "en": "carbon · glowing coal"
+      }
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "кислород · его мало",
+        "uz": "kislorod · u kam",
+        "en": "oxygen · in short supply"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "CO",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "center": {
+      "el": "C",
+      "mode": "full",
+      "shells": [
+        2,
+        4
+      ],
+      "n": 1
+    },
+    "ligands": [
+      {
+        "el": "O",
+        "mode": "full",
+        "shells": [
+          2,
+          6
+        ],
+        "n": 1
+      }
+    ],
+    "sources": [
+      {
+        "f": "C",
+        "kind": "solid"
+      },
+      {
+        "f": "O₂",
+        "kind": "molecule",
+        "bondOrder": 2
+      }
+    ],
+    "excitation": null,
+    "pairs": [
+      {
+        "a": "C",
+        "b": "O",
+        "order": 3,
+        "count": 1,
+        "donor": "O"
+      }
+    ],
+    "shift": {
+      "to": "O",
+      "dEN": 0.89
+    },
+    "lonePairs": {
+      "center": 1,
+      "ligand": 1
+    },
+    "shape": "diatomic",
+    "angle": null,
+    "dipole": "none",
+    "oddElectron": null
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "CO",
+    "count": 6
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Когда уголь горит при нехватке кислорода, на одну молекулу O₂ приходится два атома углерода. Получается не углекислый, а угарный газ.",
+        "uz": "Koʻmir kislorod yetishmaganda yonsa, bitta O₂ molekulasiga ikkita uglerod atomi toʻgʻri keladi. Karbonat angidrid emas, is gazi hosil boʻladi.",
+        "en": "When coal burns with too little oxygen, there are two carbon atoms for each O₂ molecule. The product is carbon monoxide, not carbon dioxide."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома углерода на внешнем слое 4 электрона: пара и два неспаренных. У атома кислорода — 6: две пары и два неспаренных.",
+        "uz": "Uglerod atomining tashqi qavatida 4 ta elektron: bir juft va ikkita juftlashmagan. Kislorod atomida — 6 ta: ikki juft va ikkita juftlashmagan.",
+        "en": "A carbon atom has 4 outer electrons: a pair and two unpaired ones. An oxygen atom has 6: two pairs and two unpaired ones."
+      }
+    },
+    {
+      "id": "pairs",
+      "dur": 7.5,
+      "title": {
+        "ru": "Три общие пары",
+        "uz": "Uchta umumiy juft",
+        "en": "Three shared pairs"
+      },
+      "text": {
+        "ru": "Две общие пары атомы составляют из неспаренных электронов. Третью пару целиком даёт кислород — это <b>донорно-акцепторная связь</b>.",
+        "uz": "Ikkita umumiy juftni atomlar juftlashmagan elektronlaridan tuzadi. Uchinchi juftni toʻliq kislorod beradi — bu <b>donor-akseptor bogʻ</b>.",
+        "en": "Two shared pairs are made from the unpaired electrons. The third pair comes entirely from oxygen — a <b>donor–acceptor bond</b>."
+      }
+    },
+    {
+      "id": "polar",
+      "dur": 5,
+      "title": {
+        "ru": "Полярная связь",
+        "uz": "Qutbli bogʻ",
+        "en": "Polar bond"
+      },
+      "text": {
+        "ru": "Теперь у обоих атомов по 8 внешних электронов. Кислород притягивает общие пары сильнее углерода — связь <b>ковалентная полярная</b>.",
+        "uz": "Endi ikkala atomda ham 8 tadan tashqi elektron bor. Kislorod umumiy juftlarni ugleroddan kuchliroq tortadi — bogʻ <b>qutbli kovalent</b>.",
+        "en": "Now both atoms have 8 outer electrons. Oxygen pulls the shared pairs more strongly than carbon — the bond is <b>polar covalent</b>."
+      }
+    },
+    {
+      "id": "shape",
+      "dur": 6,
+      "title": {
+        "ru": "Тройная связь",
+        "uz": "Uch bogʻ",
+        "en": "A triple bond"
+      },
+      "text": {
+        "ru": "Три общие пары — это <b>тройная связь</b> C≡O. Она очень прочная: молекула не распадается даже при сильном нагревании.",
+        "uz": "Uchta umumiy juft — bu C≡O <b>uch bogʻi</b>. U juda mustahkam: molekula kuchli qizdirilganda ham parchalanmaydi.",
+        "en": "Three shared pairs make a <b>triple bond</b>, C≡O. It is very strong: the molecule does not break up even on strong heating."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Угарный газ не имеет ни цвета, ни запаха и очень ядовит. Он появляется в печи, если закрыть заслонку, пока угли ещё тлеют.",
+        "uz": "Is gazining rangi ham, hidi ham yoʻq, u juda zaharli. U pechda choʻgʻ hali oʻchmasdan moʻri yopib qoʻyilsa hosil boʻladi.",
+        "en": "Carbon monoxide has no colour and no smell, and it is very poisonous. It forms in a stove if the flue is shut while the coals still glow."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "polar",
+      "at": 2.5,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "shape",
+      "at": 2.2,
+      "text": {
+        "ru": "тройная связь C≡O",
+        "uz": "C≡O uch bogʻi",
+        "en": "triple bond C≡O"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "газ при 25 °C",
+        "uz": "25 °C da gaz",
+        "en": "gas at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "pairs",
+        "polar"
+      ],
+      "at": 1.4,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и слоёв условны",
+        "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of atoms and shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "shape",
+        "final"
+      ],
+      "at": 0.5,
+      "until": 0,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "labels": {
+    "donor": {
+      "ru": "пара кислорода → свободное место углерода",
+      "uz": "kislorod jufti → uglerodning boʻsh joyi",
+      "en": "oxygen pair → empty place of carbon"
+    },
+    "each8": {
+      "ru": "по 8 внешних электронов у каждого атома",
+      "uz": "har bir atomda 8 tadan tashqi elektron",
+      "en": "8 outer electrons for each atom"
+    }
+  },
+  "facts": {
+    "state25": "gas",
+    "bp": "−191,5 °C",
+    "color": {
+      "ru": "бесцветный газ без запаха",
+      "uz": "hidsiz rangsiz gaz",
+      "en": "colourless gas with no smell"
+    }
+  },
+  "unique": {
+    "beat": "donorTripleCO",
+    "text": {
+      "ru": "Третью общую пару целиком даёт кислород, и связь становится тройной; газ без цвета и запаха, поэтому так опасен",
+      "uz": "Uchinchi umumiy juftni toʻliq kislorod beradi va bogʻ uch bogʻga aylanadi; gazning rangi ham, hidi ham yoʻq, shuning uchun u xavfli",
+      "en": "The third shared pair comes entirely from oxygen, making the bond triple; the gas has no colour or smell, which is why it is so dangerous"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.12",
+    "page": 69
+  },
+  "checks": {
+    "sharedPairs": 3,
+    "donorPairs": 1,
+    "lonePairs": 2
+  }
+}

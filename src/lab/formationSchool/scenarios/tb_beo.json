@@ -1,0 +1,305 @@
+{
+  "v": 1,
+  "id": "tb_beo",
+  "formula": "BeO",
+  "name": {
+    "ru": "Оксид бериллия",
+    "uz": "Berilliy oksidi",
+    "en": "Beryllium oxide"
+  },
+  "cls": "oxide",
+  "archetype": "ionicFromElements",
+  "variant": "ab-wurtzite-covalent",
+  "equation": {
+    "text": "2Be + O₂ → 2BeO",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "n": 2,
+      "f": "Be",
+      "state": "s",
+      "label": {
+        "ru": "бериллий · металл",
+        "uz": "berilliy · metall",
+        "en": "beryllium · metal"
+      }
+    },
+    {
+      "n": 1,
+      "f": "O₂",
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "n": 2,
+      "f": "BeO",
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Be",
+      "mode": "full",
+      "shells": [
+        2,
+        2
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Be²⁺",
+        "shells": [
+          2
+        ]
+      },
+      "gives": 2,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "O",
+      "mode": "full",
+      "shells": [
+        2,
+        6
+      ],
+      "n": 1,
+      "ion": {
+        "f": "O²⁻",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "O₂",
+        "kind": "molecule",
+        "bondOrder": 2
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Be⁰ − 2e⁻ → Be²⁺",
+      "O⁰ + 2e⁻ → O²⁻"
+    ],
+    "dEN": 1.87,
+    "covalentNote": true,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "wurtzite",
+    "gen": "wurtzite",
+    "cn": [
+      4,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Be²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "вюрцит, 4:4"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Бериллий — лёгкий твёрдый металл серого цвета; его порошок сгорает при нагревании. Кислород — газ из молекул O₂.",
+        "uz": "Berilliy — yengil, qattiq kulrang metall; uning kukuni qizdirilganda yonadi. Kislorod — O₂ molekulalaridan iborat gaz.",
+        "en": "Beryllium is a light, hard grey metal; its powder burns when heated. Oxygen is a gas of O₂ molecules."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома бериллия всего четыре электрона: два на внутреннем слое и два на внешнем. У кислорода шесть внешних.",
+        "uz": "Berilliy atomida hammasi boʻlib toʻrtta elektron bor: ikkitasi ichki qavatda, ikkitasi tashqi qavatda. Kislorodda oltita tashqi elektron.",
+        "en": "A beryllium atom has only four electrons: two in the inner shell and two in the outer one. Oxygen has six outer electrons."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 7,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Electron transfer"
+      },
+      "text": {
+        "ru": "Бериллий отдаёт кислороду два внешних электрона. У него остаётся один слой — всего два электрона.",
+        "uz": "Berilliy ikkita tashqi elektronini kislorodga beradi. Unda bitta qavat — bor-yoʻgʻi ikkita elektron qoladi.",
+        "en": "Beryllium gives its two outer electrons to oxygen. It is left with one shell — just two electrons."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Ион Be²⁺ очень мал и сильно притягивает электроны иона O²⁻. Поэтому <b>ионная связь</b> здесь частично ковалентная.",
+        "uz": "Be²⁺ ioni juda kichik va O²⁻ ionining elektronlarini kuchli tortadi. Shuning uchun bu yerda <b>ion bogʻ</b> qisman kovalent.",
+        "en": "The Be²⁺ ion is very small and strongly pulls the electrons of the O²⁻ ion. So the <b>ionic bond</b> here is partly covalent."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "В кристалле маленький ион Be²⁺ окружён четырьмя ионами O²⁻, а каждый O²⁻ — четырьмя Be²⁺.",
+        "uz": "Kristallda kichik Be²⁺ ionini toʻrtta O²⁻ ioni, har bir O²⁻ ni esa toʻrtta Be²⁺ oʻrab turadi.",
+        "en": "In the crystal the small Be²⁺ ion is surrounded by four O²⁻ ions, and each O²⁻ by four Be²⁺."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Два атома бериллия на молекулу O₂. Оксид бериллия — белый тугоплавкий порошок, амфотерный оксид; соединения бериллия ядовиты.",
+        "uz": "Bitta O₂ molekulasiga ikkita berilliy atomi toʻgʻri keladi. Berilliy oksidi — oq, qiyin suyuqlanadigan kukun, amfoter oksid; berilliy birikmalari zaharli.",
+        "en": "Two beryllium atoms for one O₂ molecule. Beryllium oxide is a white powder that is hard to melt, an amphoteric oxide; beryllium compounds are poisonous."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь с долей ковалентной",
+        "uz": "ion bogʻ, qisman kovalent",
+        "en": "ionic bond, partly covalent"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый порошок · амфотерный оксид",
+        "uz": "oq kukun · amfoter oksid",
+        "en": "white powder · amphoteric oxide"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "ions",
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: связь ионная с заметной долей ковалентности",
+        "uz": "Model: ion bogʻ, lekin kovalentlik ulushi sezilarli",
+        "en": "Model: the bond is ionic with a noticeable covalent share"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый",
+      "uz": "oq",
+      "en": "white"
+    }
+  },
+  "unique": {
+    "beat": "tinyBe",
+    "text": {
+      "ru": "Ион Be²⁺ очень мал и сильно стягивает к себе электроны O²⁻ — связь наполовину ковалентная",
+      "uz": "Be²⁺ ioni juda kichik va O²⁻ elektronlarini oʻziga kuchli tortadi — bogʻ yarim kovalent",
+      "en": "The Be²⁺ ion is very small and pulls the electrons of O²⁻ strongly towards itself — the bond is half covalent"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.4",
+    "page": 138
+  },
+  "checks": {
+    "electronsTransferred": 4,
+    "ions": [
+      "Be²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      4,
+      4
+    ]
+  }
+}

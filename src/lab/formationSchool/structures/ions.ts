@@ -6,17 +6,33 @@ import type { V3 } from './vec'
 
 const SUB: Record<string, string> = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' }
 
-/** «SO₄²⁻» → [{S,1},{O,4}] (заряд отбрасывается; индексы — Unicode или цифры) */
+/** «SO₄²⁻» → [{S,1},{O,4}]; «[Zn(OH)₄]²⁻» → [{Zn,1},{O,4},{H,4}] (заряд отбрасывается; индексы — Unicode или цифры;
+ *  скобки раскрываются; «·» — сумма частей, коэффициент после точки: «CuSO₄·5H₂O») */
 export function parseElems(f: string): Array<{ el: string; n: number }> {
-  const s = f.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻+\-−↓↑\s]/g, '').replace(/[₀-₉]/g, (c) => SUB[c])
   const out: Array<{ el: string; n: number }> = []
-  const re = /([A-Z][a-z]?)(\d*)/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(s))) {
-    if (!m[1]) break
-    const n = m[2] ? Number(m[2]) : 1, prev = out.find((x) => x.el === m![1])
-    if (prev) prev.n += n
-    else out.push({ el: m[1], n })
+  const put = (el: string, n: number): void => { const p = out.find((x) => x.el === el); if (p) p.n += n; else out.push({ el, n }) }
+  for (const part0 of f.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻+\-−↓↑\s]/g, '').replace(/[₀-₉]/g, (c) => SUB[c]).split(/[·*]/)) {
+    const km = /^(\d+)(.*)$/.exec(part0), k = km ? Number(km[1]) : 1, s = km ? km[2] : part0
+    // разбор с вложенными скобками: стек множителей
+    const stack: Array<Map<string, number>> = [new Map()]
+    const add1 = (el: string, n: number): void => { const m = stack[stack.length - 1]; m.set(el, (m.get(el) ?? 0) + n) }
+    for (let i = 0; i < s.length;) {
+      const ch = s[i]
+      if (ch === '(' || ch === '[') { stack.push(new Map()); i++; continue }
+      if (ch === ')' || ch === ']') {
+        let j = i + 1
+        while (j < s.length && /\d/.test(s[j])) j++
+        const n = j > i + 1 ? Number(s.slice(i + 1, j)) : 1, inner = stack.pop()!
+        for (const [el, c] of inner) add1(el, c * n)
+        i = j; continue
+      }
+      const m = /^([A-Z][a-z]?)(\d*)/.exec(s.slice(i))
+      if (!m) { i++; continue }
+      add1(m[1], m[2] ? Number(m[2]) : 1)
+      i += m[0].length
+    }
+    while (stack.length > 1) { const inner = stack.pop()!; for (const [el, c] of inner) add1(el, c) }
+    for (const [el, c] of stack[0]) put(el, c * k)
   }
   return out
 }
@@ -43,7 +59,8 @@ const ORDERS: Record<string, number[]> = {
   'SO₄²⁻': [2, 2, 1, 1], 'PO₄³⁻': [2, 1, 1, 1], 'ClO₄⁻': [2, 2, 2, 1], 'CrO₄²⁻': [2, 2, 1, 1], 'MnO₄⁻': [2, 2, 2, 1],
   'MnO₄²⁻': [2, 2, 1, 1], 'SiO₄⁴⁻': [1, 1, 1, 1], 'CO₃²⁻': [2, 1, 1], 'NO₃⁻': [2, 1, 1], 'SiO₃²⁻': [2, 1, 1],
   'SO₃²⁻': [2, 1, 1], 'ClO₃⁻': [2, 2, 1], 'NO₂⁻': [2, 1], 'ClO₂⁻': [2, 1], 'AlO₂⁻': [2, 1], 'ZnO₂²⁻': [1, 1],
-  'C₂²⁻': [3], 'O₂²⁻': [1], 'O₂⁻': [1], 'S₂²⁻': [1], 'ClO⁻': [1], 'OH⁻': [1],
+  // гантели: [C≡C]²⁻ — тройная; пероксид [O–O]²⁻ — одинарная; надпероксид O₂⁻ — кратность 1,5 (вторая линия бледная)
+  'C₂²⁻': [3], 'O₂²⁻': [1], 'O₂⁻': [1.5], 'S₂²⁻': [1], 'ClO⁻': [1], 'OH⁻': [1],
 }
 /** углы X–A–X у изогнутых и пирамидальных ионов (справочные, градусы) */
 const ANGLE: Record<string, number> = { 'NO₂⁻': 115, 'ClO₂⁻': 110.5, 'SO₃²⁻': 106, 'ClO₃⁻': 107 }

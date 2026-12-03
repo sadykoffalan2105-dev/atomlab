@@ -1,0 +1,311 @@
+{
+  "v": 1,
+  "id": "salt_zn_cl",
+  "formula": "ZnCl₂",
+  "name": {
+    "ru": "Хлорид цинка",
+    "uz": "Rux xloridi",
+    "en": "Zinc chloride"
+  },
+  "cls": "salt",
+  "archetype": "ionicFromElements",
+  "variant": "ab2-tetra",
+  "equation": {
+    "text": "Zn + Cl₂ → ZnCl₂",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Zn",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "цинк · металл",
+        "uz": "rux · metall",
+        "en": "zinc · metal"
+      }
+    },
+    {
+      "f": "Cl₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "ZnCl₂",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Zn",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        2
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Zn²⁺",
+        "shells": [
+          2,
+          8,
+          18
+        ]
+      },
+      "gives": 2,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "Cl",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        7
+      ],
+      "n": 2,
+      "ion": {
+        "f": "Cl⁻",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "takes": 1,
+      "source": {
+        "f": "Cl₂",
+        "kind": "molecule",
+        "bondOrder": 1
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Zn⁰ − 2e⁻ → Zn²⁺",
+      "Cl⁰ + 1e⁻ → Cl⁻ | ×2"
+    ],
+    "dEN": 1.51,
+    "covalentNote": true,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "zncl2",
+    "gen": "zncl2",
+    "cn": [
+      4,
+      2
+    ],
+    "ions": [
+      {
+        "f": "Zn²⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "схема (генератор zncl2 есть), Zn²⁺ 4"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Цинк — голубовато-серебристый металл. Нагретый, он соединяется с хлором — жёлто-зелёным газом Cl₂.",
+        "uz": "Rux — koʻkimtir-kumushrang metall. Qizdirilganda u xlor — sariq-yashil Cl₂ gazi bilan birikadi.",
+        "en": "Zinc is a bluish-silvery metal. When heated it combines with chlorine, the yellow-green gas Cl₂."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У цинка 30 электронов: слои 2, 8, 18 и два внешних. Предпоследний слой из 18 электронов заполнен.",
+        "uz": "Ruxda 30 ta elektron bor: 2, 8, 18 qavatlar va ikkita tashqi elektron. 18 elektronli tashqaridan ikkinchi qavat toʻlgan.",
+        "en": "Zinc has 30 electrons: shells of 2, 8, 18 and two outer ones. The next-to-outer shell of 18 electrons is full."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 8,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Transfer of electrons"
+      },
+      "text": {
+        "ru": "Цинк отдаёт только два внешних электрона — по одному каждому атому хлора. Слой из 18 остаётся целым.",
+        "uz": "Rux faqat ikkita tashqi elektronini beradi — har bir xlor atomiga bittadan. 18 elektronli qavat butun qoladi.",
+        "en": "Zinc gives away only its two outer electrons, one to each chlorine atom. The shell of 18 stays intact."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Ион Zn²⁺ со слоями 2, 8, 18 и два иона Cl⁻ притягиваются друг к другу — между ними <b>ионная связь</b>.",
+        "uz": "2, 8, 18 qavatli Zn²⁺ ioni va ikkita Cl⁻ ioni bir-biriga tortiladi — ular orasida <b>ion bogʻ</b> bor.",
+        "en": "The Zn²⁺ ion with shells 2, 8, 18 and two Cl⁻ ions attract each other — there is an <b>ionic bond</b> between them."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "В кристалле каждый ион Zn²⁺ сидит среди четырёх ионов Cl⁻, а каждый Cl⁻ связывает два иона цинка.",
+        "uz": "Kristallda har bir Zn²⁺ ioni toʻrtta Cl⁻ ioni orasida joylashgan, har bir Cl⁻ esa ikkita rux ionini bogʻlaydi.",
+        "en": "In the crystal each Zn²⁺ ion sits among four Cl⁻ ions, and each Cl⁻ links two zinc ions."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорид цинка — белые кристаллы, расплываются на влажном воздухе. Его раствором очищают металл перед пайкой.",
+        "uz": "Rux xloridi — oq kristallar, nam havoda namni tortib suyuqlanadi. Uning eritmasi bilan kavsharlashdan oldin metall tozalanadi.",
+        "en": "Zinc chloride forms white crystals that turn wet in damp air. Its solution cleans metal before soldering."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "раствор — для пайки",
+        "uz": "eritmasi — kavsharlash uchun",
+        "en": "solution used in soldering"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и слоёв условны",
+        "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of atoms and shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "ions",
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Связь ионная с заметной долей ковалентности",
+        "uz": "Bogʻ ion tabiatli, lekin unda kovalentlik ulushi sezilarli",
+        "en": "The bond is ionic with a noticeable covalent share"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "fullShell18",
+    "text": {
+      "ru": "Цинк отдаёт только два внешних электрона, слой из 18 цел; в кристалле Zn²⁺ среди четырёх Cl⁻",
+      "uz": "Rux faqat ikkita tashqi elektronini beradi, 18 elektronli qavat butun; kristallda Zn²⁺ toʻrtta Cl⁻ orasida",
+      "en": "Zinc gives only its two outer electrons, the shell of 18 stays whole; in the crystal Zn²⁺ sits among four Cl⁻"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 30",
+    "page": 140
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Zn²⁺",
+      "Cl⁻"
+    ],
+    "cn": [
+      4,
+      2
+    ]
+  }
+}

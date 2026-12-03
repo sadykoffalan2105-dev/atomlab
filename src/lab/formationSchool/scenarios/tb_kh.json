@@ -1,0 +1,301 @@
+{
+  "v": 1,
+  "id": "tb_kh",
+  "formula": "KH",
+  "name": {
+    "ru": "Гидрид калия",
+    "uz": "Kaliy gidridi",
+    "en": "Potassium hydride"
+  },
+  "cls": "binary",
+  "archetype": "ionicFromElements",
+  "variant": "ab-rocksalt-hydride",
+  "equation": {
+    "text": "2K + H₂ → 2KH",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "K",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "калий · металл",
+        "uz": "kaliy · metall",
+        "en": "potassium · metal"
+      }
+    },
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "водород · газ",
+        "uz": "vodorod · gaz",
+        "en": "hydrogen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KH",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "K",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        8,
+        1
+      ],
+      "n": 1,
+      "ion": {
+        "f": "K⁺",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "gives": 1,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "H",
+      "mode": "full",
+      "shells": [
+        1
+      ],
+      "n": 1,
+      "ion": {
+        "f": "H⁻",
+        "shells": [
+          2
+        ]
+      },
+      "takes": 1,
+      "source": {
+        "f": "H₂",
+        "kind": "molecule",
+        "bondOrder": 1
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 1,
+    "halfReactions": [
+      "K⁰ − 1e⁻ → K⁺",
+      "H⁰ + 1e⁻ → H⁻"
+    ],
+    "dEN": 1.38,
+    "covalentNote": true,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "H⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "типа NaCl, 6:6 (H⁻ в узлах)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Калий — мягкий металл, его хранят под керосином. При нагревании он реагирует с водородом H₂.",
+        "uz": "Kaliy — yumshoq metall, u kerosin ostida saqlanadi. Qizdirilganda u vodorod H₂ bilan reaksiyaga kirishadi.",
+        "en": "Potassium is a soft metal kept under kerosene. When heated it reacts with hydrogen, H₂."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У калия четыре слоя и один внешний электрон. У водорода один слой и один электрон, место есть ещё для одного.",
+        "uz": "Kaliyda toʻrtta qavat va bitta tashqi elektron bor. Vodorodda bitta qavat va bitta elektron, yana bittasiga joy bor.",
+        "en": "Potassium has four shells and one outer electron. Hydrogen has one shell and one electron, with room for one more."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6,
+      "title": {
+        "ru": "Водород принимает электрон",
+        "uz": "Vodorod elektron qabul qiladi",
+        "en": "Hydrogen takes the electron"
+      },
+      "text": {
+        "ru": "Калий притягивает электроны слабее водорода, поэтому его внешний электрон переходит к атому водорода.",
+        "uz": "Kaliy elektronlarni vodoroddan kuchsizroq tortadi, shuning uchun uning tashqi elektroni vodorod atomiga oʻtadi.",
+        "en": "Potassium pulls electrons more weakly than hydrogen does, so its outer electron moves to the hydrogen atom."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "У иона K⁺ степень окисления +1, у гидрид-иона H⁻ она равна −1. Ионы связаны <b>ионной связью</b>.",
+        "uz": "K⁺ ionining oksidlanish darajasi +1, gidrid ioni H⁻ niki −1 ga teng. Ionlar <b>ion bogʻ</b> bilan bogʻlangan.",
+        "en": "The K⁺ ion has oxidation state +1, and the hydride ion H⁻ has −1. The ions are joined by an <b>ionic bond</b>."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "Ионы H⁻ занимают узлы решётки, как ионы Cl⁻ в поваренной соли. Вокруг каждого H⁻ — шесть ионов K⁺.",
+        "uz": "H⁻ ionlari osh tuzidagi Cl⁻ ionlari kabi panjara tugunlarini egallaydi. Har bir H⁻ atrofida oltita K⁺ ioni bor.",
+        "en": "H⁻ ions occupy lattice sites just as Cl⁻ ions do in table salt. Six K⁺ ions surround each H⁻."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидрид калия — твёрдое вещество из ионов K⁺ и H⁻. В воде и в кислотах водород +1, а в гидридах металлов −1.",
+        "uz": "Kaliy gidridi — K⁺ va H⁻ ionlaridan iborat qattiq modda. Suvda va kislotalarda vodorod +1, metall gidridlarida esa −1.",
+        "en": "Potassium hydride is a solid made of K⁺ and H⁻ ions. In water and acids hydrogen is +1, but in metal hydrides it is −1."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "степень окисления H: −1",
+        "uz": "H ning oksidlanish darajasi: −1",
+        "en": "oxidation state of H: −1"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и слоёв условны",
+        "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of atoms and shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "ions",
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: связь считаем ионной, хотя электрон смещён к водороду не полностью",
+        "uz": "Model: bogʻni ion bogʻ deb hisoblaymiz, garchi elektron vodorodga toʻliq siljimagan",
+        "en": "Model: we treat the bond as ionic, though the electron is not fully shifted to hydrogen"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid"
+  },
+  "unique": {
+    "beat": "hydrideMinus1",
+    "text": {
+      "ru": "Степень окисления водорода −1: гидрид-ион H⁻ занимает узлы решётки, как Cl⁻ в поваренной соли",
+      "uz": "Vodorodning oksidlanish darajasi −1: H⁻ gidrid ioni osh tuzidagi Cl⁻ kabi panjara tugunlarini egallaydi",
+      "en": "Hydrogen's oxidation state is −1: the hydride ion H⁻ sits on lattice sites like Cl⁻ in table salt"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 21",
+    "page": 102
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "K⁺",
+      "H⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

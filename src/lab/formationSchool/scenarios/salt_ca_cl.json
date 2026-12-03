@@ -1,0 +1,310 @@
+{
+  "v": 1,
+  "id": "salt_ca_cl",
+  "formula": "CaCl₂",
+  "name": {
+    "ru": "Хлорид кальция",
+    "uz": "Kalsiy xloridi",
+    "en": "Calcium chloride"
+  },
+  "cls": "salt",
+  "archetype": "ionicFromElements",
+  "variant": "ab2",
+  "equation": {
+    "text": "Ca + Cl₂ → CaCl₂",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Ca",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "кальций · металл",
+        "uz": "kalsiy · metall",
+        "en": "calcium · metal"
+      }
+    },
+    {
+      "f": "Cl₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "CaCl₂",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Ca",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        8,
+        2
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Ca²⁺",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "gives": 2,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "Cl",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        7
+      ],
+      "n": 2,
+      "ion": {
+        "f": "Cl⁻",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "takes": 1,
+      "source": {
+        "f": "Cl₂",
+        "kind": "molecule",
+        "bondOrder": 1
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Ca⁰ − 2e⁻ → Ca²⁺",
+      "Cl⁰ + 1e⁻ → Cl⁻ | ×2"
+    ],
+    "dEN": 2.16,
+    "covalentNote": false,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rutile",
+    "cn": [
+      6,
+      3
+    ],
+    "ions": [
+      {
+        "f": "Ca²⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "искажённый рутил, Ca²⁺ 6 : Cl⁻ 3 (показываем упрощённо как рутил)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Кальций — лёгкий серебристо-белый металл. При нагревании он сгорает в хлоре — газе из молекул Cl₂.",
+        "uz": "Kalsiy — yengil kumushsimon-oq metall. Qizdirilganda u xlorda — Cl₂ molekulalaridan iborat gazda yonadi.",
+        "en": "Calcium is a light silvery-white metal. When heated it burns in chlorine, a gas made of Cl₂ molecules."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У кальция на внешнем слое два электрона. У каждого атома хлора — семь, место есть только для одного.",
+        "uz": "Kalsiyning tashqi qavatida ikkita elektron bor. Har bir xlor atomida — yettita, faqat bitta elektronga joy bor.",
+        "en": "Calcium has two electrons in its outer shell. Each chlorine atom has seven and room for only one more."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 8,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Transfer of electrons"
+      },
+      "text": {
+        "ru": "Два электрона кальция расходятся к двум атомам хлора — каждому по одному. Отдано 2, принято 2.",
+        "uz": "Kalsiyning ikki elektroni ikkita xlor atomiga — har biriga bittadan oʻtadi. Berildi 2 ta, qabul qilindi 2 ta.",
+        "en": "Calcium's two electrons go to two chlorine atoms, one each. Given away: 2, taken: 2."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Получились ион Ca²⁺ и два иона Cl⁻. Заряды +2 и два раза −1 в сумме дают ноль; ионы держит <b>ионная связь</b>.",
+        "uz": "Ca²⁺ ioni va ikkita Cl⁻ ioni hosil boʻldi. +2 va ikki marta −1 zaryadlar yigʻindisi nol; ionlarni <b>ion bogʻ</b> tutib turadi.",
+        "en": "A Ca²⁺ ion and two Cl⁻ ions have formed. Charges +2 and twice −1 add up to zero; an <b>ionic bond</b> holds the ions."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "В кристалле каждый ион Ca²⁺ окружён шестью ионами Cl⁻, а каждый Cl⁻ — тремя Ca²⁺. Ионов хлора вдвое больше.",
+        "uz": "Kristallda har bir Ca²⁺ ioni oltita Cl⁻ ioni bilan, har bir Cl⁻ esa uchta Ca²⁺ bilan oʻralgan. Xlor ionlari ikki baravar koʻp.",
+        "en": "In the crystal each Ca²⁺ ion has six Cl⁻ neighbours and each Cl⁻ has three Ca²⁺. There are twice as many chloride ions."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорид кальция — белые кристаллы, жадно впитывают воду. Им сушат газы и посыпают зимой обледеневшие дороги.",
+        "uz": "Kalsiy xloridi — oq kristallar, suvni kuchli shimadi. U bilan gazlar quritiladi, qishda muzlagan yoʻllarga sepiladi.",
+        "en": "Calcium chloride forms white crystals that soak up water eagerly. It is used to dry gases and to de-ice winter roads."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "осушитель: впитывает воду",
+        "uz": "qurituvchi: suvni shimadi",
+        "en": "drying agent: absorbs water"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer",
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и слоёв условны",
+        "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of atoms and shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель упрощена: в настоящем кристалле окружение ионов слегка искажено",
+        "uz": "Model soddalashtirilgan: haqiqiy kristallda ionlarning qurshovi biroz qiyshaygan",
+        "en": "Simplified model: in the real crystal the surroundings of the ions are slightly distorted"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "twoToTwoCl",
+    "text": {
+      "ru": "Два электрона кальция расходятся к двум атомам хлора: один ион Ca²⁺ на два Cl⁻; соль-осушитель",
+      "uz": "Kalsiyning ikki elektroni ikkita xlor atomiga tarqaladi: bitta Ca²⁺ ioniga ikkita Cl⁻; qurituvchi tuz",
+      "en": "Calcium's two electrons part ways to two chlorine atoms: one Ca²⁺ ion for two Cl⁻; a salt that dries"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 20",
+    "page": 86
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Ca²⁺",
+      "Cl⁻"
+    ],
+    "cn": [
+      6,
+      3
+    ]
+  }
+}

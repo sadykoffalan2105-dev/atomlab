@@ -17,6 +17,7 @@ const CSS = `
 .fs-root { position: relative; width: 100%; height: 100%; overflow: hidden; --s: 1; box-sizing: border-box;
   font-family: ${FONT_FAMILY}; -webkit-font-smoothing: antialiased; color: var(--ink); user-select: none; -webkit-user-select: none;
   background: radial-gradient(${px(1100)} ${px(620)} at 50% 44%, var(--bg1) 0%, var(--bg1) 38%, var(--bg2) 100%); }
+.fs-root, .fs-capslot { line-height: normal; letter-spacing: normal; }
 .fs-root *, .fs-capslot * { box-sizing: border-box; }
 .fs-root[data-theme="light"], .fs-capslot[data-theme="light"] { ${vars('light')} }
 .fs-root[data-theme="dark"], .fs-capslot[data-theme="dark"] { ${vars('dark')} }
@@ -34,6 +35,7 @@ const CSS = `
 .fs-root .lab.core { font-weight: 700; color: var(--muted); text-align: center; letter-spacing: -0.01em; }
 .fs-root .lab.ox { font-weight: 800; font-size: ${fpx(15, 9)}; background: var(--chip); color: var(--chipink);
   border-radius: 0.7em; padding: 0.06em 0.5em; }
+.fs-root .lab.ox.hot { background: var(--hot); color: #fff; }
 .fs-root .lab.free { font-weight: 600; color: var(--ink2); text-align: center; }
 .fs-root .lab.free.muted { color: var(--muted); font-weight: 500; }
 .fs-root .lab.free.big { font-weight: 300; color: var(--dim); }
@@ -44,6 +46,25 @@ const CSS = `
 .fs-root .lab.free.board { text-align: left; font-weight: 600; color: var(--ink); background: var(--chip); line-height: 1.5;
   padding: ${px(8)} ${px(14)}; border-radius: ${px(10)}; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fs-root .lab.free.board b { color: var(--accent); }
+.fs-root .lab.free.board .bg { display: grid; grid-template-columns: auto auto auto auto auto; column-gap: 0.42em; align-items: baseline; }
+.fs-root .lab.free.board .bg > span { white-space: nowrap; }
+.fs-root .lab.free.board .bg .r { text-align: right; }
+.fs-root .lab.free.board .bg .m { color: var(--accent); font-weight: 700; padding-left: 0.3em; }
+.fs-root .lab.free.board .bg .w { color: var(--muted); font-weight: 600; font-size: 0.78em; padding-left: 0.3em; }
+.fs-root .lab.free.board .bg .c { grid-column: 1 / -1; margin-top: 0.12em; }
+.fs-root .lab.free.mark { font-weight: 800; color: var(--accent); line-height: 1; }
+.fs-root .lab.free.chip { font-weight: 700; background: var(--chip); color: var(--chipink); padding: ${px(4)} ${px(11)}; border-radius: 20px; }
+.fs-root .lab.free.chip.hot { background: var(--hot); color: #fff; }
+.fs-root .fs-br { position: absolute; left: 0; top: 0; pointer-events: none; color: var(--ink2); will-change: transform, opacity; }
+.fs-root .fs-br i { position: absolute; top: 0; bottom: 0; width: max(5px, calc(10px * var(--s))); border: 0 solid currentColor;
+  border-top-width: max(1.5px, calc(2.6px * var(--s))); border-bottom-width: max(1.5px, calc(2.6px * var(--s))); }
+.fs-root .fs-br i.l { left: 0; border-left-width: max(1.5px, calc(2.6px * var(--s))); }
+.fs-root .fs-br i.r { right: 0; border-right-width: max(1.5px, calc(2.6px * var(--s))); }
+.fs-root .fs-br b { position: absolute; left: 100%; top: 0; transform: translate(0.12em, -42%); font-weight: 800; font-size: ${fpx(25, 11)};
+  line-height: 1; white-space: nowrap; color: var(--ink); }
+.fs-root .fs-arrow { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.fs-root .fs-arrow.accent { color: var(--accent); } .fs-root .fs-arrow.hot { color: var(--hot); } .fs-root .fs-arrow.ink { color: var(--ink2); }
+.fs-root .fs-arrow.muted { color: var(--muted); } .fs-root .fs-arrow.pos { color: var(--pos); } .fs-root .fs-arrow.neg { color: var(--neg); }
 .fs-root .lab i.dot { display: inline-block; width: 0.78em; height: 0.78em; border-radius: 50%; vertical-align: -0.06em; margin-right: 0.35em; }
 .fs-root sub, .fs-root sup, .fs-capslot sub, .fs-capslot sup { font-size: 0.66em; line-height: 0; }
 

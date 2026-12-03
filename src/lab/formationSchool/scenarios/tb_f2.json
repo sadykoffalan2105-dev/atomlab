@@ -1,0 +1,224 @@
+{
+  "v": 1,
+  "id": "tb_f2",
+  "formula": "F₂",
+  "name": {
+    "ru": "Фтор",
+    "uz": "Ftor",
+    "en": "Fluorine"
+  },
+  "cls": "simple",
+  "archetype": "simpleFromAtoms",
+  "variant": "diatomic-single",
+  "equation": {
+    "text": "2F → F₂",
+    "cond": null
+  },
+  "reactants": [
+    {
+      "f": "F",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "products": [
+    {
+      "f": "F₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "atom": {
+      "el": "F",
+      "mode": "full",
+      "shells": [
+        2,
+        7
+      ],
+      "n": 2
+    },
+    "unpaired": 1,
+    "lonePairs": 3,
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "shape": "diatomic",
+    "angle": null,
+    "donor": null,
+    "from": "atoms"
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "F₂",
+    "count": 6,
+    "tint": "pale-yellow"
+  },
+  "steps": [
+    {
+      "id": "atom",
+      "dur": 5.8,
+      "title": {
+        "ru": "Атом фтора",
+        "uz": "Ftor atomi",
+        "en": "The fluorine atom"
+      },
+      "text": {
+        "ru": "В атоме фтора 9 электронов и всего два слоя. На внешнем слое семь электронов — не хватает одного.",
+        "uz": "Ftor atomida 9 ta elektron va atigi ikkita qavat bor. Tashqi qavatda yettita elektron — bittasi yetishmaydi.",
+        "en": "A fluorine atom has 9 electrons in just two shells. The outer shell holds seven — one short of complete."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 5.5,
+      "title": {
+        "ru": "Встречаются два атома",
+        "uz": "Ikki atom uchrashadi",
+        "en": "Two atoms meet"
+      },
+      "text": {
+        "ru": "Атомы фтора маленькие. У каждого три пары внешних электронов и один неспаренный электрон.",
+        "uz": "Ftor atomlari kichik. Har birida uchta tashqi elektron juft va bitta juftlashmagan elektron bor.",
+        "en": "Fluorine atoms are small. Each has three pairs of outer electrons and one unpaired electron."
+      }
+    },
+    {
+      "id": "pair",
+      "dur": 6,
+      "title": {
+        "ru": "Общая электронная пара",
+        "uz": "Umumiy elektron juft",
+        "en": "A shared electron pair"
+      },
+      "text": {
+        "ru": "Неспаренные электроны двух атомов образуют общую пару. Внешний слой каждого атома завершён — на нём 8 электронов.",
+        "uz": "Ikki atomning juftlashmagan elektronlari umumiy juft hosil qiladi. Har bir atomning tashqi qavati tugallangan — unda 8 ta elektron.",
+        "en": "The unpaired electrons of the two atoms form a shared pair. Each atom’s outer shell is now complete, with 8 electrons."
+      }
+    },
+    {
+      "id": "nonpolar",
+      "dur": 5.5,
+      "title": {
+        "ru": "Неполярная, но слабая связь",
+        "uz": "Qutbsiz, lekin kuchsiz bogʻ",
+        "en": "Non-polar but weak bond"
+      },
+      "text": {
+        "ru": "Связь <b>ковалентная неполярная</b>. Атомы близко, и их неподелённые пары отталкиваются, поэтому связь F–F разорвать легко.",
+        "uz": "Bogʻ — <b>qutbsiz kovalent</b>. Atomlar yaqin, ularning taqsimlanmagan juftlari bir-birini itaradi, shuning uchun F–F bogʻi oson uziladi.",
+        "en": "The bond is <b>non-polar covalent</b>. The atoms are close, so their lone pairs repel each other, and the F–F bond breaks easily."
+      }
+    },
+    {
+      "id": "molecule",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула F₂",
+        "uz": "F₂ molekulasi",
+        "en": "The F₂ molecule"
+      },
+      "text": {
+        "ru": "В молекуле два атома фтора соединены одинарной связью. Вокруг неё — шесть неподелённых пар, по три у каждого атома.",
+        "uz": "Molekulada ikkita ftor atomi yakka bogʻ bilan birikkan. Uning atrofida oltita taqsimlanmagan juft bor — har bir atomda uchtadan.",
+        "en": "In the molecule two fluorine atoms are joined by a single bond. Around it are six lone pairs, three on each atom."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Фтор — светло-жёлтый ядовитый газ, самый активный неметалл. В атмосфере фтора горит даже вода.",
+        "uz": "Ftor — och sariq zaharli gaz, eng faol metallmas. Ftor muhitida hatto suv ham yonadi.",
+        "en": "Fluorine is a pale yellow, toxic gas and the most reactive non-metal. Even water burns in fluorine."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "nonpolar",
+      "at": 2.7,
+      "text": {
+        "ru": "ковалентная неполярная связь",
+        "uz": "qutbsiz kovalent bogʻ",
+        "en": "non-polar covalent bond"
+      }
+    },
+    {
+      "step": "molecule",
+      "at": 1.9,
+      "text": {
+        "ru": "молекулярное строение",
+        "uz": "molekulyar tuzilish",
+        "en": "molecular structure"
+      }
+    },
+    {
+      "step": "final",
+      "at": 1,
+      "text": {
+        "ru": "газ при 25 °C",
+        "uz": "25 °C da gaz",
+        "en": "gas at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "atom",
+        "meet",
+        "pair",
+        "nonpolar"
+      ],
+      "text": {
+        "ru": "Схема: размеры атома и слоёв условны",
+        "uz": "Sxema: atom va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of the atom and its shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "molecule",
+        "final"
+      ],
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "gas",
+    "bp": "−188 °C",
+    "color": {
+      "ru": "светло-жёлтый газ",
+      "uz": "och sariq gaz",
+      "en": "pale yellow gas"
+    }
+  },
+  "unique": {
+    "beat": "weakBondF",
+    "text": {
+      "ru": "Маленькие атомы стоят близко: неподелённые пары отталкиваются и ослабляют связь F–F",
+      "uz": "Kichik atomlar yaqin turadi: taqsimlanmagan juftlar itarishib, F–F bogʻini kuchsizlantiradi",
+      "en": "Small atoms sit close: the lone pairs repel and weaken the F–F bond"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "sharedPairs": 1,
+    "outerAfter": 8
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "v": 1,
+  "id": "zno",
+  "formula": "ZnO",
+  "name": {
+    "ru": "Оксид цинка",
+    "uz": "Rux oksidi",
+    "en": "Zinc oxide"
+  },
+  "cls": "oxide",
+  "archetype": "ionicFromElements",
+  "variant": "ab-wurtzite",
+  "equation": {
+    "text": "2Zn + O₂ → 2ZnO",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "n": 2,
+      "f": "Zn",
+      "state": "s",
+      "label": {
+        "ru": "цинк · металл",
+        "uz": "rux · metall",
+        "en": "zinc · metal"
+      }
+    },
+    {
+      "n": 1,
+      "f": "O₂",
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "n": 2,
+      "f": "ZnO",
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Zn",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        2
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Zn²⁺",
+        "shells": [
+          2,
+          8,
+          18
+        ]
+      },
+      "gives": 2,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "O",
+      "mode": "full",
+      "shells": [
+        2,
+        6
+      ],
+      "n": 1,
+      "ion": {
+        "f": "O²⁻",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "O₂",
+        "kind": "molecule",
+        "bondOrder": 2
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Zn⁰ − 2e⁻ → Zn²⁺",
+      "O⁰ + 2e⁻ → O²⁻"
+    ],
+    "dEN": 1.79,
+    "covalentNote": false,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "wurtzite",
+    "gen": "wurtzite",
+    "cn": [
+      4,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Zn²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "вюрцит, 4:4 (генератор есть)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Цинк — серебристо-серый металл; при сильном нагревании он сгорает. Кислород — газ из двухатомных молекул O₂.",
+        "uz": "Rux — kumushsimon-kulrang metall; kuchli qizdirilganda u yonadi. Kislorod — ikki atomli O₂ molekulalaridan iborat gaz.",
+        "en": "Zinc is a silvery-grey metal; when strongly heated it burns. Oxygen is a gas of two-atom O₂ molecules."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома цинка два внешних электрона, под ними заполненный слой из 18. У атома кислорода шесть внешних — нужно ещё два.",
+        "uz": "Rux atomida ikkita tashqi elektron, ularning ostida toʻlgan 18 elektronli qavat bor. Kislorod atomida oltita tashqi elektron — yana ikkita kerak.",
+        "en": "A zinc atom has two outer electrons above a filled shell of 18. An oxygen atom has six outer electrons — it needs two more."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 7,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Electron transfer"
+      },
+      "text": {
+        "ru": "Цинк отдаёт кислороду два внешних электрона, по одному. У кислорода теперь завершённый слой из 8 электронов.",
+        "uz": "Rux ikkita tashqi elektronini kislorodga bittadan beradi. Endi kislorodda 8 elektronli tugallangan qavat bor.",
+        "en": "Zinc gives its two outer electrons to oxygen, one at a time. Oxygen now has a complete shell of 8 electrons."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Образовались ионы Zn²⁺ и O²⁻. Они притягиваются друг к другу — между ними <b>ионная связь</b>.",
+        "uz": "Zn²⁺ va O²⁻ ionlari hosil boʻldi. Ular bir-biriga tortiladi — ular orasida <b>ion bogʻ</b> bor.",
+        "en": "Zn²⁺ and O²⁻ ions have formed. They attract each other — there is an <b>ionic bond</b> between them."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "Каждый ион Zn²⁺ окружён четырьмя ионами O²⁻, а каждый O²⁻ — четырьмя Zn²⁺. Соседи стоят по вершинам тетраэдра.",
+        "uz": "Har bir Zn²⁺ ionini toʻrtta O²⁻ ioni, har bir O²⁻ ni esa toʻrtta Zn²⁺ oʻrab turadi. Qoʻshnilar tetraedr uchlarida joylashgan.",
+        "en": "Each Zn²⁺ ion is surrounded by four O²⁻ ions, and each O²⁻ by four Zn²⁺. The neighbours sit at the corners of a tetrahedron."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Два атома цинка на одну молекулу O₂. Оксид цинка — белый порошок: при нагревании он желтеет, а остывая — снова белеет.",
+        "uz": "Bitta O₂ molekulasiga ikkita rux atomi toʻgʻri keladi. Rux oksidi — oq kukun: qizdirilganda sargʻayadi, soviganda yana oqaradi.",
+        "en": "Two zinc atoms for one O₂ molecule. Zinc oxide is a white powder: it turns yellow when heated and white again as it cools."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый порошок · амфотерный оксид",
+        "uz": "oq kukun · amfoter oksid",
+        "en": "white powder · amphoteric oxide"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer",
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый",
+      "uz": "oq",
+      "en": "white"
+    }
+  },
+  "unique": {
+    "beat": "yellowWhenHot",
+    "text": {
+      "ru": "Ион Zn²⁺ — среди четырёх O²⁻; белый порошок при нагревании желтеет, остывая — снова белеет",
+      "uz": "Zn²⁺ ioni toʻrtta O²⁻ orasida; oq kukun qizdirilganda sargʻayadi, soviganda yana oqaradi",
+      "en": "A Zn²⁺ ion sits among four O²⁻; the white powder turns yellow when heated and white again on cooling"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.12",
+    "page": 70
+  },
+  "checks": {
+    "electronsTransferred": 4,
+    "ions": [
+      "Zn²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      4,
+      4
+    ]
+  }
+}

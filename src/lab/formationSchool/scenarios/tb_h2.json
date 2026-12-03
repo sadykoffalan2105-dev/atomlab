@@ -1,0 +1,226 @@
+{
+  "v": 1,
+  "id": "tb_h2",
+  "formula": "H₂",
+  "name": {
+    "ru": "Водород",
+    "uz": "Vodorod",
+    "en": "Hydrogen"
+  },
+  "cls": "simple",
+  "archetype": "simpleFromAtoms",
+  "variant": "diatomic-single-s",
+  "equation": {
+    "text": "2H → H₂",
+    "cond": null
+  },
+  "reactants": [
+    {
+      "f": "H",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "products": [
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "atom": {
+      "el": "H",
+      "mode": "full",
+      "shells": [
+        1
+      ],
+      "n": 2
+    },
+    "unpaired": 1,
+    "lonePairs": 0,
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "shape": "diatomic",
+    "angle": null,
+    "donor": null,
+    "from": "atoms"
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "H₂",
+    "count": 6
+  },
+  "steps": [
+    {
+      "id": "atom",
+      "dur": 5.8,
+      "title": {
+        "ru": "Атом водорода",
+        "uz": "Vodorod atomi",
+        "en": "The hydrogen atom"
+      },
+      "text": {
+        "ru": "Атом водорода — самый простой: в ядре один протон, на единственном слое один электрон. До завершённого слоя не хватает одного.",
+        "uz": "Vodorod atomi — eng sodda atom: yadrosida bitta proton, yagona qavatida bitta elektron bor. Qavat tugallanishi uchun yana bittasi yetishmaydi.",
+        "en": "The hydrogen atom is the simplest one: one proton in the nucleus and one electron in its only shell. The shell needs one more to be complete."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 5.5,
+      "title": {
+        "ru": "Встречаются два атома",
+        "uz": "Ikki atom uchrashadi",
+        "en": "Two atoms meet"
+      },
+      "text": {
+        "ru": "У каждого атома водорода электрон неспаренный. Первый слой вмещает только два электрона.",
+        "uz": "Har bir vodorod atomidagi elektron juftlashmagan. Birinchi qavatga faqat ikkita elektron sigʻadi.",
+        "en": "Each hydrogen atom has one unpaired electron. The first shell holds only two electrons."
+      }
+    },
+    {
+      "id": "pair",
+      "dur": 6,
+      "title": {
+        "ru": "Общая электронная пара",
+        "uz": "Umumiy elektron juft",
+        "en": "A shared electron pair"
+      },
+      "text": {
+        "ru": "Два электрона образуют общую пару. Она принадлежит обоим ядрам — у каждого атома теперь завершённый слой из двух электронов.",
+        "uz": "Ikki elektron umumiy juft hosil qiladi. U ikkala yadroga tegishli — endi har bir atomda ikki elektronli tugallangan qavat bor.",
+        "en": "The two electrons form a shared pair. It belongs to both nuclei — each atom now has a complete shell of two electrons."
+      }
+    },
+    {
+      "id": "nonpolar",
+      "dur": 5,
+      "title": {
+        "ru": "Неполярная связь",
+        "uz": "Qutbsiz bogʻ",
+        "en": "Non-polar bond"
+      },
+      "text": {
+        "ru": "Ядра одинаковые, поэтому пара находится ровно посередине между ними. Это <b>ковалентная неполярная связь</b> — самая простая из всех.",
+        "uz": "Yadrolar bir xil, shuning uchun juft ularning qoq oʻrtasida turadi. Bu <b>qutbsiz kovalent bogʻ</b> — eng sodda kimyoviy bogʻ.",
+        "en": "The nuclei are identical, so the pair sits exactly halfway between them. This is a <b>non-polar covalent bond</b> — the simplest bond there is."
+      }
+    },
+    {
+      "id": "molecule",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула H₂",
+        "uz": "H₂ molekulasi",
+        "en": "The H₂ molecule"
+      },
+      "text": {
+        "ru": "В молекуле два атома водорода соединены одинарной связью. Неподелённых пар у них нет.",
+        "uz": "Molekulada ikkita vodorod atomi yakka bogʻ bilan birikkan. Ularda taqsimlanmagan elektron juftlar yoʻq.",
+        "en": "In the molecule two hydrogen atoms are joined by a single bond. They have no lone pairs."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Водород — газ без цвета и запаха, самый лёгкий из всех: он в 14,5 раза легче воздуха. Горит, образуя воду.",
+        "uz": "Vodorod — rangsiz, hidsiz gaz, barcha gazlarning eng yengili: havodan 14,5 marta yengil. U yonib, suv hosil qiladi.",
+        "en": "Hydrogen is a colourless, odourless gas, the lightest of all: 14.5 times lighter than air. It burns to form water."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "nonpolar",
+      "at": 2.7,
+      "text": {
+        "ru": "ковалентная неполярная связь",
+        "uz": "qutbsiz kovalent bogʻ",
+        "en": "non-polar covalent bond"
+      }
+    },
+    {
+      "step": "molecule",
+      "at": 1.9,
+      "text": {
+        "ru": "молекулярное строение",
+        "uz": "molekulyar tuzilish",
+        "en": "molecular structure"
+      }
+    },
+    {
+      "step": "final",
+      "at": 1,
+      "text": {
+        "ru": "газ при 25 °C",
+        "uz": "25 °C da gaz",
+        "en": "gas at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "atom",
+        "meet",
+        "pair",
+        "nonpolar"
+      ],
+      "text": {
+        "ru": "Схема: размеры атома и слоёв условны",
+        "uz": "Sxema: atom va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of the atom and its shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "molecule",
+        "final"
+      ],
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "gas",
+    "bp": "−253 °C",
+    "color": {
+      "ru": "бесцветный газ",
+      "uz": "rangsiz gaz",
+      "en": "colourless gas"
+    }
+  },
+  "unique": {
+    "beat": "duet",
+    "text": {
+      "ru": "Два электрона на два ядра: первый слой завершён уже двойкой, а не восьмёркой",
+      "uz": "Ikki yadroga ikki elektron: birinchi qavat sakkizta emas, ikkita elektron bilan tugallanadi",
+      "en": "Two electrons for two nuclei: the first shell is complete with two, not eight"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.12",
+    "page": 67
+  },
+  "checks": {
+    "sharedPairs": 1,
+    "outerAfter": 2
+  }
+}

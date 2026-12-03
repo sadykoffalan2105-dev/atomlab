@@ -1,0 +1,308 @@
+{
+  "v": 1,
+  "id": "cuo",
+  "formula": "CuO",
+  "name": {
+    "ru": "Оксид меди(II)",
+    "uz": "Mis(II) oksidi",
+    "en": "Copper(II) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "ionicFromElements",
+  "variant": "ab-tenorite",
+  "equation": {
+    "text": "2Cu + O₂ → 2CuO",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "n": 2,
+      "f": "Cu",
+      "state": "s",
+      "label": {
+        "ru": "медь · металл",
+        "uz": "mis · metall",
+        "en": "copper · metal"
+      }
+    },
+    {
+      "n": 1,
+      "f": "O₂",
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "n": 2,
+      "f": "CuO",
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Cu",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        1
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Cu²⁺",
+        "shells": [
+          2,
+          8,
+          17
+        ]
+      },
+      "gives": 2,
+      "fromInner": 1
+    },
+    "nonmetal": {
+      "el": "O",
+      "mode": "full",
+      "shells": [
+        2,
+        6
+      ],
+      "n": 1,
+      "ion": {
+        "f": "O²⁻",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "O₂",
+        "kind": "molecule",
+        "bondOrder": 2
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Cu⁰ − 2e⁻ → Cu²⁺",
+      "O⁰ + 2e⁻ → O²⁻"
+    ],
+    "dEN": 1.54,
+    "covalentNote": false,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "tenorite",
+    "cn": [
+      4,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "black",
+    "source": "тенорит, 4:4"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Медь — красный металл; её нагревают в пламени. Кислород — бесцветный газ, его молекула O₂ состоит из двух атомов.",
+        "uz": "Mis — qizil metall; u alangada qizdiriladi. Kislorod — rangsiz gaz, uning O₂ molekulasi ikki atomdan iborat.",
+        "en": "Copper is a red metal; it is heated in a flame. Oxygen is a colourless gas whose O₂ molecule is made of two atoms."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома меди на внешнем слое один электрон, под ним слой из 18. Атому кислорода до завершённого слоя не хватает двух.",
+        "uz": "Mis atomining tashqi qavatida bitta elektron, uning ostida 18 elektronli qavat bor. Kislorod atomiga tugallangan qavat uchun ikkita elektron yetishmaydi.",
+        "en": "A copper atom has one outer electron with a shell of 18 beneath it. An oxygen atom is two electrons short of a complete shell."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 7,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Electron transfer"
+      },
+      "text": {
+        "ru": "Медь отдаёт кислороду два электрона: сначала внешний, потом один из слоя 18. У кислорода теперь 8 внешних электронов.",
+        "uz": "Mis kislorodga ikkita elektron beradi: avval tashqi elektronini, soʻng 18 elektronli qavatdan bittasini. Endi kislorodda 8 ta tashqi elektron bor.",
+        "en": "Copper gives oxygen two electrons: first the outer one, then one from the shell of 18. Oxygen now has 8 outer electrons."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Получились ионы Cu²⁺ и O²⁻. Разноимённые заряды притягиваются — это <b>ионная связь</b>.",
+        "uz": "Cu²⁺ va O²⁻ ionlari hosil boʻldi. Qarama-qarshi zaryadlar bir-birini tortadi — bu <b>ion bogʻ</b>.",
+        "en": "Cu²⁺ and O²⁻ ions have formed. Opposite charges attract — this is an <b>ionic bond</b>."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "Ионы строятся в порядке: вокруг каждого Cu²⁺ четыре иона O²⁻, вокруг каждого O²⁻ — четыре Cu²⁺.",
+        "uz": "Ionlar tartib bilan joylashadi: har bir Cu²⁺ atrofida toʻrtta O²⁻ ioni, har bir O²⁻ atrofida toʻrtta Cu²⁺ bor.",
+        "en": "The ions settle in order: around each Cu²⁺ there are four O²⁻ ions, and around each O²⁻ four Cu²⁺."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "В молекуле O₂ два атома, поэтому атомов меди нужно два. Красная проволока покрылась чёрным налётом — это оксид меди(II).",
+        "uz": "O₂ molekulasida ikki atom bor, shuning uchun mis atomi ham ikkita kerak. Qizil sim qora qatlam bilan qoplandi — bu mis(II) oksidi.",
+        "en": "An O₂ molecule has two atoms, so two copper atoms are needed. The red wire is now coated with black — this is copper(II) oxide."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "чёрный порошок",
+        "uz": "qora kukun",
+        "en": "black powder"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer",
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "чёрный",
+      "uz": "qora",
+      "en": "black"
+    }
+  },
+  "unique": {
+    "beat": "redToBlack",
+    "text": {
+      "ru": "Красная медная проволока в пламени чернеет: медь отдаёт два электрона, второй — из слоя 18",
+      "uz": "Qizil mis sim alangada qorayadi: mis ikkita elektron beradi, ikkinchisi — 18 elektronli qavatdan",
+      "en": "A red copper wire turns black in a flame: copper gives two electrons, the second from the shell of 18"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.13",
+    "page": 71
+  },
+  "checks": {
+    "electronsTransferred": 4,
+    "ions": [
+      "Cu²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      4,
+      4
+    ]
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "v": 1,
+  "id": "salt_zn_s",
+  "formula": "ZnS",
+  "name": {
+    "ru": "Сульфид цинка",
+    "uz": "Rux sulfidi",
+    "en": "Zinc sulfide"
+  },
+  "cls": "salt",
+  "archetype": "ionicFromElements",
+  "variant": "ab-sphalerite",
+  "equation": {
+    "text": "Zn + S → ZnS",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "n": 1,
+      "f": "Zn",
+      "state": "s",
+      "label": {
+        "ru": "цинк · металл",
+        "uz": "rux · metall",
+        "en": "zinc · metal"
+      }
+    },
+    {
+      "n": 1,
+      "f": "S",
+      "state": "s",
+      "label": {
+        "ru": "сера · твёрдое вещество",
+        "uz": "oltingugurt · qattiq modda",
+        "en": "sulfur · solid"
+      }
+    }
+  ],
+  "products": [
+    {
+      "n": 1,
+      "f": "ZnS",
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Zn",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        2
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Zn²⁺",
+        "shells": [
+          2,
+          8,
+          18
+        ]
+      },
+      "gives": 2,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "S",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        6
+      ],
+      "n": 1,
+      "ion": {
+        "f": "S²⁻",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "S",
+        "kind": "solid"
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Zn⁰ − 2e⁻ → Zn²⁺",
+      "S⁰ + 2e⁻ → S²⁻"
+    ],
+    "dEN": 0.93,
+    "covalentNote": true,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "sphalerite",
+    "gen": "sphalerite",
+    "cn": [
+      4,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Zn²⁺",
+        "n": 1
+      },
+      {
+        "f": "S²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "сфалерит, 4:4 (генератор есть)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Цинк берут в виде серой пыли, серу — жёлтым порошком. Смесь поджигают — она вспыхивает зеленоватым пламенем.",
+        "uz": "Rux kulrang chang holida, oltingugurt sariq kukun holida olinadi. Aralashma yondiriladi — u yashilroq alanga bilan chaqnaydi.",
+        "en": "Zinc is taken as grey dust and sulfur as yellow powder. The mixture is lit — it flares up with a greenish flame."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома цинка на внешнем слое два электрона. У атома серы три слоя и шесть внешних электронов: не хватает двух.",
+        "uz": "Rux atomining tashqi qavatida ikkita elektron bor. Oltingugurt atomida uchta qavat va oltita tashqi elektron: ikkitasi yetishmaydi.",
+        "en": "A zinc atom has two electrons in its outer shell. A sulfur atom has three shells and six outer electrons: it is two short."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 7,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Electron transfer"
+      },
+      "text": {
+        "ru": "Два внешних электрона цинка по очереди переходят к сере. Её внешний слой завершён: на нём 8 электронов.",
+        "uz": "Ruxning ikkita tashqi elektroni navbat bilan oltingugurtga oʻtadi. Uning tashqi qavati tugallandi: unda 8 ta elektron bor.",
+        "en": "The two outer electrons of zinc move to sulfur in turn. Its outer shell is complete: it holds 8 electrons."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Цинк стал ионом Zn²⁺, сера — ионом S²⁻. Притяжение этих ионов — <b>ионная связь</b>.",
+        "uz": "Rux Zn²⁺ ioniga, oltingugurt S²⁻ ioniga aylandi. Bu ionlarning tortishishi — <b>ion bogʻ</b>.",
+        "en": "Zinc became a Zn²⁺ ion and sulfur an S²⁻ ion. The attraction between these ions is an <b>ionic bond</b>."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "Каждый ион Zn²⁺ стоит в центре тетраэдра из четырёх ионов S²⁻, и каждый S²⁻ — среди четырёх Zn²⁺.",
+        "uz": "Har bir Zn²⁺ ioni toʻrtta S²⁻ ionidan iborat tetraedr markazida turadi, har bir S²⁻ ham toʻrtta Zn²⁺ orasida.",
+        "en": "Each Zn²⁺ ion sits at the centre of a tetrahedron of four S²⁻ ions, and each S²⁻ sits among four Zn²⁺."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Атомов цинка и серы поровну — коэффициенты не нужны. Сульфид цинка — белый порошок; в природе это минерал сфалерит, руда цинка.",
+        "uz": "Rux va oltingugurt atomlari teng — koeffitsiyentlar kerak emas. Rux sulfidi — oq kukun; tabiatda bu sfalerit minerali, rux rudasi.",
+        "en": "Zinc and sulfur atoms are equal in number — no coefficients are needed. Zinc sulfide is a white powder; in nature it is the mineral sphalerite, an ore of zinc."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь с долей ковалентной",
+        "uz": "ion bogʻ, qisman kovalent",
+        "en": "ionic bond, partly covalent"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый порошок",
+        "uz": "oq kukun",
+        "en": "white powder"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "ions",
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: связь ионная с заметной долей ковалентности",
+        "uz": "Model: ion bogʻ, lekin kovalentlik ulushi sezilarli",
+        "en": "Model: the bond is ionic with a noticeable covalent share"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый",
+      "uz": "oq",
+      "en": "white"
+    }
+  },
+  "unique": {
+    "beat": "flashZnS",
+    "text": {
+      "ru": "Смесь цинка и серы вспыхивает зеленоватым пламенем; в кристалле каждый ион — в центре тетраэдра",
+      "uz": "Rux va oltingugurt aralashmasi yashilroq alanga bilan chaqnaydi; kristallda har bir ion tetraedr markazida turadi",
+      "en": "A mixture of zinc and sulfur flares up with a greenish flame; in the crystal each ion sits at the centre of a tetrahedron"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 29",
+    "page": 132
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Zn²⁺",
+      "S²⁻"
+    ],
+    "cn": [
+      4,
+      4
+    ]
+  }
+}

@@ -37,4 +37,42 @@ export const P = {
   sharedPair: (): L10n => ({ ru: 'общая электронная пара', uz: 'umumiy elektron juft', en: 'shared electron pair' }),
   /** «угол H–N–H = 107°» */
   angle: (what: string, deg: string): L10n => ({ ru: `угол ${what} = ${deg}°`, uz: `${what} burchagi = ${deg}°`, en: `${what} angle = ${deg}°` }),
+  /** «внешних электронов: 8» (после общих пар / перехода) */
+  outerCount: (n: number): L10n => ({ ru: `внешних электронов: ${n}`, uz: `tashqi elektronlar: ${n} ta`, en: `outer electrons: ${n}` }),
+  /** «до восьми не хватает 2» (у водорода — «до двух») */
+  lack: (k: number, target = 8): L10n => ({
+    ru: `до ${target === 2 ? 'двух' : 'восьми'} не хватает ${k}`,
+    uz: `${target === 2 ? 'ikki' : 'sakkiz'}tagacha ${k} ta yetishmaydi`,
+    en: `${k} short of ${target === 2 ? 'two' : 'eight'}`,
+  }),
+  /** «слой завершён: 2 электрона, как у гелия» (H⁻, Li⁺) */
+  likeHe: (): L10n => ({ ru: 'слой завершён: 2 электрона, как у гелия', uz: 'qavat tugallangan: 2 ta elektron, geliydagidek', en: 'shell complete: 2 electrons, like helium' }),
+  /** счётчик «отдано 6 = принято 6» (числа выделены) */
+  givenTaken: (n: number): L10n => ({ ru: `отдано <b>${n}</b> = принято <b>${n}</b>`, uz: `berildi <b>${n}</b> = qabul qilindi <b>${n}</b>`, en: `lost <b>${n}</b> = gained <b>${n}</b>` }),
+  /** «восстановитель» / «окислитель» */
+  reducer: (): L10n => ({ ru: 'восстановитель', uz: 'qaytaruvchi', en: 'reducing agent' }),
+  oxidizer: (): L10n => ({ ru: 'окислитель', uz: 'oksidlovchi', en: 'oxidising agent' }),
+  /** «степень окисления» */
+  oxState: (): L10n => ({ ru: 'степень окисления', uz: 'oksidlanish darajasi', en: 'oxidation state' }),
+  /** «донорно-акцепторная связь» */
+  dative: (): L10n => ({ ru: 'донорно-акцепторная связь', uz: 'donor-akseptor bogʻ', en: 'donor–acceptor bond' }),
+  /** «донор» / «акцептор» */
+  donor: (): L10n => ({ ru: 'донор', uz: 'donor', en: 'donor' }),
+  acceptor: (): L10n => ({ ru: 'акцептор', uz: 'akseptor', en: 'acceptor' }),
+  /** «нечётный электрон» (NO, NO₂, O₂⁻) */
+  oddElectron: (): L10n => ({ ru: 'нечётный электрон', uz: 'toq elektron', en: 'odd electron' }),
+  /** «неспаренный электрон» */
+  unpaired: (): L10n => ({ ru: 'неспаренный электрон', uz: 'juftlashmagan elektron', en: 'unpaired electron' }),
+  /** «водородная связь» */
+  hBond: (): L10n => ({ ru: 'водородная связь', uz: 'vodorod bogʻ', en: 'hydrogen bond' }),
+  /** «ионная связь» / «ковалентная полярная» / «ковалентная неполярная» */
+  ionicBond: (): L10n => ({ ru: 'ионная связь', uz: 'ion bogʻ', en: 'ionic bond' }),
+  polarBond: (): L10n => ({ ru: 'ковалентная полярная связь', uz: 'qutbli kovalent bogʻ', en: 'polar covalent bond' }),
+  nonpolarBond: (): L10n => ({ ru: 'ковалентная неполярная связь', uz: 'qutbsiz kovalent bogʻ', en: 'non-polar covalent bond' }),
+  /** «предпоследний слой» */
+  penult: (): L10n => ({ ru: 'предпоследний слой', uz: 'tashqaridan ikkinchi qavat', en: 'next-to-outer shell' }),
+  /** «электрон с предпоследнего слоя» */
+  fromPenult: (): L10n => ({ ru: 'электрон с предпоследнего слоя', uz: 'tashqaridan ikkinchi qavat elektroni', en: 'electron from the next-to-outer shell' }),
+  /** «ион водорода H⁺» */
+  proton: (): L10n => ({ ru: 'ион водорода H⁺', uz: 'vodorod ioni H⁺', en: 'hydrogen ion H⁺' }),
 }

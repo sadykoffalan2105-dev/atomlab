@@ -5,17 +5,21 @@ import { getCrystal } from '../../../chemistry/data/crystalData'
 import { chargeOf } from '../engine/equation'
 import { elStyle } from '../engine/palette'
 import type { Atom, Stage } from '../engine/index'
+import { SPIN, sway } from './fit'
+import type { StructView } from './fit'
+import { ionR } from './ionicLattice'
 import { parseElems, qText } from './ions'
 import { Struct } from './struct'
-import type { SAtomDef, SBondDef, SPart } from './struct'
+import type { SAtomDef, SBondDef, SPartIn } from './struct'
 import { add, angleAt, centroid, cross, dist, frac2, hexa, len, mul, norm, rotAxis, sub } from './vec'
 import type { V3 } from './vec'
 
 type Unit = { center: number; atoms: number[] }
 /** звенья → частицы Struct: атомы звена — центр и ещё не взятые соседние O (общий O — у звена, что раньше) */
-function unitsToStruct(S: Stage, kind: string, defs: SAtomDef[], bonds: SBondDef[], units: Unit[], unitNb: number[][], f: string, center: number, extra: { adopt?: Map<number, Atom> } = {}): Struct {
-  const parts: Omit<SPart, 'shell' | 'order' | 'seed'>[] = units.map((u, i) => ({ i, f, role: 'unit', charge: 0, c: defs[u.center].p, atoms: u.atoms, nb: unitNb[i], key: (i * 0.37) % 1 }))
-  return new Struct(S, kind, defs, parts, bonds, { center, partner: -1, adopt: extra.adopt })
+function unitsToStruct(S: Stage, kind: string, defs: SAtomDef[], bonds: SBondDef[], units: Unit[], unitNb: number[][], f: string, center: number,
+  extra: { adopt?: Map<number, Atom>; view?: StructView; zoom?: number } = {}): Struct {
+  const parts: SPartIn[] = units.map((u, i) => ({ i, f, role: 'unit', charge: 0, c: defs[u.center].p, atoms: u.atoms, nb: unitNb[i], key: (i * 0.37) % 1 }))
+  return new Struct(S, kind, defs, parts, bonds, { center, partner: -1, adopt: extra.adopt, view: extra.view ?? SPIN, zoom: extra.zoom })
 }
 /** порядок звеньев по графу от центра: затравка → соседи → … */
 function bfsOrder(n: number, nb: number[][], start: number): number[] {
@@ -33,6 +37,8 @@ export type NetworkOpts = {
   units?: number
   /** Si–O в сцене (по умолчанию 1,05) */
   d?: number
+  zoom?: number
+  view?: StructView
 }
 export type Network = Struct & { /** число Si и O во фрагменте и угол Si–O–Si (проверка) */ counts: { Si: number; O: number }; bridgeAngle: number }
 export function network(S: Stage, o: NetworkOpts = {}): Network {
@@ -68,7 +74,7 @@ export function network(S: Stage, o: NetworkOpts = {}): Network {
     units.push(u)
   }
   const unitNb = order.map((i) => nbSi[i].map((j) => order.indexOf(j)).filter((x) => x >= 0))
-  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, 'SiO₄', 0) as Network
+  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, 'SiO₄', 0, { view: o.view, zoom: o.zoom }) as Network
   st.labelsDefault = 0
   // проверки: у каждого Si 4 атома O; мостиковый O — у двух Si; угол Si–O–Si = 143,7° (Levien 1980)
   const bridge = [...siOfO.entries()].find(([, s]) => s.length === 2 && order.includes(s[0]) && order.includes(s[1]))
@@ -90,6 +96,8 @@ export type ChainOpts = {
   cation?: { f: string; n: number }
   /** M–O в сцене (по умолчанию 1,15) */
   d?: number
+  zoom?: number
+  view?: StructView
 }
 /** угол M–O–M мостика (градусы): Si 140, P 130, Cr 125 */
 const BRIDGE: Record<string, number> = { Si: 140, P: 130, Cr: 125, Mn: 125, V: 130 }
@@ -153,12 +161,13 @@ export function chain(S: Stage, o: ChainOpts = {}): Struct {
       const sg = c % 2 ? -1 : 1
       const p: V3 = [MP[i][0] + (c > 1 ? 0.9 : 0), MP[i][1] - L * 2.1, sg * L * 1.6]
       units[i].atoms.push(defs.length)
-      defs.push({ el, p, r: 0.24 + 0.0022 * 102, part: i, label: true, q: qText(z) })
+      defs.push({ el, p, r: ionR(el, z), part: i, label: true, q: qText(z) })
     }
   }
   const unitNb = units.map((_, i) => [i - 1, i + 1].filter((x) => x >= 0 && x < n))
   const mid = Math.floor((n - 1) / 2)
-  const st = unitsToStruct(S, 'chain:' + M, defs, bonds, units, unitNb, (o.unit ?? 'SiO₄'), mid)
+  // цепь лежит вдоль x «лицом» к кадру: покачивание, а не вращение
+  const st = unitsToStruct(S, 'chain:' + M, defs, bonds, units, unitNb, (o.unit ?? 'SiO₄'), mid, { view: o.view ?? sway(0, 0.32, 0.32), zoom: o.zoom })
   // проверки: у каждого M — 4 атома O (тетраэдр), углы O–M–O мостиков 109,5°, M–O–M = φ
   const ok = units.every((u, i) => bonds.filter((b) => b.kind === 'bond' && (b.a === u.center || b.b === u.center)).length === 4 && Math.abs(angleAt(MP[i], OB[i], OB[i + 1]) - 109.47) < 0.5)
   const okB = n < 2 || Math.abs(angleAt(OB[1], MP[0], MP[1]) - (phi * 180) / Math.PI) < 0.5
@@ -175,7 +184,7 @@ export function chain(S: Stage, o: ChainOpts = {}): Struct {
  * идут «лесенкой» (общие рёбра, вершины поочерёдно вверх и вниз), лесенки соединены общими углами. У каждого V:
  * 1 концевой O (V=O), 1 O-мостик между лесенками (на 2 атома V) и 3 O, общих для трёх атомов V → V : O = 1 : 2,5.
  */
-export function layer(S: Stage, o: { stairs?: number; per?: number; q?: number } = {}): Struct {
+export function layer(S: Stage, o: { stairs?: number; per?: number; q?: number; zoom?: number; view?: StructView } = {}): Struct {
   const q = o.q ?? 1.75, nS = o.stairs ?? 3, per = o.per ?? 4
   const sq: Array<{ i: number; j: number; up: boolean; s: number }> = []
   for (let s = 0; s < nS; s++) for (let m = 0; m < per / 2; m++) {
@@ -214,7 +223,8 @@ export function layer(S: Stage, o: { stairs?: number; per?: number; q?: number }
     units.push(u)
   }
   const unitNb = order.map((si) => order.map((sj, n) => ({ sj, n })).filter(({ sj }) => sj !== si && Math.abs(sq[sj].i - sq[si].i) <= 1 && Math.abs(sq[sj].j - sq[si].j) <= 1).map(({ n }) => n))
-  const st = unitsToStruct(S, 'layer:V₂O₅', defs, bonds, units, unitNb, 'VO₅', 0)
+  // слой лежит горизонтально: смотреть сверху-сбоку (наклон 0,8), медленно вращать
+  const st = unitsToStruct(S, 'layer:V₂O₅', defs, bonds, units, unitNb, 'VO₅', 0, { view: o.view ?? { ...SPIN, yaw: -0.5, pitch: 0.8 }, zoom: o.zoom })
   st.labelsDefault = 0
   // проверки: у каждого V 5 атомов O; внутри лесенки общие O — у трёх V, угол между лесенками — у двух
   const shared = [...verts.values()].map((v) => v.n)

@@ -1,0 +1,231 @@
+{
+  "v": 1,
+  "id": "tb_br2",
+  "formula": "Br₂",
+  "name": {
+    "ru": "Бром",
+    "uz": "Brom",
+    "en": "Bromine"
+  },
+  "cls": "simple",
+  "archetype": "simpleFromAtoms",
+  "variant": "diatomic-single-liquid",
+  "equation": {
+    "text": "2Br → Br₂",
+    "cond": null
+  },
+  "reactants": [
+    {
+      "f": "Br",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "products": [
+    {
+      "f": "Br₂",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "atom": {
+      "el": "Br",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        7
+      ],
+      "n": 2
+    },
+    "unpaired": 1,
+    "lonePairs": 3,
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "shape": "diatomic",
+    "angle": null,
+    "donor": null,
+    "from": "atoms"
+  },
+  "final": {
+    "kind": "liquid",
+    "molecule": "Br₂",
+    "tint": "red-brown",
+    "vapor": true
+  },
+  "steps": [
+    {
+      "id": "atom",
+      "dur": 5.8,
+      "title": {
+        "ru": "Атом брома",
+        "uz": "Brom atomi",
+        "en": "The bromine atom"
+      },
+      "text": {
+        "ru": "В атоме брома 35 электронов на четырёх слоях. На внешнем слое их семь, как у хлора, — не хватает одного.",
+        "uz": "Brom atomida toʻrtta qavatda 35 ta elektron bor. Tashqi qavatda, xlordagi kabi, yettita elektron — bittasi yetishmaydi.",
+        "en": "A bromine atom has 35 electrons in four shells. Like chlorine, it has seven in the outer shell — one short."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 5.5,
+      "title": {
+        "ru": "Встречаются два атома",
+        "uz": "Ikki atom uchrashadi",
+        "en": "Two atoms meet"
+      },
+      "text": {
+        "ru": "Внутренние слои атомов заполнены. На внешнем слое каждого — три пары и один неспаренный электрон.",
+        "uz": "Atomlarning ichki qavatlari toʻlgan. Har birining tashqi qavatida uchta juft va bitta juftlashmagan elektron bor.",
+        "en": "The inner shells of the atoms are full. In each outer shell there are three pairs and one unpaired electron."
+      }
+    },
+    {
+      "id": "pair",
+      "dur": 6,
+      "title": {
+        "ru": "Общая электронная пара",
+        "uz": "Umumiy elektron juft",
+        "en": "A shared electron pair"
+      },
+      "text": {
+        "ru": "Неспаренные электроны соединяются в общую пару. Теперь на внешнем слое каждого атома брома 8 электронов.",
+        "uz": "Juftlashmagan elektronlar umumiy juftga birlashadi. Endi har bir brom atomining tashqi qavatida 8 ta elektron bor.",
+        "en": "The unpaired electrons join into a shared pair. Each bromine atom now has 8 electrons in its outer shell."
+      }
+    },
+    {
+      "id": "nonpolar",
+      "dur": 5,
+      "title": {
+        "ru": "Неполярная связь",
+        "uz": "Qutbsiz bogʻ",
+        "en": "Non-polar bond"
+      },
+      "text": {
+        "ru": "Оба атома брома притягивают общую пару одинаково, она не смещена. Связь — <b>ковалентная неполярная</b>.",
+        "uz": "Ikkala brom atomi umumiy juftni bir xil tortadi, u siljimagan. Bogʻ — <b>qutbsiz kovalent</b>.",
+        "en": "Both bromine atoms pull the shared pair equally, so it does not shift. The bond is <b>non-polar covalent</b>."
+      }
+    },
+    {
+      "id": "molecule",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула Br₂",
+        "uz": "Br₂ molekulasi",
+        "en": "The Br₂ molecule"
+      },
+      "text": {
+        "ru": "Молекула брома — два крупных атома с одинарной связью. Она в 2,25 раза тяжелее молекулы хлора.",
+        "uz": "Brom molekulasi — yakka bogʻ bilan birikkan ikkita yirik atom. U xlor molekulasidan 2,25 marta ogʻir.",
+        "en": "A bromine molecule is two large atoms joined by a single bond. It is 2.25 times heavier than a chlorine molecule."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Тяжёлые молекулы притягиваются друг к другу и держатся рядом. Поэтому бром — красно-бурая жидкость, над ней бурый пар.",
+        "uz": "Ogʻir molekulalar bir-biriga tortilib, yonma-yon turadi. Shuning uchun brom — qizgʻish-qoʻngʻir suyuqlik, ustida qoʻngʻir bugʻ.",
+        "en": "The heavy molecules attract one another and stay close together. So bromine is a red-brown liquid with brown vapour above it."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "nonpolar",
+      "at": 2.7,
+      "text": {
+        "ru": "ковалентная неполярная связь",
+        "uz": "qutbsiz kovalent bogʻ",
+        "en": "non-polar covalent bond"
+      }
+    },
+    {
+      "step": "molecule",
+      "at": 1.9,
+      "text": {
+        "ru": "молекулярное строение",
+        "uz": "molekulyar tuzilish",
+        "en": "molecular structure"
+      }
+    },
+    {
+      "step": "final",
+      "at": 1,
+      "text": {
+        "ru": "жидкость при 25 °C",
+        "uz": "25 °C da suyuqlik",
+        "en": "liquid at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "atom",
+        "meet",
+        "pair",
+        "nonpolar"
+      ],
+      "text": {
+        "ru": "Схема: размеры условны; внутренние слои 2, 8, 18 показаны одним кругом",
+        "uz": "Sxema: oʻlchamlar shartli; ichki 2, 8, 18 qavatlar bitta doira bilan koʻrsatilgan",
+        "en": "Diagram: not to scale; inner shells 2, 8, 18 are drawn as one circle"
+      }
+    },
+    {
+      "steps": [
+        "molecule",
+        "final"
+      ],
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "liquid",
+    "mp": "−7 °C",
+    "bp": "59 °C",
+    "color": {
+      "ru": "красно-бурая жидкость",
+      "uz": "qizgʻish-qoʻngʻir suyuqlik",
+      "en": "red-brown liquid"
+    }
+  },
+  "unique": {
+    "beat": "brownLiquid",
+    "text": {
+      "ru": "Крупные молекулы Br₂ притягиваются сильнее, чем Cl₂: это уже жидкость, красно-бурая, с бурым паром",
+      "uz": "Yirik Br₂ molekulalari Cl₂ ga qaraganda kuchliroq tortishadi: bu endi suyuqlik — qizgʻish-qoʻngʻir, qoʻngʻir bugʻli",
+      "en": "Large Br₂ molecules attract more strongly than Cl₂: a red-brown liquid with brown vapour"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 22",
+    "page": 93
+  },
+  "checks": {
+    "sharedPairs": 1,
+    "outerAfter": 8
+  }
+}

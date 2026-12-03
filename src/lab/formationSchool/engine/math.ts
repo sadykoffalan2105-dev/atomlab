@@ -4,7 +4,8 @@
 export type Vec2 = [number, number]
 export type Vec3 = [number, number, number]
 
-export const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x))
+/** x в пределах [a, b] (как min(b, max(a, x))); NaN → a, поэтому win(t, …, Infinity, Infinity) — «не гаснет», а не NaN */
+export const clamp = (x: number, a = 0, b = 1): number => { const v = x > a ? x : a; return v < b ? v : b }
 export const lerp = (a: number, b: number, k: number): number => a + (b - a) * k
 /** плавный шаг 0→1 (smootherstep) */
 export const ease = (k: number): number => {

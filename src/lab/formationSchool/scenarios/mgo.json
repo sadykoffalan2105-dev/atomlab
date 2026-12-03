@@ -1,0 +1,307 @@
+{
+  "v": 1,
+  "id": "mgo",
+  "formula": "MgO",
+  "name": {
+    "ru": "Оксид магния",
+    "uz": "Magniy oksidi",
+    "en": "Magnesium oxide"
+  },
+  "cls": "oxide",
+  "archetype": "ionicFromElements",
+  "variant": "ab-rocksalt-2e",
+  "equation": {
+    "text": "2Mg + O₂ → 2MgO",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "n": 2,
+      "f": "Mg",
+      "state": "s",
+      "label": {
+        "ru": "магний · металл",
+        "uz": "magniy · metall",
+        "en": "magnesium · metal"
+      }
+    },
+    {
+      "n": 1,
+      "f": "O₂",
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "n": 2,
+      "f": "MgO",
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Mg",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        2
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Mg²⁺",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "gives": 2,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "O",
+      "mode": "full",
+      "shells": [
+        2,
+        6
+      ],
+      "n": 1,
+      "ion": {
+        "f": "O²⁻",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "O₂",
+        "kind": "molecule",
+        "bondOrder": 2
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Mg⁰ − 2e⁻ → Mg²⁺",
+      "O⁰ + 2e⁻ → O²⁻"
+    ],
+    "dEN": 2.13,
+    "covalentNote": false,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "gen": "mgo",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "Mg²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "типа NaCl, 6:6 (генератор есть)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Магний — лёгкий серебристый металл, его ленту поджигают. Кислород — газ воздуха, молекула O₂ состоит из двух атомов.",
+        "uz": "Magniy — yengil kumushrang metall, uning tasmasi yondiriladi. Kislorod — havodagi gaz, O₂ molekulasi ikki atomdan iborat.",
+        "en": "Magnesium is a light silvery metal; a ribbon of it is set alight. Oxygen is a gas in the air; its O₂ molecule has two atoms."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома магния три слоя, на внешнем два электрона. Атому кислорода до восьми внешних электронов не хватает двух.",
+        "uz": "Magniy atomida uchta qavat bor, tashqi qavatida ikkita elektron. Kislorod atomiga sakkizta tashqi elektron uchun ikkitasi yetishmaydi.",
+        "en": "A magnesium atom has three shells with two electrons in the outer one. An oxygen atom is two short of eight outer electrons."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 7,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Electron transfer"
+      },
+      "text": {
+        "ru": "Магний отдаёт кислороду оба внешних электрона. При этом выделяется много энергии — лента горит ослепительно белым пламенем.",
+        "uz": "Magniy ikkala tashqi elektronini kislorodga beradi. Bunda koʻp energiya ajraladi — tasma koʻzni qamashtiruvchi oq alanga bilan yonadi.",
+        "en": "Magnesium gives both outer electrons to oxygen. A lot of energy is released — the ribbon burns with a dazzling white flame."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Теперь это ионы Mg²⁺ и O²⁻, у каждого по 10 электронов. Их удерживает притяжение зарядов — <b>ионная связь</b>.",
+        "uz": "Endi bular Mg²⁺ va O²⁻ ionlari, har birida 10 tadan elektron bor. Ularni zaryadlarning tortishishi — <b>ion bogʻ</b> ushlab turadi.",
+        "en": "Now they are Mg²⁺ and O²⁻ ions with 10 electrons each. The attraction of their charges holds them — an <b>ionic bond</b>."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "Ионы укладываются поочерёдно во все стороны: рядом с каждым Mg²⁺ шесть ионов O²⁻, рядом с каждым O²⁻ — шесть Mg²⁺.",
+        "uz": "Ionlar hamma tomonga navbatma-navbat joylashadi: har bir Mg²⁺ yonida oltita O²⁻ ioni, har bir O²⁻ yonida oltita Mg²⁺ bor.",
+        "en": "The ions stack in turn in every direction: next to each Mg²⁺ there are six O²⁻ ions, and next to each O²⁻ six Mg²⁺."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "На два атома магния — одна молекула O₂. Оксид магния — белый порошок; он очень тугоплавкий, из него делают огнеупорный кирпич.",
+        "uz": "Ikkita magniy atomiga bitta O₂ molekulasi toʻgʻri keladi. Magniy oksidi — oq kukun; u juda qiyin suyuqlanadi, undan oʻtga chidamli gʻisht tayyorlanadi.",
+        "en": "Two magnesium atoms need one O₂ molecule. Magnesium oxide is a white powder; it is very hard to melt and is used for fire bricks."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый тугоплавкий порошок",
+        "uz": "oq, qiyin suyuqlanadigan kukun",
+        "en": "white powder, very hard to melt"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer",
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый",
+      "uz": "oq",
+      "en": "white"
+    }
+  },
+  "unique": {
+    "beat": "whiteFlashMg",
+    "text": {
+      "ru": "Магний отдаёт кислороду два электрона с ослепительной белой вспышкой",
+      "uz": "Magniy kislorodga ikkita elektronini koʻzni qamashtiruvchi oq chaqnash bilan beradi",
+      "en": "Magnesium gives two electrons to oxygen with a dazzling white flash"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.12",
+    "page": 69
+  },
+  "checks": {
+    "electronsTransferred": 4,
+    "ions": [
+      "Mg²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

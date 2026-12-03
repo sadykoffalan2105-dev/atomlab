@@ -4,8 +4,8 @@ import type { L10n, Locale } from '../engine/types'
 export const UI = {
   dialog: { ru: 'Как образуется', uz: 'Qanday hosil boʻladi', en: 'How it forms' },
   restart: { ru: 'Сначала', uz: 'Boshidan', en: 'Restart' },
-  play: { ru: 'Смотреть (пробел)', uz: 'Koʻrish (probel)', en: 'Play (Space)' },
-  pause: { ru: 'Пауза (пробел)', uz: 'Pauza (probel)', en: 'Pause (Space)' },
+  play: { ru: 'Смотреть (пробел)', uz: 'Koʻrish — Probel (boʻsh joy)', en: 'Play (Space)' },
+  pause: { ru: 'Пауза (пробел)', uz: 'Pauza — Probel (boʻsh joy)', en: 'Pause (Space)' },
   replay: { ru: 'Смотреть ещё раз', uz: 'Yana koʻrish', en: 'Watch again' },
   steps: { ru: 'Шаги (← →)', uz: 'Qadamlar (← →)', en: 'Steps (← →)' },
   step: { ru: 'Шаг {i} из {n}', uz: 'Qadam {i} / {n}', en: 'Step {i} of {n}' },

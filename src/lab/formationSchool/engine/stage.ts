@@ -14,7 +14,7 @@ import type { Material, Object3D, Texture, WebGLRenderTarget } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { clamp, lerp, rad } from './math'
 import type { Vec2 } from './math'
-import { COLORS, CORE_R, CORE_STEP, RING, VAL_R, elColor, elStyle, shellsOf, shellsText, tintColor } from './palette'
+import { COLORS, CORE_R, CORE_STEP, RING, VAL_PEN_R, VAL_R, elColor, elStyle, shellsOf, shellsText, tintColor } from './palette'
 import type { ElementStyle, StageColors } from './palette'
 import { pick, rich } from './richText'
 import { injectStyles } from './styles'
@@ -74,7 +74,8 @@ export type AtomOpts = {
   mode?: AtomMode | 'auto'
   /** заряд иона для слоёв (Cl⁻ → 2, 8, 8; Fe³⁺ → 2, 8, 13) */
   charge?: number
-  /** core: показать предпоследний слой отдельным кольцом (переходные металлы, если из него уходит электрон) */
+  /** core: показать предпоследний слой отдельным кольцом (переходные металлы, если из него уходит электрон);
+   *  valence: добавить внутреннее кольцо предпоследнего слоя (Fe₃O₄ в валентном режиме). Свернуть его — AtomState.fold */
   penult?: boolean
   /** кто рисует электроны внешнего слоя: сцена через S.valence (по умолчанию) или движок (по Льюису) */
   outer?: 'scene' | 'engine'
@@ -101,14 +102,19 @@ export type AtomState = {
   r: number
   /** заряд иона у символа («+», «2−») и его прозрачность */
   q: string; qA: number
-  /** частичный заряд «δ+» / «δ−» рядом с шариком; dqUp = 1 — строго над ним */
-  dq: string; dqA: number; dqUp: number
+  /** частичный заряд «δ+» / «δ−» рядом с шариком; dqUp = 1 — строго над ним; dqDir — направление, ° (NaN — справа сверху),
+   *  обычно со стороны, противоположной связи */
+  dq: string; dqA: number; dqUp: number; dqDir: number
   /** подпись заряда ядра «+Z» под символом */
   zA: number
   /** прозрачность символа */
   labA: number
   /** степень окисления над шариком («0», «+2», «−1») */
   ox: string; oxA: number
+  /** подсветка чипа степени окисления в момент смены (> 0,5 — оранжевый) и добавочный подъём чипа, единицы сцены */
+  oxHot: number; oxDy: number
+  /** 0…1 — предпоследний слой свёрнут (только при penult): core — в сердцевину «2, 8, 14», valence — кольцо скрыто */
+  fold: number
   /** до трёх подписей под атомом (сменяют друг друга); subUp — над атомом; subDy — добавочный отступ */
   sub: string[]; subA: number[]; subDy: number; subUp: boolean
 }
@@ -127,6 +133,10 @@ export class Atom implements AtomState {
   readonly shells: number[]
   /** подпись свёрнутой сердцевины «2, 8, 14» */
   readonly coreText: string
+  /** подпись сердцевины, когда в неё свёрнут и предпоследний слой (fold = 1): «2, 8, 14» вместо «2, 8» */
+  readonly coreTextFold: string
+  /** номер кольца предпоследнего слоя (при penult), иначе −1 */
+  readonly penRing: number
   readonly baseR: number
   readonly sym: string
   readonly inE: InnerE[] = []
@@ -143,7 +153,7 @@ export class Atom implements AtomState {
 
   x = 0; y = 0; z = 0; a = 0; r = 0
   ra: number[] = []
-  q = ''; qA = 0; dq = ''; dqA = 0; dqUp = 0; zA = 0; labA = 1; ox = ''; oxA = 0
+  q = ''; qA = 0; dq = ''; dqA = 0; dqUp = 0; dqDir = NaN; zA = 0; labA = 1; ox = ''; oxA = 0; oxHot = 0; oxDy = 0; fold = 0
   sub = ['', '', '']; subA = [0, 0, 0]; subDy = 0; subUp = false
 
   constructor(S: Stage, el: string, o: AtomOpts = {}) {
@@ -156,7 +166,7 @@ export class Atom implements AtomState {
     let inner: number[] = []
     let shells: number[] = []
     let ringR: number[] = []
-    let coreText = ''
+    let coreText = '', coreTextFold = '', penRing = -1
     const legacy = o.mode === undefined && (o.inner !== undefined || o.rings !== undefined)
     if (legacy) {
       mode = 'full'
@@ -174,19 +184,28 @@ export class Atom implements AtomState {
         const keep = o.penult && shells.length > 2 ? 2 : 1
         const core = shells.slice(0, shells.length - keep)
         coreText = shellsText(core)
+        coreTextFold = shellsText(shells.slice(0, -1))
         ringR = [CORE_R]
         for (let i = 0; i < keep; i++) ringR.push(CORE_R + CORE_STEP * (i + 1))
+        if (keep === 2) penRing = 1
         // электроны: у сердцевины — нет (подпись), у предпоследнего — движок, у внешнего — сцена или движок
         inner = [0]
         if (keep === 2) inner.push(shells[shells.length - 2])
         if (o.outer === 'engine') inner.push(shells[shells.length - 1])
       } else if (mode === 'valence') {
-        ringR = [VAL_R]
-        inner = o.outer === 'engine' ? [shells[shells.length - 1] ?? 0] : []
+        if (o.penult && shells.length >= 2) {
+          // внутреннее кольцо предпоследнего слоя (его электроны рисует движок) + внешнее
+          ringR = [VAL_PEN_R, VAL_R]; penRing = 0
+          inner = [shells[shells.length - 2]]
+          if (o.outer === 'engine') inner.push(shells[shells.length - 1])
+        } else {
+          ringR = [VAL_R]
+          inner = o.outer === 'engine' ? [shells[shells.length - 1] ?? 0] : []
+        }
       }
     }
     this.mode = mode; this.ringR = ringR; this.nRings = ringR.length; this.outer = ringR.length
-    this.shells = shells; this.coreText = coreText
+    this.shells = shells; this.coreText = coreText; this.coreTextFold = coreTextFold || coreText; this.penRing = penRing
     // --- шарик
     this.mat = new MeshPhysicalMaterial({
       color: o.color ?? elColor(el, S.theme), roughness: 0.34, metalness: 0, clearcoat: 0.45, clearcoatRoughness: 0.28, transparent: true,
@@ -226,8 +245,8 @@ export class Atom implements AtomState {
     this.x = 0; this.y = 0; this.z = 0; this.a = 0; this.r = this.baseR
     this.ra = this.ringR.map(() => 0)
     this.q = ''; this.qA = 0
-    this.dq = ''; this.dqA = 0; this.dqUp = 0
-    this.zA = 0; this.labA = 1; this.ox = ''; this.oxA = 0
+    this.dq = ''; this.dqA = 0; this.dqUp = 0; this.dqDir = NaN
+    this.zA = 0; this.labA = 1; this.ox = ''; this.oxA = 0; this.oxHot = 0; this.oxDy = 0; this.fold = 0
     this.sub[0] = this.sub[1] = this.sub[2] = ''; this.subA[0] = this.subA[1] = this.subA[2] = 0; this.subDy = 0; this.subUp = false
     for (const e of this.inE) e.a = 1
   }
@@ -244,6 +263,12 @@ export class Atom implements AtomState {
   }
   /** индексы электронов слоя ring (0 — первое кольцо) в inE */
   inOf(ring: number): number[] { return this.inE.flatMap((e, k) => (e.ring === ring ? [k] : [])) }
+  /** видимый радиус: шарик или (rings) самое большое видимое кольцо схемы */
+  extent(rings = false): number {
+    let R = this.r
+    if (rings) this.ringR.forEach((rr, i) => { R = Math.max(R, rr * Math.sqrt(clamp(this.ra[i] ?? 0))) })
+    return R
+  }
   /** перекрасить после смены темы */
   applyTheme(C: StageColors): void {
     if (this.ownColor === undefined) this.mat.color.setHex(elColor(this.el, this.S.theme))
@@ -259,20 +284,29 @@ export class Atom implements AtomState {
       this.mesh.position.set(this.x, this.y, this.z); this.mesh.scale.setScalar(this.r)
       this.mat.opacity = this.a; this.mat.depthWrite = this.a > 0.55
     }
+    // свёрнутый предпоследний слой (fold): core — кромка сердцевины уходит на его кольцо, его электроны гаснут;
+    // valence — внутреннее кольцо и его электроны гаснут
+    const f = this.penRing >= 0 ? clamp(this.fold) : 0
+    const coreS = this.mode === 'core' && this.penRing === 1 ? lerp(1, (CORE_R + CORE_STEP) / CORE_R, f) : 1
+    const ringK = (i: number): number => (f > 0 && i === 0 ? 1 - f : 1)
+    const eK = (ring: number): number => (f > 0 && ring === this.penRing ? 1 - f : 1)
     let reff = this.r
     this.ringMs.forEach((m, i) => {
-      const o = this.a * this.ra[i]
+      const o = this.a * this.ra[i] * ringK(i)
       m.visible = o > 0.003
       if (m.visible) { m.position.set(this.x, this.y, this.z - 0.45); (m.material as MeshBasicMaterial).opacity = o * C.ringA }
-      reff = Math.max(reff, this.ringR[i] * Math.sqrt(clamp(this.ra[i])))
+      reff = Math.max(reff, this.ringR[i] * Math.sqrt(clamp(this.ra[i] * ringK(i))))
     })
     if (this.coreFill) {
       const o = this.a * this.ra[0]
       this.coreFill.visible = o > 0.003
-      if (this.coreFill.visible) { this.coreFill.position.set(this.x, this.y, this.z - 0.5); (this.coreFill.material as MeshBasicMaterial).opacity = o * C.coreA }
+      if (this.coreFill.visible) {
+        this.coreFill.position.set(this.x, this.y, this.z - 0.5); this.coreFill.scale.setScalar(coreS)
+        ;(this.coreFill.material as MeshBasicMaterial).opacity = o * C.coreA
+      }
     }
     for (const e of this.inE) {
-      const o = this.a * this.ra[e.ring] * e.a
+      const o = this.a * this.ra[e.ring] * e.a * eK(e.ring)
       e.m.visible = o > 0.003
       if (e.m.visible) {
         const R = this.ringR[e.ring]
@@ -303,23 +337,28 @@ export class Atom implements AtomState {
     const da = this.a * this.dqA
     if (da > 0.003) {
       this.dDq.html(this.dq); this.dDq.setClass('lab q ' + (this.dq.includes('+') ? 'pos' : 'neg'))
-      const ox = lerp(this.r * 0.74 + 0.2, 0, this.dqUp) * z, oy = lerp(this.r * 0.74 + 0.2, this.r + 0.36, this.dqUp) * z
+      let ox = lerp(this.r * 0.74 + 0.2, 0, this.dqUp) * z, oy = lerp(this.r * 0.74 + 0.2, this.r + 0.36, this.dqUp) * z
+      if (Number.isFinite(this.dqDir)) { const d = (this.r + 0.34) * z, an = rad(this.dqDir); ox = Math.cos(an) * d; oy = Math.sin(an) * d }
       this.dDq.move(tr2(px + ox, py - oy, '-50%', '-50%'))
       this.dDq.show(da)
     } else this.dDq.hide()
     const xa = this.a * this.oxA
     if (xa > 0.003) {
       this.dOx.html(this.ox)
-      this.dOx.move(tr2(px, py - (this.r + 0.16) * z, '-50%', '-100%'))
+      this.dOx.setClass(this.oxHot > 0.5 ? 'lab ox hot' : 'lab ox')
+      this.dOx.move(tr2(px, py - (this.r + 0.16 + this.oxDy) * z, '-50%', '-100%'))
       this.dOx.show(xa)
     } else this.dOx.hide()
     if (this.dCore) {
-      const ca = this.a * this.ra[0]
+      // в момент сворачивания/разворачивания подпись гаснет и меняется («2, 8, 14» ↔ «2, 8»)
+      const ca = this.a * this.ra[0] * (f > 0 && f < 1 ? clamp(Math.abs(2 * f - 1) * 1.6 - 0.3) : 1)
       if (ca > 0.003) {
         // подпись в нижней части затенённого круга, под ядром; размер — чтобы влезла в хорду
-        const yOff = -(Math.min(this.r, CORE_R * 0.7) + CORE_R) / 2
-        const chord = 2 * Math.sqrt(Math.max(0.05, CORE_R * CORE_R - yOff * yOff)) * z
-        const n = this.coreText.length
+        const CR = CORE_R * coreS, txt = f > 0.5 ? this.coreTextFold : this.coreText
+        this.dCore.html(txt)
+        const yOff = -(Math.min(this.r, CR * 0.7) + CR) / 2
+        const chord = 2 * Math.sqrt(Math.max(0.05, CR * CR - yOff * yOff)) * z
+        const n = txt.length
         this.dCore.size(clamp(chord / (0.5 * n + 0.6), 7, Math.max(8, 13.5 * S.s * S.view.zoom)))
         const [cx, cy] = S.px(this.x, this.y + yOff)
         this.dCore.move(tr2(cx, cy, '-50%', '-50%'))
@@ -435,11 +474,23 @@ export class AngleArc {
   }
 }
 
+/** вид «капсулы»: pair — общая пара; half — «половина пары» с пунктирной кромкой (кратность 1,5: надпероксид O₂⁻,
+ *  трёхэлектронная связь); petal — «лепесток» неподелённой пары у модели (узкий конец — к атому, круглый — по +y спрайта) */
+export type CapKind = 'pair' | 'half' | 'petal'
+/** размеры по умолчанию (w, h), единицы сцены */
+export const CAP_SIZE: Readonly<Record<CapKind, readonly [number, number]>> = { pair: [0.34, 0.7], half: [0.42, 0.88], petal: [0.52, 0.78] }
+
 export class Cap {
   x = 0; y = 0; w = 0.34; h = 0.7; rot = 0; a = 0
+  /** глубина (по умолчанию 0,2 — поверх схемы); у лепестков модели — по 3D-положению */
+  z = 0.2
+  readonly kind: CapKind
   readonly m: Sprite
   readonly mat: SpriteMaterial
-  constructor(m: Sprite) { this.m = m; this.mat = m.material as SpriteMaterial }
+  constructor(m: Sprite, kind: CapKind = 'pair') {
+    this.m = m; this.mat = m.material as SpriteMaterial; this.kind = kind
+    this.w = CAP_SIZE[kind][0]; this.h = CAP_SIZE[kind][1]
+  }
 }
 
 export class Glow {
@@ -464,6 +515,97 @@ export type LabelOpts = {
   ay?: number
   /** наименьший размер шрифта, px */
   min?: number
+}
+
+/** квадратные скобки с зарядом вокруг группы атомов: [SO₄]²⁻, [NH₄]⁺, [O–O]²⁻ — по видимым шарикам (и кольцам) */
+export class Brackets {
+  readonly atoms: Atom[]
+  a = 0
+  /** заряд за скобкой («2−», «+»; HTML) */
+  q = ''
+  /** отступ от шариков, единицы сцены */
+  pad = 0.18
+  /** учитывать видимые кольца схемы */
+  rings = false
+  readonly d: HTMLDivElement
+  private readonly qd: HTMLElement
+  private shown = true
+  private st = ''
+  private op = ''
+  private qh: string | null = null
+  constructor(parent: HTMLElement, atoms: Atom[]) {
+    this.atoms = atoms
+    this.d = document.createElement('div'); this.d.className = 'fs-br'
+    this.d.innerHTML = '<i class="l"></i><i class="r"></i><b></b>'
+    this.qd = this.d.querySelector('b') as HTMLElement
+    parent.appendChild(this.d)
+    this.hide()
+  }
+  hide(): void { if (this.shown) { this.shown = false; this.d.style.display = 'none' } }
+  /** box — левый верхний угол и размер, px кадра */
+  place(x: number, y: number, w: number, h: number, o: number): void {
+    if (!this.shown) { this.shown = true; this.d.style.display = '' }
+    const st = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)|${w.toFixed(1)}|${h.toFixed(1)}`
+    if (st !== this.st) {
+      this.st = st
+      this.d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; this.d.style.width = w.toFixed(1) + 'px'; this.d.style.height = h.toFixed(1) + 'px'
+    }
+    const v = o >= 0.997 ? '1' : o.toFixed(3)
+    if (v !== this.op) { this.op = v; this.d.style.opacity = v }
+    if (this.q !== this.qh) { this.qh = this.q; this.qd.innerHTML = this.q }
+  }
+}
+
+export type ArrowTone = 'accent' | 'hot' | 'ink' | 'muted' | 'pos' | 'neg'
+/** стрелка поверх сцены (SVG): прямая или дугой, дорисовывается от начала (k); концы — в единицах сцены */
+export class Arrow {
+  x0 = 0; y0 = 0; x1 = 0; y1 = 0
+  /** изгиб: смещение середины поперёк хода, единицы сцены (+ — влево от направления хода) */
+  bend = 0
+  a = 0
+  /** 0…1 — дорисовка от начала */
+  k = 1
+  /** отступы от концов, единицы сцены (чтобы не налезать на шарики) */
+  gap0 = 0; gap1 = 0
+  /** толщина линии, px кадра 1280 × 720 */
+  w = 3
+  /** цвет из токенов темы */
+  tone: ArrowTone = 'accent'
+  /** наконечники */
+  head: 'end' | 'both' | 'none' = 'end'
+  /** пунктир */
+  dash = false
+  readonly svg: SVGSVGElement
+  private readonly path: SVGPathElement
+  private shown = true
+  private dd = ''
+  private op = ''
+  private cls = ''
+  private sw = ''
+  constructor(parent: HTMLElement) {
+    const NS = 'http://www.w3.org/2000/svg'
+    this.svg = document.createElementNS(NS, 'svg')
+    this.path = document.createElementNS(NS, 'path')
+    this.path.setAttribute('fill', 'none'); this.path.setAttribute('stroke', 'currentColor')
+    this.path.setAttribute('stroke-linecap', 'round'); this.path.setAttribute('stroke-linejoin', 'round')
+    this.svg.appendChild(this.path)
+    parent.appendChild(this.svg)
+    this.hide()
+  }
+  hide(): void { if (this.shown) { this.shown = false; this.svg.style.display = 'none' } }
+  draw(d: string, o: number, sw: number, dash: string): void {
+    if (!this.shown) { this.shown = true; this.svg.style.display = '' }
+    const cls = 'fs-arrow ' + this.tone
+    if (cls !== this.cls) { this.cls = cls; this.svg.setAttribute('class', cls) }
+    if (d !== this.dd) { this.dd = d; this.path.setAttribute('d', d) }
+    const s = sw.toFixed(2) + '|' + dash
+    if (s !== this.sw) {
+      this.sw = s; this.path.setAttribute('stroke-width', sw.toFixed(2))
+      if (dash) this.path.setAttribute('stroke-dasharray', dash); else this.path.removeAttribute('stroke-dasharray')
+    }
+    const v = o >= 0.997 ? '1' : o.toFixed(3)
+    if (v !== this.op) { this.op = v; this.svg.style.opacity = v }
+  }
 }
 
 export class FreeLabel {
@@ -498,6 +640,8 @@ export type StageOptions = {
 
 type Disposable = { dispose(): void }
 
+/** штрихов у второй линии полуторной связи (order 1,5) */
+const HALF_DASHES = 4
 const _a = new Vector3(), _b = new Vector3(), _d = new Vector3(), _n = new Vector3()
 const _up = new Vector3(0, 1, 0), _z = new Vector3(0, 0, 1)
 const _c = new Color()
@@ -528,6 +672,8 @@ export class Stage {
   readonly glows: Glow[] = []
   readonly labels: FreeLabel[] = []
   readonly arcs: AngleArc[] = []
+  readonly brackets: Brackets[] = []
+  readonly arrows: Arrow[] = []
   /** лёгкий тон фона (цвет раствора, нагрев): color — число или слово из TINTS, a — сила 0…1 (обычно 0,1–0,3) */
   readonly tint: { color: number | string; a: number } = { color: 0xffffff, a: 0 }
   theme: Theme
@@ -544,7 +690,7 @@ export class Stage {
   /** вертикальный центр сцены, px */
   CY = DESIGN_H * CY_RATIO
   readonly geo: { sphere: SphereGeometry; dot: SphereGeometry; cyl: CylinderGeometry }
-  readonly tex: { glow: CanvasTexture; cap: CanvasTexture }
+  readonly tex: { glow: CanvasTexture; cap: CanvasTexture; half: CanvasTexture; petal: CanvasTexture }
   private readonly rings = new Map<number, RingGeometry>()
   private readonly circles = new Map<number, CircleGeometry>()
   private readonly envRT: WebGLRenderTarget
@@ -599,6 +745,19 @@ export class Stage {
         g.fillStyle = gr; g.fillRect(0, 0, 128, 128)
       }),
       cap: canvasTex(128, 256, (g) => { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(8, 8, 112, 240, 56); g.fill() }),
+      // «половина пары»: бледная заливка и пунктирная кромка (прозрачность спрайта выше, чем у обычной капсулы)
+      half: canvasTex(128, 256, (g) => {
+        g.beginPath(); g.roundRect(10, 10, 108, 236, 54)
+        g.fillStyle = 'rgba(255,255,255,0.4)'; g.fill()
+        g.strokeStyle = '#fff'; g.lineWidth = 9; g.setLineDash([22, 15]); g.stroke()
+      }),
+      // «лепесток» неподелённой пары: узкий конец внизу (к атому), круглый — вверху
+      petal: canvasTex(128, 192, (g) => {
+        g.fillStyle = '#fff'; g.beginPath(); g.moveTo(64, 188)
+        g.bezierCurveTo(26, 150, 8, 96, 14, 60); g.bezierCurveTo(20, 22, 44, 6, 64, 6)
+        g.bezierCurveTo(84, 6, 108, 22, 114, 60); g.bezierCurveTo(120, 96, 102, 150, 64, 188)
+        g.closePath(); g.fill()
+      }),
     }
     this.resize(o.width, o.height)
   }
@@ -659,11 +818,12 @@ export class Stage {
     }
     return out
   }
-  /** связь-палочка между шариками; order 1–3; dash — пунктир из стольких штрихов (водородная связь) */
+  /** связь-палочка между шариками; order 1–3 или 1,5 (сплошная + пунктир: O₂⁻); dash — пунктир из стольких штрихов (водородная связь) */
   stick(a: Atom, b: Atom, order = 1, o: { r?: number; link?: boolean; dash?: number } = {}): Stick {
     const link = !!o.link, dash = Math.max(0, Math.round(o.dash ?? 0))
     const s = new Stick(a, b, dash ? 1 : order, link || !!dash, o.r ?? (link || dash ? 0.045 : 0.085), dash)
-    for (let i = 0; i < (dash || s.order); i++) {
+    const n = dash || (s.order === 1.5 ? 1 + HALF_DASHES : s.order)
+    for (let i = 0; i < n; i++) {
       const m = new Mesh(this.geo.cyl, new MeshPhysicalMaterial({ color: link ? this.C.link : this.C.stick, roughness: 0.5, clearcoat: 0.2, transparent: true }))
       this.scene.add(m); s.ms.push(m)
     }
@@ -694,13 +854,31 @@ export class Stage {
     this.arcs.push(arc)
     return arc
   }
-  /** подсветка общей электронной пары — вытянутая «капсула» */
-  cap(): Cap {
-    const m = new Sprite(new SpriteMaterial({ map: this.tex.cap, color: this.C.cap, transparent: true, depthTest: false, depthWrite: false }))
+  /** подсветка общей электронной пары — вытянутая «капсула»; half — «половина пары» (кратность 1,5), petal — лепесток */
+  cap(kind: CapKind = 'pair'): Cap {
+    const map = kind === 'half' ? this.tex.half : kind === 'petal' ? this.tex.petal : this.tex.cap
+    const m = new Sprite(new SpriteMaterial({ map, color: this.C.cap, transparent: true, depthTest: false, depthWrite: false }))
     this.scene.add(m)
-    const c = new Cap(m)
+    const c = new Cap(m, kind)
     this.caps.push(c)
     return c
+  }
+  /** квадратные скобки с зарядом вокруг атомов (многоатомный ион, комплекс); q — «2−», «+» */
+  bracket(atoms: Atom[], q = ''): Brackets {
+    const b = new Brackets(this.labelsLayer, atoms)
+    b.q = q
+    this.brackets.push(b)
+    return b
+  }
+  /** стрелка поверх сцены (SVG): прямая / дугой, тон темы; задать x0, y0, x1, y1, a (и bend, k, gap0, gap1) на кадр */
+  arrow(o: { tone?: ArrowTone; w?: number; head?: 'end' | 'both' | 'none'; dash?: boolean } = {}): Arrow {
+    const ar = new Arrow(this.labelsLayer)
+    if (o.tone) ar.tone = o.tone
+    if (o.w !== undefined) ar.w = o.w
+    if (o.head) ar.head = o.head
+    if (o.dash) ar.dash = true
+    this.arrows.push(ar)
+    return ar
   }
   /** мягкое свечение (по умолчанию — оранжевое «внимание» темы) */
   glow(color?: number): Glow {
@@ -754,10 +932,12 @@ export class Stage {
     for (const a of this.atoms) a.reset()
     for (const e of this.es) { e.a = 0; e.hot = 0; e.s = 1; e.z = 0.6 }
     for (const s of this.sticks) { s.a = 0; s.sp = 1; s.la[0] = s.la[1] = s.la[2] = 1 }
-    for (const c of this.caps) { c.a = 0; c.rot = 0; c.w = 0.34; c.h = 0.7 }
+    for (const c of this.caps) { c.a = 0; c.rot = 0; c.z = 0.2; c.w = CAP_SIZE[c.kind][0]; c.h = CAP_SIZE[c.kind][1] }
     for (const g of this.glows) { g.a = 0; g.s = 1; g.z = 0 }
     for (const l of this.labels) l.a = 0
     for (const a of this.arcs) { a.a = 0; a.R = 0.75 }
+    for (const b of this.brackets) b.a = 0
+    for (const ar of this.arrows) { ar.a = 0; ar.k = 1; ar.bend = 0; ar.gap0 = ar.gap1 = 0 }
     this.tint.a = 0
     for (const fn of this.resetFns) fn()
   }
@@ -796,6 +976,18 @@ export class Stage {
         })
         continue
       }
+      if (s.order === 1.5) {
+        // полуторная связь (O₂⁻): сплошная линия и рядом пунктир; la[0] — сплошная, la[1] — пунктир
+        const rr = s.r * 0.82, nd = s.ms.length - 1, dl = L / (2 * nd - 1)
+        s.ms.forEach((m, i) => {
+          const mat = m.material as MeshPhysicalMaterial, op = al * s.la[i ? 1 : 0]
+          if (i === 0) { m.position.copy(_a).addScaledVector(_d, L / 2).addScaledVector(_n, 0.15 * s.sp); m.scale.set(rr, L, rr) }
+          else { m.position.copy(_a).addScaledVector(_d, dl * (2 * (i - 1) + 0.5)).addScaledVector(_n, -0.15 * s.sp); m.scale.set(rr * 0.85, dl, rr * 0.85) }
+          m.quaternion.setFromUnitVectors(_up, _d)
+          mat.opacity = op; mat.depthWrite = op > 0.55; m.visible = op > 0.003
+        })
+        continue
+      }
       const offs = s.order === 1 ? [0] : s.order === 2 ? [0.15, -0.15] : [0, 0.23, -0.23]
       const rr = s.order === 1 ? s.r : s.r * 0.82
       s.ms.forEach((m, i) => {
@@ -807,7 +999,10 @@ export class Stage {
     }
     for (const c of this.caps) {
       c.m.visible = c.a > 0.003
-      if (c.m.visible) { c.m.position.set(c.x, c.y, 0.2); c.m.scale.set(c.w, c.h, 1); c.mat.rotation = c.rot; c.mat.opacity = c.a * C.capA }
+      if (c.m.visible) {
+        const ka = c.kind === 'half' ? Math.min(1, C.capA * 2.4) : c.kind === 'petal' ? C.capA * 1.2 : C.capA
+        c.m.position.set(c.x, c.y, c.z); c.m.scale.set(c.w, c.h, 1); c.mat.rotation = c.rot; c.mat.opacity = c.a * ka
+      }
     }
     for (const g of this.glows) {
       g.m.visible = g.a > 0.003
@@ -824,14 +1019,66 @@ export class Stage {
     }
     if (tc !== this.tintCss) { this.tintCss = tc; this.tintEl.style.background = tc; this.tintEl.style.display = tc ? 'block' : 'none' }
     for (const l of this.labels) {
-      if (l.a <= 0.003) { l.lab.hide(); continue }
+      // !(a > …): прозрачность NaN (ошибка в сцене) прячет подпись, а не показывает её навсегда
+      if (!(l.a > 0.003)) { l.lab.hide(); continue }
       l.lab.html(typeof l.html === 'string' ? l.html : this.txt(l.html))
       const [px, py] = l.fixed ? [l.x * this.s, l.y * this.s] : this.px(l.x, l.y)
       l.lab.size(Math.max(l.min, l.size * this.s))
       l.lab.move(tr2(px, py, `${(-l.ax * 100).toFixed(0)}%`, `${(-l.ay * 100).toFixed(0)}%`))
       l.lab.show(l.a)
     }
+    for (const b of this.brackets) this.syncBrackets(b)
+    for (const ar of this.arrows) this.syncArrow(ar)
     this.renderer.render(this.scene, cam)
+  }
+
+  /** скобки: прямоугольник по видимым атомам группы (+ отступ), заряд — справа сверху */
+  private syncBrackets(b: Brackets): void {
+    if (!(b.a > 0.003)) { b.hide(); return }
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, vis = 0
+    for (const at of b.atoms) {
+      if (at.a <= 0.05) continue
+      const R = at.extent(b.rings)
+      const [px0, py0] = this.px(at.x - R, at.y + R), [px1, py1] = this.px(at.x + R, at.y - R)
+      x0 = Math.min(x0, px0); y0 = Math.min(y0, py0); x1 = Math.max(x1, px1); y1 = Math.max(y1, py1); vis = Math.max(vis, at.a)
+    }
+    if (!vis) { b.hide(); return }
+    const p = b.pad * this.PX * this.view.zoom
+    b.place(x0 - p, y0 - p, x1 - x0 + 2 * p, y1 - y0 + 2 * p, b.a * vis)
+  }
+
+  /** стрелка: квадратичная кривая Безье (изгиб bend), дорисовка k, наконечник по касательной */
+  private syncArrow(ar: Arrow): void {
+    const k = clamp(ar.k)
+    if (!(ar.a > 0.003) || !(k > 0.001)) { ar.hide(); return }
+    const dx = ar.x1 - ar.x0, dy = ar.y1 - ar.y0, L = Math.hypot(dx, dy)
+    if (L < 1e-4) { ar.hide(); return }
+    // контрольная точка — середина, сдвинутая влево от направления хода на bend
+    const cx = (ar.x0 + ar.x1) / 2 - (dy / L) * ar.bend * 2, cy = (ar.y0 + ar.y1) / 2 + (dx / L) * ar.bend * 2
+    const B = (u: number): Vec2 => {
+      const v = 1 - u
+      return [v * v * ar.x0 + 2 * v * u * cx + u * u * ar.x1, v * v * ar.y0 + 2 * v * u * cy + u * u * ar.y1]
+    }
+    // отступы от концов — по доле длины (кривая почти равномерна)
+    const len = L * (1 + 0.6 * (ar.bend / L) ** 2)
+    const u0 = clamp(ar.gap0 / len, 0, 0.45), u1 = 1 - clamp(ar.gap1 / len, 0, 0.45), ue = u0 + (u1 - u0) * k
+    const N = 28, pts: Vec2[] = []
+    for (let i = 0; i <= N; i++) pts.push(this.px(...B(u0 + ((ue - u0) * i) / N)))
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`
+    for (let i = 1; i <= N; i++) d += `L${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`
+    // наконечник растёт вместе с линией (в начале дорисовки — не «уголок» без линии)
+    const sw = Math.max(1.4, ar.w * this.s), hs = Math.max(6, sw * 3.4) * clamp(k * 4)
+    const head = (tip: Vec2, from: Vec2): string => {
+      const hx = tip[0] - from[0], hy = tip[1] - from[1], hl = Math.hypot(hx, hy) || 1, ux = hx / hl, uy = hy / hl
+      const ax = tip[0] - ux * hs - uy * hs * 0.62, ay = tip[1] - uy * hs + ux * hs * 0.62
+      const bx = tip[0] - ux * hs + uy * hs * 0.62, by = tip[1] - uy * hs - ux * hs * 0.62
+      return `M${ax.toFixed(1)} ${ay.toFixed(1)}L${tip[0].toFixed(1)} ${tip[1].toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}`
+    }
+    if (ar.head !== 'none' && N >= 2) {
+      d += head(pts[N], pts[N - 2])
+      if (ar.head === 'both') d += head(pts[0], pts[2])
+    }
+    ar.draw(d, ar.a, sw, ar.dash ? `${(sw * 2.4).toFixed(1)} ${(sw * 2.2).toFixed(1)}` : '')
   }
 
   /** дуга угла: полоска из треугольников по углу между проекциями связей на экран */
@@ -878,7 +1125,7 @@ export class Stage {
     for (const g of Object.values(this.geo)) g.dispose()
     for (const g of this.rings.values()) g.dispose()
     for (const g of this.circles.values()) g.dispose()
-    this.tex.glow.dispose(); this.tex.cap.dispose()
+    for (const t of Object.values(this.tex)) t.dispose()
     for (const x of this.extra) { try { x.dispose() } catch { /* уже освобождено */ } }
     this.envRT.dispose()
     this.scene.clear()
@@ -886,6 +1133,7 @@ export class Stage {
     try { this.renderer.forceContextLoss() } catch { /* контекст уже потерян */ }
     this.root.remove()
     this.atoms.length = this.es.length = this.sticks.length = this.caps.length = this.glows.length = this.labels.length = 0
+    this.arcs.length = this.brackets.length = this.arrows.length = 0
     this.resetFns.length = this.themeFns.length = 0
   }
   get isDisposed(): boolean { return this.disposed }

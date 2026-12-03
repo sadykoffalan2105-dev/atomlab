@@ -78,8 +78,15 @@ export const UZ_GLOSSARY: GlossaryPair[] = [
   // химическая связь
   { uz: 'kimyoviy bogʻ', ru: 'химическая связь', en: 'chemical bond' },
   { uz: 'kovalent bogʻ', ru: 'ковалентная связь', en: 'covalent bond' },
+  // пишем «qutbli / qutbsiz kovalent bogʻ» (первая строка пары — она же ответ ruToUz); обратный порядок слов только распознаём
+  { uz: 'qutbli kovalent bogʻ', ru: 'ковалентная полярная связь', en: 'polar covalent bond' },
   { uz: 'kovalent qutbli', ru: 'ковалентная полярная связь', en: 'polar covalent bond' },
+  { uz: 'qutbsiz kovalent bogʻ', ru: 'ковалентная неполярная связь', en: 'non-polar covalent bond' },
   { uz: 'kovalent qutbsiz', ru: 'ковалентная неполярная связь', en: 'non-polar covalent bond' },
+  { uz: 'yakka bogʻ', ru: 'одинарная связь', en: 'single bond' },
+  { uz: 'gidroksid ioni', ru: 'гидроксид-ион', en: 'hydroxide ion' },
+  { uz: 'suyuqlanish temperaturasi', ru: 'температура плавления', en: 'melting point' },
+  { uz: 'ikki asosli kislota', ru: 'двухосновная кислота', en: 'dibasic acid' },
   { uz: 'ion bogʻ', ru: 'ионная связь', en: 'ionic bond' },
   { uz: 'ionli bogʻ', ru: 'ионная связь', en: 'ionic bond' },
   { uz: 'metall bogʻ', ru: 'металлическая связь', en: 'metallic bond' },

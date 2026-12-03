@@ -1,0 +1,285 @@
+{
+  "v": 1,
+  "id": "h2s",
+  "formula": "H₂S",
+  "name": {
+    "ru": "Сероводород",
+    "uz": "Vodorod sulfid",
+    "en": "Hydrogen sulfide"
+  },
+  "cls": "acid",
+  "archetype": "covalentFromElements",
+  "variant": "bent-weakpolar",
+  "equation": {
+    "text": "H₂ + S → H₂S",
+    "cond": "t°",
+    "arrow": {
+      "step": "pairs",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "водород · газ",
+        "uz": "vodorod · gaz",
+        "en": "hydrogen · gas"
+      }
+    },
+    {
+      "f": "S",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "сера · жёлтые кристаллы",
+        "uz": "oltingugurt · sariq kristallar",
+        "en": "sulfur · yellow crystals"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "H₂S",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "center": {
+      "el": "S",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        6
+      ],
+      "n": 1
+    },
+    "ligands": [
+      {
+        "el": "H",
+        "mode": "full",
+        "shells": [
+          1
+        ],
+        "n": 2
+      }
+    ],
+    "sources": [
+      {
+        "f": "H₂",
+        "kind": "molecule",
+        "bondOrder": 1
+      },
+      {
+        "f": "S",
+        "kind": "solid"
+      }
+    ],
+    "excitation": null,
+    "pairs": [
+      {
+        "a": "S",
+        "b": "H",
+        "order": 1,
+        "count": 2,
+        "donor": null
+      }
+    ],
+    "shift": {
+      "to": "S",
+      "dEN": 0.38
+    },
+    "lonePairs": {
+      "center": 2,
+      "ligand": 0
+    },
+    "shape": "bent",
+    "angle": 92,
+    "dipole": "molecule",
+    "oddElectron": null
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "H₂S",
+    "count": 6
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Водород — газ, сера — жёлтое твёрдое вещество. Когда водород пропускают над расплавленной серой, их атомы соединяются.",
+        "uz": "Vodorod — gaz, oltingugurt — sariq qattiq modda. Vodorod suyuqlangan oltingugurt ustidan oʻtkazilganda ularning atomlari birikadi.",
+        "en": "Hydrogen is a gas; sulfur is a yellow solid. When hydrogen is passed over molten sulfur, their atoms combine."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома серы три слоя, на внешнем 6 электронов, как у кислорода: два из них неспаренные. У атома водорода один электрон.",
+        "uz": "Oltingugurt atomida uchta qavat bor, tashqi qavatida kisloroddagi kabi 6 ta elektron: ikkitasi juftlashmagan. Vodorod atomida bitta elektron.",
+        "en": "A sulfur atom has three shells with 6 outer electrons, like oxygen: two of them are unpaired. A hydrogen atom has one electron."
+      }
+    },
+    {
+      "id": "pairs",
+      "dur": 6.5,
+      "title": {
+        "ru": "Общие электронные пары",
+        "uz": "Umumiy elektron juftlar",
+        "en": "Shared electron pairs"
+      },
+      "text": {
+        "ru": "Сера образует по одной общей паре с двумя атомами водорода. У серы стало 8 внешних электронов, две пары — неподелённые.",
+        "uz": "Oltingugurt ikkita vodorod atomi bilan bittadan umumiy juft hosil qiladi. Unda 8 ta tashqi elektron boʻldi, ikki jufti — taqsimlanmagan.",
+        "en": "Sulfur forms one shared pair with each of two hydrogen atoms. It now has 8 outer electrons; two of its pairs are lone pairs."
+      }
+    },
+    {
+      "id": "polar",
+      "dur": 5,
+      "title": {
+        "ru": "Слабополярная связь",
+        "uz": "Kuchsiz qutbli bogʻ",
+        "en": "A weakly polar bond"
+      },
+      "text": {
+        "ru": "Сера притягивает электроны лишь немного сильнее водорода. Общие пары смещены к ней слабо: связь S–H — <b>слабополярная</b>.",
+        "uz": "Oltingugurt elektronlarni vodoroddan biroz kuchliroq tortadi, xolos. Umumiy juftlar unga kuchsiz siljigan: S–H bogʻi — <b>kuchsiz qutbli</b>.",
+        "en": "Sulfur pulls electrons only a little more strongly than hydrogen. The shared pairs shift towards it slightly: the S–H bond is <b>weakly polar</b>."
+      }
+    },
+    {
+      "id": "shape",
+      "dur": 6.5,
+      "title": {
+        "ru": "Уголок 92°",
+        "uz": "92° li burchak",
+        "en": "A 92° bend"
+      },
+      "text": {
+        "ru": "Молекула — уголок, как у воды, но угол всего 92°. Атом серы крупный, и общие пары слабее отталкивают друг друга.",
+        "uz": "Molekula suvniki kabi burchakli, lekin burchak atigi 92°. Oltingugurt atomi yirik, shu sababli umumiy juftlar bir-birini kuchsizroq itaradi.",
+        "en": "The molecule is bent like water, but the angle is only 92°. The sulfur atom is large, so the shared pairs repel each other less."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сероводород — бесцветный ядовитый газ с запахом тухлых яиц. Его раствор в воде — слабая сероводородная кислота.",
+        "uz": "Vodorod sulfid — palagʻda tuxum hidli, zaharli rangsiz gaz. Uning suvdagi eritmasi — kuchsiz sulfid kislota.",
+        "en": "Hydrogen sulfide is a colourless poisonous gas that smells of rotten eggs. Its solution in water is a weak acid."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "polar",
+      "at": 2.5,
+      "text": {
+        "ru": "ковалентная слабополярная связь",
+        "uz": "kuchsiz qutbli kovalent bogʻ",
+        "en": "weakly polar covalent bond"
+      }
+    },
+    {
+      "step": "shape",
+      "at": 2.2,
+      "text": {
+        "ru": "молекулярное строение",
+        "uz": "molekulyar tuzilish",
+        "en": "molecular structure"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "газ при 25 °C",
+        "uz": "25 °C da gaz",
+        "en": "gas at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "pairs",
+        "polar"
+      ],
+      "at": 1.4,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и слоёв условны",
+        "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of atoms and shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "shape",
+        "final"
+      ],
+      "at": 0.5,
+      "until": 0,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "gas",
+    "bp": "−60 °C",
+    "color": {
+      "ru": "бесцветный газ с запахом тухлых яиц",
+      "uz": "palagʻda tuxum hidli rangsiz gaz",
+      "en": "colourless gas smelling of rotten eggs"
+    }
+  },
+  "unique": {
+    "beat": "rottenEgg92",
+    "text": {
+      "ru": "Уголок всего 92° и почти неполярные связи: в отличие от воды, это газ — с запахом тухлых яиц",
+      "uz": "Burchak atigi 92°, bogʻlar deyarli qutbsiz: suvdan farqli ravishda bu gaz — palagʻda tuxum hidli",
+      "en": "A bend of only 92° and almost non-polar bonds: unlike water, this is a gas — with the smell of rotten eggs"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 5.3",
+    "page": 117
+  },
+  "checks": {
+    "sharedPairs": 2,
+    "lonePairs": 2,
+    "angle": 92
+  }
+}

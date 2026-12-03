@@ -1,0 +1,240 @@
+{
+  "v": 1,
+  "id": "tb_i2",
+  "formula": "I₂",
+  "name": {
+    "ru": "Иод",
+    "uz": "Yod",
+    "en": "Iodine"
+  },
+  "cls": "simple",
+  "archetype": "simpleFromAtoms",
+  "variant": "diatomic-single-crystal",
+  "equation": {
+    "text": "2I → I₂",
+    "cond": null
+  },
+  "reactants": [
+    {
+      "f": "I",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "products": [
+    {
+      "f": "I₂",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "atom": {
+      "el": "I",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        7
+      ],
+      "n": 2
+    },
+    "unpaired": 1,
+    "lonePairs": 3,
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "shape": "diatomic",
+    "angle": null,
+    "donor": null,
+    "from": "atoms"
+  },
+  "final": {
+    "kind": "molecularCrystal",
+    "molecule": "I₂",
+    "packing": "herringbone",
+    "tint": "violet-black"
+  },
+  "steps": [
+    {
+      "id": "atom",
+      "dur": 5.8,
+      "title": {
+        "ru": "Атом иода",
+        "uz": "Yod atomi",
+        "en": "The iodine atom"
+      },
+      "text": {
+        "ru": "В атоме иода 53 электрона на пяти слоях. На внешнем слое их семь — до завершённого слоя не хватает одного.",
+        "uz": "Yod atomida beshta qavatda 53 ta elektron bor. Tashqi qavatda ular yettita — tugallangan qavatgacha bittasi yetishmaydi.",
+        "en": "An iodine atom has 53 electrons in five shells. Seven are in the outer shell — one short of a complete shell."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 5.5,
+      "title": {
+        "ru": "Встречаются два атома",
+        "uz": "Ikki atom uchrashadi",
+        "en": "Two atoms meet"
+      },
+      "text": {
+        "ru": "Атомы иода большие. На внешнем слое каждого шесть электронов собраны в три пары, седьмой — неспаренный.",
+        "uz": "Yod atomlari katta. Har birining tashqi qavatida oltita elektron uchta juft boʻlib turadi, yettinchisi — juftlashmagan.",
+        "en": "Iodine atoms are large. In each outer shell six electrons sit in three pairs, and the seventh is unpaired."
+      }
+    },
+    {
+      "id": "pair",
+      "dur": 6,
+      "title": {
+        "ru": "Общая электронная пара",
+        "uz": "Umumiy elektron juft",
+        "en": "A shared electron pair"
+      },
+      "text": {
+        "ru": "Два неспаренных электрона образуют общую пару. Внешние слои обоих атомов завершены: на каждом 8 электронов.",
+        "uz": "Ikkita juftlashmagan elektron umumiy juft hosil qiladi. Ikkala atomning tashqi qavati tugallangan: har birida 8 ta elektron.",
+        "en": "The two unpaired electrons form a shared pair. Both outer shells are now complete, with 8 electrons each."
+      }
+    },
+    {
+      "id": "nonpolar",
+      "dur": 5,
+      "title": {
+        "ru": "Неполярная связь",
+        "uz": "Qutbsiz bogʻ",
+        "en": "Non-polar bond"
+      },
+      "text": {
+        "ru": "Общая пара лежит точно между двумя одинаковыми атомами. Такая связь — <b>ковалентная неполярная</b>.",
+        "uz": "Umumiy juft ikki bir xil atomning aniq oʻrtasida joylashgan. Bunday bogʻ — <b>qutbsiz kovalent bogʻ</b>.",
+        "en": "The shared pair lies exactly between two identical atoms. Such a bond is <b>non-polar covalent</b>."
+      }
+    },
+    {
+      "id": "molecule",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула I₂",
+        "uz": "I₂ molekulasi",
+        "en": "The I₂ molecule"
+      },
+      "text": {
+        "ru": "В молекуле два атома иода прочно соединены одинарной связью. Друг к другу молекулы притягиваются гораздо слабее.",
+        "uz": "Molekulada ikkita yod atomi yakka bogʻ bilan mustahkam birikkan. Molekulalarning oʻzi esa bir-biriga ancha kuchsiz tortiladi.",
+        "en": "In the molecule two iodine atoms are firmly joined by a single bond. The molecules attract each other far more weakly."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 7,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "В кристалле иода молекулы стоят в узлах <b>молекулярной решётки</b>. При нагревании тёмные кристаллы сразу дают фиолетовый пар.",
+        "uz": "Yod kristalida molekulalar <b>molekulyar kristall panjara</b> tugunlarida turadi. Qizdirilganda toʻq rangli kristallar birdaniga binafsha bugʻga aylanadi.",
+        "en": "In an iodine crystal the molecules sit at the sites of a <b>molecular lattice</b>. When heated, the dark crystals turn straight into violet vapour."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "nonpolar",
+      "at": 2.7,
+      "text": {
+        "ru": "ковалентная неполярная связь",
+        "uz": "qutbsiz kovalent bogʻ",
+        "en": "non-polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.8,
+      "text": {
+        "ru": "молекулярная кристаллическая решётка",
+        "uz": "molekulyar kristall panjara",
+        "en": "molecular lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 2.6,
+      "text": {
+        "ru": "твёрдое при 25 °C",
+        "uz": "25 °C da qattiq modda",
+        "en": "solid at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "atom",
+        "meet",
+        "pair",
+        "nonpolar"
+      ],
+      "text": {
+        "ru": "Схема: размеры условны; внутренние слои 2, 8, 18, 18 показаны одним кругом",
+        "uz": "Sxema: oʻlchamlar shartli; ichki 2, 8, 18, 18 qavatlar bitta doira bilan koʻrsatilgan",
+        "en": "Diagram: not to scale; inner shells 2, 8, 18, 18 are drawn as one circle"
+      }
+    },
+    {
+      "steps": [
+        "molecule"
+      ],
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "text": {
+        "ru": "Модель: фрагмент кристалла; молекулы увеличены в миллионы раз",
+        "uz": "Model: kristall boʻlagi; molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: a fragment of the crystal; molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "mp": "114 °C",
+    "color": {
+      "ru": "тёмно-фиолетовые кристаллы",
+      "uz": "toʻq binafsha kristallar",
+      "en": "dark violet crystals"
+    }
+  },
+  "unique": {
+    "beat": "sublimation",
+    "text": {
+      "ru": "Узлы решётки заняты целыми молекулами I₂; при нагреве они улетают фиолетовым паром, минуя жидкость",
+      "uz": "Panjara tugunlarida butun I₂ molekulalari turadi; qizdirilganda ular suyuqlanmasdan binafsha bugʻ boʻlib uchadi",
+      "en": "Whole I₂ molecules sit at the lattice sites; on heating they fly off as violet vapour, skipping the liquid"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.8",
+    "page": 102
+  },
+  "checks": {
+    "sharedPairs": 1,
+    "outerAfter": 8
+  }
+}

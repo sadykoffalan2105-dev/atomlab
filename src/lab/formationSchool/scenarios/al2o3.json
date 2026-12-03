@@ -1,0 +1,307 @@
+{
+  "v": 1,
+  "id": "al2o3",
+  "formula": "Al₂O₃",
+  "name": {
+    "ru": "Оксид алюминия",
+    "uz": "Alyuminiy oksidi",
+    "en": "Aluminum oxide"
+  },
+  "cls": "oxide",
+  "archetype": "ionicFromElements",
+  "variant": "a2b3-corundum",
+  "equation": {
+    "text": "4Al + 3O₂ → 2Al₂O₃",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Al",
+      "n": 4,
+      "state": "s",
+      "label": {
+        "ru": "алюминий · металл",
+        "uz": "alyuminiy · metall",
+        "en": "aluminium · metal"
+      }
+    },
+    {
+      "f": "O₂",
+      "n": 3,
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Al₂O₃",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Al",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        3
+      ],
+      "n": 2,
+      "ion": {
+        "f": "Al³⁺",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "gives": 3,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "O",
+      "mode": "full",
+      "shells": [
+        2,
+        6
+      ],
+      "n": 3,
+      "ion": {
+        "f": "O²⁻",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "O₂",
+        "kind": "molecule",
+        "bondOrder": 2
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 6,
+    "halfReactions": [
+      "Al⁰ − 3e⁻ → Al³⁺ | ×2",
+      "O⁰ + 2e⁻ → O²⁻ | ×3"
+    ],
+    "dEN": 1.83,
+    "covalentNote": false,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "corundum",
+    "gen": "corundum",
+    "cn": [
+      6,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Al³⁺",
+        "n": 2
+      },
+      {
+        "f": "O²⁻",
+        "n": 3
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "корунд (генератор есть): Al³⁺ 6, O²⁻ 4"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Алюминий — лёгкий серебристый металл. Кислород — бесцветный газ, его молекула O₂ состоит из двух атомов.",
+        "uz": "Alyuminiy — yengil kumushrang metall. Kislorod — rangsiz gaz, uning O₂ molekulasi ikki atomdan iborat.",
+        "en": "Aluminium is a light silvery metal. Oxygen is a colourless gas; its O₂ molecule is made of two atoms."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "В атоме алюминия на внешнем слое три электрона. В атоме кислорода — шесть: до завершённого слоя не хватает двух.",
+        "uz": "Alyuminiy atomining tashqi qavatida uchta elektron bor. Kislorod atomida — oltita: qavat tugallanishi uchun ikkitasi yetishmaydi.",
+        "en": "An aluminium atom has three electrons in its outer shell. An oxygen atom has six — two short of a complete shell."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 8,
+      "title": {
+        "ru": "Шесть электронов",
+        "uz": "Oltita elektron",
+        "en": "Six electrons"
+      },
+      "text": {
+        "ru": "Два атома алюминия отдают по три электрона, три атома кислорода принимают по два. Отдано шесть — принято шесть.",
+        "uz": "Ikkita alyuminiy atomi uchtadan elektron beradi, uchta kislorod atomi ikkitadan qabul qiladi. Oltita berildi — oltita qabul qilindi.",
+        "en": "Two aluminium atoms give three electrons each; three oxygen atoms take two each. Six given, six taken."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
+      "text": {
+        "ru": "Получились ионы Al³⁺ и O²⁻, у каждого на внешнем слое 8 электронов. Разноимённые ионы притягиваются — это <b>ионная связь</b>.",
+        "uz": "Al³⁺ va O²⁻ ionlari hosil boʻldi, har birining tashqi qavatida 8 ta elektron. Qarama-qarshi zaryadli ionlar tortishadi — bu <b>ion bogʻ</b>.",
+        "en": "The ions Al³⁺ and O²⁻ have formed, each with 8 outer electrons. Opposite charges attract — this is an <b>ionic bond</b>."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "Ионы выстраиваются в строгом порядке: каждый ион Al³⁺ окружён шестью ионами O²⁻, а каждый O²⁻ — четырьмя Al³⁺.",
+        "uz": "Ionlar qatʼiy tartibda joylashadi: har bir Al³⁺ ionini oltita O²⁻ ioni, har bir O²⁻ ionini esa toʻrtta Al³⁺ oʻrab turadi.",
+        "en": "The ions line up in strict order: each Al³⁺ ion is surrounded by six O²⁻ ions, and each O²⁻ by four Al³⁺."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид алюминия — белое твёрдое вещество, минерал корунд. С примесью ионов хрома Cr³⁺ корунд становится красным рубином.",
+        "uz": "Alyuminiy oksidi — oq qattiq modda, korund minerali. Cr³⁺ xrom ionlari aralashsa, korund qizil yoqutga aylanadi.",
+        "en": "Aluminium oxide is a white solid, the mineral corundum. With a trace of chromium ions, Cr³⁺, corundum becomes red ruby."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "очень твёрдый: корунд, рубин",
+        "uz": "juda qattiq: korund, yoqut",
+        "en": "very hard: corundum, ruby"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer",
+        "ions"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и слоёв условны",
+        "uz": "Sxema: atomlar va qavatlarning oʻlchami shartli",
+        "en": "Diagram: sizes of atoms and shells are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "sixElectronsRuby",
+    "text": {
+      "ru": "Два атома Al отдают шесть электронов трём атомам O; с примесью Cr³⁺ корунд становится рубином",
+      "uz": "Ikkita Al atomi uchta O atomiga oltita elektron beradi; Cr³⁺ aralashmasi bilan korund yoqutga aylanadi",
+      "en": "Two Al atoms give six electrons to three O atoms; with a trace of Cr³⁺ corundum becomes ruby"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.10",
+    "page": 107
+  },
+  "checks": {
+    "electronsTransferred": 12,
+    "ions": [
+      "Al³⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      6,
+      4
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "v": 1,
+  "id": "salt_cu_s",
+  "formula": "CuS",
+  "name": {
+    "ru": "Сульфид меди(II)",
+    "uz": "Mis(II) sulfidi",
+    "en": "Copper(II) sulfide"
+  },
+  "cls": "salt",
+  "archetype": "ionicFromElements",
+  "variant": "ab-schema-covalent",
+  "equation": {
+    "text": "Cu + S → CuS",
+    "cond": "t°",
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "n": 1,
+      "f": "Cu",
+      "state": "s",
+      "label": {
+        "ru": "медь · металл",
+        "uz": "mis · metall",
+        "en": "copper · metal"
+      }
+    },
+    {
+      "n": 1,
+      "f": "S",
+      "state": "s",
+      "label": {
+        "ru": "сера · твёрдое вещество",
+        "uz": "oltingugurt · qattiq modda",
+        "en": "sulfur · solid"
+      }
+    }
+  ],
+  "products": [
+    {
+      "n": 1,
+      "f": "CuS",
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Cu",
+      "mode": "core",
+      "shells": [
+        2,
+        8,
+        18,
+        1
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Cu²⁺",
+        "shells": [
+          2,
+          8,
+          17
+        ]
+      },
+      "gives": 2,
+      "fromInner": 1
+    },
+    "nonmetal": {
+      "el": "S",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        6
+      ],
+      "n": 1,
+      "ion": {
+        "f": "S²⁻",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "takes": 2,
+      "source": {
+        "f": "S",
+        "kind": "solid"
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 2,
+    "halfReactions": [
+      "Cu⁰ − 2e⁻ → Cu²⁺",
+      "S⁰ + 2e⁻ → S²⁻"
+    ],
+    "dEN": 0.68,
+    "covalentNote": true,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      {
+        "f": "S²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "black",
+    "source": "ковеллин — сложная; схема Cu²⁺/S²⁻ 1:1, пометка о ковалентности"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Медь — красный металл, сера — жёлтое твёрдое вещество. По уравнению учебника их нагревают вместе.",
+        "uz": "Mis — qizil metall, oltingugurt — sariq qattiq modda. Darslikdagi tenglamaga koʻra ular birga qizdiriladi.",
+        "en": "Copper is a red metal and sulfur is a yellow solid. In the textbook equation they are heated together."
+      }
+    },
+    {
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
+      "text": {
+        "ru": "У атома меди один внешний электрон и слой из 18 под ним. У атома серы шесть внешних электронов.",
+        "uz": "Mis atomida bitta tashqi elektron va uning ostida 18 elektronli qavat bor. Oltingugurt atomida oltita tashqi elektron.",
+        "en": "A copper atom has one outer electron and a shell of 18 beneath it. A sulfur atom has six outer electrons."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 7,
+      "title": {
+        "ru": "Переход электронов",
+        "uz": "Elektronlarning oʻtishi",
+        "en": "Electron transfer"
+      },
+      "text": {
+        "ru": "По формуле CuS медь отдаёт сере два электрона: внешний и один из предпоследнего слоя. Это упрощённая модель.",
+        "uz": "CuS formulasiga koʻra mis oltingugurtga ikkita elektron beradi: tashqi elektronini va tashqaridan ikkinchi qavatdan bittasini. Bu soddalashtirilgan model.",
+        "en": "By the formula CuS, copper gives sulfur two electrons: the outer one and one from the next-to-outer shell. This is a simplified model."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и связь",
+        "uz": "Ionlar va bogʻ",
+        "en": "Ions and the bond"
+      },
+      "text": {
+        "ru": "В записи это ионы Cu²⁺ и S²⁻. Но сера притягивает электроны лишь немного сильнее меди, поэтому связь близка к <b>ковалентной</b>.",
+        "uz": "Yozuvda bular Cu²⁺ va S²⁻ ionlari. Lekin oltingugurt elektronlarni misdan biroz kuchliroq tortadi, xolos, shuning uchun bogʻ <b>kovalent</b> bogʻga yaqin.",
+        "en": "On paper these are Cu²⁺ and S²⁻ ions. But sulfur pulls electrons only a little more strongly than copper, so the bond is close to <b>covalent</b>."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристалл",
+        "uz": "Kristall",
+        "en": "The crystal"
+      },
+      "text": {
+        "ru": "В кристалле на каждый атом меди приходится один атом серы. Настоящее строение сложнее — здесь показана схема 1 : 1.",
+        "uz": "Kristallda har bir mis atomiga bitta oltingugurt atomi toʻgʻri keladi. Haqiqiy tuzilish murakkabroq — bu yerda 1 : 1 sxemasi koʻrsatilgan.",
+        "en": "In the crystal there is one sulfur atom for every copper atom. The real structure is more complex — a 1 : 1 diagram is shown here."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сульфид меди(II) — чёрное вещество; минерал ковеллин отливает синим. Чаще его получают осаждением из раствора соли меди.",
+        "uz": "Mis(II) sulfidi — qora modda; kovellin minerali koʻkimtir tovlanadi. Koʻpincha u mis tuzi eritmasidan choʻktirib olinadi.",
+        "en": "Copper(II) sulfide is a black substance; the mineral covellite has a blue sheen. It is usually made by precipitation from a copper salt solution."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "связь почти ковалентная",
+        "uz": "bogʻ deyarli kovalent",
+        "en": "bond is almost covalent"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "кристаллическая решётка (схема)",
+        "uz": "kristall panjara (sxema)",
+        "en": "crystal lattice (diagram)"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "чёрный, в воде не растворяется",
+        "uz": "qora, suvda erimaydi",
+        "en": "black, does not dissolve in water"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "shells",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "ions",
+        "lattice"
+      ],
+      "at": 0.7,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: показано только соотношение частиц; связь во многом ковалентная",
+        "uz": "Sxema: faqat zarrachalar nisbati koʻrsatilgan; bogʻ koʻp jihatdan kovalent",
+        "en": "Diagram: only the ratio of particles is shown; the bond is largely covalent"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "При сильном нагреве получается в основном Cu₂S; CuS чаще осаждают из раствора",
+        "uz": "Kuchli qizdirilganda asosan Cu₂S hosil boʻladi; CuS koʻpincha eritmadan choʻktiriladi",
+        "en": "On strong heating mainly Cu₂S forms; CuS is usually precipitated from solution"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "чёрный с синим отливом",
+      "uz": "qora, koʻkimtir tovlanadi",
+      "en": "black with a blue sheen"
+    }
+  },
+  "unique": {
+    "beat": "indigoCuS",
+    "text": {
+      "ru": "Чёрно-синий ковеллин: по формуле это ионы Cu²⁺ и S²⁻, но связь почти ковалентная",
+      "uz": "Qora-koʻk kovellin: formulaga koʻra bular Cu²⁺ va S²⁻ ionlari, lekin bogʻ deyarli kovalent",
+      "en": "Blue-black covellite: by its formula it is Cu²⁺ and S²⁻ ions, but the bond is almost covalent"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.13",
+    "page": 71
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Cu²⁺",
+      "S²⁻"
+    ]
+  }
+}
