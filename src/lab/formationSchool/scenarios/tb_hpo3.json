@@ -1,0 +1,284 @@
+{
+  "v": 1,
+  "id": "tb_hpo3",
+  "formula": "HPO₃",
+  "name": {
+    "ru": "Метафосфорная кислота",
+    "uz": "Metafosfat kislota",
+    "en": "Metaphosphoric acid"
+  },
+  "cls": "acid",
+  "archetype": "oxideWater",
+  "variant": "acid-chain",
+  "equation": {
+    "text": "P₂O₅ + H₂O → 2HPO₃",
+    "cond": null,
+    "arrow": {
+      "step": "attach",
+      "at": 4.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "P₂O₅",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид фосфора(V) · P₂O₅",
+        "uz": "fosfor(V) oksidi · P₂O₅",
+        "en": "phosphorus(V) oxide · P₂O₅"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "холодная вода · H₂O",
+        "uz": "sovuq suv · H₂O",
+        "en": "cold water · H₂O"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "HPO₃",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "oxide": {
+      "f": "P₂O₅",
+      "kind": "acidic",
+      "n": 1,
+      "center": "P",
+      "structure": "cage",
+      "cage": "P₄O₁₀"
+    },
+    "water": 1,
+    "mechanism": "openCage",
+    "product": {
+      "f": "HPO₃",
+      "n": 2,
+      "center": "P",
+      "groupsOH": 1,
+      "terminalO": 1,
+      "bridgeO": 2,
+      "shape": "tetrahedron",
+      "polymer": true
+    },
+    "ionsInWater": [
+      "H⁺",
+      "PO₃⁻"
+    ],
+    "reversible": false,
+    "heat": false,
+    "indicator": {
+      "name": "litmus",
+      "to": "red"
+    }
+  },
+  "final": {
+    "kind": "chain",
+    "unit": "PO₄",
+    "links": 4,
+    "side": "O–H",
+    "habit": "glass"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Оксид фосфора(V) — белый порошок из молекул-клеток P₄O₁₀. На этот раз к нему добавляют совсем немного холодной воды.",
+        "uz": "Fosfor(V) oksidi — P₄O₁₀ qafas-molekulalaridan iborat oq kukun. Bu safar unga ozgina sovuq suv qoʻshiladi.",
+        "en": "Phosphorus(V) oxide is a white powder of cage molecules P₄O₁₀. This time only a little cold water is added."
+      }
+    },
+    {
+      "id": "charges",
+      "dur": 6,
+      "title": {
+        "ru": "Заряды в молекулах",
+        "uz": "Molekulalardagi zaryadlar",
+        "en": "Charges in the molecules"
+      },
+      "text": {
+        "ru": "На атомах фосфора — частичный положительный заряд, на кислороде воды — отрицательный. Вода подходит к мостику P–O–P.",
+        "uz": "Fosfor atomlarida qisman musbat, suvning kislorodida esa qisman manfiy zaryad bor. Suv P–O–P koʻprigiga yaqinlashadi.",
+        "en": "The phosphorus atoms carry a partial positive charge and the oxygen of water a negative one. Water approaches a P–O–P bridge."
+      }
+    },
+    {
+      "id": "attach",
+      "dur": 7,
+      "title": {
+        "ru": "Вода раскрывает клетку",
+        "uz": "Suv qafasni ochadi",
+        "en": "Water opens the cage"
+      },
+      "text": {
+        "ru": "Вода разрывает только часть мостиков: клетка раскрывается, и у каждого атома фосфора появляется одна группа O–H.",
+        "uz": "Suv koʻpriklarning faqat bir qismini uzadi: qafas ochiladi va har bir fosfor atomida bitta O–H guruhi paydo boʻladi.",
+        "en": "Water breaks only some of the bridges: the cage opens, and each phosphorus atom gets one O–H group."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Цепь тетраэдров",
+        "uz": "Tetraedrlar zanjiri",
+        "en": "A chain of tetrahedra"
+      },
+      "text": {
+        "ru": "Каждый атом фосфора окружён четырьмя атомами кислорода — это тетраэдр. Два из них общие с соседями: тетраэдры сцеплены в цепь.",
+        "uz": "Har bir fosfor atomi toʻrtta kislorod atomi bilan oʻralgan — bu tetraedr. Ulardan ikkitasi qoʻshnilar bilan umumiy: tetraedrlar zanjirga ulangan.",
+        "en": "Each phosphorus atom is surrounded by four oxygen atoms — a tetrahedron. Two of them are shared with neighbours, so the tetrahedra link into a chain."
+      }
+    },
+    {
+      "id": "inWater",
+      "dur": 6,
+      "title": {
+        "ru": "Почему это кислота",
+        "uz": "Nega bu kislota",
+        "en": "Why it is an acid"
+      },
+      "text": {
+        "ru": "В воде группы O–H отщепляют ионы H⁺ — раствор кислый. При кипячении вода разрывает и оставшиеся мостики: получается H₃PO₄.",
+        "uz": "Suvda O–H guruhlari H⁺ ionlarini ajratadi — eritma kislotali. Qaynatilganda suv qolgan koʻpriklarni ham uzadi: H₃PO₄ hosil boʻladi.",
+        "en": "In water the O–H groups give off H⁺ ions, so the solution is acidic. On boiling, water breaks the remaining bridges too, giving H₃PO₄."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Метафосфорная кислота — твёрдая стекловидная масса. Отдельных молекул в ней нет: формула HPO₃ — простейшая, это одно звено цепи.",
+        "uz": "Metafosfat kislota — qattiq shishasimon massa. Unda alohida molekulalar yoʻq: HPO₃ — eng oddiy formula, zanjirning bitta boʻgʻini.",
+        "en": "Metaphosphoric acid is a hard glassy mass. It has no separate molecules: HPO₃ is the simplest formula, one link of the chain."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "structure",
+      "at": 1.6,
+      "text": {
+        "ru": "ковалентные полярные связи",
+        "uz": "qutbli kovalent bogʻlar",
+        "en": "polar covalent bonds"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 4.2,
+      "text": {
+        "ru": "полимерное строение; формула простейшая",
+        "uz": "polimer tuzilish; formula eng oddiy",
+        "en": "polymer structure; simplest formula"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "стекловидная масса",
+        "uz": "shishasimon massa",
+        "en": "glassy solid"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "P₂O₅ — простейшая формула; молекула оксида — P₄O₁₀",
+        "uz": "P₂O₅ — eng oddiy formula; oksid molekulasi — P₄O₁₀",
+        "en": "P₂O₅ is the simplest formula; the oxide molecule is P₄O₁₀"
+      }
+    },
+    {
+      "steps": [
+        "charges",
+        "attach",
+        "structure"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: размеры атомов и длины связей условны",
+        "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Model: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "inWater"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Модель: показан маленький фрагмент цепи",
+        "uz": "Model: zanjirning kichik boʻlagi koʻrsatilgan",
+        "en": "Model: a small piece of the chain is shown"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "стекловидная масса",
+      "uz": "shishasimon massa",
+      "en": "glassy mass"
+    }
+  },
+  "unique": {
+    "beat": "glassyChain",
+    "text": {
+      "ru": "Одной молекулы воды хватает лишь на цепи тетраэдров PO₄ — получается стекловидная масса",
+      "uz": "Bitta suv molekulasi faqat PO₄ tetraedrlari zanjiriga yetadi — shishasimon massa hosil boʻladi",
+      "en": "One water molecule is only enough for chains of PO₄ tetrahedra — the result is a glassy mass"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 41",
+    "page": 177
+  },
+  "checks": {
+    "protons": 1
+  }
+}

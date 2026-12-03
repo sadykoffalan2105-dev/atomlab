@@ -5,8 +5,13 @@
 //   node scripts/formation-school/render.mjs sheets <id1,id2,...|--all> [--theme dark]
 //   node scripts/formation-school/render.mjs video <id> [--theme dark] [--locale uz] [--fps 30] [--scale 1.5]
 //   node scripts/formation-school/render.mjs selftest <id>   — тема/язык на лету, узкий кадр, часы, dispose
+//   node scripts/formation-school/render.mjs check <id1,id2,...|--all|--group G03,G04> [--step 0.25] [--theme dark] [--locale uz]
+//     — автопроверка кадров (шаг ~0,25 с + начало, середина и конец каждого шага): подписи сцены не налезают друг на
+//     друга, на уравнение, ярлыки, шапку, подпись шага и сноску; подписи и атомы (с кольцами) — в безопасной зоне 46 px;
+//     подписи не лежат на чужих шариках и электронах; провалы console.assert и ошибки страницы. Сводка — в консоль,
+//     подробно — .tmp/fs/check/<id>.json.
 // Флаги: --compact (узкий кадр с подписью шага под ним), --keep (не удалять сборку). Провалы console.assert и ошибки
-// страницы → список и код выхода 1. Результаты — в .tmp/fs/{stills,sheets,video}/.
+// страницы → список и код выхода 1. Результаты — в .tmp/fs/{stills,sheets,video,check}/.
 import { createRequire } from 'node:module'
 import crypto from 'node:crypto'
 import http from 'node:http'
@@ -42,8 +47,9 @@ const VW = Number(flags.w || (COMPACT ? 390 : 1280)), VH = Number(flags.h || Mat
 const FPS = Number(flags.fps || 30)
 const SCALE = Number(flags.scale || (mode === 'video' ? 1.5 : 1))
 const COLS = Number(flags.cols || 3)
-if (!['stills', 'sheet', 'sheets', 'video', 'selftest'].includes(mode)) {
-  console.log('режимы: stills <id> <t1,t2,…> | sheet <id> | sheets <id1,id2|--all> | video <id> | selftest <id>')
+const STEP = Math.max(0.05, Number(flags.step || 0.25))
+if (!['stills', 'sheet', 'sheets', 'video', 'selftest', 'check'].includes(mode)) {
+  console.log('режимы: stills <id> <t1,t2,…> | sheet <id> | sheets <id1,id2|--all> | video <id> | selftest <id> | check <id1,id2|--all|--group G03>')
   process.exit(2)
 }
 const sfx = (THEME === 'dark' ? '-dark' : '') + (LOCALE !== 'ru' ? '-' + LOCALE : '') + (COMPACT ? '-compact' : '') + (VW !== 1280 && !COMPACT ? `-${VW}` : '')
@@ -53,7 +59,16 @@ function allIds() {
   const m = /SCHOOL_SCENARIO_IDS[^=]*=\s*\[([^\]]*)\]/.exec(txt)
   return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : []
 }
-const ids = mode === 'sheets' && (flags.all || idArg === '--all') ? allIds() : idArg.split(',').map((s) => s.trim()).filter(Boolean)
+/** id веществ групп плана (поле group в plan.json начинается с «G03 …»), у которых уже есть генератор */
+function groupIds(groups) {
+  const plan = JSON.parse(fs.readFileSync(path.join(MOD, 'plan', 'plan.json'), 'utf8'))
+  const ready = new Set(allIds())
+  return plan.filter((x) => groups.some((g) => String(x.group || '').startsWith(g))).map((x) => x.id).filter((id) => ready.has(id))
+}
+const many = mode === 'sheets' || mode === 'check'
+const ids = many && (flags.all || idArg === '--all') ? allIds()
+  : many && typeof flags.group === 'string' ? groupIds(flags.group.split(',').map((s) => s.trim()).filter(Boolean))
+    : idArg.split(',').map((s) => s.trim()).filter(Boolean)
 if (!ids.length) { console.log('нет id'); process.exit(2) }
 
 // ---------------------------------------------------------------- сборка harness (esbuild)
@@ -66,6 +81,18 @@ const viteQuery = {
       path: path.resolve(a.resolveDir, a.path.replace(/\?.*$/, '')), namespace: 'vq', pluginData: a.path.endsWith('?raw') ? 'text' : 'file',
     }))
     b.onLoad({ filter: /.*/, namespace: 'vq' }, (a) => ({ contents: fs.readFileSync(a.path), loader: a.pluginData, resolveDir: path.dirname(a.path) }))
+  },
+}
+/** только для сборки harness: последняя Stage, у которой вызывался reset() (кадр), — в globalThis.__fsStage (режим check
+ *  читает из неё атомы, электроны и их подписи; код приложения не меняется) */
+const stageHook = {
+  name: 'fs-stage-hook',
+  setup(b) {
+    b.onLoad({ filter: /formationSchool[\\/]engine[\\/]stage\.ts$/ }, (a) => ({
+      contents: fs.readFileSync(a.path, 'utf8') +
+        '\n;(() => { const r = Stage.prototype.reset; Stage.prototype.reset = function () { (globalThis as unknown as { __fsStage: Stage }).__fsStage = this; return r.call(this) } })()\n',
+      loader: 'ts', resolveDir: path.dirname(a.path),
+    }))
   },
 }
 async function build() {
@@ -84,7 +111,7 @@ async function build() {
       'import.meta.env': JSON.stringify(ENV), 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env.SSR': 'false',
       'import.meta.env.MODE': '"production"', 'import.meta.env.BASE_URL': '"/"', 'process.env.NODE_ENV': '"production"',
     },
-    jsx: 'automatic', logLevel: 'error', tsconfig: path.join(ROOT, 'tsconfig.app.json'), plugins: [viteQuery],
+    jsx: 'automatic', logLevel: 'error', tsconfig: path.join(ROOT, 'tsconfig.app.json'), plugins: [viteQuery, stageHook],
   })
   fs.writeFileSync(path.join(outdir, 'index.html'), `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>formation-school harness</title>
 <style>html,body{margin:0;padding:0;overflow:hidden;background:${THEME === 'dark' ? '#0c1226' : '#ffffff'}}#app{position:relative}</style></head>
@@ -245,8 +272,125 @@ async function makeSheet(sc, id) {
   return out
 }
 
+// ---------------------------------------------------------------- автопроверка кадров (check)
+/**
+ * Выполняется в странице: для каждого момента times — кадр (renderAt синхронно обновляет холст и DOM), затем замеры:
+ * подписи сцены (.fs-labels .lab: символы атомов, подписи слоёв, чипы, свободные подписи, доска), HUD (шапка, уравнение
+ * и условие над стрелкой, ярлыки, строки подписи шага, сноска, полоска шагов), шарики и кольца атомов, электроны (из
+ * Stage, которую выставил stageHook). Возвращает проблемы по кадрам.
+ */
+function probeFrames(times) {
+  const out = []
+  for (const t of times) {
+    window.__fs.renderAt(t)
+    const S = globalThis.__fsStage, root = document.querySelector('.fs-root')
+    if (!S || !root) { out.push({ t, p: [{ type: 'error', a: 'нет сцены (Stage) в кадре', b: '' }] }); continue }
+    const R0 = root.getBoundingClientRect(), W = R0.width, H = R0.height, kk = W / 1280, SAFE = 46 * kk, TOL = 2 * kk
+    const opOf = (el) => {
+      let o = 1
+      for (let e = el; e && e !== root.parentElement; e = e.parentElement) {
+        const cs = getComputedStyle(e)
+        if (cs.display === 'none' || cs.visibility === 'hidden') return 0
+        o *= parseFloat(cs.opacity)
+        if (!(o > 0)) return 0
+      }
+      return o
+    }
+    const rel = (r) => ({ x0: r.left - R0.left, y0: r.top - R0.top, x1: r.right - R0.left, y1: r.bottom - R0.top })
+    const text = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44)
+    /** строки текста элемента (Range), слитые по строке: у подписи шага блок шире текста */
+    const lines = (el) => {
+      const rg = document.createRange(); rg.selectNodeContents(el)
+      const res = []
+      for (const r of [...rg.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map(rel).sort((a, b) => a.y0 - b.y0)) {
+        const L = res.find((o) => Math.min(o.y1, r.y1) - Math.max(o.y0, r.y0) > 0.5 * Math.min(o.y1 - o.y0, r.y1 - r.y0))
+        if (L) { L.x0 = Math.min(L.x0, r.x0); L.x1 = Math.max(L.x1, r.x1); L.y0 = Math.min(L.y0, r.y0); L.y1 = Math.max(L.y1, r.y1) } else res.push({ ...r })
+      }
+      return res
+    }
+    // --- HUD
+    const hud = []
+    const addHud = (sel, name, byLines, minOp = 0.15) => document.querySelectorAll(sel).forEach((el) => {
+      if (opOf(el) > minOp) for (const b of byLines ? lines(el) : [rel(el.getBoundingClientRect())]) if (b.x1 - b.x0 > 1) hud.push({ ...b, name: `${name}: ${text(el)}` })
+    })
+    addHud('.fs-hud .hdr .k', 'шапка', true); addHud('.fs-hud .hdr .n > *', 'шапка', false)
+    addHud('.fs-hud .eq', 'уравнение', false, 0.1); addHud('.fs-hud .eq em', 'условие', false, 0.1)
+    addHud('.fs-hud .chips > div', 'ярлык', false); addHud('.fs-hud .cap .t', 'подпись шага', true); addHud('.fs-hud .cap .x', 'подпись шага', true)
+    addHud('.fs-hud .note', 'сноска', true); addHud('.fs-hud .prog', 'полоска шагов', false)
+    // --- подписи сцены: чьи (атом) — по элементам подписей атомов
+    const owner = new Map()
+    S.atoms.forEach((A, i) => {
+      for (const k of ['dSym', 'dDq', 'dOx', 'dCore']) if (A[k]) owner.set(A[k].d, i)
+      for (const l of A.dSub || []) owner.set(l.d, i)
+    })
+    const labs = []
+    document.querySelectorAll('.fs-labels .lab').forEach((el) => {
+      if (opOf(el) < 0.35) return
+      const c = ' ' + el.className + ' '
+      const kind = c.includes(' sym ') ? 'sym' : c.includes(' core ') ? 'core' : c.includes(' sub ') ? 'sub' : c.includes(' ox ') ? 'ox' : c.includes(' free ') ? 'free' : 'q'
+      const r = rel(el.getBoundingClientRect())
+      if (r.x1 - r.x0 < 1 || r.y1 - r.y0 < 1) return
+      labs.push({ ...r, kind, who: owner.has(el) ? owner.get(el) : -1, name: `${kind}${owner.has(el) ? '@' + S.atoms[owner.get(el)].el + '#' + owner.get(el) : ''}: ${text(el)}` })
+    })
+    // --- атомы (шарик и видимые кольца) и электроны
+    const PXZ = S.PX * S.view.zoom, discs = [], es = []
+    S.atoms.forEach((A, i) => {
+      if (!(A.a > 0.85)) return // влетающие при росте решётки частицы (прозрачнее) не считаем
+      const [x, y] = S.px(A.x, A.y)
+      discs.push({ i, x, y, r: A.r * PXZ, R: A.extent(true) * PXZ, name: `атом ${A.el}#${i}` })
+    })
+    for (const e of S.es) if (e.a > 0.5) { const [x, y] = S.px(e.x, e.y); es.push({ x, y, r: 0.105 * e.s * PXZ }) }
+    const P = []
+    const inter = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > TOL && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > TOL
+    const circ = (c, R, b) => { const dx = Math.max(b.x0 - c.x, 0, c.x - b.x1), dy = Math.max(b.y0 - c.y, 0, c.y - b.y1); return R > TOL && dx * dx + dy * dy < (R - TOL) * (R - TOL) }
+    const outside = (b) => b.x0 < SAFE - 1 || b.y0 < SAFE - 1 || b.x1 > W - SAFE + 1 || b.y1 > H - SAFE + 1
+    const bx = (b) => `${Math.round(b.x0)},${Math.round(b.y0)}–${Math.round(b.x1)},${Math.round(b.y1)}`
+    const own = labs.filter((l) => l.kind !== 'sym' && l.kind !== 'core')
+    // 1. подписи сцены друг с другом
+    for (let i = 0; i < own.length; i++) for (let j = i + 1; j < own.length; j++) if (inter(own[i], own[j])) P.push({ type: 'overlap', a: own[i].name, b: own[j].name })
+    // 2. подписи и атомы — против уравнения, ярлыков, шапки, подписи шага, сноски
+    for (const l of own) for (const h of hud) if (inter(l, h)) P.push({ type: 'hud', a: l.name, b: h.name })
+    for (const d of discs) for (const h of hud) if (circ(d, d.R, h)) P.push({ type: 'hud', a: d.name, b: h.name })
+    // 3. безопасная зона 46 px
+    for (const l of own) if (outside(l)) P.push({ type: 'safe', a: l.name, b: bx(l) })
+    for (const d of discs) { const b = { x0: d.x - d.R, y0: d.y - d.R, x1: d.x + d.R, y1: d.y + d.R }; if (outside(b)) P.push({ type: 'safe', a: d.name, b: bx(b) }) }
+    // 4. подпись на чужом шарике или на электроне
+    for (const l of own) {
+      for (const d of discs) if (d.i !== l.who && circ(d, d.r, l)) P.push({ type: 'onAtom', a: l.name, b: d.name })
+      if (es.some((e) => circ(e, e.r + TOL, l))) P.push({ type: 'onAtom', a: l.name, b: 'электрон' })
+    }
+    out.push({ t, p: P })
+  }
+  return out
+}
+
+async function checkScene(sc, id) {
+  const { page, info } = sc
+  const T0 = info.steps.length ? info.steps[0].t0 : 0, set = new Set()
+  for (let t = T0; t < info.duration; t += STEP) set.add(Math.round(t * 100) / 100)
+  for (const s of info.steps) for (const t of [s.t0 + 0.06, (s.t0 + s.t1) / 2, s.t1 - 0.06]) set.add(Math.round(t * 100) / 100)
+  set.add(Math.round((info.duration - 0.02) * 100) / 100)
+  const times = [...set].filter((t) => t >= T0 && t <= info.duration).sort((a, b) => a - b)
+  const frames = []
+  for (let i = 0; i < times.length; i += 24) frames.push(...await page.evaluate(probeFrames, times.slice(i, i + 24)))
+  // одна и та же проблема на соседних кадрах — один отрезок времени
+  const byKey = new Map()
+  for (const f of frames) for (const p of f.p) {
+    const key = `${p.type}|${p.a}|${p.b}`
+    const g = byKey.get(key) ?? { type: p.type, a: p.a, b: p.b, spans: [] }
+    const last = g.spans[g.spans.length - 1]
+    if (last && f.t - last[1] <= STEP + 0.31) last[1] = f.t; else g.spans.push([f.t, f.t])
+    byKey.set(key, g)
+  }
+  const problems = [...byKey.values()].map((g) => ({ ...g, spans: g.spans.map(([a, b]) => [Number(a.toFixed(2)), Number(b.toFixed(2))]) }))
+  const stepAt = (t) => { const s = [...info.steps].reverse().find((x) => t >= x.t0); return s ? s.id : 'intro' }
+  for (const p of problems) p.steps = [...new Set(p.spans.map(([a]) => stepAt(a)))]
+  return { frames: times.length, problems }
+}
+
 // ---------------------------------------------------------------- запуск
 const t0 = Date.now()
+const checkSummary = []
 const outdir = await build()
 const server = await serve(outdir)
 const base = `http://127.0.0.1:${server.address().port}`
@@ -293,6 +437,21 @@ try {
       ff.stdin.end()
       await new Promise((r) => ff.on('close', r))
       console.log(out, (fs.statSync(out).size / 1e6).toFixed(1) + ' МБ')
+    } else if (mode === 'check') {
+      const r = await checkScene(sc, id)
+      const errors = [...new Set(await sc.pageErrors())]
+      fs.mkdirSync(path.join(OUT, 'check'), { recursive: true })
+      fs.writeFileSync(path.join(OUT, 'check', `${id}${sfx}.json`), JSON.stringify({ id, theme: THEME, locale: LOCALE, duration: info.duration, frames: r.frames, problems: r.problems, errors }, null, 1))
+      checkSummary.push({ id, n: r.problems.length, errors: errors.length })
+      const cnt = {}
+      for (const p of r.problems) cnt[p.type] = (cnt[p.type] || 0) + 1
+      console.log(`check ${id}${sfx}: кадров ${r.frames}, проблем ${r.problems.length}${r.problems.length ? ' (' + Object.entries(cnt).map(([k, v]) => `${k} ${v}`).join(', ') + ')' : ''}${errors.length ? `, ошибок страницы ${errors.length}` : ''}`)
+      for (const p of r.problems.slice(0, Number(flags.top || 8))) console.log(`  ${p.type} [${p.spans.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', ')}] ${p.a}  ×  ${p.b}`)
+      if (r.problems.length > Number(flags.top || 8)) console.log(`  … ещё ${r.problems.length - Number(flags.top || 8)} — .tmp/fs/check/${id}${sfx}.json`)
+      if (errors.length) failures.push({ id, errors })
+      else if (r.problems.length) failures.push({ id, errors: [`кадры: проблем ${r.problems.length}`] })
+      await sc.page.close()
+      continue
     }
     const errs = await sc.pageErrors()
     if (errs.length) failures.push({ id, errors: errs })
@@ -302,6 +461,10 @@ try {
   await browser.close()
   server.close()
   if (!flags.keep) fs.rmSync(outdir, { recursive: true, force: true })
+}
+if (mode === 'check' && checkSummary.length > 1) {
+  const bad = checkSummary.filter((x) => x.n || x.errors)
+  console.log(`\ncheck: веществ ${checkSummary.length}, чистых ${checkSummary.length - bad.length}${bad.length ? '; с проблемами: ' + bad.map((x) => `${x.id} (${x.n}${x.errors ? ` + ош. ${x.errors}` : ''})`).join(', ') : ''}`)
 }
 console.log(`готово за ${((Date.now() - t0) / 1000).toFixed(1)} c`)
 if (failures.length) {

@@ -1,0 +1,288 @@
+{
+  "v": 1,
+  "id": "tb_kcl_mgso4_3h2o",
+  "formula": "KCl·MgSO₄·3H₂O",
+  "name": {
+    "ru": "Каинит",
+    "uz": "Kainit",
+    "en": "Kainite"
+  },
+  "cls": "salt",
+  "archetype": "hydration",
+  "variant": "double-hydrate-4ions",
+  "equation": {
+    "text": "KCl + MgSO₄ + 3H₂O → KCl·MgSO₄·3H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "embed",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "KCl",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорид калия · раствор",
+        "uz": "kaliy xlorid · eritma",
+        "en": "potassium chloride · solution"
+      }
+    },
+    {
+      "f": "MgSO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "сульфат магния · раствор",
+        "uz": "magniy sulfat · eritma",
+        "en": "magnesium sulfate · solution"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 3,
+      "state": "l",
+      "label": {
+        "ru": "вода · H₂O",
+        "uz": "suv · H₂O",
+        "en": "water · H₂O"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KCl·MgSO₄·3H₂O",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "salt": {
+      "f": "KCl·MgSO₄",
+      "ions": [
+        {
+          "f": "K⁺",
+          "n": 1
+        },
+        {
+          "f": "Mg²⁺",
+          "n": 1
+        },
+        {
+          "f": "Cl⁻",
+          "n": 1
+        },
+        {
+          "f": "SO₄²⁻",
+          "n": 1
+        }
+      ],
+      "tint": "white"
+    },
+    "water": {
+      "shape": null,
+      "extra": null,
+      "shared": false,
+      "layers": false,
+      "n": 3,
+      "around": "Mg²⁺",
+      "nearCation": 3
+    },
+    "tintAfter": null,
+    "showInScene": 3,
+    "heatBack": true,
+    "kind": "doubleHydrate"
+  },
+  "final": {
+    "kind": "hydrate",
+    "lattice": "schema",
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "Mg²⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 1
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "water": {
+      "n": 3,
+      "around": "Mg²⁺",
+      "nearCation": 3
+    }
+  },
+  "steps": [
+    {
+      "id": "salt",
+      "dur": 5.5,
+      "title": {
+        "ru": "Две соли в растворе",
+        "uz": "Eritmada ikki tuz",
+        "en": "Two salts in solution"
+      },
+      "text": {
+        "ru": "В воде растворены хлорид калия и сульфат магния. В растворе четыре вида ионов: K⁺, Mg²⁺, Cl⁻ и SO₄²⁻.",
+        "uz": "Suvda kaliy xlorid va magniy sulfat erigan. Eritmada toʻrt xil ion bor: K⁺, Mg²⁺, Cl⁻ va SO₄²⁻.",
+        "en": "Potassium chloride and magnesium sulfate are dissolved in water. The solution holds four kinds of ions: K⁺, Mg²⁺, Cl⁻ and SO₄²⁻."
+      }
+    },
+    {
+      "id": "water",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула воды — диполь",
+        "uz": "Suv molekulasi — dipol",
+        "en": "A water molecule is a dipole"
+      },
+      "text": {
+        "ru": "У молекулы воды два полюса: кислород заряжен частично отрицательно, водород — положительно. Поэтому она притягивается к ионам.",
+        "uz": "Suv molekulasining ikki qutbi bor: kislorod qisman manfiy, vodorod qisman musbat zaryadlangan. Shuning uchun u ionlarga tortiladi.",
+        "en": "A water molecule has two poles: oxygen is partly negative and hydrogen partly positive. That is why it is attracted to ions."
+      }
+    },
+    {
+      "id": "orient",
+      "dur": 6.5,
+      "title": {
+        "ru": "Вода поворачивается к катиону",
+        "uz": "Suv kationga buriladi",
+        "en": "Water turns to the cation"
+      },
+      "text": {
+        "ru": "Три молекулы воды поворачиваются кислородом к иону Mg²⁺: он меньше иона K⁺, а заряд у него вдвое больше.",
+        "uz": "Uchta suv molekulasi kislorod tomoni bilan Mg²⁺ ioniga buriladi: u K⁺ ionidan kichik, zaryadi esa ikki baravar katta.",
+        "en": "Three water molecules turn their oxygen towards the Mg²⁺ ion: it is smaller than the K⁺ ion and has twice the charge."
+      }
+    },
+    {
+      "id": "embed",
+      "dur": 6.5,
+      "title": {
+        "ru": "Четыре вида ионов",
+        "uz": "Toʻrt xil ion",
+        "en": "Four kinds of ions"
+      },
+      "text": {
+        "ru": "При упаривании все четыре вида ионов и вода собираются в один кристалл. Каждая частица занимает в нём своё место.",
+        "uz": "Bugʻlatilganda toʻrt xil ionning hammasi va suv bitta kristallga yigʻiladi. Har bir zarracha unda oʻz oʻrnini egallaydi.",
+        "en": "On evaporation all four kinds of ions and the water gather into one crystal. Each particle takes its own place in it."
+      }
+    },
+    {
+      "id": "color",
+      "dur": 5.5,
+      "title": {
+        "ru": "Двойная соль",
+        "uz": "Qoʻsh tuz",
+        "en": "A double salt"
+      },
+      "text": {
+        "ru": "Два вида катионов и два вида анионов в одном кристалле — это <b>двойная соль</b>. Сумма зарядов равна нулю: 1 + 2 − 1 − 2.",
+        "uz": "Bitta kristallda ikki xil kation va ikki xil anion — bu <b>qoʻsh tuz</b>. Zaryadlar yigʻindisi nolga teng: 1 + 2 − 1 − 2.",
+        "en": "Two kinds of cations and two kinds of anions in one crystal — a <b>double salt</b>. The charges add up to zero: 1 + 2 − 1 − 2."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Каинит — природный минерал. Его вносят в почву как калийно-магниевое удобрение.",
+        "uz": "Kainit — tabiiy mineral. U tuproqqa kaliy-magniyli oʻgʻit sifatida solinadi.",
+        "en": "Kainite is a natural mineral. It is put on the soil as a potassium–magnesium fertiliser."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "color",
+      "at": 1.2,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "color",
+      "at": 3.4,
+      "text": {
+        "ru": "двойная соль, кристаллогидрат",
+        "uz": "qoʻsh tuz, kristallogidrat",
+        "en": "double salt, crystal hydrate"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "калийно-магниевое удобрение",
+        "uz": "kaliy-magniyli oʻgʻit",
+        "en": "potassium–magnesium fertiliser"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "salt",
+        "water",
+        "orient"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are magnified millions of times"
+      }
+    },
+    {
+      "steps": [
+        "embed",
+        "color",
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов, а не их точное расположение",
+        "uz": "Sxema: ionlarning aniq joylashuvi emas, nisbati koʻrsatilgan",
+        "en": "Diagram: shows the ratio of ions, not their exact positions"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid"
+  },
+  "unique": {
+    "beat": "fourIonKinds",
+    "text": {
+      "ru": "Четыре вида ионов и вода в одном кристалле: K⁺, Mg²⁺, Cl⁻ и SO₄²⁻",
+      "uz": "Bitta kristallda toʻrt xil ion va suv: K⁺, Mg²⁺, Cl⁻ va SO₄²⁻",
+      "en": "Four kinds of ions and water in one crystal: K⁺, Mg²⁺, Cl⁻ and SO₄²⁻"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "water": 3
+  }
+}

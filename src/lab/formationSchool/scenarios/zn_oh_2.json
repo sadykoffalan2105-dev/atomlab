@@ -1,0 +1,337 @@
+{
+  "v": 1,
+  "id": "zn_oh_2",
+  "formula": "Zn(OH)₂",
+  "name": {
+    "ru": "Гидроксид цинка",
+    "uz": "Rux gidroksidi",
+    "en": "Zinc hydroxide"
+  },
+  "cls": "base",
+  "archetype": "exchangeSolution",
+  "variant": "precip-amphoteric",
+  "equation": {
+    "text": "ZnSO₄ + 2NaOH → Zn(OH)₂↓ + Na₂SO₄",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "ZnSO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "сульфат цинка · раствор",
+        "uz": "rux sulfat · eritma",
+        "en": "zinc sulfate · solution"
+      }
+    },
+    {
+      "f": "NaOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид натрия · раствор",
+        "uz": "natriy gidroksid · eritma",
+        "en": "sodium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Zn(OH)₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "Na₂SO₄",
+      "n": 1,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "ZnSO₄",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Zn²⁺",
+            "n": 1
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "f": "NaOH",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "OH⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Zn²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "SO₄²⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "Zn(OH)₂",
+      "tint": "white",
+      "texture": "jelly"
+    },
+    "byproducts": [],
+    "mechanism": null,
+    "after": {
+      "text": "amphoteric"
+    },
+    "ionicFull": "Zn²⁺ + SO₄²⁻ + 2Na⁺ + 2OH⁻ → Zn(OH)₂↓ + 2Na⁺ + SO₄²⁻",
+    "ionicNet": "Zn²⁺ + 2OH⁻ → Zn(OH)₂↓"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Zn²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; OH⁻: O–H ковалентная полярная + 1 e⁻ от металла на O"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор сульфата цинка бесцветный, раствор гидроксида натрия — тоже. Щёлочи берут немного, без избытка.",
+        "uz": "Rux sulfat eritmasi rangsiz, natriy gidroksid eritmasi ham. Ishqor ozgina, ortiqchasiz olinadi.",
+        "en": "Zinc sulfate solution is colourless, and so is sodium hydroxide solution. Only a little alkali is taken, with no excess."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В смеси четыре вида ионов: Zn²⁺ и сульфат-ионы из соли, Na⁺ и OH⁻ из щёлочи. Все они свободно движутся среди молекул воды.",
+        "uz": "Aralashmada toʻrt xil ion bor: tuzdan Zn²⁺ va sulfat ionlari, ishqordan Na⁺ va OH⁻. Ularning hammasi suv molekulalari orasida erkin harakatlanadi.",
+        "en": "The mixture holds four kinds of ions: Zn²⁺ and sulfate ions from the salt, Na⁺ and OH⁻ from the alkali. All of them move freely among water molecules."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Zn²⁺ и два OH⁻",
+        "uz": "Zn²⁺ va ikkita OH⁻",
+        "en": "Zn²⁺ and two OH⁻"
+      },
+      "text": {
+        "ru": "Ион Zn²⁺ встречает два иона OH⁻. Разноимённые заряды притягиваются, и три иона остаются вместе.",
+        "uz": "Zn²⁺ ioni ikkita OH⁻ ioni bilan uchrashadi. Qarama-qarshi zaryadlar tortishadi va uchta ion birga qoladi.",
+        "en": "A Zn²⁺ ion meets two OH⁻ ions. Opposite charges attract, and the three ions stay together."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Белый осадок",
+        "uz": "Oq choʻkma",
+        "en": "A white precipitate"
+      },
+      "text": {
+        "ru": "Раствор мутнеет: выпадает белый студенистый <b>осадок</b> Zn(OH)₂.",
+        "uz": "Eritma loyqalanadi: oq iviqsimon <b>choʻkma</b> Zn(OH)₂ tushadi.",
+        "en": "The solution turns cloudy: a white jelly-like <b>precipitate</b> of Zn(OH)₂ forms."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 4.5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Na⁺ и сульфат-ионы — «зрители»: они не изменились. В <b>сокращённом ионном уравнении</b> остаются только Zn²⁺ и OH⁻.",
+        "uz": "Na⁺ va sulfat ionlari — «tomoshabinlar»: ular oʻzgarmadi. <b>Qisqa ionli tenglamada</b> faqat Zn²⁺ va OH⁻ qoladi.",
+        "en": "The Na⁺ and sulfate ions are “spectators”: they did not change. Only Zn²⁺ and OH⁻ remain in the <b>net ionic equation</b>."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Строение осадка",
+        "uz": "Choʻkmaning tuzilishi",
+        "en": "Structure of the precipitate"
+      },
+      "text": {
+        "ru": "В осадке ионов OH⁻ вдвое больше, чем ионов Zn²⁺. Между ними ионная связь, а внутри иона OH⁻ — общая пара кислорода и водорода.",
+        "uz": "Choʻkmada OH⁻ ionlari Zn²⁺ ionlaridan ikki marta koʻp. Ular orasida ion bogʻ, OH⁻ ioni ichida esa kislorod va vodorodning umumiy jufti bor.",
+        "en": "The precipitate has twice as many OH⁻ ions as Zn²⁺ ions. The bond between them is ionic; inside an OH⁻ ion, oxygen and hydrogen share a pair."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидроксид цинка — белое твёрдое вещество. Он <b>амфотерный</b>: осадок растворяется и в кислоте, и в щёлочи.",
+        "uz": "Rux gidroksid — oq qattiq modda. U <b>amfoter</b>: choʻkma kislotada ham, ishqorda ham eriydi.",
+        "en": "Zinc hydroxide is a white solid. It is <b>amphoteric</b>: the precipitate dissolves both in acid and in alkali."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Zn²⁺ и OH⁻",
+        "uz": "ion bogʻ: Zn²⁺ va OH⁻",
+        "en": "ionic bond: Zn²⁺ and OH⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "O–H: ковалентная полярная связь",
+        "uz": "O–H: qutbli kovalent bogʻ",
+        "en": "O–H: polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "растворяется в кислоте и в щёлочи",
+        "uz": "kislotada ham, ishqorda ham eriydi",
+        "en": "dissolves in acid and in alkali"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 2; настоящий порядок в осадке сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 2 koʻrsatilgan; choʻkmadagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 2 ratio of ions; the real order in the precipitate is more complex"
+      }
+    }
+  ],
+  "labels": {
+    "acid": {
+      "ru": "+ кислота",
+      "uz": "+ kislota",
+      "en": "+ acid"
+    },
+    "alkali": {
+      "ru": "+ щёлочь",
+      "uz": "+ ishqor",
+      "en": "+ alkali"
+    }
+  },
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый осадок",
+      "uz": "oq choʻkma",
+      "en": "white precipitate"
+    }
+  },
+  "unique": {
+    "beat": "twoFaces",
+    "text": {
+      "ru": "Белый осадок растворяется и в кислоте, и в щёлочи — амфотерный гидроксид",
+      "uz": "Oq choʻkma kislotada ham, ishqorda ham eriydi — amfoter gidroksid",
+      "en": "The white precipitate dissolves both in acid and in alkali — an amphoteric hydroxide"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 30",
+    "page": 142
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Zn²⁺",
+      "OH⁻"
+    ]
+  }
+}

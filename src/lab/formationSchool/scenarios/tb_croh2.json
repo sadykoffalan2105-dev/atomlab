@@ -1,0 +1,335 @@
+{
+  "v": 1,
+  "id": "tb_croh2",
+  "formula": "Cr(OH)₂",
+  "name": {
+    "ru": "Гидроксид хрома(II)",
+    "uz": "Xrom(II) gidroksidi",
+    "en": "Chromium(II) hydroxide"
+  },
+  "cls": "base",
+  "archetype": "exchangeSolution",
+  "variant": "precip-hydroxide",
+  "equation": {
+    "text": "CrCl₂ + 2NaOH → Cr(OH)₂↓ + 2NaCl",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CrCl₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорид хрома(II) · раствор",
+        "uz": "xrom(II) xlorid · eritma",
+        "en": "chromium(II) chloride · solution"
+      }
+    },
+    {
+      "f": "NaOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид натрия · раствор",
+        "uz": "natriy gidroksid · eritma",
+        "en": "sodium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Cr(OH)₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "NaCl",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "CrCl₂",
+        "tint": "blue",
+        "ions": [
+          {
+            "f": "Cr²⁺",
+            "n": 1,
+            "tint": "blue"
+          },
+          {
+            "f": "Cl⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "NaOH",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "OH⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Cr²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "Cl⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "Cr(OH)₂",
+      "tint": "yellow",
+      "texture": "powder"
+    },
+    "byproducts": [],
+    "mechanism": null,
+    "after": {
+      "text": "oxidizesInAir",
+      "half": "Cr²⁺ − 1e⁻ → Cr³⁺",
+      "to": "grey-green"
+    },
+    "ionicFull": "Cr²⁺ + 2Cl⁻ + 2Na⁺ + 2OH⁻ → Cr(OH)₂↓ + 2Na⁺ + 2Cl⁻",
+    "ionicNet": "Cr²⁺ + 2OH⁻ → Cr(OH)₂↓"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Cr²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "yellow",
+    "source": "ионная решётка катионов и многоатомных ионов; OH⁻: O–H ковалентная полярная + 1 e⁻ от металла на O"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор хлорида хрома(II) — голубой. К нему приливают бесцветный раствор гидроксида натрия.",
+        "uz": "Xrom(II) xlorid eritmasi — havorang. Unga rangsiz natriy gidroksid eritmasi quyiladi.",
+        "en": "Chromium(II) chloride solution is blue. Colourless sodium hydroxide solution is poured into it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "Голубой цвет раствора — от ионов Cr²⁺; рядом с ними ионы Cl⁻. Щёлочь добавила в раствор ионы Na⁺ и OH⁻.",
+        "uz": "Eritmaning havorang tusi — Cr²⁺ ionlaridan; ular yonida Cl⁻ ionlari bor. Ishqor eritmaga Na⁺ va OH⁻ ionlarini qoʻshdi.",
+        "en": "The blue colour of the solution comes from Cr²⁺ ions; Cl⁻ ions are beside them. The alkali has added Na⁺ and OH⁻ ions."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Cr²⁺ и два OH⁻",
+        "uz": "Cr²⁺ va ikkita OH⁻",
+        "en": "Cr²⁺ and two OH⁻"
+      },
+      "text": {
+        "ru": "Каждый ион Cr²⁺ находит себе два иона OH⁻. Ионы Na⁺ и Cl⁻ в этой встрече не участвуют — на схеме они тускнеют.",
+        "uz": "Har bir Cr²⁺ ioni oʻziga ikkita OH⁻ ionini topadi. Na⁺ va Cl⁻ ionlari bu uchrashuvda qatnashmaydi — sxemada ular xiralashadi.",
+        "en": "Each Cr²⁺ ion finds two OH⁻ ions. The Na⁺ and Cl⁻ ions take no part in this meeting — they fade in the diagram."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Жёлтый осадок",
+        "uz": "Sariq choʻkma",
+        "en": "A yellow precipitate"
+      },
+      "text": {
+        "ru": "Голубая окраска исчезает: ионы хрома ушли из раствора в жёлтый <b>осадок</b> Cr(OH)₂.",
+        "uz": "Havorang tus yoʻqoladi: xrom ionlari eritmadan sariq <b>choʻkma</b> Cr(OH)₂ ga oʻtdi.",
+        "en": "The blue colour disappears: the chromium ions have left the solution for a yellow <b>precipitate</b> of Cr(OH)₂."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 4.5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Вычеркнем ионы, которые не изменились, — Na⁺ и Cl⁻. В <b>сокращённом ионном уравнении</b> остаются Cr²⁺, два OH⁻ и осадок.",
+        "uz": "Oʻzgarmagan ionlarni — Na⁺ va Cl⁻ ni oʻchiramiz. <b>Qisqa ionli tenglamada</b> Cr²⁺, ikkita OH⁻ va choʻkma qoladi.",
+        "en": "Cross out the ions that did not change — Na⁺ and Cl⁻. The <b>net ionic equation</b> keeps Cr²⁺, two OH⁻ and the precipitate."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Строение осадка",
+        "uz": "Choʻkmaning tuzilishi",
+        "en": "Structure of the precipitate"
+      },
+      "text": {
+        "ru": "В осадке ионы Cr²⁺ и OH⁻ собраны в соотношении 1 : 2. Ион хрома удерживает гидроксид-ионы притяжением зарядов — ионной связью.",
+        "uz": "Choʻkmada Cr²⁺ va OH⁻ ionlari 1 : 2 nisbatda yigʻilgan. Xrom ioni gidroksid ionlarini zaryadlar tortishuvi — ion bogʻ bilan tutib turadi.",
+        "en": "In the precipitate Cr²⁺ and OH⁻ ions are gathered in a 1 : 2 ratio. The chromium ion holds the hydroxide ions by attraction of charges — an ionic bond."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидроксид хрома(II) — жёлтое твёрдое вещество, основание. На воздухе он быстро окисляется: ион Cr²⁺ отдаёт электрон и становится Cr³⁺.",
+        "uz": "Xrom(II) gidroksid — sariq qattiq modda, asos. Havoda u tez oksidlanadi: Cr²⁺ ioni elektron berib, Cr³⁺ ga aylanadi.",
+        "en": "Chromium(II) hydroxide is a yellow solid, a base. In air it oxidises quickly: the Cr²⁺ ion gives away an electron and becomes Cr³⁺."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Cr²⁺ и OH⁻",
+        "uz": "ion bogʻ: Cr²⁺ va OH⁻",
+        "en": "ionic bond: Cr²⁺ and OH⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "O–H: ковалентная полярная связь",
+        "uz": "O–H: qutbli kovalent bogʻ",
+        "en": "O–H: polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "основание · быстро окисляется",
+        "uz": "asos · tez oksidlanadi",
+        "en": "base · oxidises quickly"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 2; настоящий порядок в осадке сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 2 koʻrsatilgan; choʻkmadagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 2 ratio of ions; the real order in the precipitate is more complex"
+      }
+    }
+  ],
+  "labels": {
+    "air": {
+      "ru": "на воздухе",
+      "uz": "havoda",
+      "en": "in air"
+    }
+  },
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "жёлтый осадок",
+      "uz": "sariq choʻkma",
+      "en": "yellow precipitate"
+    }
+  },
+  "unique": {
+    "beat": "yellowCr2",
+    "text": {
+      "ru": "Голубой раствор Cr²⁺ даёт жёлтый осадок; на воздухе он быстро окисляется",
+      "uz": "Havorang Cr²⁺ eritmasi sariq choʻkma beradi; havoda u tez oksidlanadi",
+      "en": "A blue Cr²⁺ solution gives a yellow precipitate; in air it oxidises quickly"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 32",
+    "page": 146
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Cr²⁺",
+      "OH⁻"
+    ]
+  }
+}

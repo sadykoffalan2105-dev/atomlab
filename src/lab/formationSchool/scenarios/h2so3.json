@@ -1,0 +1,275 @@
+{
+  "v": 1,
+  "id": "h2so3",
+  "formula": "H₂SO₃",
+  "name": {
+    "ru": "Сернистая кислота",
+    "uz": "Sulfit kislota",
+    "en": "Sulfurous acid"
+  },
+  "cls": "acid",
+  "archetype": "oxideWater",
+  "variant": "acid-reversible",
+  "equation": {
+    "text": "SO₂ + H₂O ⇄ H₂SO₃",
+    "cond": null,
+    "arrow": {
+      "step": "attach",
+      "at": 4.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "SO₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "сернистый газ · SO₂",
+        "uz": "sulfit angidrid · SO₂",
+        "en": "sulfur dioxide · SO₂"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "вода · H₂O",
+        "uz": "suv · H₂O",
+        "en": "water · H₂O"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "H₂SO₃",
+      "n": 1,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "oxide": {
+      "f": "SO₂",
+      "kind": "acidic",
+      "n": 1,
+      "center": "S",
+      "structure": "molecule"
+    },
+    "water": 1,
+    "mechanism": "addWater",
+    "product": {
+      "f": "H₂SO₃",
+      "n": 1,
+      "center": "S",
+      "groupsOH": 2,
+      "doubleO": 1,
+      "shape": "pyramid",
+      "lonePairs": 1
+    },
+    "ionsInWater": [
+      "H⁺",
+      "HSO₃⁻"
+    ],
+    "reversible": true,
+    "heat": false,
+    "indicator": {
+      "name": "litmus",
+      "to": "red"
+    }
+  },
+  "final": {
+    "kind": "solution",
+    "species": [
+      "H₂SO₃",
+      "SO₂",
+      "H⁺",
+      "HSO₃⁻"
+    ],
+    "weak": true,
+    "reversible": true
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Сернистый газ SO₂ — бесцветный газ с резким запахом. Он хорошо растворяется в воде, даже в капле дождя.",
+        "uz": "Sulfit angidrid SO₂ — oʻtkir hidli rangsiz gaz. U suvda, hatto yomgʻir tomchisida ham yaxshi eriydi.",
+        "en": "Sulfur dioxide SO₂ is a colourless gas with a sharp smell. It dissolves well in water, even in a raindrop."
+      }
+    },
+    {
+      "id": "charges",
+      "dur": 6,
+      "title": {
+        "ru": "Заряды в молекулах",
+        "uz": "Molekulalardagi zaryadlar",
+        "en": "Charges in the molecules"
+      },
+      "text": {
+        "ru": "В молекуле SO₂ общие пары смещены к кислороду, поэтому на атоме серы — частичный положительный заряд. К нему притягивается кислород воды.",
+        "uz": "SO₂ molekulasida umumiy juftlar kislorodga siljigan, shuning uchun oltingugurt atomida qisman musbat zaryad bor. Unga suvning kislorodi tortiladi.",
+        "en": "In an SO₂ molecule the shared pairs are shifted towards oxygen, so the sulfur atom has a partial positive charge. The oxygen of water is attracted to it."
+      }
+    },
+    {
+      "id": "attach",
+      "dur": 7,
+      "title": {
+        "ru": "Присоединение воды",
+        "uz": "Suvning birikishi",
+        "en": "Water adds on"
+      },
+      "text": {
+        "ru": "Кислород воды образует связь с серой, и один атом водорода переходит к соседнему кислороду. Получается молекула H₂SO₃.",
+        "uz": "Suvning kislorodi oltingugurt bilan bogʻ hosil qiladi va bitta vodorod atomi qoʻshni kislorodga oʻtadi. H₂SO₃ molekulasi hosil boʻladi.",
+        "en": "The oxygen of water bonds to sulfur, and one hydrogen atom moves to a neighbouring oxygen. An H₂SO₃ molecule forms."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Строение молекулы",
+        "uz": "Molekulaning tuzilishi",
+        "en": "Structure of the molecule"
+      },
+      "text": {
+        "ru": "Атом серы связан с тремя атомами кислорода, и у него остаётся неподелённая пара. Она отталкивает связи — молекула похожа на пирамиду.",
+        "uz": "Oltingugurt atomi uchta kislorod atomi bilan bogʻlangan, unda yana taqsimlanmagan juft qoladi. U bogʻlarni itaradi — molekula piramidaga oʻxshaydi.",
+        "en": "The sulfur atom is bonded to three oxygen atoms and keeps one lone pair. The pair pushes the bonds away, so the molecule looks like a pyramid."
+      }
+    },
+    {
+      "id": "inWater",
+      "dur": 6,
+      "title": {
+        "ru": "Обратимая реакция",
+        "uz": "Qaytar reaksiya",
+        "en": "A reversible reaction"
+      },
+      "text": {
+        "ru": "Реакция обратима: молекулы кислоты распадаются обратно на SO₂ и воду. Часть из них отщепляет ион H⁺ — раствор кислый.",
+        "uz": "Reaksiya qaytar: kislota molekulalari yana SO₂ va suvga parchalanadi. Ularning bir qismi H⁺ ionini ajratadi — eritma kislotali.",
+        "en": "The reaction is reversible: the acid molecules break back into SO₂ and water. Some of them give off an H⁺ ion, so the solution is acidic."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сернистая кислота существует только в растворе. Так в облаках из дыма заводов получается кислотный дождь.",
+        "uz": "Sulfit kislota faqat eritmada mavjud. Zavod tutunidan bulutlarda kislotali yomgʻir shunday hosil boʻladi.",
+        "en": "Sulfurous acid exists only in solution. This is how factory smoke turns into acid rain in the clouds."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "structure",
+      "at": 1.6,
+      "text": {
+        "ru": "ковалентные полярные связи",
+        "uz": "qutbli kovalent bogʻlar",
+        "en": "polar covalent bonds"
+      }
+    },
+    {
+      "step": "inWater",
+      "at": 4.6,
+      "text": {
+        "ru": "слабая двухосновная кислота",
+        "uz": "kuchsiz ikki asosli kislota",
+        "en": "weak dibasic acid"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "существует только в растворе",
+        "uz": "faqat eritmada mavjud",
+        "en": "exists only in solution"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants",
+        "charges",
+        "attach",
+        "structure"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: размеры атомов и длины связей условны",
+        "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Model: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "inWater"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "бесцветный раствор",
+      "uz": "rangsiz eritma",
+      "en": "colourless solution"
+    }
+  },
+  "unique": {
+    "beat": "acidRain",
+    "text": {
+      "ru": "SO₂ растворяется в капле воды и обратимо даёт кислоту — так рождается кислотный дождь",
+      "uz": "SO₂ suv tomchisida eriydi va qaytar tarzda kislota hosil qiladi — kislotali yomgʻir shunday paydo boʻladi",
+      "en": "SO₂ dissolves in a drop of water and reversibly gives the acid — this is how acid rain is born"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.4",
+    "page": 138
+  },
+  "checks": {
+    "protons": 2
+  }
+}

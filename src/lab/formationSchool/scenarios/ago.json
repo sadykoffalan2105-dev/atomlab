@@ -1,0 +1,348 @@
+{
+  "v": 1,
+  "id": "ago",
+  "formula": "Ag₂O",
+  "name": {
+    "ru": "Оксид серебра",
+    "uz": "Kumush oksidi",
+    "en": "Silver oxide"
+  },
+  "cls": "oxide",
+  "archetype": "exchangeSolution",
+  "variant": "precip-oxide",
+  "equation": {
+    "text": "2AgNO₃ + 2NaOH → Ag₂O↓ + 2NaNO₃ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "AgNO₃",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "нитрат серебра · раствор",
+        "uz": "kumush nitrat · eritma",
+        "en": "silver nitrate · solution"
+      }
+    },
+    {
+      "f": "NaOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид натрия · раствор",
+        "uz": "natriy gidroksid · eritma",
+        "en": "sodium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ag₂O",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "NaNO₃",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "AgNO₃",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Ag⁺",
+            "n": 2
+          },
+          {
+            "f": "NO₃⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "NaOH",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "OH⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Ag⁺",
+        "n": 2
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "NO₃⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "Ag₂O",
+      "tint": "brown-black",
+      "texture": "powder"
+    },
+    "byproducts": [
+      {
+        "f": "H₂O",
+        "sign": "weak"
+      }
+    ],
+    "mechanism": "dehydrate",
+    "intermediate": {
+      "f": "AgOH",
+      "n": 2
+    },
+    "after": null,
+    "ionicFull": "2Ag⁺ + 2NO₃⁻ + 2Na⁺ + 2OH⁻ → Ag₂O↓ + 2Na⁺ + 2NO₃⁻ + H₂O",
+    "ionicNet": "2Ag⁺ + 2OH⁻ → Ag₂O↓ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "cuprite",
+    "cn": [
+      2,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Ag⁺",
+        "n": 2
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "brown-black",
+    "source": "типа куприта: Ag⁺ 2, O²⁻ 4"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор нитрата серебра и раствор гидроксида натрия — оба бесцветные. Их сливают.",
+        "uz": "Kumush nitrat eritmasi ham, natriy gidroksid eritmasi ham rangsiz. Ular aralashtiriladi.",
+        "en": "Silver nitrate solution and sodium hydroxide solution are both colourless. They are mixed."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "Нитрат серебра в воде распался на ионы Ag⁺ и нитрат-ионы, гидроксид натрия — на ионы Na⁺ и OH⁻.",
+        "uz": "Kumush nitrat suvda Ag⁺ ionlari va nitrat ionlariga, natriy gidroksid Na⁺ va OH⁻ ionlariga ajralgan.",
+        "en": "In water silver nitrate has split into Ag⁺ ions and nitrate ions, sodium hydroxide into Na⁺ and OH⁻ ions."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 7,
+      "title": {
+        "ru": "Неустойчивый AgOH",
+        "uz": "Beqaror AgOH",
+        "en": "Unstable AgOH"
+      },
+      "text": {
+        "ru": "Ион Ag⁺ и ион OH⁻ соединяются в частицу AgOH. Она неустойчива и существует лишь мгновение.",
+        "uz": "Ag⁺ ioni va OH⁻ ioni AgOH zarrachasiga birikadi. U beqaror va faqat bir lahza mavjud boʻladi.",
+        "en": "An Ag⁺ ion and an OH⁻ ion join into an AgOH particle. It is unstable and exists only for an instant."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 6.5,
+      "title": {
+        "ru": "Бурый осадок",
+        "uz": "Qoʻngʻir choʻkma",
+        "en": "A brown precipitate"
+      },
+      "text": {
+        "ru": "Две частицы AgOH теряют одну молекулу воды. Остаются два иона Ag⁺ и ион O²⁻ — выпадает бурый <b>осадок</b> Ag₂O.",
+        "uz": "Ikkita AgOH zarrachasi bitta suv molekulasini yoʻqotadi. Ikkita Ag⁺ ioni va O²⁻ ioni qoladi — qoʻngʻir <b>choʻkma</b> Ag₂O tushadi.",
+        "en": "Two AgOH particles lose one water molecule. Two Ag⁺ ions and an O²⁻ ion remain — a brown <b>precipitate</b> of Ag₂O forms."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 4.5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Na⁺ и нитрат-ионы в реакции не участвуют. В <b>сокращённом уравнении</b> — ионы серебра, гидроксид-ионы, осадок и вода.",
+        "uz": "Na⁺ va nitrat ionlari reaksiyada qatnashmaydi. <b>Qisqa ionli tenglamada</b> — kumush ionlari, gidroksid ionlari, choʻkma va suv.",
+        "en": "The Na⁺ and nitrate ions take no part in the reaction. The <b>net ionic equation</b> has silver ions, hydroxide ions, the precipitate and water."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
+      "text": {
+        "ru": "В кристалле каждый ион O²⁻ окружён четырьмя ионами Ag⁺, а каждый ион Ag⁺ — двумя ионами O²⁻. Связь между ними — <b>ионная</b>.",
+        "uz": "Kristallda har bir O²⁻ ioni toʻrtta Ag⁺ ioni bilan, har bir Ag⁺ ioni esa ikkita O²⁻ ioni bilan oʻralgan. Ular orasidagi bogʻ — <b>ion bogʻ</b>.",
+        "en": "In the crystal each O²⁻ ion is surrounded by four Ag⁺ ions, and each Ag⁺ ion by two O²⁻ ions. The bond between them is <b>ionic</b>."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид серебра — тёмно-бурый порошок, в воде почти не растворяется. При нагревании он распадается на серебро и кислород.",
+        "uz": "Kumush oksid — toʻq qoʻngʻir kukun, suvda deyarli erimaydi. Qizdirilganda u kumush va kislorodga parchalanadi.",
+        "en": "Silver oxide is a dark brown powder that hardly dissolves in water. On heating it breaks down into silver and oxygen."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 4.2,
+      "text": {
+        "ru": "ионная связь: Ag⁺ и O²⁻",
+        "uz": "ion bogʻ: Ag⁺ va O²⁻",
+        "en": "ionic bond: Ag⁺ and O²⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "основный оксид · твёрдое вещество",
+        "uz": "asosli oksid · qattiq modda",
+        "en": "basic oxide · solid"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "labels": {
+    "unstable": {
+      "ru": "неустойчив",
+      "uz": "beqaror",
+      "en": "unstable"
+    }
+  },
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "тёмно-бурый порошок",
+      "uz": "toʻq qoʻngʻir kukun",
+      "en": "dark brown powder"
+    }
+  },
+  "unique": {
+    "beat": "unstableAgOH",
+    "text": {
+      "ru": "AgOH не живёт и секунды: две частицы теряют воду — бурый осадок Ag₂O",
+      "uz": "AgOH bir soniya ham yashamaydi: ikkita zarracha suvni yoʻqotadi — qoʻngʻir Ag₂O choʻkmasi",
+      "en": "AgOH does not last even a second: two particles lose water — a brown precipitate of Ag₂O"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.8",
+    "page": 102
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ag⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      2,
+      4
+    ]
+  }
+}

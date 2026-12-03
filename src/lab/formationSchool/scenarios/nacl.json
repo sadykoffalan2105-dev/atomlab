@@ -2,27 +2,143 @@
   "v": 1,
   "id": "nacl",
   "formula": "NaCl",
-  "name": { "ru": "Хлорид натрия", "uz": "Natriy xlorid", "en": "Sodium chloride" },
+  "name": {
+    "ru": "Хлорид натрия",
+    "uz": "Natriy xloridi",
+    "en": "Sodium chloride"
+  },
   "cls": "salt",
   "archetype": "ionicFromElements",
-  "variant": "rocksalt",
+  "variant": "ab-rocksalt",
   "equation": {
     "text": "2Na + Cl₂ → 2NaCl",
     "cond": null,
-    "arrow": { "step": "ions", "at": 3.6 },
-    "final": { "step": "final", "at": 0.5 }
+    "arrow": {
+      "step": "ions",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
   },
   "reactants": [
-    { "f": "Na", "n": 2, "state": "s", "label": { "ru": "натрий · металл", "uz": "natriy · metall", "en": "sodium · metal" } },
-    { "f": "Cl₂", "n": 1, "state": "g", "label": { "ru": "хлор · газ", "uz": "xlor · gaz", "en": "chlorine · gas" } }
+    {
+      "f": "Na",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "натрий · металл",
+        "uz": "natriy · metall",
+        "en": "sodium · metal"
+      }
+    },
+    {
+      "f": "Cl₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    }
   ],
-  "products": [{ "f": "NaCl", "n": 2, "state": "s" }],
-  "focus": {},
-  "final": { "kind": "ionicLattice", "lattice": "rocksalt", "cn": [6, 6] },
+  "products": [
+    {
+      "f": "NaCl",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "metal": {
+      "el": "Na",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        1
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Na⁺",
+        "shells": [
+          2,
+          8
+        ]
+      },
+      "gives": 1,
+      "fromInner": 0
+    },
+    "nonmetal": {
+      "el": "Cl",
+      "mode": "full",
+      "shells": [
+        2,
+        8,
+        7
+      ],
+      "n": 1,
+      "ion": {
+        "f": "Cl⁻",
+        "shells": [
+          2,
+          8,
+          8
+        ]
+      },
+      "takes": 1,
+      "source": {
+        "f": "Cl₂",
+        "kind": "molecule",
+        "bondOrder": 1
+      },
+      "bondKept": null
+    },
+    "extraCations": [],
+    "electrons": 1,
+    "halfReactions": [
+      "Na⁰ − 1e⁻ → Na⁺",
+      "Cl⁰ + 1e⁻ → Cl⁻"
+    ],
+    "dEN": 2.23,
+    "covalentNote": false,
+    "metalSource": {
+      "kind": "solid"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "gen": "nacl",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "Na⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "NaCl, 6:6 (генератор есть)"
+  },
   "steps": [
     {
-      "id": "reactants", "dur": 5.8,
-      "title": { "ru": "Что вступает в реакцию", "uz": "Reaksiyaga nima kirishadi", "en": "What reacts" },
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
       "text": {
         "ru": "Натрий — мягкий серебристый металл. Хлор — жёлто-зелёный газ, его молекула Cl₂ состоит из двух атомов.",
         "uz": "Natriy — yumshoq kumushrang metall. Xlor — sariq-yashil gaz, uning Cl₂ molekulasi ikki atomdan iborat.",
@@ -30,8 +146,13 @@
       }
     },
     {
-      "id": "shells", "dur": 6,
-      "title": { "ru": "Строение атомов", "uz": "Atomlarning tuzilishi", "en": "Structure of the atoms" },
+      "id": "shells",
+      "dur": 6,
+      "title": {
+        "ru": "Строение атомов",
+        "uz": "Atomlarning tuzilishi",
+        "en": "Structure of the atoms"
+      },
       "text": {
         "ru": "В атоме натрия на внешнем слое один электрон. В атоме хлора — семь: до завершённого слоя не хватает одного.",
         "uz": "Natriy atomining tashqi qavatida bitta elektron bor. Xlor atomida yettita: qavat tugallanishi uchun bittasi yetishmaydi.",
@@ -39,8 +160,13 @@
       }
     },
     {
-      "id": "transfer", "dur": 6,
-      "title": { "ru": "Переход электрона", "uz": "Elektronning oʻtishi", "en": "Electron transfer" },
+      "id": "transfer",
+      "dur": 6,
+      "title": {
+        "ru": "Переход электрона",
+        "uz": "Elektronning oʻtishi",
+        "en": "Electron transfer"
+      },
       "text": {
         "ru": "Натрий отдаёт свой внешний электрон хлору. Теперь у обоих внешний слой завершён — на нём 8 электронов.",
         "uz": "Natriy tashqi elektronini xlorga beradi. Endi ikkalasining ham tashqi qavati tugallangan — unda 8 ta elektron.",
@@ -48,8 +174,13 @@
       }
     },
     {
-      "id": "ions", "dur": 5.5,
-      "title": { "ru": "Ионы и ионная связь", "uz": "Ionlar va ion bogʻ", "en": "Ions and the ionic bond" },
+      "id": "ions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ионы и ионная связь",
+        "uz": "Ionlar va ion bogʻ",
+        "en": "Ions and the ionic bond"
+      },
       "text": {
         "ru": "Атомы стали ионами: Na⁺ и Cl⁻. Разноимённо заряженные ионы притягиваются — это <b>ионная связь</b>.",
         "uz": "Atomlar ionlarga aylandi: Na⁺ va Cl⁻. Qarama-qarshi zaryadlangan ionlar bir-biriga tortiladi — bu <b>ion bogʻ</b>.",
@@ -57,8 +188,13 @@
       }
     },
     {
-      "id": "lattice", "dur": 7,
-      "title": { "ru": "Кристаллическая решётка", "uz": "Kristall panjara", "en": "Crystal lattice" },
+      "id": "lattice",
+      "dur": 7,
+      "title": {
+        "ru": "Кристаллическая решётка",
+        "uz": "Kristall panjara",
+        "en": "Crystal lattice"
+      },
       "text": {
         "ru": "Ионы выстраиваются в строгом порядке: каждый ион Na⁺ окружён шестью ионами Cl⁻, а каждый Cl⁻ — шестью Na⁺.",
         "uz": "Ionlar qatʼiy tartibda joylashadi: har bir Na⁺ ionini oltita Cl⁻ ioni, har bir Cl⁻ ni esa oltita Na⁺ oʻrab turadi.",
@@ -66,8 +202,13 @@
       }
     },
     {
-      "id": "final", "dur": 5.5,
-      "title": { "ru": "Итог", "uz": "Xulosa", "en": "Summary" },
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
       "text": {
         "ru": "Одна молекула Cl₂ даёт два иона Cl⁻, поэтому атомов натрия нужно два. Кристаллы соли — кубики, как и её решётка.",
         "uz": "Bitta Cl₂ molekulasi ikkita Cl⁻ ioni beradi, shuning uchun natriy atomi ikkita kerak. Tuz kristallari ham panjarasi kabi kubchalar.",
@@ -76,25 +217,94 @@
     }
   ],
   "chips": [
-    { "step": "ions", "at": 3.8, "text": { "ru": "ионная связь", "uz": "ion bogʻ", "en": "ionic bond" } },
-    { "step": "lattice", "at": 4.5, "text": { "ru": "ионная кристаллическая решётка", "uz": "ionli kristall panjara", "en": "ionic crystal lattice" } },
-    { "step": "final", "at": 0.9, "text": { "ru": "t плавления 801 °C", "uz": "suyuqlanish harorati 801 °C", "en": "melting point 801 °C" } }
+    {
+      "step": "ions",
+      "at": 3.8,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 4.5,
+      "text": {
+        "ru": "ионная кристаллическая решётка",
+        "uz": "ionli kristall panjara",
+        "en": "ionic crystal lattice"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "t плавления 801 °C",
+        "uz": "suyuqlanish temperaturasi 801 °C",
+        "en": "melting point 801 °C"
+      }
+    }
   ],
   "notes": [
     {
-      "steps": ["shells", "transfer", "ions"], "at": 1.0, "until": -0.1,
-      "text": { "ru": "Схема: размеры атомов и расстояния условны", "uz": "Sxema: atomlarning oʻlchami va masofalar shartli", "en": "Diagram: sizes of atoms and distances are not to scale" }
+      "steps": [
+        "shells",
+        "transfer",
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и расстояния условны",
+        "uz": "Sxema: atomlarning oʻlchami va masofalar shartli",
+        "en": "Diagram: sizes of atoms and distances are not to scale"
+      }
     },
     {
-      "steps": ["lattice", "final"], "at": 0.7, "until": 0,
-      "text": { "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок", "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan", "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible" }
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
     }
   ],
-  "facts": { "state25": "solid", "mp": "801 °C", "color": { "ru": "бесцветные кристаллы", "uz": "rangsiz kristallar", "en": "colourless crystals" } },
-  "unique": {
-    "beat": "latticeGrowth",
-    "text": { "ru": "Решётка растёт из одной пары ионов; у каждого иона 6 соседей", "uz": "Panjara bitta ion juftidan oʻsadi; har bir ionning 6 ta qoʻshnisi bor", "en": "The lattice grows from one pair of ions; each ion has 6 neighbours" }
+  "facts": {
+    "state25": "solid",
+    "mp": "801 °C",
+    "color": {
+      "ru": "бесцветные кристаллы",
+      "uz": "rangsiz kristallar",
+      "en": "colourless crystals"
+    }
   },
-  "textbook": { "grade": 8 },
-  "checks": { "electronsTransferred": 2, "ions": ["Na⁺", "Cl⁻"], "cn": 6 }
+  "unique": {
+    "beat": "latticeGrowth6",
+    "text": {
+      "ru": "Решётка растёт из одной пары ионов; у каждого иона 6 соседей",
+      "uz": "Panjara bitta ion juftidan oʻsadi; har bir ionning 6 ta qoʻshnisi bor",
+      "en": "The lattice grows from one pair of ions; each ion has 6 neighbours"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.12",
+    "page": 70
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Na⁺",
+      "Cl⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
 }

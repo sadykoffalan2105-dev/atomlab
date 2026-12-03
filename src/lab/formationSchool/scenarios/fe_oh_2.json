@@ -1,0 +1,339 @@
+{
+  "v": 1,
+  "id": "fe_oh_2",
+  "formula": "Fe(OH)₂",
+  "name": {
+    "ru": "Гидроксид железа(II)",
+    "uz": "Temir(II) gidroksidi",
+    "en": "Iron(II) hydroxide"
+  },
+  "cls": "base",
+  "archetype": "exchangeSolution",
+  "variant": "precip-hydroxide",
+  "equation": {
+    "text": "FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "FeCl₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорид железа(II) · раствор",
+        "uz": "temir(II) xlorid · eritma",
+        "en": "iron(II) chloride · solution"
+      }
+    },
+    {
+      "f": "NaOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид натрия · раствор",
+        "uz": "natriy gidroksid · eritma",
+        "en": "sodium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Fe(OH)₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "NaCl",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "FeCl₂",
+        "tint": "pale-green",
+        "ions": [
+          {
+            "f": "Fe²⁺",
+            "n": 1,
+            "tint": "pale-green"
+          },
+          {
+            "f": "Cl⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "NaOH",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "OH⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "Cl⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "Fe(OH)₂",
+      "tint": "grey-green",
+      "texture": "flakes"
+    },
+    "byproducts": [],
+    "mechanism": null,
+    "after": {
+      "text": "oxidizesInAir",
+      "half": "Fe²⁺ − 1e⁻ → Fe³⁺",
+      "to": "brown"
+    },
+    "ionicFull": "Fe²⁺ + 2Cl⁻ + 2Na⁺ + 2OH⁻ → Fe(OH)₂↓ + 2Na⁺ + 2Cl⁻",
+    "ionicNet": "Fe²⁺ + 2OH⁻ → Fe(OH)₂↓"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "layeredCdI2",
+    "cn": [
+      6,
+      3
+    ],
+    "ions": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "grey-green",
+    "source": "слои (тип CdI₂): слой Fe²⁺ между двумя слоями OH⁻; в ионе OH⁻ связь O–H ковалентная полярная"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор хлорида железа(II) — бледно-зелёный. К нему приливают бесцветный раствор гидроксида натрия.",
+        "uz": "Temir(II) xlorid eritmasi — och yashil. Unga rangsiz natriy gidroksid eritmasi quyiladi.",
+        "en": "Iron(II) chloride solution is pale green. Colourless sodium hydroxide solution is poured into it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе соли — ионы Fe²⁺ и Cl⁻, в растворе щёлочи — ионы Na⁺ и OH⁻. Теперь все они в одной пробирке.",
+        "uz": "Tuz eritmasida Fe²⁺ va Cl⁻ ionlari, ishqor eritmasida Na⁺ va OH⁻ ionlari bor. Endi ularning hammasi bitta probirkada.",
+        "en": "The salt solution holds Fe²⁺ and Cl⁻ ions, the alkali solution Na⁺ and OH⁻ ions. Now they are all in one test tube."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Fe²⁺ и два OH⁻",
+        "uz": "Fe²⁺ va ikkita OH⁻",
+        "en": "Fe²⁺ and two OH⁻"
+      },
+      "text": {
+        "ru": "У иона Fe²⁺ заряд 2+, поэтому на него приходится два иона OH⁻. Они сближаются, и вода между ними расступается.",
+        "uz": "Fe²⁺ ionining zaryadi 2+, shuning uchun unga ikkita OH⁻ ioni toʻgʻri keladi. Ular yaqinlashadi, oradagi suv chetga suriladi.",
+        "en": "The Fe²⁺ ion has a 2+ charge, so it takes two OH⁻ ions. They move closer, and the water between them moves aside."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Серо-зелёный осадок",
+        "uz": "Kulrang-yashil choʻkma",
+        "en": "A grey-green precipitate"
+      },
+      "text": {
+        "ru": "Выпадает серо-зелёный <b>осадок</b> Fe(OH)₂. Ионы железа ушли в него из раствора.",
+        "uz": "Kulrang-yashil <b>choʻkma</b> Fe(OH)₂ tushadi. Temir ionlari eritmadan unga oʻtdi.",
+        "en": "A grey-green <b>precipitate</b> of Fe(OH)₂ forms. The iron ions have left the solution and gone into it."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 4.5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Na⁺ и Cl⁻ остаются в растворе как были. Суть реакции — в <b>сокращённом ионном уравнении</b>: Fe²⁺ и два OH⁻ дают осадок.",
+        "uz": "Na⁺ va Cl⁻ ionlari eritmada qanday boʻlsa, shunday qoladi. Reaksiyaning mohiyati — <b>qisqa ionli tenglamada</b>: Fe²⁺ va ikkita OH⁻ choʻkma beradi.",
+        "en": "The Na⁺ and Cl⁻ ions stay in solution as they were. The heart of the reaction is the <b>net ionic equation</b>: Fe²⁺ and two OH⁻ give a precipitate."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Слои ионов",
+        "uz": "Ion qatlamlari",
+        "en": "Layers of ions"
+      },
+      "text": {
+        "ru": "В кристалле слой ионов Fe²⁺ лежит между двумя слоями ионов OH⁻. У каждого иона железа шесть соседей — ионов OH⁻.",
+        "uz": "Kristallda Fe²⁺ ionlari qatlami ikki qatlam OH⁻ ionlari orasida yotadi. Har bir temir ionining oltita qoʻshnisi — OH⁻ ionlari bor.",
+        "en": "In the crystal a layer of Fe²⁺ ions lies between two layers of OH⁻ ions. Each iron ion has six neighbours — OH⁻ ions."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидроксид железа(II) — серо-зелёный осадок. На воздухе он буреет: кислород забирает у иона Fe²⁺ электрон, и получается Fe³⁺.",
+        "uz": "Temir(II) gidroksid — kulrang-yashil choʻkma. Havoda u qoʻngʻir tusga kiradi: kislorod Fe²⁺ ionidan elektron oladi va Fe³⁺ hosil boʻladi.",
+        "en": "Iron(II) hydroxide is a grey-green precipitate. In air it turns brown: oxygen takes an electron from the Fe²⁺ ion, giving Fe³⁺."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Fe²⁺ и OH⁻",
+        "uz": "ion bogʻ: Fe²⁺ va OH⁻",
+        "en": "ionic bond: Fe²⁺ and OH⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "слои ионов · у Fe²⁺ 6 соседей",
+        "uz": "ion qatlamlari · Fe²⁺ ning 6 ta qoʻshnisi",
+        "en": "layers of ions · Fe²⁺ has 6 neighbours"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "на воздухе окисляется и буреет",
+        "uz": "havoda oksidlanib, qoʻngʻir tusga kiradi",
+        "en": "in air it oxidises and turns brown"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы были видны слои",
+        "uz": "Model: kristall boʻlagi; qatlamlar koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the layers are visible"
+      }
+    }
+  ],
+  "labels": {
+    "air": {
+      "ru": "на воздухе",
+      "uz": "havoda",
+      "en": "in air"
+    }
+  },
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "серо-зелёный осадок",
+      "uz": "kulrang-yashil choʻkma",
+      "en": "grey-green precipitate"
+    }
+  },
+  "unique": {
+    "beat": "greenToBrown",
+    "text": {
+      "ru": "Серо-зелёный осадок на воздухе буреет: Fe²⁺ отдаёт электрон и становится Fe³⁺",
+      "uz": "Kulrang-yashil choʻkma havoda qoʻngʻir tusga kiradi: Fe²⁺ elektron berib, Fe³⁺ ga aylanadi",
+      "en": "The grey-green precipitate turns brown in air: Fe²⁺ gives away an electron and becomes Fe³⁺"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 35",
+    "page": 161
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Fe²⁺",
+      "OH⁻"
+    ],
+    "cn": [
+      6,
+      3
+    ]
+  }
+}

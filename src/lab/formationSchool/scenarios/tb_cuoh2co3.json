@@ -1,0 +1,374 @@
+{
+  "v": 1,
+  "id": "tb_cuoh2co3",
+  "formula": "(CuOH)₂CO₃",
+  "name": {
+    "ru": "Гидроксокарбонат меди(II) (малахит)",
+    "uz": "Mis(II) gidroksokarbonati (malaxit)",
+    "en": "Basic copper(II) carbonate (malachite)"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "precip-basic-salt",
+  "equation": {
+    "text": "2CuSO₄ + 2Na₂CO₃ + H₂O → (CuOH)₂CO₃↓ + 2Na₂SO₄ + CO₂↑",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CuSO₄",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "сульфат меди(II) · раствор",
+        "uz": "mis(II) sulfat · eritma",
+        "en": "copper(II) sulfate · solution"
+      }
+    },
+    {
+      "f": "Na₂CO₃",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "карбонат натрия · раствор соды",
+        "uz": "natriy karbonat · soda eritmasi",
+        "en": "sodium carbonate · soda solution"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "(CuOH)₂CO₃",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "Na₂SO₄",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "CO₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "CuSO₄",
+        "tint": "blue",
+        "ions": [
+          {
+            "f": "Cu²⁺",
+            "n": 2,
+            "tint": "blue"
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "Na₂CO₃",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 4
+          },
+          {
+            "f": "CO₃²⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Cu²⁺",
+        "n": 2
+      },
+      {
+        "f": "CO₃²⁻",
+        "n": 2
+      },
+      {
+        "f": "H₂O",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "SO₄²⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "(CuOH)₂CO₃",
+      "tint": "green",
+      "texture": "powder"
+    },
+    "byproducts": [
+      {
+        "f": "CO₂",
+        "sign": "gas"
+      }
+    ],
+    "mechanism": "split",
+    "pre": {
+      "eq": "CO₃²⁻ + H₂O → 2OH⁻ + CO₂↑"
+    },
+    "after": null,
+    "ionicFull": "2Cu²⁺ + 2SO₄²⁻ + 4Na⁺ + 2CO₃²⁻ + H₂O → (CuOH)₂CO₃↓ + 4Na⁺ + 2SO₄²⁻ + CO₂↑",
+    "ionicNet": "2Cu²⁺ + 2CO₃²⁻ + H₂O → (CuOH)₂CO₃↓ + CO₂↑"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Cu²⁺",
+        "n": 2
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      },
+      {
+        "f": "CO₃²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "green",
+    "source": "ионная решётка катионов и многоатомных ионов; OH⁻: O–H ковалентная полярная + 1 e⁻ от металла на O; CO₃²⁻: плоский треугольник; одна C=O, две C–O⁻"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Голубой раствор сульфата меди(II) сливают с бесцветным раствором карбоната натрия — соды.",
+        "uz": "Havorang mis(II) sulfat eritmasi rangsiz natriy karbonat — soda eritmasi bilan aralashtiriladi.",
+        "en": "A blue solution of copper(II) sulfate is mixed with a colourless solution of sodium carbonate — soda."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе четыре вида ионов: ионы меди и сульфат-ионы, ионы натрия и карбонат-ионы. Вода здесь не только растворитель: она тоже вступит в реакцию.",
+        "uz": "Eritmada toʻrt xil ion bor: mis va sulfat ionlari, natriy va karbonat ionlari. Suv bu yerda faqat erituvchi emas: u ham reaksiyaga kirishadi.",
+        "en": "The solution holds four kinds of ions: copper and sulfate ions, sodium and carbonate ions. Water is not only the solvent here: it will react too."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 7.5,
+      "title": {
+        "ru": "Карбонат-ион и вода",
+        "uz": "Karbonat ioni va suv",
+        "en": "A carbonate ion and water"
+      },
+      "text": {
+        "ru": "Один карбонат-ион реагирует с молекулой воды: получаются два иона OH⁻ и молекула CO₂. Второй карбонат-ион остаётся целым.",
+        "uz": "Bitta karbonat ioni suv molekulasi bilan reaksiyaga kirishadi: ikkita OH⁻ ioni va CO₂ molekulasi hosil boʻladi. Ikkinchi karbonat ioni butun qoladi.",
+        "en": "One carbonate ion reacts with a water molecule: two OH⁻ ions and a CO₂ molecule form. The second carbonate ion stays whole."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 6.5,
+      "title": {
+        "ru": "Зелёный осадок и газ",
+        "uz": "Yashil choʻkma va gaz",
+        "en": "A green precipitate and a gas"
+      },
+      "text": {
+        "ru": "Два иона Cu²⁺ собирают вокруг себя два иона OH⁻ и карбонат-ион: выпадает зелёный <b>осадок</b>. Пузырьки углекислого газа поднимаются вверх.",
+        "uz": "Ikkita Cu²⁺ ioni atrofiga ikkita OH⁻ ioni va karbonat ionini yigʻadi: yashil <b>choʻkma</b> tushadi. Karbonat angidrid pufakchalari yuqoriga koʻtariladi.",
+        "en": "Two Cu²⁺ ions gather two OH⁻ ions and a carbonate ion around them: a green <b>precipitate</b> forms. Bubbles of carbon dioxide rise."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Na⁺ и сульфат-ионы остаются в растворе. В <b>сокращённом уравнении</b> — ионы меди, карбонат-ионы, вода, осадок и газ.",
+        "uz": "Na⁺ va sulfat ionlari eritmada qoladi. <b>Qisqa ionli tenglamada</b> — mis ionlari, karbonat ionlari, suv, choʻkma va gaz.",
+        "en": "The Na⁺ and sulfate ions stay in solution. The <b>net ionic equation</b> has copper ions, carbonate ions, water, the precipitate and the gas."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Основная соль",
+        "uz": "Asosli tuz",
+        "en": "A basic salt"
+      },
+      "text": {
+        "ru": "В решётке три вида ионов: Cu²⁺, OH⁻ и CO₃²⁻. Соль, в которой кроме кислотного остатка есть ионы OH⁻, называют <b>основной</b>.",
+        "uz": "Panjarada uch xil ion bor: Cu²⁺, OH⁻ va CO₃²⁻. Kislota qoldigʻidan tashqari OH⁻ ionlari ham boʻlgan tuz <b>asosli tuz</b> deyiladi.",
+        "en": "The lattice has three kinds of ions: Cu²⁺, OH⁻ and CO₃²⁻. A salt that contains OH⁻ ions as well as the acid anion is called a <b>basic salt</b>."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидроксокарбонат меди(II) — зелёное твёрдое вещество. В природе это минерал малахит, а на старой меди — зелёный налёт, патина.",
+        "uz": "Mis(II) gidroksokarbonat — yashil qattiq modda. Tabiatda bu malaxit minerali, eski mis buyumlarda esa yashil gʻubor — patina.",
+        "en": "Basic copper(II) carbonate is a green solid. In nature it is the mineral malachite, and on old copper it is the green coating called patina."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.6,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "основная соль: Cu²⁺, OH⁻, CO₃²⁻",
+        "uz": "asosli tuz: Cu²⁺, OH⁻, CO₃²⁻",
+        "en": "basic salt: Cu²⁺, OH⁻, CO₃²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "зелёный осадок · малахит",
+        "uz": "yashil choʻkma · malaxit",
+        "en": "green precipitate · malachite"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: реакция карбонат-иона с водой показана упрощённо, одним шагом",
+        "uz": "Sxema: karbonat ionining suv bilan reaksiyasi soddalashtirib, bir bosqichda koʻrsatilgan",
+        "en": "Diagram: the reaction of the carbonate ion with water is simplified to one step"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 2 : 1; настоящая решётка малахита сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 2 : 1 koʻrsatilgan; malaxitning haqiqiy panjarasi murakkabroq",
+        "en": "Diagram: shows the 2 : 2 : 1 ratio of ions; the real lattice of malachite is more complex"
+      }
+    }
+  ],
+  "labels": {
+    "patina": {
+      "ru": "патина на меди",
+      "uz": "misdagi patina",
+      "en": "patina on copper"
+    }
+  },
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "зелёный осадок",
+      "uz": "yashil choʻkma",
+      "en": "green precipitate"
+    }
+  },
+  "unique": {
+    "beat": "malachite",
+    "text": {
+      "ru": "Зелёный малахит: в одной решётке сразу Cu²⁺, OH⁻ и CO₃²⁻; рядом пузырьки CO₂",
+      "uz": "Yashil malaxit: bitta panjarada birdaniga Cu²⁺, OH⁻ va CO₃²⁻; yonida CO₂ pufakchalari",
+      "en": "Green malachite: Cu²⁺, OH⁻ and CO₃²⁻ in one lattice, with CO₂ bubbles beside it"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 28",
+    "page": 134
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Cu²⁺",
+      "OH⁻",
+      "CO₃²⁻"
+    ]
+  }
+}

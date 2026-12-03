@@ -1,0 +1,293 @@
+{
+  "v": 1,
+  "id": "tb_cuso4_5h2o",
+  "formula": "CuSO₄·5H₂O",
+  "name": {
+    "ru": "Медный купорос",
+    "uz": "Mis kuporosi",
+    "en": "Copper(II) sulfate pentahydrate"
+  },
+  "cls": "salt",
+  "archetype": "hydration",
+  "variant": "hydrate-color",
+  "equation": {
+    "text": "CuSO₄ + 5H₂O → CuSO₄·5H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "embed",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CuSO₄",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "сульфат меди(II) · безводный",
+        "uz": "mis(II) sulfat · suvsiz",
+        "en": "copper(II) sulfate · anhydrous"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 5,
+      "state": "l",
+      "label": {
+        "ru": "вода · H₂O",
+        "uz": "suv · H₂O",
+        "en": "water · H₂O"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "CuSO₄·5H₂O",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "salt": {
+      "f": "CuSO₄",
+      "ions": [
+        {
+          "f": "Cu²⁺",
+          "n": 1
+        },
+        {
+          "f": "SO₄²⁻",
+          "n": 1
+        }
+      ],
+      "tint": "white"
+    },
+    "water": {
+      "shape": "square",
+      "extra": {
+        "n": 1,
+        "to": "SO₄²⁻",
+        "bond": "hydrogen"
+      },
+      "shared": false,
+      "layers": false,
+      "n": 5,
+      "around": "Cu²⁺",
+      "nearCation": 4
+    },
+    "tintAfter": "blue",
+    "showInScene": 5,
+    "heatBack": true,
+    "kind": "hydrate"
+  },
+  "final": {
+    "kind": "hydrate",
+    "lattice": "schema",
+    "ions": [
+      {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "water": {
+      "n": 5,
+      "around": "Cu²⁺",
+      "nearCation": 4,
+      "extra": {
+        "n": 1,
+        "to": "SO₄²⁻",
+        "bond": "hydrogen"
+      },
+      "tintBefore": "white"
+    },
+    "tint": "blue"
+  },
+  "steps": [
+    {
+      "id": "salt",
+      "dur": 5.5,
+      "title": {
+        "ru": "Безводная соль",
+        "uz": "Suvsiz tuz",
+        "en": "The anhydrous salt"
+      },
+      "text": {
+        "ru": "Безводный сульфат меди(II) — белый порошок. В его кристалле ионы Cu²⁺ и SO₄²⁻ стоят вплотную друг к другу.",
+        "uz": "Suvsiz mis(II) sulfat — oq kukun. Uning kristallida Cu²⁺ va SO₄²⁻ ionlari bir-biriga zich joylashgan.",
+        "en": "Anhydrous copper(II) sulfate is a white powder. In its crystal the Cu²⁺ and SO₄²⁻ ions sit close together."
+      }
+    },
+    {
+      "id": "water",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула воды — диполь",
+        "uz": "Suv molekulasi — dipol",
+        "en": "A water molecule is a dipole"
+      },
+      "text": {
+        "ru": "Молекула воды — диполь: на атоме кислорода частичный отрицательный заряд и две неподелённые пары, на атомах водорода — положительный.",
+        "uz": "Suv molekulasi — dipol: kislorod atomida qisman manfiy zaryad va ikkita taqsimlanmagan juft, vodorod atomlarida esa qisman musbat zaryad bor.",
+        "en": "A water molecule is a dipole: the oxygen atom has a partial negative charge and two lone pairs, the hydrogen atoms a partial positive charge."
+      }
+    },
+    {
+      "id": "orient",
+      "dur": 6.5,
+      "title": {
+        "ru": "Вода поворачивается к катиону",
+        "uz": "Suv kationga buriladi",
+        "en": "Water turns to the cation"
+      },
+      "text": {
+        "ru": "Четыре молекулы воды поворачиваются кислородом к иону Cu²⁺ и встают вокруг него квадратом.",
+        "uz": "Toʻrtta suv molekulasi kislorod tomoni bilan Cu²⁺ ioniga buriladi va uning atrofida kvadrat boʻlib joylashadi.",
+        "en": "Four water molecules turn their oxygen towards the Cu²⁺ ion and arrange themselves in a square around it."
+      }
+    },
+    {
+      "id": "embed",
+      "dur": 6.5,
+      "title": {
+        "ru": "Вода встраивается в кристалл",
+        "uz": "Suv kristallga joylashadi",
+        "en": "Water settles into the crystal"
+      },
+      "text": {
+        "ru": "Пятая молекула воды держится у иона SO₄²⁻ водородной связью. Все пять встраиваются в кристалл — это <b>кристаллизационная вода</b>.",
+        "uz": "Beshinchi suv molekulasi SO₄²⁻ ioni yonida vodorod bogʻ bilan ushlanib turadi. Beshalasi ham kristallga joylashadi — bu <b>kristallizatsiya suvi</b>.",
+        "en": "The fifth water molecule is held next to the SO₄²⁻ ion by a hydrogen bond. All five settle into the crystal — this is <b>water of crystallisation</b>."
+      }
+    },
+    {
+      "id": "color",
+      "dur": 5.5,
+      "title": {
+        "ru": "Цвет меняется",
+        "uz": "Rang oʻzgaradi",
+        "en": "The colour changes"
+      },
+      "text": {
+        "ru": "Ион Cu²⁺ в окружении воды поглощает свет иначе: белый порошок становится синим. Получился <b>кристаллогидрат</b>.",
+        "uz": "Suv bilan oʻralgan Cu²⁺ ioni yorugʻlikni boshqacha yutadi: oq kukun koʻk rangga kiradi. <b>Kristallogidrat</b> hosil boʻldi.",
+        "en": "Surrounded by water, the Cu²⁺ ion absorbs light differently: the white powder turns blue. A <b>crystal hydrate</b> has formed."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Медный купорос — синие кристаллы. При нагревании вода уходит, и они снова белеют; им обрабатывают растения от вредителей.",
+        "uz": "Mis kuporosi — koʻk kristallar. Qizdirilganda suv chiqib ketadi va ular yana oqaradi; u bilan oʻsimliklar zararkunandalarga qarshi ishlanadi.",
+        "en": "Blue vitriol forms blue crystals. On heating the water leaves and they turn white again; it is used to protect plants from pests."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "color",
+      "at": 1.2,
+      "text": {
+        "ru": "ионная связь: Cu²⁺ и SO₄²⁻",
+        "uz": "ion bogʻ: Cu²⁺ va SO₄²⁻",
+        "en": "ionic bond: Cu²⁺ and SO₄²⁻"
+      }
+    },
+    {
+      "step": "color",
+      "at": 3.4,
+      "text": {
+        "ru": "кристаллогидрат: 5 H₂O на формулу",
+        "uz": "kristallogidrat: formulaga 5 ta H₂O",
+        "en": "crystal hydrate: 5 H₂O per formula"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "при нагревании теряет воду",
+        "uz": "qizdirilganda suvini yoʻqotadi",
+        "en": "loses its water on heating"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "salt"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: показано соотношение ионов, а не их точное расположение",
+        "uz": "Sxema: ionlarning aniq joylashuvi emas, nisbati koʻrsatilgan",
+        "en": "Diagram: shows the ratio of ions, not their exact positions"
+      }
+    },
+    {
+      "steps": [
+        "water",
+        "orient"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are magnified millions of times"
+      }
+    },
+    {
+      "steps": [
+        "embed",
+        "color",
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано, где стоит вода, а не точное расположение ионов",
+        "uz": "Sxema: ionlarning aniq joylashuvi emas, suvning oʻrni koʻrsatilgan",
+        "en": "Diagram: shows where the water sits, not the exact positions of the ions"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "синие кристаллы",
+      "uz": "koʻk kristallar",
+      "en": "blue crystals"
+    }
+  },
+  "unique": {
+    "beat": "whiteToBlue",
+    "text": {
+      "ru": "Белый порошок синеет: четыре молекулы воды встают вокруг Cu²⁺, пятая — у SO₄²⁻",
+      "uz": "Oq kukun koʻkaradi: toʻrtta suv molekulasi Cu²⁺ atrofida, beshinchisi SO₄²⁻ yonida joylashadi",
+      "en": "The white powder turns blue: four water molecules stand around Cu²⁺, the fifth next to SO₄²⁻"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.4",
+    "page": 139
+  },
+  "checks": {
+    "water": 5
+  }
+}

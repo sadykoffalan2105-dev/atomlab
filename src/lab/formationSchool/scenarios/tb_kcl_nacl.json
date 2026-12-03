@@ -1,0 +1,283 @@
+{
+  "v": 1,
+  "id": "tb_kcl_nacl",
+  "formula": "KCl·NaCl",
+  "name": {
+    "ru": "Сильвинит",
+    "uz": "Silvinit",
+    "en": "Sylvinite"
+  },
+  "cls": "salt",
+  "archetype": "hydration",
+  "variant": "mixture",
+  "equation": {
+    "text": "KCl + NaCl → KCl·NaCl",
+    "cond": null,
+    "arrow": {
+      "step": "embed",
+      "at": 3.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "KCl",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорид калия · раствор",
+        "uz": "kaliy xlorid · eritma",
+        "en": "potassium chloride · solution"
+      }
+    },
+    {
+      "f": "NaCl",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорид натрия · раствор",
+        "uz": "natriy xlorid · eritma",
+        "en": "sodium chloride · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KCl·NaCl",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "salt": {
+      "f": "KCl·NaCl",
+      "ions": [
+        {
+          "f": "K⁺",
+          "n": 1,
+          "shells": [
+            2,
+            8,
+            8
+          ]
+        },
+        {
+          "f": "Na⁺",
+          "n": 1,
+          "shells": [
+            2,
+            8
+          ]
+        },
+        {
+          "f": "Cl⁻",
+          "n": 2,
+          "shells": [
+            2,
+            8,
+            8
+          ]
+        }
+      ],
+      "tint": null
+    },
+    "water": {
+      "none": true
+    },
+    "tintAfter": null,
+    "heatBack": false,
+    "kind": "mixture"
+  },
+  "final": {
+    "kind": "mixture",
+    "parts": [
+      {
+        "f": "KCl",
+        "lattice": "rocksalt",
+        "cn": [
+          6,
+          6
+        ]
+      },
+      {
+        "f": "NaCl",
+        "lattice": "rocksalt",
+        "cn": [
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "salt",
+      "dur": 5.5,
+      "title": {
+        "ru": "Общий раствор",
+        "uz": "Umumiy eritma",
+        "en": "One solution"
+      },
+      "text": {
+        "ru": "В рассоле растворены две соли — хлорид калия и хлорид натрия. В растворе три вида ионов: K⁺, Na⁺ и Cl⁻.",
+        "uz": "Shoʻr suvda ikki tuz — kaliy xlorid va natriy xlorid erigan. Eritmada uch xil ion bor: K⁺, Na⁺ va Cl⁻.",
+        "en": "Two salts, potassium chloride and sodium chloride, are dissolved in brine. The solution holds three kinds of ions: K⁺, Na⁺ and Cl⁻."
+      }
+    },
+    {
+      "id": "water",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два вида катионов",
+        "uz": "Ikki xil kation",
+        "en": "Two kinds of cations"
+      },
+      "text": {
+        "ru": "У иона K⁺ три электронных слоя (2, 8, 8), у иона Na⁺ — два (2, 8). Поэтому ион калия заметно крупнее иона натрия.",
+        "uz": "K⁺ ionida uchta elektron qavat bor (2, 8, 8), Na⁺ ionida — ikkita (2, 8). Shuning uchun kaliy ioni natriy ionidan ancha yirik.",
+        "en": "The K⁺ ion has three electron shells (2, 8, 8), the Na⁺ ion two (2, 8). So the potassium ion is clearly larger than the sodium ion."
+      }
+    },
+    {
+      "id": "orient",
+      "dur": 6.5,
+      "title": {
+        "ru": "Две решётки растут рядом",
+        "uz": "Ikki panjara yonma-yon oʻsadi",
+        "en": "Two lattices grow side by side"
+      },
+      "text": {
+        "ru": "Вода испаряется. Ионы разного размера не подходят к одним и тем же местам, поэтому каждый катион строит с ионами Cl⁻ свою решётку.",
+        "uz": "Suv bugʻlanadi. Har xil oʻlchamli ionlar bir xil oʻrinlarga mos kelmaydi, shuning uchun har bir kation Cl⁻ ionlari bilan oʻz panjarasini quradi.",
+        "en": "The water evaporates. Ions of different sizes do not fit the same places, so each cation builds its own lattice with Cl⁻ ions."
+      }
+    },
+    {
+      "id": "embed",
+      "dur": 6.5,
+      "title": {
+        "ru": "Кристаллы срастаются",
+        "uz": "Kristallar tutashib oʻsadi",
+        "en": "The crystals grow together"
+      },
+      "text": {
+        "ru": "Зёрна KCl и NaCl растут вплотную и срастаются. На границе зёрен одна решётка кончается и начинается другая.",
+        "uz": "KCl va NaCl donalari yonma-yon oʻsib, bir-biriga tutashadi. Donalar chegarasida bir panjara tugab, ikkinchisi boshlanadi.",
+        "en": "Grains of KCl and NaCl grow side by side and join. At the grain boundary one lattice ends and the other begins."
+      }
+    },
+    {
+      "id": "color",
+      "dur": 5.5,
+      "title": {
+        "ru": "Смесь, а не соединение",
+        "uz": "Birikma emas, aralashma",
+        "en": "A mixture, not a compound"
+      },
+      "text": {
+        "ru": "В каждом зерне у иона шесть соседей, как в поваренной соли. Точка в формуле KCl·NaCl означает смесь кристаллов, а не новое вещество.",
+        "uz": "Har bir donada ionning oltita qoʻshnisi bor, xuddi osh tuzidagidek. KCl·NaCl formulasidagi nuqta yangi moddani emas, kristallar aralashmasini bildiradi.",
+        "en": "In each grain an ion has six neighbours, as in table salt. The dot in the formula KCl·NaCl means a mixture of crystals, not a new substance."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сильвинит — главная калийная руда. Из него выделяют хлорид калия для удобрений.",
+        "uz": "Silvinit — asosiy kaliy rudasi. Undan oʻgʻitlar uchun kaliy xlorid ajratib olinadi.",
+        "en": "Sylvinite is the main potash ore. Potassium chloride for fertilisers is extracted from it."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "color",
+      "at": 1.2,
+      "text": {
+        "ru": "ионная связь",
+        "uz": "ion bogʻ",
+        "en": "ionic bond"
+      }
+    },
+    {
+      "step": "color",
+      "at": 3.4,
+      "text": {
+        "ru": "две решётки типа NaCl",
+        "uz": "NaCl turidagi ikki panjara",
+        "en": "two NaCl-type lattices"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "минерал сильвинит",
+        "uz": "silvinit minerali",
+        "en": "the mineral sylvinite"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "salt",
+        "water"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы увеличены в миллионы раз",
+        "uz": "Model: ionlar millionlab marta kattalashtirilgan",
+        "en": "Model: the ions are magnified millions of times"
+      }
+    },
+    {
+      "steps": [
+        "orient",
+        "embed",
+        "color",
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid"
+  },
+  "unique": {
+    "beat": "twoLattices",
+    "text": {
+      "ru": "Не соединение, а сросшиеся кристаллы: решётка KCl и решётка NaCl рядом",
+      "uz": "Birikma emas, tutashib oʻsgan kristallar: KCl panjarasi va NaCl panjarasi yonma-yon",
+      "en": "Not a compound but crystals grown together: a KCl lattice and an NaCl lattice side by side"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "ions": [
+      "K⁺",
+      "Na⁺",
+      "Cl⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

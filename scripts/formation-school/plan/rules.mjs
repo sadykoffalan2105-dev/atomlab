@@ -138,7 +138,7 @@ export const SKELETONS = {
   },
   exchangeSolution: {
     steps: [st('solutions', 5.5), st('ions', 6.0), st('meet', 6.5), st('sign', 5.5, { note: 'здесь загораются стрелка и продукт' }), { id: 'net', dur: 5.0, optional: true, note: 'пропускается, если в plan.json ionicNet = null (твёрдая соль + конц. кислота); тогда structure длиннее' }, st('structure', 6.0), st('final', 5.5)],
-    focusRequired: ['solutions', 'meet', 'spectators', 'sign', 'product'], focusOptional: ['byproducts', 'ionicFull', 'ionicNet', 'mechanism', 'after'],
+    focusRequired: ['solutions', 'meet', 'spectators', 'sign', 'product'], focusOptional: ['byproducts', 'ionicFull', 'ionicNet', 'mechanism', 'after', 'pre', 'intermediate'],
     finalKinds: ['ionicLattice', 'solution', 'liquid', 'gas', 'chain'],
   },
   neutralization: {
@@ -189,7 +189,7 @@ export const SKELETONS = {
 }
 export const FINAL_KINDS = ['gas', 'liquid', 'molecularCrystal', 'ionicLattice', 'hydrate', 'mixture', 'network', 'chain', 'layer', 'solution']
 export const LATTICES = ['rocksalt', 'cscl', 'sphalerite', 'wurtzite', 'corundum', 'troilite', 'zncl2', 'litharge', 'calcite', 'barite', 'antifluorite', 'rutile', 'cuprite', 'tenorite', 'layeredCdCl2', 'layeredCdI2', 'layeredMX3', 'spinel', 'chainCuCl2', 'chainHgO', 'dimerM2X6', 'schema']
-export const HABITS = ['crystal', 'precipitate', 'crystalFromSolution', 'smoke']
+export const HABITS = ['crystal', 'precipitate', 'crystalFromSolution', 'smoke', 'gel', 'glass'] // gel, glass — только у final.kind = "chain" (director § 3.4, § 3.8)
 export const TINTS = ['white', 'black', 'grey', 'dark-grey', 'lead-grey', 'blue', 'pale-blue', 'green', 'pale-green', 'dark-green', 'grey-green', 'yellow', 'pale-yellow', 'golden-yellow', 'brass-yellow', 'yellow-green', 'pale-yellow-green', 'orange', 'red', 'dark-red', 'red-brown', 'yellow-red', 'brown', 'pale-brown', 'dark-brown', 'yellow-brown', 'brown-black', 'violet', 'dark-violet', 'pale-violet', 'violet-black', 'pale-pink', 'waxy-white']
 // Сценарии-эталоны фундамента со своими id шагов (написаны до director.md; генератор архетипа их не читает).
 export const STEP_EXCEPTIONS = {

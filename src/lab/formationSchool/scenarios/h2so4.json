@@ -2,36 +2,112 @@
   "v": 1,
   "id": "h2so4",
   "formula": "H₂SO₄",
-  "name": { "ru": "Серная кислота", "uz": "Sulfat kislota", "en": "Sulfuric acid" },
+  "name": {
+    "ru": "Серная кислота",
+    "uz": "Sulfat kislota",
+    "en": "Sulfuric acid"
+  },
   "cls": "acid",
   "archetype": "oxideWater",
-  "variant": "acidOxideWater",
+  "variant": "acid-add-water",
   "equation": {
     "text": "SO₃ + H₂O → H₂SO₄",
     "cond": null,
-    "arrow": { "step": "join", "at": 5.6 },
-    "final": { "step": "final", "at": 0.4 }
+    "arrow": {
+      "step": "join",
+      "at": 5.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.4
+    }
   },
   "reactants": [
-    { "f": "SO₃", "n": 1, "state": "l", "label": { "ru": "оксид серы(VI) · SO₃", "uz": "oltingugurt(VI) oksid · SO₃", "en": "sulfur(VI) oxide · SO₃" } },
-    { "f": "H₂O", "n": 1, "state": "l", "label": { "ru": "вода · H₂O", "uz": "suv · H₂O", "en": "water · H₂O" } }
-  ],
-  "products": [{ "f": "H₂SO₄", "n": 1, "state": "l" }],
-  "focus": {},
-  "final": { "kind": "molecule3d", "molecule": "H₂SO₄" },
-  "steps": [
     {
-      "id": "reactants", "dur": 5.8,
-      "title": { "ru": "Что вступает в реакцию", "uz": "Reaksiyaga nima kirishadi", "en": "What reacts" },
-      "text": {
-        "ru": "Оксид серы(VI) SO₃ — кислотный оксид. С водой он соединяется очень бурно, с выделением тепла.",
-        "uz": "Oltingugurt(VI) oksid SO₃ — kislotali oksid. U suv bilan juda shiddatli, issiqlik chiqarib birikadi.",
-        "en": "Sulfur(VI) oxide SO₃ is an acidic oxide. It combines with water very violently, giving off heat."
+      "f": "SO₃",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "оксид серы(VI) · SO₃",
+        "uz": "oltingugurt(VI) oksid · SO₃",
+        "en": "sulfur(VI) oxide · SO₃"
       }
     },
     {
-      "id": "charges", "dur": 6,
-      "title": { "ru": "Заряды в молекулах", "uz": "Molekulalardagi zaryadlar", "en": "Charges in the molecules" },
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "вода · H₂O",
+        "uz": "suv · H₂O",
+        "en": "water · H₂O"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "oxide": {
+      "f": "SO₃",
+      "kind": "acidic",
+      "n": 1,
+      "center": "S",
+      "structure": "molecule"
+    },
+    "water": 1,
+    "mechanism": "addWater",
+    "product": {
+      "f": "H₂SO₄",
+      "n": 1,
+      "center": "S",
+      "groupsOH": 2,
+      "doubleO": 2,
+      "shape": "tetrahedron"
+    },
+    "ionsInWater": [
+      "H⁺",
+      "HSO₄⁻",
+      "SO₄²⁻"
+    ],
+    "reversible": false,
+    "heat": true,
+    "indicator": {
+      "name": "litmus",
+      "to": "red"
+    }
+  },
+  "final": {
+    "kind": "liquid",
+    "molecule": "H₂SO₄"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Оксид серы(VI) SO₃ — кислотный оксид. С водой он соединяется очень бурно, с выделением тепла.",
+        "uz": "Oltingugurt(VI) oksid SO₃ — kislotali oksid. U suv bilan juda shiddatli, issiqlik chiqarib birikadi.",
+        "en": "Sulfur(VI) oxide SO₃ is an acidic oxide. It reacts with water very vigorously, giving off heat."
+      }
+    },
+    {
+      "id": "charges",
+      "dur": 6,
+      "title": {
+        "ru": "Заряды в молекулах",
+        "uz": "Molekulalardagi zaryadlar",
+        "en": "Charges in the molecules"
+      },
       "text": {
         "ru": "Кислород оттягивает электроны от серы, и на атоме серы возникает частичный положительный заряд. К нему притягивается кислород воды.",
         "uz": "Kislorod elektronlarni oltingugurtdan tortib oladi, oltingugurt atomida qisman musbat zaryad paydo boʻladi. Unga suvning kislorodi tortiladi.",
@@ -39,8 +115,13 @@
       }
     },
     {
-      "id": "join", "dur": 7,
-      "title": { "ru": "Присоединение воды", "uz": "Suvning birikishi", "en": "Water adds on" },
+      "id": "join",
+      "dur": 7,
+      "title": {
+        "ru": "Присоединение воды",
+        "uz": "Suvning birikishi",
+        "en": "Water adds on"
+      },
       "text": {
         "ru": "Кислород воды образует связь с серой, а один атом водорода переходит к соседнему атому кислорода. Получается молекула H₂SO₄.",
         "uz": "Suvning kislorodi oltingugurt bilan bogʻ hosil qiladi, bitta vodorod atomi esa qoʻshni kislorod atomiga oʻtadi. H₂SO₄ molekulasi hosil boʻladi.",
@@ -48,8 +129,13 @@
       }
     },
     {
-      "id": "structure", "dur": 6,
-      "title": { "ru": "Строение молекулы", "uz": "Molekulaning tuzilishi", "en": "Structure of the molecule" },
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Строение молекулы",
+        "uz": "Molekulaning tuzilishi",
+        "en": "Structure of the molecule"
+      },
       "text": {
         "ru": "Атом серы связан с четырьмя атомами кислорода. Два атома водорода соединены с серой через кислород — это группы O–H.",
         "uz": "Oltingugurt atomi toʻrtta kislorod atomi bilan bogʻlangan. Ikki vodorod atomi oltingugurtga kislorod orqali birikkan — bular O–H guruhlari.",
@@ -57,8 +143,13 @@
       }
     },
     {
-      "id": "acid", "dur": 6,
-      "title": { "ru": "Почему это кислота", "uz": "Nega bu kislota", "en": "Why it is an acid" },
+      "id": "acid",
+      "dur": 6,
+      "title": {
+        "ru": "Почему это кислота",
+        "uz": "Nega bu kislota",
+        "en": "Why it is an acid"
+      },
       "text": {
         "ru": "В воде молекула ступенчато отщепляет ионы водорода H⁺. Они и делают раствор кислым: лакмус в нём краснеет.",
         "uz": "Suvda molekula bosqichma-bosqich vodorod ionlari H⁺ ni ajratadi. Aynan ular eritmani kislotali qiladi: lakmus unda qizaradi.",
@@ -66,8 +157,13 @@
       }
     },
     {
-      "id": "final", "dur": 5.5,
-      "title": { "ru": "Итог", "uz": "Xulosa", "en": "Summary" },
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
       "text": {
         "ru": "Серная кислота — тяжёлая бесцветная жидкость. Её называют «хлебом химической промышленности».",
         "uz": "Sulfat kislota — ogʻir rangsiz suyuqlik. Uni «kimyo sanoatining noni» deb atashadi.",
@@ -76,29 +172,99 @@
     }
   ],
   "chips": [
-    { "step": "structure", "at": 1.6, "text": { "ru": "ковалентные полярные связи", "uz": "kovalent qutbli bogʻlar", "en": "polar covalent bonds" } },
-    { "step": "acid", "at": 4.9, "text": { "ru": "двухосновная кислота", "uz": "ikki negizli kislota", "en": "diprotic acid" } },
-    { "step": "final", "at": 0.8, "text": { "ru": "жидкость при 25 °C", "uz": "25 °C da suyuqlik", "en": "liquid at 25 °C" } }
+    {
+      "step": "structure",
+      "at": 1.6,
+      "text": {
+        "ru": "ковалентные полярные связи",
+        "uz": "qutbli kovalent bogʻlar",
+        "en": "polar covalent bonds"
+      }
+    },
+    {
+      "step": "acid",
+      "at": 4.9,
+      "text": {
+        "ru": "двухосновная кислота",
+        "uz": "ikki asosli kislota",
+        "en": "dibasic acid"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.8,
+      "text": {
+        "ru": "жидкость при 25 °C",
+        "uz": "25 °C da suyuqlik",
+        "en": "liquid at 25 °C"
+      }
+    }
   ],
   "notes": [
     {
-      "steps": ["reactants", "charges", "join", "structure"], "at": 0.4, "until": 0.2,
-      "text": { "ru": "Модель: размеры атомов и длины связей условны", "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli", "en": "Model: sizes of atoms and bond lengths are not to scale" }
+      "steps": [
+        "reactants",
+        "charges",
+        "join",
+        "structure"
+      ],
+      "at": 0.4,
+      "until": 0.2,
+      "text": {
+        "ru": "Модель: размеры атомов и длины связей условны",
+        "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Model: sizes of atoms and bond lengths are not to scale"
+      }
     },
     {
-      "steps": ["acid"], "at": 0.4, "until": 0.1,
-      "text": { "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)", "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)", "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)" }
+      "steps": [
+        "acid"
+      ],
+      "at": 0.4,
+      "until": 0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
     },
     {
-      "steps": ["final"], "at": 0.3, "until": 0,
-      "text": { "ru": "Модель: размеры атомов и длины связей условны", "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli", "en": "Model: sizes of atoms and bond lengths are not to scale" }
+      "steps": [
+        "final"
+      ],
+      "at": 0.3,
+      "until": 0,
+      "text": {
+        "ru": "Модель: размеры атомов и длины связей условны",
+        "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Model: sizes of atoms and bond lengths are not to scale"
+      }
     }
   ],
-  "facts": { "state25": "liquid", "mp": "10 °C", "bp": "337 °C", "color": { "ru": "бесцветная маслянистая жидкость", "uz": "rangsiz moysimon suyuqlik", "en": "colourless oily liquid" } },
-  "unique": {
-    "beat": "hydrogenHop",
-    "text": { "ru": "Кислород воды цепляется к сере, а один водород перепрыгивает к соседнему кислороду", "uz": "Suvning kislorodi oltingugurtga ilashadi, bitta vodorod esa qoʻshni kislorodga sakraydi", "en": "The water oxygen hooks onto sulfur while one hydrogen hops to the neighbouring oxygen" }
+  "facts": {
+    "state25": "liquid",
+    "mp": "10 °C",
+    "bp": "337 °C",
+    "color": {
+      "ru": "бесцветная маслянистая жидкость",
+      "uz": "rangsiz moysimon suyuqlik",
+      "en": "colourless oily liquid"
+    }
   },
-  "textbook": { "grade": 8 },
-  "checks": { "protons": 2 }
+  "unique": {
+    "beat": "hJumpsToO",
+    "text": {
+      "ru": "Кислород воды цепляется к сере, а один водород перепрыгивает к соседнему кислороду",
+      "uz": "Suvning kislorodi oltingugurtga ilashadi, bitta vodorod esa qoʻshni kislorodga sakraydi",
+      "en": "The water oxygen hooks onto sulfur while one hydrogen hops to the neighbouring oxygen"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.10",
+    "page": 106
+  },
+  "checks": {
+    "protons": 2
+  }
 }

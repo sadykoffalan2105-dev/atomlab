@@ -1,0 +1,280 @@
+{
+  "v": 1,
+  "id": "h3po4",
+  "formula": "H₃PO₄",
+  "name": {
+    "ru": "Ортофосфорная кислота",
+    "uz": "Ortofosfat kislota",
+    "en": "Phosphoric acid"
+  },
+  "cls": "acid",
+  "archetype": "oxideWater",
+  "variant": "acid-add-water-cage",
+  "equation": {
+    "text": "P₂O₅ + 3H₂O → 2H₃PO₄",
+    "cond": "t°",
+    "arrow": {
+      "step": "attach",
+      "at": 4.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "P₂O₅",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид фосфора(V) · P₂O₅",
+        "uz": "fosfor(V) oksidi · P₂O₅",
+        "en": "phosphorus(V) oxide · P₂O₅"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 3,
+      "state": "l",
+      "label": {
+        "ru": "вода · H₂O",
+        "uz": "suv · H₂O",
+        "en": "water · H₂O"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "H₃PO₄",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "oxide": {
+      "f": "P₂O₅",
+      "kind": "acidic",
+      "n": 1,
+      "center": "P",
+      "structure": "cage",
+      "cage": "P₄O₁₀"
+    },
+    "water": 3,
+    "mechanism": "openCage",
+    "product": {
+      "f": "H₃PO₄",
+      "n": 2,
+      "center": "P",
+      "groupsOH": 3,
+      "doubleO": 1,
+      "shape": "tetrahedron"
+    },
+    "ionsInWater": [
+      "H⁺",
+      "H₂PO₄⁻"
+    ],
+    "reversible": false,
+    "heat": true,
+    "indicator": {
+      "name": "litmus",
+      "to": "red"
+    }
+  },
+  "final": {
+    "kind": "molecularCrystal",
+    "molecule": "H₃PO₄",
+    "packing": "rows"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.8,
+      "title": {
+        "ru": "Что вступает в реакцию",
+        "uz": "Reaksiyaga nima kirishadi",
+        "en": "What reacts"
+      },
+      "text": {
+        "ru": "Оксид фосфора(V) — белый порошок. Его молекула P₄O₁₀ — клетка: четыре атома фосфора соединены кислородными мостиками.",
+        "uz": "Fosfor(V) oksidi — oq kukun. Uning molekulasi P₄O₁₀ — qafas: toʻrtta fosfor atomi kislorod koʻpriklari bilan bogʻlangan.",
+        "en": "Phosphorus(V) oxide is a white powder. Its molecule P₄O₁₀ is a cage: four phosphorus atoms joined by oxygen bridges."
+      }
+    },
+    {
+      "id": "charges",
+      "dur": 6,
+      "title": {
+        "ru": "Заряды в молекулах",
+        "uz": "Molekulalardagi zaryadlar",
+        "en": "Charges in the molecules"
+      },
+      "text": {
+        "ru": "Кислород оттягивает электроны от фосфора: на атомах фосфора — частичный положительный заряд. К ним притягивается кислород воды.",
+        "uz": "Kislorod elektronlarni fosfordan tortadi: fosfor atomlarida qisman musbat zaryad paydo boʻladi. Ularga suvning kislorodi tortiladi.",
+        "en": "Oxygen pulls electrons away from phosphorus, so the phosphorus atoms get a partial positive charge. The oxygen of water is attracted to them."
+      }
+    },
+    {
+      "id": "attach",
+      "dur": 7,
+      "title": {
+        "ru": "Вода раскрывает клетку",
+        "uz": "Suv qafasni ochadi",
+        "en": "Water opens the cage"
+      },
+      "text": {
+        "ru": "Вода разрывает мостик P–O–P: группа O–H уходит к одному атому фосфора, атом H — к кислороду другого. Так раскрывается вся клетка.",
+        "uz": "Suv P–O–P koʻprigini uzadi: O–H guruhi bir fosfor atomiga, H atomi esa ikkinchisining kislorodiga oʻtadi. Butun qafas shunday ochiladi.",
+        "en": "Water breaks a P–O–P bridge: the O–H group goes to one phosphorus atom, the H atom to the oxygen of the other. This is how the whole cage opens."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Строение молекулы",
+        "uz": "Molekulaning tuzilishi",
+        "en": "Structure of the molecule"
+      },
+      "text": {
+        "ru": "В молекуле H₃PO₄ атом фосфора связан с четырьмя атомами кислорода. Три из них несут водород — это три группы O–H.",
+        "uz": "H₃PO₄ molekulasida fosfor atomi toʻrtta kislorod atomi bilan bogʻlangan. Ulardan uchtasida vodorod bor — bular uchta O–H guruhi.",
+        "en": "In an H₃PO₄ molecule the phosphorus atom is bonded to four oxygen atoms. Three of them carry hydrogen — three O–H groups."
+      }
+    },
+    {
+      "id": "inWater",
+      "dur": 6,
+      "title": {
+        "ru": "Почему это кислота",
+        "uz": "Nega bu kislota",
+        "en": "Why it is an acid"
+      },
+      "text": {
+        "ru": "В воде молекула отщепляет ионы H⁺ ступенчато и не полностью — это кислота средней силы. Лакмус в её растворе краснеет.",
+        "uz": "Suvda molekula H⁺ ionlarini bosqichma-bosqich va qisman ajratadi — bu oʻrtacha kuchli kislota. Uning eritmasida lakmus qizaradi.",
+        "en": "In water the molecule gives off H⁺ ions step by step and only partly — it is an acid of medium strength. Litmus turns red in its solution."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Ортофосфорная кислота — бесцветные кристаллы, которые легко растворяются в воде. Из неё делают фосфорные удобрения.",
+        "uz": "Ortofosfat kislota — suvda oson eriydigan rangsiz kristallar. Undan fosforli oʻgʻitlar olinadi.",
+        "en": "Phosphoric acid forms colourless crystals that dissolve easily in water. It is used to make phosphate fertilisers."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "structure",
+      "at": 1.6,
+      "text": {
+        "ru": "ковалентные полярные связи",
+        "uz": "qutbli kovalent bogʻlar",
+        "en": "polar covalent bonds"
+      }
+    },
+    {
+      "step": "inWater",
+      "at": 4.6,
+      "text": {
+        "ru": "трёхосновная кислота",
+        "uz": "uch asosli kislota",
+        "en": "tribasic acid"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "кристаллы при 25 °C",
+        "uz": "25 °C da kristallar",
+        "en": "crystals at 25 °C"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "P₂O₅ — простейшая формула; молекула оксида — P₄O₁₀",
+        "uz": "P₂O₅ — eng oddiy formula; oksid molekulasi — P₄O₁₀",
+        "en": "P₂O₅ is the simplest formula; the oxide molecule is P₄O₁₀"
+      }
+    },
+    {
+      "steps": [
+        "charges",
+        "attach",
+        "structure"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: размеры атомов и длины связей условны",
+        "uz": "Model: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Model: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "inWater"
+      ],
+      "at": 0.8,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.8,
+      "until": 0,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are magnified millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветные кристаллы",
+      "uz": "rangsiz kristallar",
+      "en": "colourless crystals"
+    }
+  },
+  "unique": {
+    "beat": "cageOpens",
+    "text": {
+      "ru": "Вода разрезает мостики P–O–P клетки P₄O₁₀; у каждой молекулы кислоты три группы O–H",
+      "uz": "Suv P₄O₁₀ qafasining P–O–P koʻpriklarini uzadi; har bir kislota molekulasida uchta O–H guruhi bor",
+      "en": "Water cuts the P–O–P bridges of the P₄O₁₀ cage; each acid molecule has three O–H groups"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 2",
+    "page": 16
+  },
+  "checks": {
+    "protons": 3
+  }
+}
