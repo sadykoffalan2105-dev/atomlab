@@ -1,0 +1,274 @@
+{
+  "v": 1,
+  "id": "tb_mno",
+  "formula": "MnO",
+  "name": {
+    "ru": "Оксид марганца(II)",
+    "uz": "Marganes(II) oksidi",
+    "en": "Manganese(II) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "dehydration",
+  "variant": "hydroxide-no-air",
+  "equation": {
+    "text": "Mn(OH)₂ → MnO + H₂O",
+    "cond": "t°",
+    "arrow": {
+      "step": "waterOut",
+      "at": 3
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Mn(OH)₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "гидроксид марганца(II) · осадок",
+        "uz": "marganes(II) gidroksid · choʻkma",
+        "en": "manganese(II) hydroxide · precipitate"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "MnO",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "Mn(OH)₂",
+      "n": 1,
+      "kind": "hydroxide",
+      "ions": [
+        {
+          "f": "Mn²⁺",
+          "n": 1
+        },
+        {
+          "f": "OH⁻",
+          "n": 2
+        }
+      ],
+      "tint": "white"
+    },
+    "groups": 2,
+    "waterOut": 1,
+    "agent": null,
+    "heat": "t°",
+    "result": {
+      "kind": "oxideIon",
+      "cation": "Mn²⁺",
+      "anion": "O²⁻"
+    },
+    "noAir": true
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "Mn²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "grey-green",
+    "source": "типа NaCl, 6:6"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Гидроксид марганца(II)",
+        "uz": "Marganes(II) gidroksid",
+        "en": "Manganese(II) hydroxide"
+      },
+      "text": {
+        "ru": "Гидроксид марганца(II) — белый осадок, который на воздухе быстро буреет. В нём ионы Mn²⁺ и вдвое больше ионов OH⁻.",
+        "uz": "Marganes(II) gidroksid — havoda tez qoʻngʻir tusga kiradigan oq choʻkma. Unda Mn²⁺ ionlari va ikki baravar koʻp OH⁻ ionlari bor.",
+        "en": "Manganese(II) hydroxide is a white precipitate that quickly turns brown in air. It is made of Mn²⁺ ions and twice as many OH⁻ ions."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Нагревание без воздуха",
+        "uz": "Havosiz qizdirish",
+        "en": "Heating without air"
+      },
+      "text": {
+        "ru": "Осадок нагревают без доступа воздуха, чтобы марганец остался в степени окисления +2.",
+        "uz": "Marganes +2 oksidlanish darajasida qolishi uchun choʻkma havo kirmaydigan sharoitda qizdiriladi.",
+        "en": "The precipitate is heated without access of air so that manganese stays in oxidation state +2."
+      }
+    },
+    {
+      "id": "approach",
+      "dur": 6,
+      "title": {
+        "ru": "Две группы O–H",
+        "uz": "Ikkita O–H guruhi",
+        "en": "Two O–H groups"
+      },
+      "text": {
+        "ru": "Рассмотрим два иона OH⁻ возле одного иона Mn²⁺. У каждого кислорода три неподелённые пары и один атом водорода.",
+        "uz": "Bitta Mn²⁺ ioni yonidagi ikkita OH⁻ ionini koʻrib chiqamiz. Har bir kislorodda uchta taqsimlanmagan juft va bitta vodorod atomi bor.",
+        "en": "Look at two OH⁻ ions beside one Mn²⁺ ion. Each oxygen has three lone pairs and one hydrogen atom."
+      }
+    },
+    {
+      "id": "waterOut",
+      "dur": 6,
+      "title": {
+        "ru": "H⁺ перескакивает",
+        "uz": "H⁺ sakrab oʻtadi",
+        "en": "H⁺ jumps across"
+      },
+      "text": {
+        "ru": "Ион H⁺ — ядро атома водорода — перескакивает на пару соседнего кислорода. У того теперь два водорода: это молекула воды.",
+        "uz": "H⁺ ioni — vodorod atomining yadrosi — qoʻshni kislorodning juftiga sakrab oʻtadi. Unda endi ikkita vodorod bor: bu suv molekulasi.",
+        "en": "An H⁺ ion, the nucleus of a hydrogen atom, jumps onto a pair of the neighbouring oxygen. That oxygen now has two hydrogens: it is a water molecule."
+      }
+    },
+    {
+      "id": "result",
+      "dur": 6.5,
+      "title": {
+        "ru": "Ион O²⁻ рядом с Mn²⁺",
+        "uz": "Mn²⁺ yonida O²⁻ ioni",
+        "en": "An O²⁻ ion beside Mn²⁺"
+      },
+      "text": {
+        "ru": "Кислород, оставшийся без водорода, — ион O²⁻. Он встаёт рядом с ионом Mn²⁺, и ионы чередуются, как в поваренной соли.",
+        "uz": "Vodorodsiz qolgan kislorod — O²⁻ ioni. U Mn²⁺ ioni yoniga joylashadi va ionlar osh tuzidagidek navbatlashadi.",
+        "en": "The oxygen left without hydrogen is an O²⁻ ion. It takes its place beside the Mn²⁺ ion, and the ions alternate as in table salt."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид марганца(II) — серо-зелёный порошок, нерастворимый в воде. С кислотами он даёт соли с ионом Mn²⁺.",
+        "uz": "Marganes(II) oksid — suvda erimaydigan kulrang-yashil kukun. Kislotalar bilan u Mn²⁺ ionli tuzlar hosil qiladi.",
+        "en": "Manganese(II) oxide is a grey-green powder insoluble in water. With acids it gives salts containing the Mn²⁺ ion."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "waterOut",
+      "at": 4,
+      "text": {
+        "ru": "ионная связь: Mn²⁺ и O²⁻",
+        "uz": "ion bogʻ: Mn²⁺ va O²⁻",
+        "en": "ionic bond: Mn²⁺ and O²⁻"
+      }
+    },
+    {
+      "step": "result",
+      "at": 3.4,
+      "text": {
+        "ru": "решётка типа NaCl · 6 соседей",
+        "uz": "NaCl tipidagi panjara · 6 ta qoʻshni",
+        "en": "NaCl-type lattice · 6 neighbours"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "серо-зелёный порошок",
+        "uz": "kulrang-yashil kukun",
+        "en": "grey-green powder"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "heat",
+        "approach",
+        "waterOut"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "result",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "серо-зелёный порошок",
+      "uz": "kulrang-yashil kukun",
+      "en": "grey-green powder"
+    }
+  },
+  "unique": {
+    "beat": "protonHopsOH",
+    "text": {
+      "ru": "Главное событие — прыжок одного иона H⁺ с кислорода на кислород: один ион OH⁻ становится водой, другой — ионом O²⁻",
+      "uz": "Asosiy voqea — bitta H⁺ ionining kisloroddan kislorodga sakrashi: bir OH⁻ ioni suvga, ikkinchisi O²⁻ ioniga aylanadi",
+      "en": "The main event is the jump of one H⁺ ion from oxygen to oxygen: one OH⁻ ion becomes water and the other an O²⁻ ion"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 37",
+    "page": 168
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Mn²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

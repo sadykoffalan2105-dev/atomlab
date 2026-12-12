@@ -1,0 +1,245 @@
+{
+  "v": 1,
+  "id": "tb_h4p2o7",
+  "formula": "H₄P₂O₇",
+  "name": {
+    "ru": "Пирофосфорная кислота",
+    "uz": "Pirofosfat kislota",
+    "en": "Pyrophosphoric acid"
+  },
+  "cls": "acid",
+  "archetype": "dehydration",
+  "variant": "condensation",
+  "equation": {
+    "text": "2H₃PO₄ → H₄P₂O₇ + H₂O",
+    "cond": "200 °C",
+    "arrow": {
+      "step": "waterOut",
+      "at": 3
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "H₃PO₄",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "ортофосфорная кислота · кристаллы",
+        "uz": "ortofosfat kislota · kristallar",
+        "en": "orthophosphoric acid · crystals"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "H₄P₂O₇",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "H₃PO₄",
+      "n": 2,
+      "kind": "acid",
+      "shape": "tetrahedron",
+      "groupsOH": 3
+    },
+    "groups": 2,
+    "waterOut": 1,
+    "agent": null,
+    "heat": "200 °C",
+    "result": {
+      "kind": "bridge",
+      "bridge": "P–O–P",
+      "units": [
+        "PO₄",
+        "PO₄"
+      ],
+      "groupsOH": 4
+    },
+    "noAir": false
+  },
+  "final": {
+    "kind": "molecularCrystal",
+    "molecule": "H₄P₂O₇",
+    "packing": "rows"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ортофосфорная кислота",
+        "uz": "Ortofosfat kislota",
+        "en": "Orthophosphoric acid"
+      },
+      "text": {
+        "ru": "Ортофосфорная кислота — бесцветные кристаллы. В молекуле фосфор стоит в центре тетраэдра: три группы O–H и один кислород с двойной связью.",
+        "uz": "Ortofosfat kislota — rangsiz kristallar. Molekulada fosfor tetraedr markazida turadi: uchta O–H guruhi va qoʻsh bogʻli bitta kislorod.",
+        "en": "Orthophosphoric acid is colourless crystals. In the molecule phosphorus is at the centre of a tetrahedron: three O–H groups and one doubly bonded oxygen."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Нагревание до 200 °C",
+        "uz": "200 °C gacha qizdirish",
+        "en": "Heating to 200 °C"
+      },
+      "text": {
+        "ru": "Кислоту нагревают до 200 °C. Она плавится, и её молекулы всё чаще сталкиваются группами O–H.",
+        "uz": "Kislota 200 °C gacha qizdiriladi. U suyuqlanadi va molekulalari O–H guruhlari bilan tobora tez-tez toʻqnashadi.",
+        "en": "The acid is heated to 200 °C. It melts, and its molecules collide by their O–H groups more and more often."
+      }
+    },
+    {
+      "id": "approach",
+      "dur": 6,
+      "title": {
+        "ru": "Две группы O–H",
+        "uz": "Ikkita O–H guruhi",
+        "en": "Two O–H groups"
+      },
+      "text": {
+        "ru": "Две молекулы сближаются: группа O–H одной оказывается напротив группы O–H другой. У каждой молекулы таких групп три.",
+        "uz": "Ikki molekula yaqinlashadi: birining O–H guruhi ikkinchisining O–H guruhi qarshisida boʻlib qoladi. Har bir molekulada bunday guruhlar uchta.",
+        "en": "Two molecules come together: an O–H group of one faces an O–H group of the other. Each molecule has three such groups."
+      }
+    },
+    {
+      "id": "waterOut",
+      "dur": 6,
+      "title": {
+        "ru": "Вода уходит",
+        "uz": "Suv chiqib ketadi",
+        "en": "Water leaves"
+      },
+      "text": {
+        "ru": "Водород одной группы переходит к кислороду другой, и молекула воды отрывается. При такой температуре она сразу улетает паром.",
+        "uz": "Bir guruhning vodorodi ikkinchisining kislorodiga oʻtadi va suv molekulasi uzilib chiqadi. Bunday temperaturada u darhol bugʻ boʻlib uchadi.",
+        "en": "The hydrogen of one group passes to the oxygen of the other, and a water molecule breaks away. At this temperature it flies off as steam at once."
+      }
+    },
+    {
+      "id": "result",
+      "dur": 6.5,
+      "title": {
+        "ru": "Мостик P–O–P",
+        "uz": "P–O–P koʻprikchasi",
+        "en": "A P–O–P bridge"
+      },
+      "text": {
+        "ru": "Два тетраэдра соединил общий атом кислорода — мостик P–O–P. В новой молекуле осталось четыре группы O–H.",
+        "uz": "Ikki tetraedrni umumiy kislorod atomi — P–O–P koʻprikchasi bogʻladi. Yangi molekulada toʻrtta O–H guruhi qoldi.",
+        "en": "A shared oxygen atom, a P–O–P bridge, has joined the two tetrahedra. Four O–H groups are left in the new molecule."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Пирофосфорная кислота — бесцветное стекловидное вещество, растворимое в воде. Четыре группы O–H — значит, кислота четырёхосновная.",
+        "uz": "Pirofosfat kislota — suvda eriydigan rangsiz shishasimon modda. Toʻrtta O–H guruhi — demak, kislota toʻrt asosli.",
+        "en": "Pyrophosphoric acid is a colourless glassy substance that dissolves in water. Four O–H groups mean the acid can give up four H⁺ ions."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "waterOut",
+      "at": 4,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "result",
+      "at": 3.4,
+      "text": {
+        "ru": "мостик P–O–P · два тетраэдра",
+        "uz": "P–O–P koʻprikchasi · ikki tetraedr",
+        "en": "P–O–P bridge · two tetrahedra"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "стекловидное вещество · кислота",
+        "uz": "shishasimon modda · kislota",
+        "en": "glassy substance · an acid"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "heat",
+        "approach",
+        "waterOut"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "result",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветное стекловидное вещество",
+      "uz": "rangsiz shishasimon modda",
+      "en": "colourless glassy substance"
+    }
+  },
+  "unique": {
+    "beat": "bridgePOP",
+    "text": {
+      "ru": "Из шести групп O–H двух молекул в реакции участвуют только две: они дают одну молекулу воды и мостик P–O–P",
+      "uz": "Ikki molekulaning oltita O–H guruhidan reaksiyada faqat ikkitasi qatnashadi: ular bitta suv molekulasi va P–O–P koʻprikchasini beradi",
+      "en": "Of the six O–H groups of two molecules only two take part in the reaction: they give one water molecule and a P–O–P bridge"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 41",
+    "page": 177
+  },
+  "checks": {
+    "electronsTransferred": 0
+  }
+}

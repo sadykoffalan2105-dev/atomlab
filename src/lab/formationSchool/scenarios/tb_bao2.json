@@ -1,0 +1,303 @@
+{
+  "v": 1,
+  "id": "tb_bao2",
+  "formula": "BaO₂",
+  "name": {
+    "ru": "Пероксид бария",
+    "uz": "Bariy peroksidi",
+    "en": "Barium peroxide"
+  },
+  "cls": "oxide",
+  "archetype": "redox",
+  "variant": "oxide-plus-o2",
+  "equation": {
+    "text": "2BaO + O₂ → 2BaO₂",
+    "cond": "t°",
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "BaO",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "оксид бария · порошок",
+        "uz": "bariy oksid · kukun",
+        "en": "barium oxide · powder"
+      }
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "BaO₂",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "pattern": "oxidationO2",
+    "reducer": {
+      "f": "BaO",
+      "el": "O",
+      "from": -2,
+      "to": -1,
+      "e": 1,
+      "n": 2,
+      "ion": "O²⁻"
+    },
+    "oxidizer": {
+      "f": "O₂",
+      "el": "O",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "O²⁻ − 1e⁻ → O⁻ | ×2",
+      "O₂⁰ + 2e⁻ → 2O⁻"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [
+      "Ba²⁺"
+    ],
+    "gas": null,
+    "colorChange": null,
+    "products": [
+      {
+        "f": "Ba²⁺",
+        "n": 2
+      },
+      {
+        "f": "O₂²⁻",
+        "n": 2,
+        "bond": {
+          "between": [
+            "O",
+            "O"
+          ],
+          "order": 1
+        }
+      }
+    ],
+    "isolate": "solid"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "O₂²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; O₂²⁻: пероксид-ион: O–O одинарная (неполярная) + по 1 e⁻ от металла на каждый O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Оксид бария и кислород",
+        "uz": "Bariy oksid va kislorod",
+        "en": "Barium oxide and oxygen"
+      },
+      "text": {
+        "ru": "Оксид бария нагревают на воздухе примерно до 500 °C. В оксиде — ионы Ba²⁺ и O²⁻, в воздухе — молекулы кислорода.",
+        "uz": "Bariy oksid havoda taxminan 500 °C gacha qizdiriladi. Oksidda Ba²⁺ va O²⁻ ionlari, havoda kislorod molekulalari bor.",
+        "en": "Barium oxide is heated in air to about 500 °C. The oxide is made of Ba²⁺ and O²⁻ ions, and the air contains oxygen molecules."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У кислорода в оксиде степень окисления −2, у кислорода воздуха 0. Барий остаётся ионом Ba²⁺ и свою степень не меняет.",
+        "uz": "Oksiddagi kislorodning oksidlanish darajasi −2, havo kislorodiniki 0. Bariy Ba²⁺ ioni boʻlib qoladi va oʻz darajasini oʻzgartirmaydi.",
+        "en": "Oxygen in the oxide has oxidation state −2, and oxygen of the air has 0. Barium stays a Ba²⁺ ion and keeps its state."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Каждый ион O²⁻ отдаёт один электрон, каждый атом молекулы кислорода один принимает. Все четыре атома кислорода приходят к −1.",
+        "uz": "Har bir O²⁻ ioni bitta elektron beradi, kislorod molekulasining har bir atomi bittasini qabul qiladi. Toʻrtta kislorod atomining hammasi −1 ga keladi.",
+        "en": "Each O²⁻ ion gives one electron, and each atom of the oxygen molecule takes one. All four oxygen atoms arrive at −1."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Ион делится электроном",
+        "uz": "Ion elektronini boʻlishadi",
+        "en": "The ion shares an electron"
+      },
+      "text": {
+        "ru": "Молекула кислорода распадается на атомы. Ион O²⁻ делится электронами с подошедшим атомом: между ними возникает общая пара — связь O–O.",
+        "uz": "Kislorod molekulasi atomlarga ajraladi. O²⁻ ioni yaqinlashgan atom bilan elektronlarini boʻlishadi: ular orasida umumiy juft — O–O bogʻi paydo boʻladi.",
+        "en": "The oxygen molecule splits into atoms. An O²⁻ ion shares electrons with the atom that comes up: a shared pair, an O–O bond, appears between them."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Пероксид-ион",
+        "uz": "Peroksid ioni",
+        "en": "The peroxide ion"
+      },
+      "text": {
+        "ru": "Получились пероксид-ионы O₂²⁻ — «гантели» из двух атомов кислорода. Заряд иона по-прежнему 2−, но атомов в нём теперь два.",
+        "uz": "O₂²⁻ peroksid ionlari — ikki kislorod atomidan iborat «gantellar» hosil boʻldi. Ionning zaryadi avvalgidek 2−, lekin undagi atomlar endi ikkita.",
+        "en": "Peroxide ions O₂²⁻ have formed, “dumbbells” of two oxygen atoms. The charge of the ion is still 2−, but it now contains two atoms."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Пероксид бария — белый порошок из ионов Ba²⁺ и пероксид-ионов. При более сильном нагревании он отдаёт кислород обратно.",
+        "uz": "Bariy peroksid — Ba²⁺ ionlari va peroksid ionlaridan iborat oq kukun. Kuchliroq qizdirilganda u kislorodni qaytarib beradi.",
+        "en": "Barium peroxide is a white powder of Ba²⁺ ions and peroxide ions. On stronger heating it gives the oxygen back."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Ba²⁺ и O₂²⁻",
+        "uz": "ion bogʻ: Ba²⁺ va O₂²⁻",
+        "en": "ionic bond: Ba²⁺ and O₂²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый порошок · в ионе связь O–O",
+        "uz": "oq kukun · ionda O–O bogʻi",
+        "en": "white powder · an O–O bond in the ion"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый порошок",
+      "uz": "oq kukun",
+      "en": "white powder"
+    }
+  },
+  "unique": {
+    "beat": "oxideSharesWithO",
+    "text": {
+      "ru": "Ион O²⁻ не отпускает свои электроны, а делит их с атомом кислорода из воздуха: заряд 2− теперь один на двоих, степень окисления у каждого −1",
+      "uz": "O²⁻ ioni elektronlarini qoʻyib yubormaydi, balki havodagi kislorod atomi bilan boʻlishadi: 2− zaryad endi ikkalasiga bitta, har birining oksidlanish darajasi −1",
+      "en": "The O²⁻ ion does not let its electrons go but shares them with an oxygen atom from the air: the 2− charge is now shared by two, each with oxidation state −1"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Ba²⁺",
+      "O₂²⁻"
+    ]
+  }
+}

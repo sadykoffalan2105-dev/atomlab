@@ -1,0 +1,304 @@
+{
+  "v": 1,
+  "id": "tb_k2mno4",
+  "formula": "K₂MnO₄",
+  "name": {
+    "ru": "Манганат калия",
+    "uz": "Kaliy manganati",
+    "en": "Potassium manganate"
+  },
+  "cls": "salt",
+  "archetype": "decomposition",
+  "variant": "permanganate-heat",
+  "equation": {
+    "text": "2KMnO₄ → K₂MnO₄ + MnO₂ + O₂↑",
+    "cond": "t°",
+    "arrow": {
+      "step": "gas",
+      "at": 2.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "KMnO₄",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "перманганат калия · кристаллы",
+        "uz": "kaliy permanganat · kristallar",
+        "en": "potassium permanganate · crystals"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "K₂MnO₄",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "MnO₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "KMnO₄",
+      "n": 2,
+      "ions": [
+        {
+          "f": "K⁺",
+          "n": 2
+        },
+        {
+          "f": "MnO₄⁻",
+          "n": 2
+        }
+      ],
+      "tint": "dark-violet"
+    },
+    "direction": "heat",
+    "condition": "t°",
+    "breaks": [
+      {
+        "in": "MnO₄⁻",
+        "bond": "Mn–O",
+        "n": 2
+      }
+    ],
+    "redox": {
+      "halfReactions": [
+        "Mn⁺⁷ + 3e⁻ → Mn⁺⁴",
+        "Mn⁺⁷ + 1e⁻ → Mn⁺⁶",
+        "2O⁻² − 4e⁻ → O₂⁰"
+      ],
+      "focusEl": "Mn",
+      "from": 7,
+      "to": 6
+    },
+    "gas": {
+      "f": "O₂",
+      "n": 1,
+      "test": "splint"
+    },
+    "residue": [
+      {
+        "f": "K₂MnO₄",
+        "tint": "dark-green",
+        "focus": true
+      },
+      {
+        "f": "MnO₂",
+        "tint": "black",
+        "focus": false
+      }
+    ],
+    "anionChange": {
+      "from": "MnO₄⁻",
+      "to": "MnO₄²⁻",
+      "shapeFrom": "tetrahedron",
+      "shapeTo": "tetrahedron"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 2
+      },
+      {
+        "f": "MnO₄²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "dark-green",
+    "source": "ионная решётка катионов и многоатомных ионов; MnO₄²⁻: тетраэдр; Mn⁺⁶: две Mn=O, две Mn–O⁻"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Фиолетовые кристаллы",
+        "uz": "Binafsha kristallar",
+        "en": "Violet crystals"
+      },
+      "text": {
+        "ru": "Тёмно-фиолетовые кристаллы марганцовки состоят из ионов K⁺ и перманганат-ионов. Заряд перманганат-иона 1−, марганец в нём +7.",
+        "uz": "Margansovkaning toʻq binafsha kristallari K⁺ ionlari va permanganat ionlaridan iborat. Permanganat ionining zaryadi 1−, undagi marganes +7.",
+        "en": "The dark violet crystals are made of K⁺ ions and permanganate ions. The permanganate ion has a charge of 1−, and manganese in it is +7."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Нагревание",
+        "uz": "Qizdirish",
+        "en": "Heating"
+      },
+      "text": {
+        "ru": "При нагревании кристаллы потрескивают. Часть ионов разрушается, и их электроны достаются соседним, уцелевшим ионам.",
+        "uz": "Qizdirilganda kristallar chirsillaydi. Ionlarning bir qismi parchalanadi va ularning elektronlari qoʻshni, butun qolgan ionlarga oʻtadi.",
+        "en": "On heating the crystals crackle. Some of the ions break up, and their electrons go to neighbouring ions that stay whole."
+      }
+    },
+    {
+      "id": "break",
+      "dur": 6.5,
+      "title": {
+        "ru": "Один электрон — иону",
+        "uz": "Ionga bitta elektron",
+        "en": "One electron for the ion"
+      },
+      "text": {
+        "ru": "Уцелевший перманганат-ион принимает один электрон: марганец из +7 становится +6. Ни одна связь в этом ионе не рвётся.",
+        "uz": "Butun qolgan permanganat ioni bitta elektron qabul qiladi: marganes +7 dan +6 ga oʻtadi. Bu ionda birorta ham bogʻ uzilmaydi.",
+        "en": "A permanganate ion that stays whole takes one electron: manganese goes from +7 to +6. Not a single bond in this ion breaks."
+      }
+    },
+    {
+      "id": "gas",
+      "dur": 6,
+      "title": {
+        "ru": "Газ улетает",
+        "uz": "Gaz uchib ketadi",
+        "en": "The gas flies off"
+      },
+      "text": {
+        "ru": "Электроны отдал кислород разрушенных ионов: его атомы соединились в молекулы O₂ и улетели из пробирки.",
+        "uz": "Elektronlarni parchalangan ionlarning kislorodi berdi: uning atomlari O₂ molekulalariga birikib, probirkadan uchib ketdi.",
+        "en": "The electrons came from the oxygen of the broken ions: its atoms joined into O₂ molecules and flew out of the test tube."
+      }
+    },
+    {
+      "id": "residue",
+      "dur": 6.5,
+      "title": {
+        "ru": "Из фиолетового в зелёный",
+        "uz": "Binafshadan yashilga",
+        "en": "From violet to green"
+      },
+      "text": {
+        "ru": "Тетраэдр из четырёх атомов кислорода цел, но заряд иона теперь 2−: это манганат-ион MnO₄²⁻. Цвет из фиолетового стал тёмно-зелёным.",
+        "uz": "Toʻrtta kislorod atomidan iborat tetraedr butun, lekin ionning zaryadi endi 2−: bu MnO₄²⁻ manganat ioni. Rang binafshadan toʻq yashilga oʻtdi.",
+        "en": "The tetrahedron of four oxygen atoms is whole, but the charge of the ion is now 2−: it is the manganate ion MnO₄²⁻. The colour has changed from violet to dark green."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Манганат калия — тёмно-зелёные кристаллы: два иона K⁺ на один манганат-ион. В остатке он смешан с чёрным оксидом марганца(IV).",
+        "uz": "Kaliy manganat — toʻq yashil kristallar: bitta manganat ioniga ikkita K⁺ ioni. Qoldiqda u qora marganes(IV) oksid bilan aralashgan.",
+        "en": "Potassium manganate is dark green crystals: two K⁺ ions for each manganate ion. In the residue it is mixed with black manganese(IV) oxide."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "break",
+      "at": 4.2,
+      "text": {
+        "ru": "Mn⁺⁷ + 1e⁻ → Mn⁺⁶",
+        "uz": "Mn⁺⁷ + 1e⁻ → Mn⁺⁶",
+        "en": "Mn⁺⁷ + 1e⁻ → Mn⁺⁶"
+      }
+    },
+    {
+      "step": "residue",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и MnO₄²⁻",
+        "uz": "ion bogʻ: K⁺ va MnO₄²⁻",
+        "en": "ionic bond: K⁺ and MnO₄²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "тёмно-зелёные кристаллы",
+        "uz": "toʻq yashil kristallar",
+        "en": "dark green crystals"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "break",
+        "gas"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "residue",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "тёмно-зелёные кристаллы",
+      "uz": "toʻq yashil kristallar",
+      "en": "dark green crystals"
+    }
+  },
+  "unique": {
+    "beat": "greenResidue",
+    "text": {
+      "ru": "Тот же опыт, другой герой: ион, который уцелел, получил всего один электрон — тетраэдр не изменился, а цвет сменился на зелёный",
+      "uz": "Oʻsha tajriba, boshqa qahramon: butun qolgan ion atigi bitta elektron oldi — tetraedr oʻzgarmadi, rang esa yashilga almashdi",
+      "en": "The same experiment, a different hero: the ion that stayed whole got just one electron. The tetrahedron did not change, but the colour turned green"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.4",
+    "page": 92
+  },
+  "checks": {
+    "ions": [
+      "K⁺",
+      "MnO₄²⁻"
+    ]
+  }
+}

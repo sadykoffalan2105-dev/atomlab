@@ -138,22 +138,22 @@ export const SKELETONS = {
   },
   exchangeSolution: {
     steps: [st('solutions', 5.5), st('ions', 6.0), st('meet', 6.5), st('sign', 5.5, { note: 'здесь загораются стрелка и продукт' }), { id: 'net', dur: 5.0, optional: true, note: 'пропускается, если в plan.json ionicNet = null (твёрдая соль + конц. кислота); тогда structure длиннее' }, st('structure', 6.0), st('final', 5.5)],
-    focusRequired: ['solutions', 'meet', 'spectators', 'sign', 'product'], focusOptional: ['byproducts', 'ionicFull', 'ionicNet', 'mechanism', 'after', 'pre', 'intermediate'],
+    focusRequired: ['solutions', 'meet', 'spectators', 'sign', 'product'], focusOptional: ['byproducts', 'ionicFull', 'ionicNet', 'mechanism', 'after', 'pre', 'intermediate', 'product.polarity'],
     finalKinds: ['ionicLattice', 'solution', 'liquid', 'gas', 'chain'],
   },
   neutralization: {
     steps: [st('reactants', 5.5), st('ions', 6.0), st('proton', 6.5, { durBy: { 'protons>=3': 7.5 }, note: 'protons — focus.protons; здесь загораются стрелка и продукт' }), st('salt', 5.0), st('crystal', 6.5), st('final', 5.5)],
-    focusRequired: ['acid', 'base', 'protons', 'salt', 'isolate', 'ionicNet'], focusOptional: ['stepwise', 'remainsH', 'indicator', 'solutionTint'],
+    focusRequired: ['acid', 'base', 'protons', 'salt', 'isolate', 'ionicNet'], focusOptional: ['stepwise', 'remainsH', 'indicator', 'solutionTint', 'salt.bulb', 'salt.habit', 'base.suspension'],
     finalKinds: ['ionicLattice'],
   },
   redox: {
     steps: [st('reactants', 5.5), st('states', 5.5), st('balance', 6.5), st('transfer', 6.5, { durBy: { 'e>4': 8.0 }, note: 'e — focus.electrons по балансу уравнения сцены' }), st('products', 6.0, { note: 'здесь загораются стрелка и продукт' }), st('final', 5.5)],
-    focusRequired: ['pattern', 'reducer', 'oxidizer', 'halfReactions', 'electrons', 'covalent', 'products'], focusOptional: ['spectators', 'gas', 'colorChange', 'isolate'],
+    focusRequired: ['pattern', 'reducer', 'oxidizer', 'halfReactions', 'electrons', 'covalent', 'products'], focusOptional: ['spectators', 'gas', 'colorChange', 'isolate', 'condition', 'reducer.ion', 'oxidizer.ion', 'oxidizer.bond', 'gas.ignites', 'gas.flame', 'products[].shape', 'products[].bond'],
     finalKinds: ['ionicLattice', 'gas', 'liquid', 'solution'],
   },
   oxideToSalt: {
     steps: [st('reactants', 5.5), st('particles', 6.0), st('attack', 6.5, { note: 'здесь загораются стрелка и продукт' }), st('anion', 6.0), st('lattice', 6.5), st('final', 5.5)],
-    focusRequired: ['mechanism', 'donor', 'acceptor', 'anion', 'medium'], focusOptional: ['water', 'colorChange', 'note'],
+    focusRequired: ['mechanism', 'donor', 'acceptor', 'anion', 'medium'], focusOptional: ['water', 'colorChange', 'note', 'donor.tint', 'acceptor.bridge', 'acceptor.withWater', 'anion.via', 'anion.keepsH', 'anion.unchanged', 'anion.polymer.shared'],
     finalKinds: ['ionicLattice', 'solution'],
   },
   oxideWater: {
@@ -163,17 +163,17 @@ export const SKELETONS = {
   },
   dehydration: {
     steps: [st('reactant', 5.5), st('heat', 5.0, { note: 'при водоотнимающем веществе (focus.agent) нагрева нет: тот же id, по смыслу «P₂O₅ — ловушка воды»' }), st('approach', 6.0), st('waterOut', 6.0, { note: 'здесь загораются стрелка и продукт' }), st('result', 6.5), st('final', 5.5)],
-    focusRequired: ['source', 'groups', 'waterOut', 'result'], focusOptional: ['agent', 'heat', 'noAir'],
+    focusRequired: ['source', 'groups', 'waterOut', 'result'], focusOptional: ['agent', 'heat', 'noAir', 'source.shape', 'source.ions', 'source.tint', 'result.flat', 'result.groupsOH'],
     finalKinds: ['ionicLattice', 'liquid', 'molecularCrystal'],
   },
   decomposition: {
     steps: [st('reactant', 5.5), st('heat', 5.0, { note: 'у N₂O₄ (direction: cool) — охлаждение, тот же id' }), st('break', 6.5), st('gas', 6.0, { note: 'здесь загораются стрелка и продукт' }), st('residue', 6.5), st('final', 5.5)],
-    focusRequired: ['source', 'direction', 'breaks', 'residue'], focusOptional: ['condition', 'redox', 'gas', 'anionChange'],
+    focusRequired: ['source', 'direction', 'breaks', 'residue'], focusOptional: ['condition', 'redox', 'gas', 'anionChange', 'source.forms', 'breaks[].when', 'residue[].ions', 'residue[].as', 'gas.shape'],
     finalKinds: ['ionicLattice', 'gas'],
   },
   protonTransfer: {
     steps: [st('reactants', 5.5), st('lonePair', 6.0), st('proton', 6.5, { note: 'здесь загораются стрелка и продукт' }), st('cation', 6.0), st('lattice', 6.5), st('final', 5.5)],
-    focusRequired: ['acceptor', 'donor', 'transfers', 'anion', 'sign'], focusOptional: ['cation', 'pre'],
+    focusRequired: ['acceptor', 'donor', 'transfers', 'anion', 'sign'], focusOptional: ['cation', 'pre', 'acceptor.becomes', 'cation.os', 'anion.os'],
     finalKinds: ['ionicLattice', 'gas'],
   },
   hydration: {

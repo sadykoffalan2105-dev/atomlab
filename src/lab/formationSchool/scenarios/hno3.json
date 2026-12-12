@@ -1,0 +1,276 @@
+{
+  "v": 1,
+  "id": "hno3",
+  "formula": "HNO₃",
+  "name": {
+    "ru": "Азотная кислота",
+    "uz": "Nitrat kislota",
+    "en": "Nitric acid"
+  },
+  "cls": "acid",
+  "archetype": "redox",
+  "variant": "no2-o2-water",
+  "equation": {
+    "text": "4NO₂ + 2H₂O + O₂ → 4HNO₃",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "NO₂",
+      "n": 4,
+      "state": "g",
+      "label": {
+        "ru": "оксид азота(IV) · газ",
+        "uz": "azot(IV) oksid · gaz",
+        "en": "nitrogen dioxide · gas"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "HNO₃",
+      "n": 4,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "pattern": "oxidationO2",
+    "reducer": {
+      "f": "NO₂",
+      "el": "N",
+      "from": 4,
+      "to": 5,
+      "e": 1,
+      "n": 4
+    },
+    "oxidizer": {
+      "f": "O₂",
+      "el": "O",
+      "from": 0,
+      "to": -2,
+      "e": 2,
+      "n": 2
+    },
+    "halfReactions": [
+      "N⁺⁴ − 1e⁻ → N⁺⁵ | ×4",
+      "O₂⁰ + 4e⁻ → 2O⁻²"
+    ],
+    "electrons": 4,
+    "covalent": true,
+    "spectators": [],
+    "gas": null,
+    "colorChange": {
+      "from": "brown",
+      "to": null
+    },
+    "products": [
+      {
+        "f": "HNO₃",
+        "n": 4,
+        "shape": "triangle",
+        "dative": "N→O"
+      }
+    ],
+    "isolate": "none"
+  },
+  "final": {
+    "kind": "liquid",
+    "molecule": "HNO₃"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Бурый газ, вода и кислород",
+        "uz": "Qoʻngʻir gaz, suv va kislorod",
+        "en": "Brown gas, water and oxygen"
+      },
+      "text": {
+        "ru": "Бурый газ NO₂ вместе с кислородом пропускают в воду. Так азотную кислоту получают на заводах.",
+        "uz": "Qoʻngʻir NO₂ gazi kislorod bilan birga suvga yuboriladi. Zavodlarda nitrat kislota shunday olinadi.",
+        "en": "The brown gas NO₂ is passed into water together with oxygen. This is how nitric acid is made in factories."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У азота в буром газе степень окисления +4, у кислорода в молекуле O₂ она 0. Атомы воды свои степени не меняют.",
+        "uz": "Qoʻngʻir gazdagi azotning oksidlanish darajasi +4, O₂ molekulasidagi kislorodniki 0. Suv atomlari oʻz darajalarini oʻzgartirmaydi.",
+        "en": "Nitrogen in the brown gas has oxidation state +4, and oxygen in the O₂ molecule has 0. The atoms of water keep their states."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Атом азота отдаёт один электрон, молекула кислорода принимает четыре. Поэтому на одну молекулу кислорода нужно <b>четыре атома азота</b>.",
+        "uz": "Azot atomi bitta elektron beradi, kislorod molekulasi toʻrttasini qabul qiladi. Shuning uchun bitta kislorod molekulasiga <b>toʻrtta azot atomi</b> kerak.",
+        "en": "A nitrogen atom gives one electron, and an oxygen molecule takes four. So <b>four nitrogen atoms</b> are needed for one oxygen molecule."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электроны смещаются",
+        "uz": "Elektronlar siljiydi",
+        "en": "Electrons shift"
+      },
+      "text": {
+        "ru": "Электроны не уходят от азота совсем: общие пары смещаются к новому атому кислорода. Степень окисления азота растёт с +4 до +5.",
+        "uz": "Elektronlar azotdan butunlay ketmaydi: umumiy juftlar yangi kislorod atomiga siljiydi. Azotning oksidlanish darajasi +4 dan +5 ga oshadi.",
+        "en": "The electrons do not leave nitrogen completely: shared pairs shift towards the new oxygen atom. The oxidation state of nitrogen rises from +4 to +5."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Бурый цвет исчезает",
+        "uz": "Qoʻngʻir rang yoʻqoladi",
+        "en": "The brown colour disappears"
+      },
+      "text": {
+        "ru": "Получились бесцветные молекулы HNO₃. В каждой атом азота стоит в центре плоского треугольника из трёх атомов кислорода.",
+        "uz": "Rangsiz HNO₃ molekulalari hosil boʻldi. Har birida azot atomi uchta kislorod atomidan iborat yassi uchburchak markazida turadi.",
+        "en": "Colourless HNO₃ molecules have formed. In each one the nitrogen atom is at the centre of a flat triangle of three oxygen atoms."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Азотная кислота — бесцветная жидкость с резким запахом. У азота в ней четыре связи: одну он образует своей парой, она <b>донорно-акцепторная</b>.",
+        "uz": "Nitrat kislota — oʻtkir hidli rangsiz suyuqlik. Undagi azotning toʻrtta bogʻi bor: bittasini u oʻz jufti bilan hosil qiladi, bu <b>donor-akseptor bogʻ</b>.",
+        "en": "Nitric acid is a colourless liquid with a sharp smell. Nitrogen in it has four bonds: it makes one with its own pair, a <b>donor–acceptor bond</b>."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 4 e⁻ = принято 4 e⁻",
+        "uz": "berildi 4 e⁻ = qabul qilindi 4 e⁻",
+        "en": "4 e⁻ given = 4 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветная жидкость · сильная кислота",
+        "uz": "rangsiz suyuqlik · kuchli kislota",
+        "en": "colourless liquid · strong acid"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Школьная запись: H–O–N(=O)→O; азот четырёхвалентен",
+        "uz": "Maktab yozuvi: H–O–N(=O)→O; azot toʻrt valentli",
+        "en": "School notation: H–O–N(=O)→O; nitrogen has valency four"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "liquid",
+    "color": {
+      "ru": "бесцветная жидкость",
+      "uz": "rangsiz suyuqlik",
+      "en": "colourless liquid"
+    }
+  },
+  "unique": {
+    "beat": "nitrogenPlus4to5",
+    "text": {
+      "ru": "Бурый газ тает в воде без следа: кислород поднимает азот с +4 на последнюю ступень +5, и раствор становится бесцветной кислотой",
+      "uz": "Qoʻngʻir gaz suvda izsiz yoʻqoladi: kislorod azotni +4 dan oxirgi pogʻona +5 ga koʻtaradi va eritma rangsiz kislotaga aylanadi",
+      "en": "The brown gas vanishes in water without a trace: oxygen lifts nitrogen from +4 to the last step, +5, and the solution becomes a colourless acid"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 39",
+    "page": 165
+  },
+  "checks": {
+    "electronsTransferred": 4
+  }
+}

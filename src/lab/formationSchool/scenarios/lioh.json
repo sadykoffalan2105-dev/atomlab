@@ -1,0 +1,319 @@
+{
+  "v": 1,
+  "id": "lioh",
+  "formula": "LiOH",
+  "name": {
+    "ru": "Гидроксид лития",
+    "uz": "Litiy gidroksidi",
+    "en": "Lithium hydroxide"
+  },
+  "cls": "base",
+  "archetype": "redox",
+  "variant": "metal-water",
+  "equation": {
+    "text": "2Li + 2H₂O → 2LiOH + H₂↑",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Li",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "литий · металл",
+        "uz": "litiy · metall",
+        "en": "lithium · metal"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "LiOH",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "pattern": "metalWater",
+    "reducer": {
+      "f": "Li",
+      "el": "Li",
+      "from": 0,
+      "to": 1,
+      "e": 1,
+      "n": 2,
+      "atom": {
+        "el": "Li",
+        "mode": "full",
+        "shells": [
+          2,
+          1
+        ],
+        "n": 2
+      }
+    },
+    "oxidizer": {
+      "f": "H₂O",
+      "el": "H",
+      "from": 1,
+      "to": 0,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "Li⁰ − 1e⁻ → Li⁺ | ×2",
+      "2H⁺ + 2e⁻ → H₂⁰"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [],
+    "gas": {
+      "f": "H₂",
+      "tint": null,
+      "n": 1,
+      "ignites": false,
+      "calm": true
+    },
+    "colorChange": null,
+    "products": [
+      {
+        "f": "Li⁺",
+        "n": 2
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "isolate": "evaporate",
+    "ionicFull": "2Li + 2H₂O → 2Li⁺ + 2OH⁻ + H₂↑",
+    "ionicNet": "2Li + 2H₂O → 2Li⁺ + 2OH⁻ + H₂↑"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Li⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; OH⁻: O–H ковалентная полярная + 1 e⁻ от металла на O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Литий и вода",
+        "uz": "Litiy va suv",
+        "en": "Lithium and water"
+      },
+      "text": {
+        "ru": "Кусочек лития кладут в воду. Литий — самый лёгкий из металлов, поэтому он плавает на поверхности.",
+        "uz": "Litiy boʻlakchasi suvga solinadi. Litiy — metallarning eng yengili, shuning uchun u sirtda suzadi.",
+        "en": "A piece of lithium is put into water. Lithium is the lightest of all metals, so it floats on the surface."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У лития в металле степень окисления 0, у водорода в воде +1. У атома лития всего три электрона, и только один из них — на внешнем слое.",
+        "uz": "Metalldagi litiyning oksidlanish darajasi 0, suvdagi vodorodniki +1. Litiy atomida bor-yoʻgʻi uchta elektron bor, ulardan faqat bittasi tashqi qavatda.",
+        "en": "Lithium in the metal has oxidation state 0, and hydrogen in water has +1. A lithium atom has just three electrons, and only one is in the outer shell."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Атом лития отдаёт один электрон, молекула воды один принимает. Чтобы получилась молекула H₂, нужны два атома лития и две молекулы воды.",
+        "uz": "Litiy atomi bitta elektron beradi, suv molekulasi bittasini qabul qiladi. H₂ molekulasi hosil boʻlishi uchun ikki litiy atomi va ikki suv molekulasi kerak.",
+        "en": "A lithium atom gives one electron and a water molecule takes one. To make an H₂ molecule, two lithium atoms and two water molecules are needed."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электрон лития — воде",
+        "uz": "Litiy elektroni — suvga",
+        "en": "Lithium’s electron goes to water"
+      },
+      "text": {
+        "ru": "Внешний электрон лития переходит к молекуле воды. У иона Li⁺ остаётся один слой из двух электронов, как у гелия.",
+        "uz": "Litiyning tashqi elektroni suv molekulasiga oʻtadi. Li⁺ ionida geliydagidek ikki elektronli bitta qavat qoladi.",
+        "en": "The outer electron of lithium moves to a water molecule. The Li⁺ ion keeps one shell of two electrons, like helium."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Ровные пузырьки",
+        "uz": "Bir tekis pufakchalar",
+        "en": "Steady bubbles"
+      },
+      "text": {
+        "ru": "Водород выделяется ровно, без вспышки: литий не плавится и не загорается. Кусочек становится всё меньше, а в воде копятся ионы OH⁻.",
+        "uz": "Vodorod bir tekis, chaqnashsiz ajraladi: litiy erimaydi ham, yonmaydi ham. Boʻlakcha tobora kichrayadi, suvda esa OH⁻ ionlari toʻplanadi.",
+        "en": "Hydrogen comes off steadily, with no flash: lithium neither melts nor catches fire. The piece gets smaller, and OH⁻ ions build up in the water."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "В растворе — ионы Li⁺ и OH⁻: это щёлочь. Гидроксид лития — белые кристаллы; в воде он растворяется хуже других щелочей.",
+        "uz": "Eritmada Li⁺ va OH⁻ ionlari bor: bu ishqor. Litiy gidroksid — oq kristallar; suvda u boshqa ishqorlarga qaraganda yomonroq eriydi.",
+        "en": "The solution holds Li⁺ and OH⁻ ions: it is an alkali. Lithium hydroxide is white crystals; it dissolves in water less well than other alkalis."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Li⁺ и OH⁻",
+        "uz": "ion bogʻ: Li⁺ va OH⁻",
+        "en": "ionic bond: Li⁺ and OH⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · щёлочь",
+        "uz": "oq kristallar · ishqor",
+        "en": "white crystals · an alkali"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "calmLi",
+    "text": {
+      "ru": "Литий — самый спокойный из щелочных металлов: не плавится и не вспыхивает, а тихо плавает и ровно пускает пузырьки водорода",
+      "uz": "Litiy — ishqoriy metallarning eng sokini: erimaydi ham, chaqnamaydi ham, tinchgina suzib, bir tekis vodorod pufakchalarini chiqaradi",
+      "en": "Lithium is the calmest of the alkali metals: it neither melts nor flares, but floats quietly and gives off steady hydrogen bubbles"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.4",
+    "page": 139
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Li⁺",
+      "OH⁻"
+    ]
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "v": 1,
+  "id": "tb_mn3o4",
+  "formula": "Mn₃O₄",
+  "name": {
+    "ru": "Оксид марганца(II,III)",
+    "uz": "Marganes(II,III) oksidi",
+    "en": "Manganese(II,III) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "decomposition",
+  "variant": "oxide-loses-oxygen",
+  "equation": {
+    "text": "3MnO₂ → Mn₃O₄ + O₂↑",
+    "cond": "> 900 °C",
+    "arrow": {
+      "step": "gas",
+      "at": 2.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "MnO₂",
+      "n": 3,
+      "state": "s",
+      "label": {
+        "ru": "оксид марганца(IV) · порошок",
+        "uz": "marganes(IV) oksid · kukun",
+        "en": "manganese(IV) oxide · powder"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Mn₃O₄",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "MnO₂",
+      "n": 3,
+      "ions": [
+        {
+          "f": "Mn⁴⁺",
+          "n": 3
+        },
+        {
+          "f": "O²⁻",
+          "n": 6
+        }
+      ],
+      "tint": "black"
+    },
+    "direction": "heat",
+    "condition": "> 900 °C",
+    "breaks": [
+      {
+        "in": "MnO₂",
+        "bond": "Mn–O",
+        "n": 2
+      }
+    ],
+    "redox": {
+      "halfReactions": [
+        "Mn⁺⁴ + 2e⁻ → Mn⁺²",
+        "Mn⁺⁴ + 1e⁻ → Mn⁺³ | ×2",
+        "2O⁻² − 4e⁻ → O₂⁰"
+      ],
+      "focusEl": "Mn",
+      "from": 4,
+      "to": 3
+    },
+    "gas": {
+      "f": "O₂",
+      "n": 1,
+      "test": "splint"
+    },
+    "residue": [
+      {
+        "f": "Mn₃O₄",
+        "tint": "brown",
+        "focus": true,
+        "ions": [
+          {
+            "f": "Mn²⁺",
+            "n": 1
+          },
+          {
+            "f": "Mn³⁺",
+            "n": 2
+          },
+          {
+            "f": "O²⁻",
+            "n": 4
+          }
+        ],
+        "as": "MnO·Mn₂O₃"
+      }
+    ],
+    "anionChange": null
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "spinel",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Mn²⁺",
+        "n": 1
+      },
+      {
+        "f": "Mn³⁺",
+        "n": 2
+      },
+      {
+        "f": "O²⁻",
+        "n": 4
+      }
+    ],
+    "habit": "crystal",
+    "tint": "brown",
+    "source": "шпинель (гаусманит): Mn²⁺ в тетраэдрах (4), Mn³⁺ в октаэдрах (6) — показать как MnO·Mn₂O₃"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Чёрный оксид марганца",
+        "uz": "Qora marganes oksid",
+        "en": "Black manganese oxide"
+      },
+      "text": {
+        "ru": "Оксид марганца(IV) — чёрный порошок: на каждый ион марганца с зарядом 4+ приходится два иона O²⁻.",
+        "uz": "Marganes(IV) oksid — qora kukun: 4+ zaryadli har bir marganes ioniga ikkita O²⁻ ioni toʻgʻri keladi.",
+        "en": "Manganese(IV) oxide is a black powder: there are two O²⁻ ions for each manganese ion with a 4+ charge."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Выше 900 °C",
+        "uz": "900 °C dan yuqori",
+        "en": "Above 900 °C"
+      },
+      "text": {
+        "ru": "Порошок прокаливают выше 900 °C. При более слабом нагреве, около 550 °C, получился бы другой оксид.",
+        "uz": "Kukun 900 °C dan yuqorida kuydiriladi. Kuchsizroq qizdirishda, taxminan 550 °C da, boshqa oksid hosil boʻlardi.",
+        "en": "The powder is heated above 900 °C. With gentler heating, at about 550 °C, a different oxide would form."
+      }
+    },
+    {
+      "id": "break",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два иона O²⁻ уходят",
+        "uz": "Ikkita O²⁻ ioni ketadi",
+        "en": "Two O²⁻ ions leave"
+      },
+      "text": {
+        "ru": "Из шести ионов O²⁻ два покидают решётку и оставляют свои четыре электрона трём ионам марганца.",
+        "uz": "Oltita O²⁻ ionidan ikkitasi panjarani tark etadi va toʻrtta elektronini uchta marganes ioniga qoldiradi.",
+        "en": "Of six O²⁻ ions, two leave the lattice and leave their four electrons to three manganese ions."
+      }
+    },
+    {
+      "id": "gas",
+      "dur": 6,
+      "title": {
+        "ru": "Газ улетает",
+        "uz": "Gaz uchib ketadi",
+        "en": "The gas flies off"
+      },
+      "text": {
+        "ru": "Атомы кислорода соединяются в молекулу O₂ и улетают. Тлеющая лучинка над тиглем вспыхивает.",
+        "uz": "Kislorod atomlari O₂ molekulasiga birikib, uchib ketadi. Tigel ustidagi choʻgʻlangan choʻp alangalanadi.",
+        "en": "The oxygen atoms join into an O₂ molecule and fly off. A glowing splint above the crucible bursts into flame."
+      }
+    },
+    {
+      "id": "residue",
+      "dur": 6.5,
+      "title": {
+        "ru": "Четыре электрона на троих",
+        "uz": "Uchtaga toʻrtta elektron",
+        "en": "Four electrons for three"
+      },
+      "text": {
+        "ru": "Электроны делятся неравно: один ион марганца получает два и становится Mn²⁺, два других — по одному и становятся Mn³⁺.",
+        "uz": "Elektronlar teng boʻlinmaydi: bitta marganes ioni ikkitasini olib, Mn²⁺ boʻladi, qolgan ikkitasi bittadan olib, Mn³⁺ boʻladi.",
+        "en": "The electrons are shared unequally: one manganese ion gets two and becomes Mn²⁺, and two others get one each and become Mn³⁺."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид марганца(II,III) — бурые кристаллы, минерал гаусманит. В нём два вида ионов марганца, поэтому формулу пишут и как MnO·Mn₂O₃.",
+        "uz": "Marganes(II,III) oksid — qoʻngʻir kristallar, gausmanit minerali. Unda ikki xil marganes ioni bor, shuning uchun formula MnO·Mn₂O₃ koʻrinishida ham yoziladi.",
+        "en": "Manganese(II,III) oxide is brown crystals, the mineral hausmannite. It has two kinds of manganese ion, so its formula is also written MnO·Mn₂O₃."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "break",
+      "at": 4.2,
+      "text": {
+        "ru": "2O⁻² − 4e⁻ → O₂⁰",
+        "uz": "2O⁻² − 4e⁻ → O₂⁰",
+        "en": "2O⁻² − 4e⁻ → O₂⁰"
+      }
+    },
+    {
+      "step": "residue",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Mn²⁺, Mn³⁺ и O²⁻",
+        "uz": "ion bogʻ: Mn²⁺, Mn³⁺ va O²⁻",
+        "en": "ionic bond: Mn²⁺, Mn³⁺ and O²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бурые кристаллы · два вида ионов",
+        "uz": "qoʻngʻir kristallar · ikki xil ion",
+        "en": "brown crystals · two kinds of ion"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactant",
+        "heat"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    },
+    {
+      "steps": [
+        "break",
+        "gas"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "residue",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 2 : 4; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 2 : 4 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 2 : 4 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бурые кристаллы",
+      "uz": "qoʻngʻir kristallar",
+      "en": "brown crystals"
+    }
+  },
+  "unique": {
+    "beat": "above900",
+    "text": {
+      "ru": "Четыре электрона на троих поровну не делятся: один ион марганца берёт два, двое — по одному, и в одном оксиде оказываются Mn²⁺ и Mn³⁺",
+      "uz": "Toʻrtta elektron uchtaga teng boʻlinmaydi: bitta marganes ioni ikkitasini, ikkitasi bittadan oladi va bitta oksidda Mn²⁺ va Mn³⁺ birga boʻladi",
+      "en": "Four electrons cannot be shared equally by three: one manganese ion takes two and two take one each, so one oxide holds both Mn²⁺ and Mn³⁺"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.4",
+    "page": 92
+  },
+  "checks": {
+    "ions": [
+      "Mn²⁺",
+      "Mn³⁺",
+      "O²⁻"
+    ]
+  }
+}

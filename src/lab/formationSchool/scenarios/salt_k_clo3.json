@@ -1,0 +1,331 @@
+{
+  "v": 1,
+  "id": "salt_k_clo3",
+  "formula": "KClO₃",
+  "name": {
+    "ru": "Хлорат калия",
+    "uz": "Kaliy xlorati",
+    "en": "Potassium chlorate"
+  },
+  "cls": "salt",
+  "archetype": "redox",
+  "variant": "disproportionation-hot",
+  "equation": {
+    "text": "3Cl₂ + 6KOH → KClO₃ + 5KCl + 3H₂O",
+    "cond": "t°",
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Cl₂",
+      "n": 3,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    },
+    {
+      "f": "KOH",
+      "n": 6,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · горячий раствор",
+        "uz": "kaliy gidroksid · issiq eritma",
+        "en": "potassium hydroxide · hot solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KClO₃",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "KCl",
+      "n": 5,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 3,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "pattern": "disproportionation",
+    "reducer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": 5,
+      "e": 5,
+      "n": 1
+    },
+    "oxidizer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 5
+    },
+    "halfReactions": [
+      "Cl⁰ − 5e⁻ → Cl⁺⁵",
+      "Cl⁰ + 1e⁻ → Cl⁻ | ×5"
+    ],
+    "electrons": 5,
+    "covalent": false,
+    "spectators": [
+      "K⁺"
+    ],
+    "gas": null,
+    "colorChange": {
+      "from": "pale-yellow-green",
+      "to": null
+    },
+    "products": [
+      {
+        "f": "ClO₃⁻",
+        "n": 1,
+        "shape": "pyramid"
+      },
+      {
+        "f": "Cl⁻",
+        "n": 5
+      }
+    ],
+    "isolate": "none",
+    "condition": {
+      "temp": "hot",
+      "crystallizeOnCooling": true
+    },
+    "ionicFull": "3Cl₂ + 6K⁺ + 6OH⁻ → 6K⁺ + ClO₃⁻ + 5Cl⁻ + 3H₂O",
+    "ionicNet": "3Cl₂ + 6OH⁻ → ClO₃⁻ + 5Cl⁻ + 3H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "ClO₃⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; ClO₃⁻: пирамида; Cl⁺⁵: две Cl=O, одна Cl–O⁻ (школьная запись)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Хлор и горячая щёлочь",
+        "uz": "Xlor va issiq ishqor",
+        "en": "Chlorine and hot alkali"
+      },
+      "text": {
+        "ru": "Хлор пропускают в горячий раствор гидроксида калия. В растворе — ионы K⁺ и OH⁻, а молекула хлора состоит из двух одинаковых атомов.",
+        "uz": "Xlor kaliy gidroksidning issiq eritmasiga yuboriladi. Eritmada K⁺ va OH⁻ ionlari bor, xlor molekulasi esa ikkita bir xil atomdan iborat.",
+        "en": "Chlorine is passed into a hot solution of potassium hydroxide. The solution holds K⁺ and OH⁻ ions, and a chlorine molecule is made of two identical atoms."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У всех атомов хлора степень окисления 0. Одни атомы её повысят, другие понизят — это <b>диспропорционирование</b>.",
+        "uz": "Barcha xlor atomlarining oksidlanish darajasi 0. Bir xil atomlar uni oshiradi, boshqalari pasaytiradi — bu <b>disproporsiyalanish</b>.",
+        "en": "All the chlorine atoms have oxidation state 0. Some atoms will raise it and others lower it: this is <b>disproportionation</b>."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Один атом хлора отдаёт пять электронов и становится +5. Пять других принимают по одному и становятся −1: всего шесть атомов, три молекулы.",
+        "uz": "Bitta xlor atomi beshta elektron berib, +5 boʻladi. Boshqa beshtasi bittadan qabul qilib, −1 boʻladi: jami oltita atom, uchta molekula.",
+        "en": "One chlorine atom gives away five electrons and becomes +5. Five others take one each and become −1: six atoms in all, three molecules."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 8,
+      "title": {
+        "ru": "Пять электронов — пяти атомам",
+        "uz": "Besh elektron — beshta atomga",
+        "en": "Five electrons to five atoms"
+      },
+      "text": {
+        "ru": "Пять электронов одного атома хлора расходятся к пяти другим атомам, по одному каждому. Отдано пять — принято пять.",
+        "uz": "Bitta xlor atomining besh elektroni boshqa beshta atomga bittadan tarqaladi. Beshta berildi — beshta qabul qilindi.",
+        "en": "Five electrons of one chlorine atom go out to five other atoms, one to each. Five given, five taken."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Ион ClO₃⁻ и пять ионов Cl⁻",
+        "uz": "ClO₃⁻ ioni va beshta Cl⁻ ioni",
+        "en": "A ClO₃⁻ ion and five Cl⁻ ions"
+      },
+      "text": {
+        "ru": "Хлор +5 берёт три атома кислорода у ионов OH⁻ и становится ионом ClO₃⁻ — пирамидой. Пять атомов стали ионами Cl⁻, остальное — вода.",
+        "uz": "Xlor +5 OH⁻ ionlaridan uchta kislorod atomini olib, ClO₃⁻ ioniga — piramidaga aylanadi. Beshta atom Cl⁻ ionlariga aylandi, qolgani — suv.",
+        "en": "Chlorine +5 takes three oxygen atoms from OH⁻ ions and becomes a ClO₃⁻ ion, a pyramid. Five atoms have become Cl⁻ ions; the rest is water."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Когда раствор остывает, из него выпадают белые кристаллы хлората калия — бертолетовой соли. Она входит в состав спичечных головок.",
+        "uz": "Eritma soviganda undan kaliy xloratning — bertole tuzining oq kristallari tushadi. U gugurt kallagi tarkibiga kiradi.",
+        "en": "As the solution cools, white crystals of potassium chlorate, Berthollet’s salt, fall out of it. It is used in match heads."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 5 e⁻ = принято 5 e⁻",
+        "uz": "berildi 5 e⁻ = qabul qilindi 5 e⁻",
+        "en": "5 e⁻ given = 5 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и ClO₃⁻",
+        "uz": "ion bogʻ: K⁺ va ClO₃⁻",
+        "en": "ionic bond: K⁺ and ClO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · бертолетова соль",
+        "uz": "oq kristallar · bertole tuzi",
+        "en": "white crystals · Berthollet’s salt"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Раствор щёлочи горячий; в холодном получается гипохлорит",
+        "uz": "Ishqor eritmasi issiq; sovugʻida gipoxlorit hosil boʻladi",
+        "en": "The alkali solution is hot; a cold one gives hypochlorite"
+      }
+    },
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer",
+        "products"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "fiveToOne",
+    "text": {
+      "ru": "Шесть одинаковых атомов хлора делятся неравно: один отдаёт сразу пять электронов и уходит на +5, пятеро берут по одному",
+      "uz": "Oltita bir xil xlor atomi teng boʻlinmaydi: bittasi birdaniga beshta elektron berib, +5 ga chiqadi, beshtasi bittadan oladi",
+      "en": "Six identical chlorine atoms share unequally: one gives away five electrons at once and goes to +5, while five take one each"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 23",
+    "page": 98
+  },
+  "checks": {
+    "electronsTransferred": 5,
+    "ions": [
+      "K⁺",
+      "ClO₃⁻"
+    ]
+  }
+}

@@ -788,6 +788,47 @@ HSO₃⁻ → вода), `carbonate-co2-water`, `melt-break-bridges`, `melt-oxid
 hydrate 6, chain 3, network 1, layer 1, mixture 1. Геометрия молекулы для `gas` / `liquid` / `molecularCrystal` —
 всегда `compoundById(id)`; поле `molecule` — только подпись.
 
+### 3.15. Дополнения по итогам групп G11–G13, G15 и правки плана (13.12)
+
+**Вложенные поля `focus`.** Валидатор проверяет только верхние ключи `focus` (`focusRequired` / `focusOptional`). Вложенные необязательные поля записаны в `skeletons.json` в `focusOptional` через точку (`salt.bulb`) — это справочник для моделировщика, а не проверка. Все они — подсказки сцене; если поля нет, блок работает по умолчанию.
+
+| Архетип | Поле | Смысл |
+|---|---|---|
+| neutralization | `salt.bulb` `{before, after}` | лампочка прибора электропроводности: `bright` → `off`, когда ионы ушли в осадок (BaSO₄) |
+| neutralization | `salt.habit` `"needles"` | форма кристаллов при выпаривании (иглы: CaSO₄, KNO₃) |
+| neutralization | `base.suspension` `true` | основание взято взвесью (известковое молоко): часть ионов в растворе, часть — крупинки |
+| protonTransfer | `acceptor.becomes` `{f, shape, angle, lonePairs}` | частица, в которую превращается акцептор после переноса H⁺ (PH₃ из P³⁻) |
+| protonTransfer | `cation.os`, `anion.os` `{N: −3}` | степень окисления одного элемента в разных ионах одной соли (NH₄NO₃) — для подписи, электроны не переходят |
+| exchangeSolution | `product.polarity` `{H: 'δ−', Si: 'δ+'}` | необычная полярность связи в продукте (SiH₄) |
+| redox | `reducer.ion`, `oxidizer.ion`, `oxidizer.bond` | какой ион (или связь, O–O в пероксиде) на самом деле отдаёт / принимает электроны |
+| redox | `gas.ignites`, `gas.flame` | газ загорается сам (K + H₂O), цвет пламени |
+| redox | `products[].shape`, `products[].bond` | форма частицы продукта и тип связи для ярлыка на шаге `products` |
+| oxideToSalt | `donor.tint`, `acceptor.bridge`, `acceptor.withWater` | цвет донора; какой мостик рвётся (Si–O–Si); оксид сначала гидратируется |
+| oxideToSalt | `anion.via`, `anion.keepsH`, `anion.unchanged`, `anion.polymer.shared` | промежуточная частица; водород остаётся в анионе (HCO₃⁻); анион приходит готовым (кислота + основный оксид); сколько вершин тетраэдра общие |
+| dehydration | `source.shape`, `source.ions`, `source.tint`, `result.flat`, `result.groupsOH` | форма молекулы кислоты, ионы и цвет гидроксида; плоские группы у мостика (N₂O₅); сколько групп O–H осталось (H₄P₂O₇) |
+| decomposition | `source.forms`, `breaks[].when`, `gas.shape`, `residue[].ions`, `residue[].as` | связь, которая возникает (N₂O₄), а рвётся только при обратном нагреве (`heatBack`); форма молекулы газа; ионы смешанного оксида и запись MnO·Mn₂O₃ |
+
+**§ 3.6 `redox` — уточнения.**
+
+- `focus.condition` (новый необязательный ключ, объект): `{ temp: 'cold' | 'hot', catalyst, reversible, furnace: 'arc', crystallizeOnCooling }`. Всё, что относится к условиям опыта, пишем сюда, а не отдельными верхними ключами.
+- Шаблон `peroxideReduce` покрывает оба варианта плана: `peroxide-reduce` (ион O₂²⁻ принимает электроны: Na₂O, K₂O) и `peroxide-reducer` (H₂O₂ отдаёт электроны: NaClO₂). Кто именно отдаёт, видно по `halfReactions` и `oxidizer.bond` / `reducer.ion`.
+- Полуреакцию воды с металлом записываем через ион: `2H⁺ + 2e⁻ → H₂⁰` (ион H⁺ уходит от молекулы воды, остаётся OH⁻). Запись `2H₂O + 2e⁻ → H₂ + 2OH⁻` валидатор не разбирает; в тексте шага говорим «молекула воды отдаёт ион H⁺».
+- `isolate`: если соль выделяют охлаждением горячего раствора (KClO₃), ставим `isolate: 'none'` и `condition.crystallizeOnCooling: true`.
+- Плашки: ① шаг `balance` — «отдано N e⁻ = принято N e⁻»; ② шаг `products` — тип связи в продукте; ③ шаг `final` — состояние и главное свойство.
+- Безводные FeSO₄, FeCl₂, CrCl₂, MnSO₄ в итоге по плану белые или бледные; цвет раствора (зелёный, голубой) называем в тексте шага `products`, а не в `final`.
+
+**§ 3.7 `oxideToSalt` — уточнения.** Плашки: ① шаг `anion` — связь внутри иона (ковалентная полярная; у NaAlO₂ и Na₂ZnO₂ — «схема»); ② шаг `lattice` — ионная связь между ионами (у силикатов — цепи тетраэдров); ③ `final`. Для `mechanism: 'protonToOxide'` поле `acceptor.kind` можно опустить: анион приходит готовым (`anion.unchanged`).
+
+**§ 3.9 `dehydration` — уточнения.** Вариант `anhydride-by-p2o5`: шаг `heat` — это не нагрев, а «P₂O₅ — ловушка воды» (`focus.heat = null`, `agent = 'P₂O₅'`); воду показываем молекулой, которая уходит в порошок, HPO₃ — подписью без строения (сноска). Вариант `hydroxide-no-air`: `noAir = true`, на шаге `heat` — колпак или значок «без воздуха». Плашки: ① `waterOut` — тип связи продукта; ② `result` — строение (решётка типа NaCl или мостик); ③ `final`.
+
+**§ 3.10 `decomposition` — уточнения.** Один опыт 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂ даёт два ролика: в `mno2` камера следит за разрушенным ионом (Mn⁺⁷ → Mn⁺⁴, `residue[0].focus`), в `tb_k2mno4` — за уцелевшим (Mn⁺⁷ → Mn⁺⁶, тетраэдр цел, меняются заряд и цвет). В `redox.halfReactions` записаны все три полуреакции, `focusEl / from / to` — про героя ролика. `direction: 'cool'` (N₂O₄): шаг `heat` — охлаждение, шаг `break` — связь не рвётся, а возникает (`source.forms`), шаг `residue` — обратный ход при нагреве. Плашки: ① `break` — полуреакция героя или «без перехода электронов»; ② `residue` — тип связи; ③ `final`.
+
+**Правки плана 13.12** (`scripts/formation-school/plan/build.mts`):
+
+- `tb_cahpo4`: `final.habit = precipitate` — CaHPO₄ малорастворим (преципитат), выпадает осадком; таблица `HABIT` переопределяет облик, выведенный из варианта.
+- `tb_caocl2`: `final.habit = crystal` — хлорную известь получают из твёрдой гашёной извести и газа, раствора нет.
+- `salt_fe3_so4`: `final.tint = pale-yellow`. Безводный Fe₂(SO₄)₃ — светло-жёлтые (почти белые) кристаллы; «жёлто-коричневая» в карточке — цвет раствора и влажной соли из-за гидролиза. В ролике: кристаллы желтоватые, раствор жёлто-бурый.
+
 ---
 
 ## 4. Аудит путей образования

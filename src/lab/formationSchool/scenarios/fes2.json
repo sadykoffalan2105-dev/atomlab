@@ -1,0 +1,310 @@
+{
+  "v": 1,
+  "id": "fes2",
+  "formula": "FeS₂",
+  "name": {
+    "ru": "Пирит (дисульфид железа)",
+    "uz": "Pirit (temir disulfidi)",
+    "en": "Pyrite (iron disulfide)"
+  },
+  "cls": "binary",
+  "archetype": "redox",
+  "variant": "comproportionation",
+  "equation": {
+    "text": "FeS + S → FeS₂",
+    "cond": "t°",
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "FeS",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "сульфид железа(II) · твёрдое вещество",
+        "uz": "temir(II) sulfid · qattiq modda",
+        "en": "iron(II) sulfide · solid"
+      }
+    },
+    {
+      "f": "S",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "сера · порошок",
+        "uz": "oltingugurt · kukun",
+        "en": "sulfur · powder"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "FeS₂",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "pattern": "comproportionation",
+    "reducer": {
+      "f": "FeS",
+      "el": "S",
+      "from": -2,
+      "to": -1,
+      "e": 1,
+      "n": 1,
+      "ion": "S²⁻"
+    },
+    "oxidizer": {
+      "f": "S",
+      "el": "S",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 1
+    },
+    "halfReactions": [
+      "S²⁻ − 1e⁻ → S⁻",
+      "S⁰ + 1e⁻ → S⁻"
+    ],
+    "electrons": 1,
+    "covalent": false,
+    "spectators": [
+      "Fe²⁺"
+    ],
+    "gas": null,
+    "colorChange": {
+      "from": "black",
+      "to": "brass-yellow"
+    },
+    "products": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "S₂²⁻",
+        "n": 1,
+        "bond": {
+          "between": [
+            "S",
+            "S"
+          ],
+          "order": 1
+        }
+      }
+    ],
+    "isolate": "solid"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "S₂²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "brass-yellow",
+    "source": "ионная решётка катионов и многоатомных ионов; S₂²⁻: дисульфид-ион [S–S]²⁻ — S–S одинарная + 2 e⁻ от Fe (решётка типа NaCl с гантелями S₂)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Сульфид железа и сера",
+        "uz": "Temir sulfid va oltingugurt",
+        "en": "Iron sulfide and sulfur"
+      },
+      "text": {
+        "ru": "Чёрный сульфид железа(II) нагревают с жёлтым порошком серы. В сульфиде — ионы Fe²⁺ и S²⁻, а сера состоит из атомов, связанных в кольца.",
+        "uz": "Qora temir(II) sulfid sariq oltingugurt kukuni bilan qizdiriladi. Sulfidda Fe²⁺ va S²⁻ ionlari bor, oltingugurt esa halqalarga bogʻlangan atomlardan iborat.",
+        "en": "Black iron(II) sulfide is heated with yellow sulfur powder. The sulfide is made of Fe²⁺ and S²⁻ ions, and sulfur of atoms bonded into rings."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У серы в сульфид-ионе степень окисления −2, у атомов простого вещества серы 0. Железо остаётся Fe²⁺ и в реакции не меняется.",
+        "uz": "Sulfid ionidagi oltingugurtning oksidlanish darajasi −2, oddiy modda atomlariniki 0. Temir Fe²⁺ boʻlib qoladi va reaksiyada oʻzgarmaydi.",
+        "en": "Sulfur in the sulfide ion has oxidation state −2, and atoms of the element sulfur have 0. Iron stays Fe²⁺ and does not change in the reaction."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Ион серы отдаёт один электрон, атом серы один принимает. Оба приходят к одной степени окисления −1 — посередине между −2 и 0.",
+        "uz": "Oltingugurt ioni bitta elektron beradi, oltingugurt atomi bittasini qabul qiladi. Ikkalasi bitta darajaga, −2 va 0 oʻrtasidagi −1 ga keladi.",
+        "en": "The sulfur ion gives one electron, and the sulfur atom takes one. Both arrive at the same oxidation state, −1, halfway between −2 and 0."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Общая пара S–S",
+        "uz": "S–S umumiy jufti",
+        "en": "A shared S–S pair"
+      },
+      "text": {
+        "ru": "Электрон сульфид-иона не улетает: вместе с электроном атома серы он образует общую пару. Между двумя атомами серы появляется одинарная связь.",
+        "uz": "Sulfid ionining elektroni uchib ketmaydi: u oltingugurt atomining elektroni bilan umumiy juft hosil qiladi. Ikki oltingugurt atomi orasida yakka bogʻ paydo boʻladi.",
+        "en": "The electron of the sulfide ion does not fly away: with an electron of the sulfur atom it forms a shared pair. A single bond appears between the two sulfur atoms."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Ион из двух атомов серы",
+        "uz": "Ikki oltingugurt atomli ion",
+        "en": "An ion of two sulfur atoms"
+      },
+      "text": {
+        "ru": "Получился ион из двух атомов серы с общим зарядом 2− — «гантель» S₂²⁻. Рядом с ним по-прежнему ион Fe²⁺.",
+        "uz": "Ikki oltingugurt atomidan iborat, umumiy zaryadi 2− boʻlgan ion — S₂²⁻ «ganteli» hosil boʻldi. Uning yonida avvalgidek Fe²⁺ ioni turadi.",
+        "en": "An ion of two sulfur atoms with a total charge of 2− has formed, the S₂²⁻ “dumbbell”. Beside it there is still an Fe²⁺ ion."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Пирит — латунно-жёлтые блестящие кристаллы: ионы Fe²⁺ и «гантели» серы чередуются, у каждого шесть соседей. За блеск его зовут «золотом дураков».",
+        "uz": "Pirit — jez rang yaltiroq kristallar: Fe²⁺ ionlari va oltingugurt «gantellari» navbatlashadi, har birining oltita qoʻshnisi bor. Uni «ahmoqlar oltini» deyishadi.",
+        "en": "Pyrite is brass-yellow shiny crystals: Fe²⁺ ions and sulfur “dumbbells” alternate, each with six neighbours. For its shine it is called “fool’s gold”."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 1 e⁻ = принято 1 e⁻",
+        "uz": "berildi 1 e⁻ = qabul qilindi 1 e⁻",
+        "en": "1 e⁻ given = 1 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Fe²⁺ и S₂²⁻",
+        "uz": "ion bogʻ: Fe²⁺ va S₂²⁻",
+        "en": "ionic bond: Fe²⁺ and S₂²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "латунно-жёлтый блеск · 6 соседей",
+        "uz": "jez rang yaltiroq · 6 ta qoʻshni",
+        "en": "brass-yellow shine · 6 neighbours"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "латунно-жёлтые кристаллы с металлическим блеском",
+      "uz": "metall yaltiroqligiga ega jez rang kristallar",
+      "en": "brass-yellow crystals with a metallic shine"
+    }
+  },
+  "unique": {
+    "beat": "foolsGold",
+    "text": {
+      "ru": "Сера −2 и сера 0 встречаются посередине, на −1, и сцепляются в гантель; железо как было Fe²⁺, так и осталось — а блестит кристалл, как золото",
+      "uz": "Oltingugurt −2 va oltingugurt 0 oʻrtada, −1 da uchrashib, gantelga birikadi; temir Fe²⁺ boʻlib qolaveradi — kristall esa oltindek yaltiraydi",
+      "en": "Sulfur −2 and sulfur 0 meet in the middle, at −1, and link into a dumbbell; iron stays Fe²⁺ as it was, yet the crystal shines like gold"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "electronsTransferred": 1,
+    "ions": [
+      "Fe²⁺",
+      "S₂²⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

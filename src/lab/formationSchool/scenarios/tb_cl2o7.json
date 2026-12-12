@@ -1,0 +1,252 @@
+{
+  "v": 1,
+  "id": "tb_cl2o7",
+  "formula": "Cl₂O₇",
+  "name": {
+    "ru": "Оксид хлора(VII)",
+    "uz": "Xlor(VII) oksidi",
+    "en": "Chlorine(VII) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "dehydration",
+  "variant": "anhydride-by-p2o5",
+  "equation": {
+    "text": "2HClO₄ + P₂O₅ → Cl₂O₇ + 2HPO₃",
+    "cond": null,
+    "arrow": {
+      "step": "waterOut",
+      "at": 3
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "HClO₄",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "хлорная кислота · жидкость",
+        "uz": "perxlorat kislota · suyuqlik",
+        "en": "perchloric acid · liquid"
+      }
+    },
+    {
+      "f": "P₂O₅",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид фосфора(V) · порошок",
+        "uz": "fosfor(V) oksid · kukun",
+        "en": "phosphorus(V) oxide · powder"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Cl₂O₇",
+      "n": 1,
+      "state": "l"
+    },
+    {
+      "f": "HPO₃",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "HClO₄",
+      "n": 2,
+      "kind": "acid",
+      "shape": "tetrahedron"
+    },
+    "groups": 2,
+    "waterOut": 1,
+    "agent": "P₂O₅",
+    "heat": null,
+    "result": {
+      "kind": "bridge",
+      "bridge": "Cl–O–Cl",
+      "units": [
+        "ClO₄",
+        "ClO₄"
+      ]
+    },
+    "noAir": false
+  },
+  "final": {
+    "kind": "liquid",
+    "molecule": "Cl₂O₇"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Хлорная кислота",
+        "uz": "Perxlorat kislota",
+        "en": "Perchloric acid"
+      },
+      "text": {
+        "ru": "Хлорная кислота — бесцветная жидкость. В её молекуле атом хлора стоит в центре тетраэдра из четырёх атомов кислорода, на одном — водород.",
+        "uz": "Perxlorat kislota — rangsiz suyuqlik. Uning molekulasida xlor atomi toʻrtta kislorod atomidan iborat tetraedr markazida turadi, birida vodorod bor.",
+        "en": "Perchloric acid is a colourless liquid. In its molecule the chlorine atom is at the centre of a tetrahedron of four oxygen atoms, one of which carries hydrogen."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "P₂O₅ — ловушка воды",
+        "uz": "P₂O₅ — suv tuzogʻi",
+        "en": "P₂O₅, a trap for water"
+      },
+      "text": {
+        "ru": "Кислоту охлаждают и смешивают с белым порошком P₂O₅. Это одно из самых сильных водоотнимающих веществ.",
+        "uz": "Kislota sovitilib, oq P₂O₅ kukuni bilan aralashtiriladi. Bu suvni tortib oluvchi eng kuchli moddalardan biri.",
+        "en": "The acid is cooled and mixed with white P₂O₅ powder. It is one of the strongest dehydrating agents."
+      }
+    },
+    {
+      "id": "approach",
+      "dur": 6,
+      "title": {
+        "ru": "Две группы O–H",
+        "uz": "Ikkita O–H guruhi",
+        "en": "Two O–H groups"
+      },
+      "text": {
+        "ru": "Две молекулы кислоты поворачиваются друг к другу группами O–H. Другого водорода в них нет — только эти два атома.",
+        "uz": "Ikki kislota molekulasi bir-biriga O–H guruhlari bilan buriladi. Ularda boshqa vodorod yoʻq — faqat shu ikki atom.",
+        "en": "Two acid molecules turn their O–H groups towards each other. They have no other hydrogen, only these two atoms."
+      }
+    },
+    {
+      "id": "waterOut",
+      "dur": 6,
+      "title": {
+        "ru": "P₂O₅ забирает воду",
+        "uz": "P₂O₅ suvni oladi",
+        "en": "P₂O₅ takes the water"
+      },
+      "text": {
+        "ru": "Ион H⁺ переходит к соседней группе O–H, и молекула воды отрывается. Оксид фосфора связывает её и становится кислотой HPO₃.",
+        "uz": "H⁺ ioni qoʻshni O–H guruhiga oʻtadi va suv molekulasi uzilib chiqadi. Fosfor oksid uni bogʻlab, HPO₃ kislotaga aylanadi.",
+        "en": "An H⁺ ion moves to the neighbouring O–H group, and a water molecule breaks away. Phosphorus oxide binds it and becomes the acid HPO₃."
+      }
+    },
+    {
+      "id": "result",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два тетраэдра",
+        "uz": "Ikki tetraedr",
+        "en": "Two tetrahedra"
+      },
+      "text": {
+        "ru": "Два тетраэдра соединились общей вершиной — атомом кислорода, мостиком Cl–O–Cl. У хлора по-прежнему высшая степень окисления +7.",
+        "uz": "Ikki tetraedr umumiy uch — kislorod atomi, Cl–O–Cl koʻprikchasi orqali birikdi. Xlorda avvalgidek eng yuqori oksidlanish darajasi +7.",
+        "en": "The two tetrahedra have joined at a shared corner, an oxygen atom, the Cl–O–Cl bridge. Chlorine still has its highest oxidation state, +7."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид хлора(VII) — бесцветная маслянистая жидкость, взрывоопасная. С водой он снова даёт хлорную кислоту.",
+        "uz": "Xlor(VII) oksid — rangsiz moysimon suyuqlik, portlash xavfi bor. Suv bilan u yana perxlorat kislota hosil qiladi.",
+        "en": "Chlorine(VII) oxide is a colourless oily liquid that can explode. With water it gives perchloric acid again."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "waterOut",
+      "at": 4,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "result",
+      "at": 3.4,
+      "text": {
+        "ru": "два тетраэдра · общий кислород",
+        "uz": "ikki tetraedr · umumiy kislorod",
+        "en": "two tetrahedra · a shared oxygen"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "маслянистая жидкость · взрывоопасен",
+        "uz": "moysimon suyuqlik · portlovchi",
+        "en": "oily liquid · explosive"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "heat",
+        "approach",
+        "waterOut"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Что происходит внутри порошка P₂O₅, модель не показывает",
+        "uz": "P₂O₅ kukuni ichida nima boʻlishini model koʻrsatmaydi",
+        "en": "The model does not show what happens inside the P₂O₅ powder"
+      }
+    },
+    {
+      "steps": [
+        "result",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "liquid",
+    "color": {
+      "ru": "бесцветная маслянистая жидкость",
+      "uz": "rangsiz moysimon suyuqlik",
+      "en": "colourless oily liquid"
+    }
+  },
+  "unique": {
+    "beat": "p2o5StealsWater",
+    "text": {
+      "ru": "Сама кислота воду не отдаст — её вырывает порошок P₂O₅: два тетраэдра остаются с одним общим кислородом на двоих",
+      "uz": "Kislotaning oʻzi suvni bermaydi — uni P₂O₅ kukuni tortib oladi: ikki tetraedr ikkalasiga bitta umumiy kislorod bilan qoladi",
+      "en": "The acid will not give up water by itself; P₂O₅ powder tears it out, and two tetrahedra are left sharing one oxygen between them"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.10",
+    "page": 107
+  },
+  "checks": {
+    "electronsTransferred": 0
+  }
+}

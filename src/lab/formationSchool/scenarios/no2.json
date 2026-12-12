@@ -1,0 +1,273 @@
+{
+  "v": 1,
+  "id": "no2",
+  "formula": "NO₂",
+  "name": {
+    "ru": "Оксид азота(IV)",
+    "uz": "Azot(IV) oksidi",
+    "en": "Nitrogen dioxide"
+  },
+  "cls": "oxide",
+  "archetype": "redox",
+  "variant": "oxidation-o2",
+  "equation": {
+    "text": "2NO + O₂ → 2NO₂",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "NO",
+      "n": 2,
+      "state": "g",
+      "label": {
+        "ru": "оксид азота(II) · газ",
+        "uz": "azot(II) oksid · gaz",
+        "en": "nitrogen(II) oxide · gas"
+      }
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "кислород · газ",
+        "uz": "kislorod · gaz",
+        "en": "oxygen · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "NO₂",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "pattern": "oxidationO2",
+    "reducer": {
+      "f": "NO",
+      "el": "N",
+      "from": 2,
+      "to": 4,
+      "e": 2,
+      "n": 2
+    },
+    "oxidizer": {
+      "f": "O₂",
+      "el": "O",
+      "from": 0,
+      "to": -2,
+      "e": 2,
+      "n": 2
+    },
+    "halfReactions": [
+      "N⁺² − 2e⁻ → N⁺⁴ | ×2",
+      "O₂⁰ + 4e⁻ → 2O⁻²"
+    ],
+    "electrons": 4,
+    "covalent": true,
+    "spectators": [],
+    "gas": {
+      "f": "NO₂",
+      "tint": "brown",
+      "n": 2
+    },
+    "colorChange": {
+      "from": null,
+      "to": "brown"
+    },
+    "products": [
+      {
+        "f": "NO₂",
+        "n": 2,
+        "shape": "bent",
+        "angle": 134,
+        "unpairedOn": "N"
+      }
+    ],
+    "isolate": "none"
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "NO₂",
+    "count": 6,
+    "tint": "brown"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Бесцветный газ и воздух",
+        "uz": "Rangsiz gaz va havo",
+        "en": "A colourless gas and air"
+      },
+      "text": {
+        "ru": "Бесцветный газ — оксид азота(II) — встречается с кислородом воздуха. Реакция идёт сама, без нагревания.",
+        "uz": "Rangsiz gaz — azot(II) oksid — havo kislorodi bilan uchrashadi. Reaksiya qizdirishsiz, oʻz-oʻzidan boradi.",
+        "en": "A colourless gas, nitrogen(II) oxide, meets oxygen of the air. The reaction goes by itself, without heating."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У азота в исходном газе степень окисления +2, у кислорода воздуха 0. Атом кислорода, уже связанный с азотом, остаётся −2.",
+        "uz": "Dastlabki gazdagi azotning oksidlanish darajasi +2, havo kislorodiniki 0. Azot bilan bogʻlangan kislorod atomi −2 boʻlib qoladi.",
+        "en": "Nitrogen in the starting gas has oxidation state +2, and oxygen of the air has 0. The oxygen atom already bonded to nitrogen stays −2."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Каждый атом азота отдаёт два электрона — он <b>восстановитель</b>. Молекула кислорода принимает четыре: её хватает на два атома азота.",
+        "uz": "Har bir azot atomi ikkita elektron beradi — u <b>qaytaruvchi</b>. Kislorod molekulasi toʻrttasini qabul qiladi: u ikkita azot atomiga yetadi.",
+        "en": "Each nitrogen atom gives away two electrons: it is the <b>reducing agent</b>. An oxygen molecule takes four, enough for two nitrogen atoms."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электроны смещаются",
+        "uz": "Elektronlar siljiydi",
+        "en": "Electrons shift"
+      },
+      "text": {
+        "ru": "Молекула кислорода распадается, и к каждому атому азота присоединяется ещё один атом кислорода. Общие пары смещены к кислороду: азот стал +4.",
+        "uz": "Kislorod molekulasi parchalanadi va har bir azot atomiga yana bitta kislorod atomi birikadi. Umumiy juftlar kislorodga siljigan: azot +4 boʻldi.",
+        "en": "The oxygen molecule splits, and one more oxygen atom joins each nitrogen atom. The shared pairs are shifted towards oxygen: nitrogen is now +4."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Газ буреет",
+        "uz": "Gaz qoʻngʻir tusga kiradi",
+        "en": "The gas turns brown"
+      },
+      "text": {
+        "ru": "Газ на глазах буреет: получились молекулы NO₂. Каждая — уголок с углом 134°, и у атома азота остаётся один неспаренный электрон.",
+        "uz": "Gaz koʻz oldida qoʻngʻir tusga kiradi: NO₂ molekulalari hosil boʻldi. Har biri — 134° li burchak, azot atomida bitta juftlashmagan elektron qoladi.",
+        "en": "The gas turns brown before your eyes: NO₂ molecules have formed. Each is bent at 134°, and the nitrogen atom keeps one unpaired electron."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид азота(IV) — бурый ядовитый газ с резким запахом. При охлаждении его молекулы соединяются попарно, и газ бледнеет.",
+        "uz": "Azot(IV) oksid — oʻtkir hidli qoʻngʻir zaharli gaz. Sovitilganda uning molekulalari juft-juft boʻlib birikadi va gaz oqaradi.",
+        "en": "Nitrogen dioxide is a brown poisonous gas with a sharp smell. On cooling its molecules join in pairs, and the gas turns paler."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 4 e⁻ = принято 4 e⁻",
+        "uz": "berildi 4 e⁻ = qabul qilindi 4 e⁻",
+        "en": "4 e⁻ given = 4 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бурый газ · уголок 134°",
+        "uz": "qoʻngʻir gaz · 134° li burchak",
+        "en": "brown gas · bent at 134°"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "У молекулы нечётное число электронов: один электрон азота остаётся без пары",
+        "uz": "Molekulada elektronlar soni toq: azotning bitta elektroni juftsiz qoladi",
+        "en": "The molecule has an odd number of electrons: one electron of nitrogen stays unpaired"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "gas",
+    "color": {
+      "ru": "бурый газ",
+      "uz": "qoʻngʻir gaz",
+      "en": "brown gas"
+    }
+  },
+  "unique": {
+    "beat": "colorlessToBrown",
+    "text": {
+      "ru": "Стоит бесцветному газу коснуться воздуха — и он буреет: кислород без всякого нагрева оттягивает к себе электроны азота +2",
+      "uz": "Rangsiz gaz havoga tegishi bilan qoʻngʻir tusga kiradi: kislorod hech qanday qizdirishsiz +2 azotning elektronlarini oʻziga tortadi",
+      "en": "As soon as the colourless gas touches air it turns brown: with no heating at all, oxygen pulls the electrons of nitrogen +2 towards itself"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.13",
+    "page": 71
+  },
+  "checks": {
+    "electronsTransferred": 4
+  }
+}

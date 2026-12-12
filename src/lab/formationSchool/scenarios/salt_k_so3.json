@@ -1,0 +1,294 @@
+{
+  "v": 1,
+  "id": "salt_k_so3",
+  "formula": "K₂SO₃",
+  "name": {
+    "ru": "Сульфит калия",
+    "uz": "Kaliy sulfiti",
+    "en": "Potassium sulfite"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "hydroxide-2-to-center",
+  "equation": {
+    "text": "SO₂ + 2KOH → K₂SO₃ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "SO₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "оксид серы(IV) · газ",
+        "uz": "oltingugurt(IV) oksid · gaz",
+        "en": "sulfur dioxide · gas"
+      }
+    },
+    {
+      "f": "KOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · раствор",
+        "uz": "kaliy gidroksid · eritma",
+        "en": "potassium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "K₂SO₃",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "mechanism": "pairToCenter",
+    "donor": {
+      "f": "KOH",
+      "particle": "OH⁻",
+      "n": 2,
+      "cation": {
+        "f": "K⁺",
+        "n": 2
+      }
+    },
+    "acceptor": {
+      "f": "SO₂",
+      "center": "S",
+      "n": 1,
+      "kind": "molecule",
+      "lonePairOnCenter": true
+    },
+    "anion": {
+      "f": "SO₃²⁻",
+      "shape": "pyramid",
+      "bonds": [
+        [
+          "S",
+          "O",
+          2,
+          1
+        ],
+        [
+          "S",
+          "O",
+          1,
+          2
+        ]
+      ],
+      "lonePairOnCenter": true,
+      "polymer": null,
+      "via": "HSO₃⁻"
+    },
+    "water": 1,
+    "medium": "solution",
+    "colorChange": null,
+    "note": null,
+    "ionicFull": "SO₂ + 2K⁺ + 2OH⁻ → 2K⁺ + SO₃²⁻ + H₂O",
+    "ionicNet": "SO₂ + 2OH⁻ → SO₃²⁻ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 2
+      },
+      {
+        "f": "SO₃²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; SO₃²⁻: пирамида; S с неподелённой парой, одна S=O, две S–O⁻"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Едкий газ и щёлочь",
+        "uz": "Oʻtkir gaz va ishqor",
+        "en": "A choking gas and an alkali"
+      },
+      "text": {
+        "ru": "Дым с сернистым газом SO₂ пропускают через раствор гидроксида калия.",
+        "uz": "SO₂ gazi bor tutun kaliy gidroksid eritmasi orqali oʻtkaziladi.",
+        "en": "Smoke containing the gas SO₂ is passed through potassium hydroxide solution."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "Молекулы газа попадают в раствор, где их встречают ионы OH⁻. У серы в молекуле частичный заряд δ+ — к нему и тянется пара кислорода.",
+        "uz": "Gaz molekulalari eritmaga tushadi, u yerda ularni OH⁻ ionlari kutib oladi. Molekuladagi oltingugurtda δ+ qisman zaryad bor — kislorod jufti unga tortiladi.",
+        "en": "The gas molecules enter the solution, where OH⁻ ions meet them. Sulfur in the molecule has a partial charge δ+, and an oxygen pair is drawn to it."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "Газ пойман",
+        "uz": "Gaz tutildi",
+        "en": "The gas is caught"
+      },
+      "text": {
+        "ru": "Один ион OH⁻ присоединяется к сере, второй снимает ион H⁺ и становится водой. Молекула газа превратилась в ион и улететь уже не может.",
+        "uz": "Bitta OH⁻ ioni oltingugurtga birikadi, ikkinchisi H⁺ ionini olib, suvga aylanadi. Gaz molekulasi ionga aylandi va endi uchib keta olmaydi.",
+        "en": "One OH⁻ ion joins sulfur, and a second removes an H⁺ ion and becomes water. The gas molecule has turned into an ion and can no longer fly away."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Сульфит-ион",
+        "uz": "Sulfit ioni",
+        "en": "The sulfite ion"
+      },
+      "text": {
+        "ru": "Сульфит-ион — пирамида с серой в вершине, заряд 2−. У серы сохраняется неподелённая пара.",
+        "uz": "Sulfit ioni — uchida oltingugurt boʻlgan piramida, zaryadi 2−. Oltingugurtda taqsimlanmagan juft saqlanadi.",
+        "en": "The sulfite ion is a pyramid with sulfur at the top and a 2− charge. Sulfur keeps its lone pair."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Выпаривание",
+        "uz": "Bugʻlatish",
+        "en": "Evaporation"
+      },
+      "text": {
+        "ru": "В растворе остаются ионы K⁺ и сульфит-ионы. После выпаривания — белые кристаллы: два иона K⁺ на один анион.",
+        "uz": "Eritmada K⁺ ionlari va sulfit ionlari qoladi. Bugʻlatilgach — oq kristallar: bitta anionga ikkita K⁺ ioni.",
+        "en": "K⁺ ions and sulfite ions stay in the solution. After evaporation there are white crystals: two K⁺ ions for each anion."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сульфит калия — белая растворимая соль. Так же, щелочным раствором, очищают дым заводов от сернистого газа.",
+        "uz": "Kaliy sulfit — eriydigan oq tuz. Zavodlar tutuni ham xuddi shunday, ishqoriy eritma bilan oltingugurt(IV) oksiddan tozalanadi.",
+        "en": "Potassium sulfite is a white soluble salt. In the same way, with an alkaline solution, factory smoke is cleaned of sulfur dioxide."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и SO₃²⁻",
+        "uz": "ion bogʻ: K⁺ va SO₃²⁻",
+        "en": "ionic bond: K⁺ and SO₃²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · растворим",
+        "uz": "oq kristallar · eriydi",
+        "en": "white crystals · soluble"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "scrubSO2",
+    "text": {
+      "ru": "Щёлочь работает как ловушка: молекула едкого газа входит в раствор, становится ионом — и из трубы выходит уже чистый воздух",
+      "uz": "Ishqor tuzoq kabi ishlaydi: oʻtkir gaz molekulasi eritmaga kiradi, ionga aylanadi — va quvurdan endi toza havo chiqadi",
+      "en": "The alkali works as a trap: a molecule of the choking gas enters the solution and becomes an ion, and clean air comes out of the chimney"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "K⁺",
+      "SO₃²⁻"
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "v": 1,
+  "id": "bao",
+  "formula": "BaO",
+  "name": {
+    "ru": "Оксид бария",
+    "uz": "Bariy oksidi",
+    "en": "Barium oxide"
+  },
+  "cls": "oxide",
+  "archetype": "decomposition",
+  "variant": "carbonate-heat",
+  "equation": {
+    "text": "BaCO₃ → BaO + CO₂↑",
+    "cond": "t°",
+    "arrow": {
+      "step": "gas",
+      "at": 2.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "BaCO₃",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "карбонат бария · порошок",
+        "uz": "bariy karbonat · kukun",
+        "en": "barium carbonate · powder"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "BaO",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "CO₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "BaCO₃",
+      "n": 1,
+      "ions": [
+        {
+          "f": "Ba²⁺",
+          "n": 1
+        },
+        {
+          "f": "CO₃²⁻",
+          "n": 1
+        }
+      ],
+      "tint": "white"
+    },
+    "direction": "heat",
+    "condition": "t°",
+    "breaks": [
+      {
+        "in": "CO₃²⁻",
+        "bond": "C–O",
+        "n": 1
+      }
+    ],
+    "redox": null,
+    "gas": {
+      "f": "CO₂",
+      "n": 1,
+      "test": "limewater"
+    },
+    "residue": [
+      {
+        "f": "BaO",
+        "tint": "white",
+        "focus": true
+      }
+    ],
+    "anionChange": {
+      "from": "CO₃²⁻",
+      "to": "O²⁻",
+      "shapeFrom": "triangle",
+      "shapeTo": "ion"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "типа NaCl, 6:6"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Карбонат бария",
+        "uz": "Bariy karbonat",
+        "en": "Barium carbonate"
+      },
+      "text": {
+        "ru": "Карбонат бария — белый порошок. В нём ионы Ba²⁺ и карбонат-ионы CO₃²⁻ — плоские треугольники.",
+        "uz": "Bariy karbonat — oq kukun. Unda Ba²⁺ ionlari va CO₃²⁻ karbonat ionlari — yassi uchburchaklar bor.",
+        "en": "Barium carbonate is a white powder. It is made of Ba²⁺ ions and carbonate ions CO₃²⁻, flat triangles."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Сильное прокаливание",
+        "uz": "Kuchli kuydirish",
+        "en": "Very strong heating"
+      },
+      "text": {
+        "ru": "Порошок прокаливают выше 1000 °C. Карбонат бария выдерживает нагрев дольше, чем известняк.",
+        "uz": "Kukun 1000 °C dan yuqorida kuydiriladi. Bariy karbonat qizdirishga ohaktoshdan uzoqroq chidaydi.",
+        "en": "The powder is heated above 1000 °C. Barium carbonate withstands heat longer than limestone does."
+      }
+    },
+    {
+      "id": "break",
+      "dur": 6.5,
+      "title": {
+        "ru": "Треугольник распадается",
+        "uz": "Uchburchak parchalanadi",
+        "en": "The triangle falls apart"
+      },
+      "text": {
+        "ru": "В карбонат-ионе рвётся одна связь C–O: атом кислорода остаётся со своими парами и зарядом 2−. Степени окисления при этом не меняются.",
+        "uz": "Karbonat ionida bitta C–O bogʻi uziladi: kislorod atomi oʻz juftlari va 2− zaryad bilan qoladi. Bunda oksidlanish darajalari oʻzgarmaydi.",
+        "en": "One C–O bond breaks in the carbonate ion: the oxygen atom keeps its pairs and a 2− charge. No oxidation states change."
+      }
+    },
+    {
+      "id": "gas",
+      "dur": 6,
+      "title": {
+        "ru": "Газ улетает",
+        "uz": "Gaz uchib ketadi",
+        "en": "The gas flies off"
+      },
+      "text": {
+        "ru": "Остаток треугольника — линейная молекула CO₂ — улетает. Если пропустить этот газ через известковую воду, она мутнеет.",
+        "uz": "Uchburchakning qolgan qismi — chiziqli CO₂ molekulasi — uchib ketadi. Bu gaz ohakli suv orqali oʻtkazilsa, u loyqalanadi.",
+        "en": "The rest of the triangle, a linear CO₂ molecule, flies off. If this gas is passed through limewater, the limewater turns cloudy."
+      }
+    },
+    {
+      "id": "residue",
+      "dur": 6.5,
+      "title": {
+        "ru": "Что осталось",
+        "uz": "Nima qoldi",
+        "en": "What is left"
+      },
+      "text": {
+        "ru": "Ион O²⁻ остался рядом с ионом Ba²⁺. Ионы перестраиваются в решётку, как у поваренной соли: у каждого шесть соседей.",
+        "uz": "O²⁻ ioni Ba²⁺ ioni yonida qoldi. Ionlar osh tuzinikiga oʻxshash panjaraga qayta tuziladi: har birining oltita qoʻshnisi bor.",
+        "en": "The O²⁻ ion has stayed beside the Ba²⁺ ion. The ions rearrange into a lattice like that of table salt: each has six neighbours."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид бария — белое тугоплавкое вещество. С водой он бурно реагирует и даёт щёлочь — гидроксид бария.",
+        "uz": "Bariy oksid — oq, qiyin suyuqlanadigan modda. Suv bilan u shiddatli reaksiyaga kirishib, ishqor — bariy gidroksid hosil qiladi.",
+        "en": "Barium oxide is a white substance that is hard to melt. It reacts vigorously with water to give an alkali, barium hydroxide."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "break",
+      "at": 4.2,
+      "text": {
+        "ru": "без перехода электронов",
+        "uz": "elektronlar oʻtmaydi",
+        "en": "no electrons change hands"
+      }
+    },
+    {
+      "step": "residue",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Ba²⁺ и O²⁻",
+        "uz": "ion bogʻ: Ba²⁺ va O²⁻",
+        "en": "ionic bond: Ba²⁺ and O²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · 6 соседей",
+        "uz": "oq kristallar · 6 ta qoʻshni",
+        "en": "white crystals · 6 neighbours"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactant",
+        "heat",
+        "break"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "residue",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "carbonateSplits",
+    "text": {
+      "ru": "Треугольник карбонат-иона делится на две части: линейная молекула газа улетает, а ион O²⁻ остаётся с барием — и ни один электрон не перешёл",
+      "uz": "Karbonat ioni uchburchagi ikki qismga boʻlinadi: chiziqli gaz molekulasi uchib ketadi, O²⁻ ioni esa bariy bilan qoladi — birorta ham elektron oʻtmadi",
+      "en": "The carbonate triangle splits in two: a linear gas molecule flies off and an O²⁻ ion stays with barium, and not one electron has changed hands"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.4",
+    "page": 92
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ba²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

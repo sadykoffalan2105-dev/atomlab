@@ -1,0 +1,293 @@
+{
+  "v": 1,
+  "id": "salt_ca_hco3_2",
+  "formula": "Ca(HCO₃)₂",
+  "name": {
+    "ru": "Гидрокарбонат кальция",
+    "uz": "Kalsiy gidrokarbonati",
+    "en": "Calcium hydrogencarbonate"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "carbonate-co2-water",
+  "equation": {
+    "text": "CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂",
+    "cond": null,
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CaCO₃",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "карбонат кальция · известняк",
+        "uz": "kalsiy karbonat · ohaktosh",
+        "en": "calcium carbonate · limestone"
+      }
+    },
+    {
+      "f": "CO₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "углекислый газ · газ",
+        "uz": "karbonat angidrid · gaz",
+        "en": "carbon dioxide · gas"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ca(HCO₃)₂",
+      "n": 1,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "mechanism": "pairToCenter",
+    "donor": {
+      "f": "CaCO₃",
+      "particle": "CO₃²⁻",
+      "n": 1,
+      "cation": {
+        "f": "Ca²⁺",
+        "n": 1
+      }
+    },
+    "acceptor": {
+      "f": "CO₂",
+      "center": "C",
+      "n": 1,
+      "kind": "molecule",
+      "withWater": 1,
+      "givesProton": 1
+    },
+    "anion": {
+      "f": "HCO₃⁻",
+      "shape": "triangle",
+      "angle": 120,
+      "bonds": [
+        [
+          "C",
+          "O",
+          2,
+          1
+        ],
+        [
+          "C",
+          "O",
+          1,
+          2
+        ]
+      ],
+      "lonePairOnCenter": false,
+      "polymer": null,
+      "keepsH": 1,
+      "n": 2
+    },
+    "water": 0,
+    "medium": "solution",
+    "colorChange": null,
+    "note": "onlySolution",
+    "ionicFull": "CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻",
+    "ionicNet": "CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻"
+  },
+  "final": {
+    "kind": "solution",
+    "species": [
+      "Ca²⁺",
+      "HCO₃⁻"
+    ],
+    "onlySolution": true
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Известняк, вода и газ",
+        "uz": "Ohaktosh, suv va gaz",
+        "en": "Limestone, water and a gas"
+      },
+      "text": {
+        "ru": "Дождевая вода растворяет углекислый газ CO₂ и просачивается сквозь известняк — карбонат кальция.",
+        "uz": "Yomgʻir suvi CO₂ gazini eritadi va ohaktosh — kalsiy karbonat orasidan sizib oʻtadi.",
+        "en": "Rainwater dissolves the gas CO₂ and seeps through limestone, which is calcium carbonate."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "В известняке — ионы Ca²⁺ и треугольные карбонат-ионы. В воде с газом есть слабая угольная кислота: она может отдавать ионы H⁺.",
+        "uz": "Ohaktoshda Ca²⁺ ionlari va uchburchak karbonat ionlari bor. Gazli suvda kuchsiz karbonat kislota bor: u H⁺ ionlarini bera oladi.",
+        "en": "Limestone is made of Ca²⁺ ions and triangular carbonate ions. Water with the gas contains weak carbonic acid, which can give up H⁺ ions."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "H⁺ — карбонат-иону",
+        "uz": "H⁺ — karbonat ioniga",
+        "en": "An H⁺ ion for the carbonate ion"
+      },
+      "text": {
+        "ru": "Молекула газа соединяется с водой и отдаёт ион H⁺ карбонат-иону камня. Из одной молекулы газа и одного карбонат-иона выходят два иона HCO₃⁻.",
+        "uz": "Gaz molekulasi suv bilan birikib, H⁺ ionini toshdagi karbonat ioniga beradi. Bitta gaz molekulasi va bitta karbonat ionidan ikkita HCO₃⁻ ioni chiqadi.",
+        "en": "A gas molecule joins water and gives an H⁺ ion to a carbonate ion of the stone. One gas molecule and one carbonate ion give two HCO₃⁻ ions."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Гидрокарбонат-ион",
+        "uz": "Gidrokarbonat ioni",
+        "en": "The hydrogencarbonate ion"
+      },
+      "text": {
+        "ru": "У гидрокарбонат-иона заряд 1−, а не 2−. Он слабее притягивается к иону Ca²⁺, и решётка камня его уже не удерживает.",
+        "uz": "Gidrokarbonat ionining zaryadi 2− emas, 1−. U Ca²⁺ ioniga kuchsizroq tortiladi va tosh panjarasi uni endi ushlab tura olmaydi.",
+        "en": "The hydrogencarbonate ion has a charge of 1−, not 2−. It is attracted to the Ca²⁺ ion less strongly, and the lattice of the stone can no longer hold it."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Камень уходит в раствор",
+        "uz": "Tosh eritmaga oʻtadi",
+        "en": "The stone goes into solution"
+      },
+      "text": {
+        "ru": "Ионы Ca²⁺ и гидрокарбонат-ионы уходят в воду. Так вода за тысячи лет вымывает в известняке пещеры.",
+        "uz": "Ca²⁺ ionlari va gidrokarbonat ionlari suvga oʻtadi. Suv shu tarzda ming yillar davomida ohaktoshda gʻorlar hosil qiladi.",
+        "en": "Ca²⁺ ions and hydrogencarbonate ions pass into the water. In this way water hollows out caves in limestone over thousands of years."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидрокарбонат кальция существует только в растворе и делает воду жёсткой. При кипячении из неё снова выпадает карбонат — накипь.",
+        "uz": "Kalsiy gidrokarbonat faqat eritmada mavjud va suvni qattiq qiladi. Qaynatilganda undan yana karbonat — quyqa tushadi.",
+        "en": "Calcium hydrogencarbonate exists only in solution and makes water hard. On boiling, carbonate falls out of it again as limescale."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "в растворе: Ca²⁺ и два HCO₃⁻",
+        "uz": "eritmada: Ca²⁺ va ikkita HCO₃⁻",
+        "en": "in solution: Ca²⁺ and two HCO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "только в растворе · жёсткая вода",
+        "uz": "faqat eritmada · qattiq suv",
+        "en": "only in solution · hard water"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Твёрдой соли нет: при выпаривании раствора получается карбонат кальция",
+        "uz": "Qattiq tuz yoʻq: eritma bugʻlatilganda kalsiy karbonat hosil boʻladi",
+        "en": "There is no solid salt: evaporating the solution gives calcium carbonate"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "бесцветный раствор",
+      "uz": "rangsiz eritma",
+      "en": "colourless solution"
+    }
+  },
+  "unique": {
+    "beat": "caveDissolve",
+    "text": {
+      "ru": "Капля воды с углекислым газом уносит камень по ионам: так растут пещеры, а в чайнике та же реакция идёт обратно — накипью",
+      "uz": "Karbonat angidridli suv tomchisi toshni ionma-ion olib ketadi: gʻorlar shunday oʻsadi, choynakda esa xuddi shu reaksiya teskari boradi — quyqa boʻlib",
+      "en": "A drop of water with carbon dioxide carries the stone away ion by ion: this is how caves grow, and in a kettle the same reaction runs backwards as limescale"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 2",
+    "page": 16
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ca²⁺",
+      "HCO₃⁻"
+    ]
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "v": 1,
+  "id": "tb_kclo",
+  "formula": "KClO",
+  "name": {
+    "ru": "Гипохлорит калия",
+    "uz": "Kaliy gipoxloriti",
+    "en": "Potassium hypochlorite"
+  },
+  "cls": "salt",
+  "archetype": "redox",
+  "variant": "disproportionation-cold",
+  "equation": {
+    "text": "Cl₂ + 2KOH → KClO + KCl + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Cl₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    },
+    {
+      "f": "KOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · холодный раствор",
+        "uz": "kaliy gidroksid · sovuq eritma",
+        "en": "potassium hydroxide · cold solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KClO",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "KCl",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "pattern": "disproportionation",
+    "reducer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": 1,
+      "e": 1,
+      "n": 1
+    },
+    "oxidizer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 1
+    },
+    "halfReactions": [
+      "Cl⁰ − 1e⁻ → Cl⁺",
+      "Cl⁰ + 1e⁻ → Cl⁻"
+    ],
+    "electrons": 1,
+    "covalent": false,
+    "spectators": [
+      "K⁺"
+    ],
+    "gas": null,
+    "colorChange": {
+      "from": "pale-yellow-green",
+      "to": null
+    },
+    "products": [
+      {
+        "f": "ClO⁻",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 1
+      },
+      {
+        "f": "K⁺",
+        "n": 2
+      }
+    ],
+    "isolate": "none",
+    "condition": {
+      "temp": "cold"
+    },
+    "ionicFull": "Cl₂ + 2K⁺ + 2OH⁻ → 2K⁺ + ClO⁻ + Cl⁻ + H₂O",
+    "ionicNet": "Cl₂ + 2OH⁻ → ClO⁻ + Cl⁻ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "ClO⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; ClO⁻: Cl–O⁻ одинарная"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Хлор и холодная щёлочь",
+        "uz": "Xlor va sovuq ishqor",
+        "en": "Chlorine and cold alkali"
+      },
+      "text": {
+        "ru": "Хлор пропускают в холодный раствор гидроксида калия. В растворе свободно движутся ионы K⁺ и OH⁻.",
+        "uz": "Xlor kaliy gidroksidning sovuq eritmasiga yuboriladi. Eritmada K⁺ va OH⁻ ionlari erkin harakatlanadi.",
+        "en": "Chlorine is passed into a cold solution of potassium hydroxide. K⁺ and OH⁻ ions move freely in the solution."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "Степень окисления обоих атомов в молекуле хлора — 0. На холоде она изменится всего на единицу: у одного атома вверх, у другого вниз.",
+        "uz": "Xlor molekulasidagi ikkala atomning oksidlanish darajasi — 0. Sovuqda u atigi bir birlikka oʻzgaradi: bir atomda yuqoriga, ikkinchisida pastga.",
+        "en": "Both atoms in the chlorine molecule have oxidation state 0. In the cold it changes by just one unit: up for one atom, down for the other."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Один атом хлора отдаёт электрон — он восстановитель. Второй атом той же молекулы этот электрон принимает — он <b>окислитель</b>.",
+        "uz": "Bir xlor atomi elektron beradi — u qaytaruvchi. Oʻsha molekulaning ikkinchi atomi bu elektronni qabul qiladi — u <b>oksidlovchi</b>.",
+        "en": "One chlorine atom gives an electron: it is the reducing agent. The second atom of the same molecule takes this electron: it is the <b>oxidising agent</b>."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электрон — соседу по молекуле",
+        "uz": "Elektron — molekuladagi qoʻshniga",
+        "en": "An electron to its partner atom"
+      },
+      "text": {
+        "ru": "Электрон переходит от одного атома хлора к другому, и молекула распадается. Атом, принявший электрон, стал ионом Cl⁻; у второго степень +1.",
+        "uz": "Elektron bir xlor atomidan ikkinchisiga oʻtadi va molekula parchalanadi. Elektron qabul qilgan atom Cl⁻ ioniga aylandi; ikkinchisining darajasi +1.",
+        "en": "An electron moves from one chlorine atom to the other, and the molecule splits. The atom that took it is now a Cl⁻ ion; the other has state +1."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Гипохлорит-ион",
+        "uz": "Gipoxlorit ioni",
+        "en": "The hypochlorite ion"
+      },
+      "text": {
+        "ru": "Хлор +1 соединяется с кислородом иона OH⁻ в гипохлорит-ион ClO⁻. Оставшийся водород со вторым ионом OH⁻ даёт воду.",
+        "uz": "Xlor +1 OH⁻ ionining kislorodi bilan ClO⁻ gipoxlorit ioniga birikadi. Qolgan vodorod ikkinchi OH⁻ ioni bilan suv hosil qiladi.",
+        "en": "Chlorine +1 joins the oxygen of an OH⁻ ion to make the hypochlorite ion ClO⁻. The hydrogen left over makes water with the second OH⁻ ion."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гипохлорит калия известен в растворе — «жавелевой воде»: в нём ионы K⁺ и гипохлорит-ионы. Раствор отбеливает ткани.",
+        "uz": "Kaliy gipoxlorit eritmada — «javel suvi»da maʼlum: unda K⁺ ionlari va gipoxlorit ionlari bor. Eritma matolarni oqartiradi.",
+        "en": "Potassium hypochlorite is known in solution, as “Javel water”: it holds K⁺ ions and hypochlorite ions. The solution bleaches cloth."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 1 e⁻ = принято 1 e⁻",
+        "uz": "berildi 1 e⁻ = qabul qilindi 1 e⁻",
+        "en": "1 e⁻ given = 1 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и ClO⁻",
+        "uz": "ion bogʻ: K⁺ va ClO⁻",
+        "en": "ionic bond: K⁺ and ClO⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "в растворе · отбеливает",
+        "uz": "eritmada · oqartiradi",
+        "en": "in solution · bleaches"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Раствор щёлочи холодный; в горячем растворе получается хлорат",
+        "uz": "Ishqor eritmasi sovuq; issiq eritmada xlorat hosil boʻladi",
+        "en": "The alkali solution is cold; a hot solution gives chlorate"
+      }
+    },
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer",
+        "products"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Соль известна в растворе; схема показывает соотношение её ионов 1 : 1",
+        "uz": "Tuz eritmada maʼlum; sxemada uning ionlari nisbati 1 : 1 koʻrsatilgan",
+        "en": "The salt is known in solution; the diagram shows the 1 : 1 ratio of its ions"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "бесцветный раствор",
+      "uz": "rangsiz eritma",
+      "en": "colourless solution"
+    }
+  },
+  "unique": {
+    "beat": "oneGivesOneTakes",
+    "text": {
+      "ru": "На холоде хлор делает самый короткий шаг: электрон переходит к соседу по молекуле, и вместо двух одинаковых атомов выходят ионы Cl⁻ и ClO⁻",
+      "uz": "Sovuqda xlor eng qisqa qadam tashlaydi: elektron molekuladagi qoʻshnisiga oʻtadi va ikkita bir xil atom oʻrniga Cl⁻ va ClO⁻ ionlari chiqadi",
+      "en": "In the cold chlorine takes the shortest step: an electron passes to its partner in the molecule, and two identical atoms become Cl⁻ and ClO⁻ ions"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 23",
+    "page": 98
+  },
+  "checks": {
+    "electronsTransferred": 1,
+    "ions": [
+      "K⁺",
+      "ClO⁻"
+    ]
+  }
+}

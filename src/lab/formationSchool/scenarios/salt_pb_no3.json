@@ -1,0 +1,303 @@
+{
+  "v": 1,
+  "id": "salt_pb_no3",
+  "formula": "Pb(NO₃)₂",
+  "name": {
+    "ru": "Нитрат свинца(II)",
+    "uz": "Qoʻrgʻoshin(II) nitrati",
+    "en": "Lead(II) nitrate"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "oxide-acid",
+  "equation": {
+    "text": "PbO + 2HNO₃ → Pb(NO₃)₂ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "PbO",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид свинца(II) · порошок",
+        "uz": "qoʻrgʻoshin(II) oksid · kukun",
+        "en": "lead(II) oxide · powder"
+      }
+    },
+    {
+      "f": "HNO₃",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "азотная кислота · раствор",
+        "uz": "nitrat kislota · eritma",
+        "en": "nitric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Pb(NO₃)₂",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "mechanism": "protonToOxide",
+    "donor": {
+      "f": "PbO",
+      "particle": "O²⁻",
+      "n": 1,
+      "cation": {
+        "f": "Pb²⁺",
+        "n": 1
+      },
+      "tint": "yellow"
+    },
+    "acceptor": {
+      "f": "HNO₃",
+      "protons": 2,
+      "anion": "NO₃⁻"
+    },
+    "anion": {
+      "f": "NO₃⁻",
+      "shape": "triangle",
+      "angle": 120,
+      "bonds": [
+        [
+          "N",
+          "O",
+          2,
+          1
+        ],
+        [
+          "N",
+          "O",
+          1,
+          2
+        ]
+      ],
+      "dative": 1,
+      "lonePairOnCenter": false,
+      "polymer": null,
+      "unchanged": true,
+      "n": 2
+    },
+    "water": 1,
+    "medium": "solution",
+    "colorChange": {
+      "from": "yellow",
+      "to": null
+    },
+    "note": null,
+    "ionicFull": "PbO + 2H⁺ + 2NO₃⁻ → Pb²⁺ + 2NO₃⁻ + H₂O",
+    "ionicNet": "PbO + 2H⁺ → Pb²⁺ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Pb²⁺",
+        "n": 1
+      },
+      {
+        "f": "NO₃⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; NO₃⁻: плоский треугольник; одна N=O, одна N–O⁻, одна N→O (донорно-акцепторная, §15/§37)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Жёлтый оксид и кислота",
+        "uz": "Sariq oksid va kislota",
+        "en": "A yellow oxide and an acid"
+      },
+      "text": {
+        "ru": "Жёлтый порошок оксида свинца(II) всыпают в раствор азотной кислоты.",
+        "uz": "Qoʻrgʻoshin(II) oksidning sariq kukuni nitrat kislota eritmasiga solinadi.",
+        "en": "Yellow lead(II) oxide powder is added to nitric acid solution."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "В оксиде рядом стоят частицы с зарядами 2+ и 2−: свинец и кислород. В кислоте — ионы H⁺ и нитрат-ионы NO₃⁻.",
+        "uz": "Oksidda 2+ va 2− zaryadli zarrachalar yonma-yon turadi: qoʻrgʻoshin va kislorod. Kislotada H⁺ ionlari va NO₃⁻ nitrat ionlari bor.",
+        "en": "In the oxide particles with charges 2+ and 2− stand side by side: lead and oxygen. The acid contains H⁺ ions and nitrate ions NO₃⁻."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "O²⁻ забирает два H⁺",
+        "uz": "O²⁻ ikkita H⁺ ni oladi",
+        "en": "O²⁻ takes two H⁺ ions"
+      },
+      "text": {
+        "ru": "Ионы H⁺ по два присоединяются к ионам O²⁻ оксида — получается вода. Жёлтые крупинки тают на глазах.",
+        "uz": "H⁺ ionlari ikkitadan oksidning O²⁻ ionlariga birikadi — suv hosil boʻladi. Sariq zarrachalar koʻz oldida erib ketadi.",
+        "en": "H⁺ ions join the O²⁻ ions of the oxide two at a time, making water. The yellow grains melt away before your eyes."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Кислотный остаток",
+        "uz": "Kislota qoldigʻi",
+        "en": "The acid residue"
+      },
+      "text": {
+        "ru": "Нитрат-ион — плоский треугольник с азотом в центре — в реакции не меняется. Ионы Pb²⁺ переходят в раствор.",
+        "uz": "Nitrat ioni — markazida azot boʻlgan yassi uchburchak — reaksiyada oʻzgarmaydi. Pb²⁺ ionlari eritmaga oʻtadi.",
+        "en": "The nitrate ion, a flat triangle with nitrogen at the centre, does not change in the reaction. The Pb²⁺ ions pass into solution."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Прозрачный раствор",
+        "uz": "Tiniq eritma",
+        "en": "A clear solution"
+      },
+      "text": {
+        "ru": "Раствор остаётся прозрачным и бесцветным: осадка нет. При выпаривании из него растут бесцветные кристаллы.",
+        "uz": "Eritma tiniq va rangsiz qoladi: choʻkma yoʻq. Bugʻlatilganda undan rangsiz kristallar oʻsadi.",
+        "en": "The solution stays clear and colourless: there is no precipitate. On evaporation colourless crystals grow from it."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Нитрат свинца(II) — одна из немногих растворимых солей свинца. Как и все соединения свинца, он ядовит.",
+        "uz": "Qoʻrgʻoshin(II) nitrat — qoʻrgʻoshinning kam sonli eriydigan tuzlaridan biri. Barcha qoʻrgʻoshin birikmalari kabi u zaharli.",
+        "en": "Lead(II) nitrate is one of the few soluble salts of lead. Like all lead compounds, it is poisonous."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Pb²⁺ и NO₃⁻",
+        "uz": "ion bogʻ: Pb²⁺ va NO₃⁻",
+        "en": "ionic bond: Pb²⁺ and NO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветные кристаллы · ядовит",
+        "uz": "rangsiz kristallar · zaharli",
+        "en": "colourless crystals · poisonous"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: связь Pb–O считаем ионной, хотя в ней есть доля ковалентной",
+        "uz": "Model: Pb–O bogʻini ion bogʻ deb olamiz, garchi unda kovalent bogʻ ulushi boʻlsa ham",
+        "en": "Model: we treat the Pb–O bond as ionic, though it is partly covalent"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 2; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 2 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 2 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветные кристаллы",
+      "uz": "rangsiz kristallar",
+      "en": "colourless crystals"
+    }
+  },
+  "unique": {
+    "beat": "solubleLead",
+    "text": {
+      "ru": "Свинец обычно прячется в осадках, а здесь жёлтый оксид растворяется начисто: нитрат — редкая соль свинца, которая остаётся в растворе",
+      "uz": "Qoʻrgʻoshin odatda choʻkmalarda yashirinadi, bu yerda esa sariq oksid butunlay eriydi: nitrat — eritmada qoladigan noyob qoʻrgʻoshin tuzi",
+      "en": "Lead usually hides in precipitates, but here the yellow oxide dissolves completely: the nitrate is a rare lead salt that stays in solution"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 39",
+    "page": 166
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Pb²⁺",
+      "NO₃⁻"
+    ]
+  }
+}

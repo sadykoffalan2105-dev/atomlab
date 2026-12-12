@@ -1,0 +1,286 @@
+{
+  "v": 1,
+  "id": "hclo",
+  "formula": "HClO",
+  "name": {
+    "ru": "Хлорноватистая кислота",
+    "uz": "Gipoxlorit kislota",
+    "en": "Hypochlorous acid"
+  },
+  "cls": "acid",
+  "archetype": "redox",
+  "variant": "disproportionation-water",
+  "equation": {
+    "text": "Cl₂ + H₂O ⇄ HCl + HClO",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Cl₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "HCl",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "HClO",
+      "n": 1,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "pattern": "disproportionation",
+    "reducer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": 1,
+      "e": 1,
+      "n": 1
+    },
+    "oxidizer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 1
+    },
+    "halfReactions": [
+      "Cl⁰ − 1e⁻ → Cl⁺",
+      "Cl⁰ + 1e⁻ → Cl⁻"
+    ],
+    "electrons": 1,
+    "covalent": true,
+    "spectators": [],
+    "gas": null,
+    "colorChange": {
+      "from": null,
+      "to": "pale-yellow-green"
+    },
+    "products": [
+      {
+        "f": "HClO",
+        "n": 1,
+        "chain": "H–O–Cl"
+      },
+      {
+        "f": "HCl",
+        "n": 1
+      }
+    ],
+    "isolate": "none",
+    "condition": {
+      "reversible": true
+    },
+    "ionicFull": "Cl₂ + H₂O ⇄ H⁺ + Cl⁻ + HClO",
+    "ionicNet": "Cl₂ + H₂O ⇄ H⁺ + Cl⁻ + HClO"
+  },
+  "final": {
+    "kind": "solution",
+    "species": [
+      "HClO",
+      "H⁺",
+      "Cl⁻",
+      "Cl₂"
+    ],
+    "tint": "pale-yellow-green",
+    "weak": true
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Хлор и вода",
+        "uz": "Xlor va suv",
+        "en": "Chlorine and water"
+      },
+      "text": {
+        "ru": "Жёлто-зелёный газ хлор растворяют в воде. Часть его молекул реагирует с водой, остальные просто плавают в растворе.",
+        "uz": "Sariq-yashil xlor gazi suvda eritiladi. Uning molekulalarining bir qismi suv bilan reaksiyaga kirishadi, qolganlari eritmada shunchaki suzib yuradi.",
+        "en": "Yellow-green chlorine gas is dissolved in water. Some of its molecules react with water; the rest simply drift in the solution."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "В молекуле хлора два одинаковых атома, степень окисления обоих 0. У водорода и кислорода воды +1 и −2, и они её не меняют.",
+        "uz": "Xlor molekulasida ikkita bir xil atom bor, ikkalasining oksidlanish darajasi 0. Suvdagi vodorod va kislorodniki +1 va −2, ular uni oʻzgartirmaydi.",
+        "en": "A chlorine molecule has two identical atoms, both with oxidation state 0. Hydrogen and oxygen of water have +1 and −2 and keep them."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Один атом хлора отдаёт электрон, другой его принимает: первый становится +1, второй −1. Это <b>диспропорционирование</b>.",
+        "uz": "Bir xlor atomi elektron beradi, ikkinchisi uni qabul qiladi: birinchisi +1, ikkinchisi −1 boʻladi. Bu <b>disproporsiyalanish</b>.",
+        "en": "One chlorine atom gives an electron and the other takes it: the first becomes +1, the second −1. This is <b>disproportionation</b>."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Общая пара уходит к одному",
+        "uz": "Umumiy juft bittasiga oʻtadi",
+        "en": "The shared pair goes to one atom"
+      },
+      "text": {
+        "ru": "Общая пара молекулы хлора целиком уходит к одному атому — он становится ионом Cl⁻. Второй атом соединяется с группой O–H воды.",
+        "uz": "Xlor molekulasining umumiy jufti butunlay bitta atomga oʻtadi — u Cl⁻ ioniga aylanadi. Ikkinchi atom suvning O–H guruhi bilan birikadi.",
+        "en": "The shared pair of the chlorine molecule goes wholly to one atom, which becomes a Cl⁻ ion. The second atom joins the O–H group of water."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Молекула H–O–Cl",
+        "uz": "H–O–Cl molekulasi",
+        "en": "The H–O–Cl molecule"
+      },
+      "text": {
+        "ru": "Получилась молекула H–O–Cl: кислород оттягивает общую пару от хлора, поэтому у хлора +1. Ион H⁺ и ион Cl⁻ в растворе — соляная кислота.",
+        "uz": "H–O–Cl molekulasi hosil boʻldi: kislorod umumiy juftni xlordan tortadi, shuning uchun xlorniki +1. Eritmadagi H⁺ va Cl⁻ ionlari — xlorid kislota.",
+        "en": "An H–O–Cl molecule has formed: oxygen pulls the shared pair away from chlorine, so chlorine is +1. The H⁺ and Cl⁻ ions in the solution are hydrochloric acid."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорноватистая кислота слабая и существует только в растворе — хлорной воде. Она обесцвечивает краски и убивает микробов.",
+        "uz": "Gipoxlorit kislota kuchsiz va faqat eritmada — xlorli suvda mavjud. U boʻyoqlarni rangsizlantiradi va mikroblarni oʻldiradi.",
+        "en": "Hypochlorous acid is weak and exists only in solution, in chlorine water. It bleaches dyes and kills germs."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 1 e⁻ = принято 1 e⁻",
+        "uz": "berildi 1 e⁻ = qabul qilindi 1 e⁻",
+        "en": "1 e⁻ given = 1 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "только в растворе · отбеливает",
+        "uz": "faqat eritmada · oqartiradi",
+        "en": "only in solution · bleaches"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance",
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Реакция обратима: в хлорной воде остаётся много молекул хлора",
+        "uz": "Reaksiya qaytar: xlorli suvda koʻp xlor molekulalari qoladi",
+        "en": "The reaction is reversible: many chlorine molecules remain in chlorine water"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "желтовато-зелёный раствор (хлорная вода)",
+      "uz": "sargʻish-yashil eritma (xlorli suv)",
+      "en": "yellowish-green solution (chlorine water)"
+    }
+  },
+  "unique": {
+    "beat": "chlorineWater",
+    "text": {
+      "ru": "Вода делит молекулу хлора на две неравные доли: один атом уходит ионом Cl⁻, а другой встаёт в цепочку H–O–Cl со степенью +1",
+      "uz": "Suv xlor molekulasini ikki teng boʻlmagan ulushga boʻladi: bir atom Cl⁻ ioni boʻlib ketadi, ikkinchisi +1 daraja bilan H–O–Cl zanjiriga kiradi",
+      "en": "Water splits the chlorine molecule into two unequal shares: one atom leaves as a Cl⁻ ion, and the other joins the H–O–Cl chain with state +1"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 23",
+    "page": 97
+  },
+  "checks": {
+    "electronsTransferred": 1
+  }
+}

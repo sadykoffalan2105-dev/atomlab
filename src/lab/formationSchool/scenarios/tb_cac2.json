@@ -1,0 +1,318 @@
+{
+  "v": 1,
+  "id": "tb_cac2",
+  "formula": "CaC₂",
+  "name": {
+    "ru": "Карбид кальция",
+    "uz": "Kalsiy karbidi",
+    "en": "Calcium carbide"
+  },
+  "cls": "binary",
+  "archetype": "redox",
+  "variant": "carbothermic",
+  "equation": {
+    "text": "CaO + 3C → CaC₂ + CO↑",
+    "cond": "t°",
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CaO",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид кальция · негашёная известь",
+        "uz": "kalsiy oksid · soʻndirilmagan ohak",
+        "en": "calcium oxide · quicklime"
+      }
+    },
+    {
+      "f": "C",
+      "n": 3,
+      "state": "s",
+      "label": {
+        "ru": "углерод · кокс",
+        "uz": "uglerod · koks",
+        "en": "carbon · coke"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "CaC₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "CO",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "pattern": "carbothermic",
+    "reducer": {
+      "f": "C",
+      "el": "C",
+      "from": 0,
+      "to": 2,
+      "e": 2,
+      "n": 1
+    },
+    "oxidizer": {
+      "f": "C",
+      "el": "C",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 2,
+      "bond": {
+        "between": [
+          "C",
+          "C"
+        ],
+        "order": 3
+      }
+    },
+    "halfReactions": [
+      "C⁰ − 2e⁻ → C⁺²",
+      "2C⁰ + 2e⁻ → C₂²⁻"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [
+      "Ca²⁺"
+    ],
+    "gas": {
+      "f": "CO",
+      "tint": null,
+      "n": 1
+    },
+    "colorChange": null,
+    "products": [
+      {
+        "f": "Ca²⁺",
+        "n": 1
+      },
+      {
+        "f": "C₂²⁻",
+        "n": 1
+      }
+    ],
+    "isolate": "solid",
+    "condition": {
+      "furnace": "arc"
+    }
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ca²⁺",
+        "n": 1
+      },
+      {
+        "f": "C₂²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "grey",
+    "source": "ионная решётка катионов и многоатомных ионов; C₂²⁻: ацетиленид-ион [C≡C]²⁻: тройная связь + 2 e⁻ от Ca"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Известь и кокс",
+        "uz": "Ohak va koks",
+        "en": "Quicklime and coke"
+      },
+      "text": {
+        "ru": "Негашёную известь и кокс — почти чистый углерод — нагревают в электрической дуговой печи примерно до 2000 °C.",
+        "uz": "Soʻndirilmagan ohak va koks — deyarli sof uglerod — elektr yoyli pechda taxminan 2000 °C gacha qizdiriladi.",
+        "en": "Quicklime and coke, which is almost pure carbon, are heated in an electric arc furnace to about 2000 °C."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У всех атомов углерода в коксе степень окисления 0. У кальция в извести +2, у кислорода −2, и они её не меняют.",
+        "uz": "Koksdagi barcha uglerod atomlarining oksidlanish darajasi 0. Ohakdagi kalsiyniki +2, kislorodniki −2, ular uni oʻzgartirmaydi.",
+        "en": "All the carbon atoms in coke have oxidation state 0. Calcium in quicklime has +2 and oxygen −2, and they keep them."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Один атом углерода отдаёт два электрона и становится +2. Два других принимают по одному: углерод здесь и <b>восстановитель</b>, и окислитель.",
+        "uz": "Bitta uglerod atomi ikkita elektron berib, +2 boʻladi. Boshqa ikkitasi bittadan qabul qiladi: uglerod bu yerda ham <b>qaytaruvchi</b>, ham oksidlovchi.",
+        "en": "One carbon atom gives away two electrons and becomes +2. Two others take one each: carbon here is both the <b>reducing agent</b> and the oxidising agent."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Три атома углерода",
+        "uz": "Uchta uglerod atomi",
+        "en": "Three carbon atoms"
+      },
+      "text": {
+        "ru": "Первый атом углерода забирает у извести атом кислорода. Два его электрона переходят к двум другим атомам, и те соединяются тройной связью.",
+        "uz": "Birinchi uglerod atomi ohakdan kislorod atomini tortib oladi. Uning ikki elektroni boshqa ikki atomga oʻtadi va ular uch bogʻ bilan birikadi.",
+        "en": "The first carbon atom takes the oxygen atom from the quicklime. Its two electrons move to the two other atoms, which join by a triple bond."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Газ CO и пара C≡C",
+        "uz": "CO gazi va C≡C jufti",
+        "en": "The gas CO and a C≡C pair"
+      },
+      "text": {
+        "ru": "Угарный газ CO улетает из печи. В расплаве остаются ионы Ca²⁺ и пары атомов углерода с общим зарядом 2− — «гантели».",
+        "uz": "Is gazi CO pechdan uchib chiqadi. Suyuqlanmada Ca²⁺ ionlari va umumiy zaryadi 2− boʻlgan uglerod atomlari juftlari — «gantellar» qoladi.",
+        "en": "Carbon monoxide CO leaves the furnace. In the melt there remain Ca²⁺ ions and pairs of carbon atoms with a total charge of 2−, the “dumbbells”."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Карбид кальция — серое твёрдое вещество: в решётке чередуются ионы Ca²⁺ и «гантели» из двух атомов углерода. С водой он даёт горючий газ ацетилен.",
+        "uz": "Kalsiy karbid — kulrang qattiq modda: panjarada Ca²⁺ ionlari va ikki uglerod atomidan iborat «gantellar» navbatlashadi. Suv bilan u yonuvchi gaz — asetilen beradi.",
+        "en": "Calcium carbide is a grey solid: Ca²⁺ ions and “dumbbells” of two carbon atoms alternate in the lattice. With water it gives the flammable gas acetylene."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Ca²⁺ и C₂²⁻",
+        "uz": "ion bogʻ: Ca²⁺ va C₂²⁻",
+        "en": "ionic bond: Ca²⁺ and C₂²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "серые куски · с водой — ацетилен",
+        "uz": "kulrang boʻlaklar · suv bilan — asetilen",
+        "en": "grey lumps · acetylene with water"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "серое твёрдое вещество",
+      "uz": "kulrang qattiq modda",
+      "en": "grey solid"
+    }
+  },
+  "unique": {
+    "beat": "arcFurnace",
+    "text": {
+      "ru": "В жаре дуговой печи углерод делает два дела сразу: один атом уносит кислород газом, а два других встают в решётку парой C≡C",
+      "uz": "Yoyli pech jaziramasida uglerod birdaniga ikki ish qiladi: bir atom kislorodni gaz qilib olib ketadi, qolgan ikkitasi panjaraga C≡C jufti boʻlib kiradi",
+      "en": "In the heat of the arc furnace carbon does two jobs at once: one atom carries oxygen away as a gas, and two others enter the lattice as a C≡C pair"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 9",
+    "page": 48
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Ca²⁺",
+      "C₂²⁻"
+    ]
+  }
+}

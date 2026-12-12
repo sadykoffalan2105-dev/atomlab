@@ -114,7 +114,10 @@ const TINT: Record<string, string> = {
   pbo: 'yellow-red', tb_hgo: 'red', salt_fe3_cl: 'dark-brown', salt_cr_cl: 'violet', salt_cu_cl: 'yellow-brown', tb_aucl3: 'red', salt_mn_cl: 'pale-pink',
   tb_ko2: 'yellow', na2o2: 'pale-yellow', tb_k2o2: 'pale-yellow', tb_cuso4_5h2o: 'blue', tb_feso4_7h2o: 'pale-green', salt_cu_no3: 'blue', salt_fe3_no3: 'pale-violet', salt_cr_so4: 'violet',
   salt_al_s: 'pale-yellow', tb_al4c3: 'yellow', tb_ca3p2: 'red-brown', tb_cac2: 'grey', fes2: 'brass-yellow', salt_mn_so4: 'pale-pink', zno: 'white', tb_cah2po42: 'white',
+  salt_fe3_so4: 'pale-yellow', // безводная соль светло-жёлтая; жёлто-бурый — раствор (решение 13.12)
 }
+// облик итога, который не выводится из варианта: CaHPO₄ малорастворим — осадок; CaOCl₂ получают из твёрдой извести и газа (решение 13.12)
+const HABIT: Record<string, string> = { tb_cahpo4: 'precipitate', tb_caocl2: 'crystal' }
 const WATER: Record<string, object> = {
   tb_cuso4_5h2o: { n: 5, around: 'Cu²⁺', nearCation: 4, extra: { n: 1, to: 'SO₄²⁻', bond: 'hydrogen' }, tintBefore: 'white' },
   tb_feso4_7h2o: { n: 7, around: 'Fe²⁺', nearCation: 6, shape: 'octahedron', extra: { n: 1, to: 'SO₄²⁻', bond: 'hydrogen' }, tintBefore: 'white' },
@@ -265,7 +268,7 @@ for (const id of CATALOG_TOP200_IDS) {
   } else if (s.type === 'IB' || s.type === 'IC') {
     const ov = R.LATTICE[id] as { lattice: string; cn: (number | null)[]; source: string } | undefined
     const lat = ov ?? latticeOf(s)
-    const habit = PRECIP_VARIANT.test(variant) ? 'precipitate' : arche === 'exchangeSolution' || arche === 'neutralization' || (arche === 'redox' && /^(metal-|ion-|dispro)/.test(variant)) || (arche === 'oxideToSalt' && !/^melt|^oxide-ion/.test(variant)) || arche === 'oxideWater' || (arche === 'protonTransfer' && variant !== 'gas-smoke') ? 'crystalFromSolution' : variant === 'gas-smoke' ? 'smoke' : 'crystal'
+    const habit = HABIT[id] ?? (PRECIP_VARIANT.test(variant) ? 'precipitate' : arche === 'exchangeSolution' || arche === 'neutralization' || (arche === 'redox' && /^(metal-|ion-|dispro)/.test(variant)) || (arche === 'oxideToSalt' && !/^melt|^oxide-ion/.test(variant)) || arche === 'oxideWater' || (arche === 'protonTransfer' && variant !== 'gas-smoke') ? 'crystalFromSolution' : variant === 'gas-smoke' ? 'smoke' : 'crystal')
     final = { kind: 'ionicLattice', lattice: lat.lattice, ...(s.latticeGen ? { gen: s.latticeGen } : {}), cn: lat.cn, ions, habit, tint: TINT[id] ?? 'white', source: ov?.source ?? s.lattice.replace(/\s*\(исправлено[^)]*\)/g, '') }
   } else { problems.push('нет итога (final) для молекулярного/полимерного: ' + id); final = { kind: '?' } }
   const tb = textbookOf(id, s.formula, s.route)

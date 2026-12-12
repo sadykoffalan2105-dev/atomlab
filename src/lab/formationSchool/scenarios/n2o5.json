@@ -1,0 +1,250 @@
+{
+  "v": 1,
+  "id": "n2o5",
+  "formula": "N₂O₅",
+  "name": {
+    "ru": "Оксид азота(V)",
+    "uz": "Azot(V) oksidi",
+    "en": "Nitrogen(V) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "dehydration",
+  "variant": "anhydride-by-p2o5",
+  "equation": {
+    "text": "2HNO₃ + P₂O₅ → N₂O₅ + 2HPO₃",
+    "cond": null,
+    "arrow": {
+      "step": "waterOut",
+      "at": 3
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "HNO₃",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "азотная кислота · без воды",
+        "uz": "nitrat kislota · suvsiz",
+        "en": "nitric acid · water-free"
+      }
+    },
+    {
+      "f": "P₂O₅",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид фосфора(V) · порошок",
+        "uz": "fosfor(V) oksid · kukun",
+        "en": "phosphorus(V) oxide · powder"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "N₂O₅",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "HPO₃",
+      "n": 2,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "HNO₃",
+      "n": 2,
+      "kind": "acid",
+      "shape": "triangle"
+    },
+    "groups": 2,
+    "waterOut": 1,
+    "agent": "P₂O₅",
+    "heat": null,
+    "result": {
+      "kind": "bridge",
+      "bridge": "N–O–N",
+      "units": [
+        "NO₂",
+        "NO₂"
+      ],
+      "flat": true
+    },
+    "noAir": false
+  },
+  "final": {
+    "kind": "molecularCrystal",
+    "molecule": "N₂O₅",
+    "packing": "rows"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Азотная кислота без воды",
+        "uz": "Suvsiz nitrat kislota",
+        "en": "Water-free nitric acid"
+      },
+      "text": {
+        "ru": "Азотная кислота без воды — бесцветная жидкость. В её молекуле атом азота окружён тремя атомами кислорода, на одном из них — водород.",
+        "uz": "Suvsiz nitrat kislota — rangsiz suyuqlik. Uning molekulasida azot atomi uchta kislorod atomi bilan oʻralgan, ulardan birida vodorod bor.",
+        "en": "Water-free nitric acid is a colourless liquid. In its molecule the nitrogen atom is surrounded by three oxygen atoms, one of which carries hydrogen."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "P₂O₅ — ловушка воды",
+        "uz": "P₂O₅ — suv tuzogʻi",
+        "en": "P₂O₅, a trap for water"
+      },
+      "text": {
+        "ru": "К кислоте на холоде добавляют белый порошок P₂O₅. Он так сильно притягивает воду, что отнимает её атомы у молекул кислоты.",
+        "uz": "Kislotaga sovuqda oq P₂O₅ kukuni qoʻshiladi. U suvni shu qadar kuchli tortadiki, uning atomlarini kislota molekulalaridan tortib oladi.",
+        "en": "White P₂O₅ powder is added to the acid in the cold. It attracts water so strongly that it pulls the atoms of water out of the acid molecules."
+      }
+    },
+    {
+      "id": "approach",
+      "dur": 6,
+      "title": {
+        "ru": "Две группы O–H",
+        "uz": "Ikkita O–H guruhi",
+        "en": "Two O–H groups"
+      },
+      "text": {
+        "ru": "Две молекулы кислоты сближаются группами O–H: атом водорода одной оказывается рядом с кислородом другой.",
+        "uz": "Ikki kislota molekulasi O–H guruhlari bilan yaqinlashadi: birining vodorod atomi ikkinchisining kislorodi yonida boʻlib qoladi.",
+        "en": "Two acid molecules come together by their O–H groups: the hydrogen atom of one ends up next to the oxygen of the other."
+      }
+    },
+    {
+      "id": "waterOut",
+      "dur": 6,
+      "title": {
+        "ru": "Вода уходит",
+        "uz": "Suv chiqib ketadi",
+        "en": "Water leaves"
+      },
+      "text": {
+        "ru": "Ион H⁺ перескакивает на соседнюю группу O–H — получается молекула воды. Её тут же забирает оксид фосфора и превращается в кислоту HPO₃.",
+        "uz": "H⁺ ioni qoʻshni O–H guruhiga sakrab oʻtadi — suv molekulasi hosil boʻladi. Uni shu zahoti fosfor oksid oladi va HPO₃ kislotaga aylanadi.",
+        "en": "An H⁺ ion jumps to the neighbouring O–H group, and a water molecule forms. Phosphorus oxide takes it at once and turns into the acid HPO₃."
+      }
+    },
+    {
+      "id": "result",
+      "dur": 6.5,
+      "title": {
+        "ru": "Мостик N–O–N",
+        "uz": "N–O–N koʻprikchasi",
+        "en": "An N–O–N bridge"
+      },
+      "text": {
+        "ru": "Остатки двух молекул соединяет один атом кислорода — мостик N–O–N. По обе стороны от него плоские группы: азот и два атома кислорода.",
+        "uz": "Ikki molekula qoldiqlarini bitta kislorod atomi — N–O–N koʻprikchasi bogʻlaydi. Uning ikki tomonida yassi guruhlar: azot va ikkita kislorod atomi.",
+        "en": "What is left of the two molecules is joined by one oxygen atom, an N–O–N bridge. On each side of it is a flat group: nitrogen and two oxygen atoms."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид азота(V) — бесцветные летучие кристаллы, которые легко разлагаются. С водой он снова даёт азотную кислоту.",
+        "uz": "Azot(V) oksid — oson parchalanadigan rangsiz uchuvchan kristallar. Suv bilan u yana nitrat kislota hosil qiladi.",
+        "en": "Nitrogen(V) oxide is colourless volatile crystals that break down easily. With water it gives nitric acid again."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "waterOut",
+      "at": 4,
+      "text": {
+        "ru": "ковалентная полярная связь",
+        "uz": "qutbli kovalent bogʻ",
+        "en": "polar covalent bond"
+      }
+    },
+    {
+      "step": "result",
+      "at": 3.4,
+      "text": {
+        "ru": "мостик N–O–N · плоские группы",
+        "uz": "N–O–N koʻprikchasi · yassi guruhlar",
+        "en": "N–O–N bridge · flat groups"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветные летучие кристаллы",
+        "uz": "rangsiz uchuvchan kristallar",
+        "en": "colourless volatile crystals"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "heat",
+        "approach",
+        "waterOut"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Что происходит внутри порошка P₂O₅, модель не показывает",
+        "uz": "P₂O₅ kukuni ichida nima boʻlishini model koʻrsatmaydi",
+        "en": "The model does not show what happens inside the P₂O₅ powder"
+      }
+    },
+    {
+      "steps": [
+        "result",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "В кристалле вещество построено из ионов NO₂⁺ и NO₃⁻; молекула с мостиком — в газе",
+        "uz": "Kristallda modda NO₂⁺ va NO₃⁻ ionlaridan tuzilgan; koʻprikchali molekula — gazda",
+        "en": "In the crystal the substance is built of NO₂⁺ and NO₃⁻ ions; the bridged molecule exists in the gas"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветные летучие кристаллы",
+      "uz": "rangsiz uchuvchan kristallar",
+      "en": "colourless volatile crystals"
+    }
+  },
+  "unique": {
+    "beat": "bridgeNON",
+    "text": {
+      "ru": "Молекулу воды собирают из двух кислот: H⁺ от одной, группа O–H от другой, а плоские остатки сцепляет мостик N–O–N",
+      "uz": "Suv molekulasi ikki kislotadan yigʻiladi: biridan H⁺, ikkinchisidan O–H guruhi, yassi qoldiqlarni esa N–O–N koʻprikchasi bogʻlaydi",
+      "en": "A water molecule is put together from two acids: H⁺ from one and an O–H group from the other, and an N–O–N bridge links the flat remainders"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "electronsTransferred": 0
+  }
+}

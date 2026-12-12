@@ -1,0 +1,298 @@
+{
+  "v": 1,
+  "id": "salt_k_co3",
+  "formula": "K₂CO₃",
+  "name": {
+    "ru": "Карбонат калия",
+    "uz": "Kaliy karbonati",
+    "en": "Potassium carbonate"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "hydroxide-2-to-center",
+  "equation": {
+    "text": "2KOH + CO₂ → K₂CO₃ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "KOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · раствор",
+        "uz": "kaliy gidroksid · eritma",
+        "en": "potassium hydroxide · solution"
+      }
+    },
+    {
+      "f": "CO₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "углекислый газ · газ",
+        "uz": "karbonat angidrid · gaz",
+        "en": "carbon dioxide · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "K₂CO₃",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "mechanism": "pairToCenter",
+    "donor": {
+      "f": "KOH",
+      "particle": "OH⁻",
+      "n": 2,
+      "cation": {
+        "f": "K⁺",
+        "n": 2
+      }
+    },
+    "acceptor": {
+      "f": "CO₂",
+      "center": "C",
+      "n": 1,
+      "kind": "molecule"
+    },
+    "anion": {
+      "f": "CO₃²⁻",
+      "shape": "triangle",
+      "angle": 120,
+      "bonds": [
+        [
+          "C",
+          "O",
+          2,
+          1
+        ],
+        [
+          "C",
+          "O",
+          1,
+          2
+        ]
+      ],
+      "lonePairOnCenter": false,
+      "polymer": null,
+      "via": "HCO₃⁻"
+    },
+    "water": 1,
+    "medium": "solution",
+    "colorChange": null,
+    "note": null,
+    "ionicFull": "2K⁺ + 2OH⁻ + CO₂ → 2K⁺ + CO₃²⁻ + H₂O",
+    "ionicNet": "CO₂ + 2OH⁻ → CO₃²⁻ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 2
+      },
+      {
+        "f": "CO₃²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; CO₃²⁻: плоский треугольник; одна C=O, две C–O⁻"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Едкое кали и газ",
+        "uz": "Oʻyuvchi kaliy va gaz",
+        "en": "Caustic potash and a gas"
+      },
+      "text": {
+        "ru": "Углекислый газ CO₂ пропускают в раствор гидроксида калия — сильной щёлочи.",
+        "uz": "CO₂ gazi kaliy gidroksid — kuchli ishqor eritmasiga yuboriladi.",
+        "en": "The gas CO₂ is passed into a solution of potassium hydroxide, a strong alkali."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "В растворе свободно движутся ионы K⁺ и OH⁻. Ионы K⁺ крупные: у них три завершённых электронных слоя — 2, 8 и 8 электронов.",
+        "uz": "Eritmada K⁺ va OH⁻ ionlari erkin harakatlanadi. K⁺ ionlari yirik: ularda uchta tugallangan elektron qavat bor — 2, 8 va 8 elektron.",
+        "en": "K⁺ and OH⁻ ions move freely in the solution. K⁺ ions are large: they have three complete electron shells, with 2, 8 and 8 electrons."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "Пара OH⁻ — к углероду",
+        "uz": "OH⁻ jufti — uglerodga",
+        "en": "An OH⁻ pair goes to carbon"
+      },
+      "text": {
+        "ru": "Ион OH⁻ отдаёт пару кислорода в общую с углеродом, и одна двойная связь молекулы раскрывается. Ионы K⁺ в этом не участвуют.",
+        "uz": "OH⁻ ioni kislorod juftini uglerod bilan umumiy qiladi va molekulaning bitta qoʻsh bogʻi ochiladi. K⁺ ionlari bunda qatnashmaydi.",
+        "en": "An OH⁻ ion shares an oxygen pair with carbon, and one double bond of the molecule opens. The K⁺ ions take no part in this."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Карбонат-ион",
+        "uz": "Karbonat ioni",
+        "en": "The carbonate ion"
+      },
+      "text": {
+        "ru": "Второй ион OH⁻ снимает ион H⁺ — получается вода и карбонат-ион. Это плоский треугольник, заряд 2− распределён по атомам кислорода.",
+        "uz": "Ikkinchi OH⁻ ioni H⁺ ionini oladi — suv va karbonat ioni hosil boʻladi. Bu yassi uchburchak, 2− zaryad kislorod atomlari boʻylab taqsimlangan.",
+        "en": "A second OH⁻ ion removes an H⁺ ion, giving water and a carbonate ion. It is a flat triangle, with the 2− charge spread over the oxygen atoms."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Выпаривание",
+        "uz": "Bugʻlatish",
+        "en": "Evaporation"
+      },
+      "text": {
+        "ru": "После выпаривания на каждый карбонат-ион приходится два иона K⁺. Белые кристаллы жадно притягивают влагу из воздуха.",
+        "uz": "Bugʻlatilgach, har bir karbonat ioniga ikkita K⁺ ioni toʻgʻri keladi. Oq kristallar havodagi namni kuchli tortadi.",
+        "en": "After evaporation there are two K⁺ ions for each carbonate ion. The white crystals strongly attract moisture from the air."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Карбонат калия — поташ. Раньше его добывали из золы растений; он нужен для варки стекла и жидкого мыла.",
+        "uz": "Kaliy karbonat — potash. Ilgari u oʻsimlik kulidan olingan; u shisha va suyuq sovun pishirish uchun kerak.",
+        "en": "Potassium carbonate is potash. It used to be extracted from plant ash; it is needed for making glass and liquid soap."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и CO₃²⁻",
+        "uz": "ion bogʻ: K⁺ va CO₃²⁻",
+        "en": "ionic bond: K⁺ and CO₃²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · поташ",
+        "uz": "oq kristallar · potash",
+        "en": "white crystals · potash"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "potash",
+    "text": {
+      "ru": "Поташ когда-то вываривали из золы костра, а здесь он собирается из газа и щёлочи: ионы K⁺ лишь ждут готовый треугольник карбонат-иона",
+      "uz": "Potash bir vaqtlar gulxan kulidan qaynatib olingan, bu yerda esa u gaz va ishqordan yigʻiladi: K⁺ ionlari tayyor karbonat ioni uchburchagini kutadi, xolos",
+      "en": "Potash was once boiled out of campfire ash, but here it is built from a gas and an alkali: the K⁺ ions simply wait for the finished carbonate triangle"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 10",
+    "page": 52
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "K⁺",
+      "CO₃²⁻"
+    ]
+  }
+}

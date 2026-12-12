@@ -1,0 +1,321 @@
+{
+  "v": 1,
+  "id": "koh",
+  "formula": "KOH",
+  "name": {
+    "ru": "Гидроксид калия",
+    "uz": "Kaliy gidroksidi",
+    "en": "Potassium hydroxide"
+  },
+  "cls": "base",
+  "archetype": "redox",
+  "variant": "metal-water",
+  "equation": {
+    "text": "2K + 2H₂O → 2KOH + H₂↑",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "K",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "калий · металл",
+        "uz": "kaliy · metall",
+        "en": "potassium · metal"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KOH",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "pattern": "metalWater",
+    "reducer": {
+      "f": "K",
+      "el": "K",
+      "from": 0,
+      "to": 1,
+      "e": 1,
+      "n": 2,
+      "atom": {
+        "el": "K",
+        "mode": "full",
+        "shells": [
+          2,
+          8,
+          8,
+          1
+        ],
+        "n": 2
+      }
+    },
+    "oxidizer": {
+      "f": "H₂O",
+      "el": "H",
+      "from": 1,
+      "to": 0,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "K⁰ − 1e⁻ → K⁺ | ×2",
+      "2H⁺ + 2e⁻ → H₂⁰"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [],
+    "gas": {
+      "f": "H₂",
+      "tint": null,
+      "n": 1,
+      "ignites": true,
+      "flame": "violet"
+    },
+    "colorChange": null,
+    "products": [
+      {
+        "f": "K⁺",
+        "n": 2
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "isolate": "evaporate",
+    "ionicFull": "2K + 2H₂O → 2K⁺ + 2OH⁻ + H₂↑",
+    "ionicNet": "2K + 2H₂O → 2K⁺ + 2OH⁻ + H₂↑"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; OH⁻: O–H ковалентная полярная + 1 e⁻ от металла на O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Калий и вода",
+        "uz": "Kaliy va suv",
+        "en": "Potassium and water"
+      },
+      "text": {
+        "ru": "Кусочек калия бросают в воду. Калий — мягкий серебристый металл, он легче воды и остаётся на поверхности.",
+        "uz": "Kaliy boʻlakchasi suvga tashlanadi. Kaliy — yumshoq kumushsimon metall, u suvdan yengil va sirtda qoladi.",
+        "en": "A small piece of potassium is dropped into water. Potassium is a soft silvery metal, lighter than water, so it stays on the surface."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У атомов калия в металле степень окисления 0. У водорода в воде она +1, у кислорода −2, и кислород её не меняет.",
+        "uz": "Metalldagi kaliy atomlarining oksidlanish darajasi 0. Suvdagi vodorodniki +1, kislorodniki −2, kislorod uni oʻzgartirmaydi.",
+        "en": "Potassium atoms in the metal have oxidation state 0. Hydrogen in water has +1 and oxygen −2, and oxygen keeps it."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Атом калия отдаёт один электрон — он <b>восстановитель</b>. Две молекулы воды принимают два электрона, поэтому атомов калия тоже два.",
+        "uz": "Kaliy atomi bitta elektron beradi — u <b>qaytaruvchi</b>. Ikki suv molekulasi ikkita elektron qabul qiladi, shuning uchun kaliy atomlari ham ikkita.",
+        "en": "A potassium atom gives away one electron: it is the <b>reducing agent</b>. Two water molecules take two electrons, so two potassium atoms are needed."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электрон уходит к воде",
+        "uz": "Elektron suvga oʻtadi",
+        "en": "The electron goes to water"
+      },
+      "text": {
+        "ru": "Единственный электрон внешнего слоя калия переходит к молекуле воды. Молекула распадается на атом водорода и ион OH⁻.",
+        "uz": "Kaliyning tashqi qavatidagi yagona elektron suv molekulasiga oʻtadi. Molekula vodorod atomi va OH⁻ ioniga ajraladi.",
+        "en": "The single outer electron of potassium moves to a water molecule. The molecule splits into a hydrogen atom and an OH⁻ ion."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Фиолетовое пламя",
+        "uz": "Binafsha alanga",
+        "en": "A violet flame"
+      },
+      "text": {
+        "ru": "Два атома водорода соединяются в молекулу H₂. От тепла реакции газ загорается, а пары калия красят пламя в фиолетовый цвет.",
+        "uz": "Ikki vodorod atomi H₂ molekulasiga birikadi. Reaksiya issigʻidan gaz yonadi, kaliy bugʻlari esa alangani binafsha rangga boʻyaydi.",
+        "en": "Two hydrogen atoms join into an H₂ molecule. The heat of the reaction sets the gas alight, and potassium vapour colours the flame violet."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "В растворе остались ионы K⁺ и OH⁻ — это щёлочь. После выпаривания получаются белые кристаллы гидроксида калия.",
+        "uz": "Eritmada K⁺ va OH⁻ ionlari qoldi — bu ishqor. Bugʻlatilgach, kaliy gidroksidning oq kristallari hosil boʻladi.",
+        "en": "K⁺ and OH⁻ ions are left in the solution: it is an alkali. After evaporation white crystals of potassium hydroxide form."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и OH⁻",
+        "uz": "ion bogʻ: K⁺ va OH⁻",
+        "en": "ionic bond: K⁺ and OH⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · щёлочь",
+        "uz": "oq kristallar · ishqor",
+        "en": "white crystals · an alkali"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "violetFlameK",
+    "text": {
+      "ru": "Калий носится по воде расплавленным шариком под фиолетовым огоньком: его электроны делают из воды водород и ионы OH⁻",
+      "uz": "Kaliy suv ustida erigan sharcha boʻlib, binafsha alanga ostida yuguradi: uning elektronlari suvdan vodorod va OH⁻ ionlarini hosil qiladi",
+      "en": "Potassium darts over the water as a molten bead under a violet flame: its electrons turn water into hydrogen and OH⁻ ions"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 5.3",
+    "page": 118
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "K⁺",
+      "OH⁻"
+    ]
+  }
+}

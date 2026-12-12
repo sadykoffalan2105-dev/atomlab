@@ -1,0 +1,303 @@
+{
+  "v": 1,
+  "id": "salt_cu_no3",
+  "formula": "Cu(NO₃)₂",
+  "name": {
+    "ru": "Нитрат меди(II)",
+    "uz": "Mis(II) nitrati",
+    "en": "Copper(II) nitrate"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "oxide-acid",
+  "equation": {
+    "text": "CuO + 2HNO₃ → Cu(NO₃)₂ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CuO",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид меди(II) · порошок",
+        "uz": "mis(II) oksid · kukun",
+        "en": "copper(II) oxide · powder"
+      }
+    },
+    {
+      "f": "HNO₃",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "азотная кислота · раствор",
+        "uz": "nitrat kislota · eritma",
+        "en": "nitric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Cu(NO₃)₂",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "mechanism": "protonToOxide",
+    "donor": {
+      "f": "CuO",
+      "particle": "O²⁻",
+      "n": 1,
+      "cation": {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      "tint": "black"
+    },
+    "acceptor": {
+      "f": "HNO₃",
+      "protons": 2,
+      "anion": "NO₃⁻"
+    },
+    "anion": {
+      "f": "NO₃⁻",
+      "shape": "triangle",
+      "angle": 120,
+      "bonds": [
+        [
+          "N",
+          "O",
+          2,
+          1
+        ],
+        [
+          "N",
+          "O",
+          1,
+          2
+        ]
+      ],
+      "dative": 1,
+      "lonePairOnCenter": false,
+      "polymer": null,
+      "unchanged": true,
+      "n": 2
+    },
+    "water": 1,
+    "medium": "solution",
+    "colorChange": {
+      "from": "black",
+      "to": "blue"
+    },
+    "note": null,
+    "ionicFull": "CuO + 2H⁺ + 2NO₃⁻ → Cu²⁺ + 2NO₃⁻ + H₂O",
+    "ionicNet": "CuO + 2H⁺ → Cu²⁺ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      {
+        "f": "NO₃⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "blue",
+    "source": "ионная решётка катионов и многоатомных ионов; NO₃⁻: плоский треугольник; одна N=O, одна N–O⁻, одна N→O (донорно-акцепторная, §15/§37)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Чёрный порошок и кислота",
+        "uz": "Qora kukun va kislota",
+        "en": "A black powder and an acid"
+      },
+      "text": {
+        "ru": "Чёрный порошок оксида меди(II) всыпают в раствор азотной кислоты и слегка нагревают.",
+        "uz": "Mis(II) oksidning qora kukuni nitrat kislota eritmasiga solinib, biroz qizdiriladi.",
+        "en": "Black copper(II) oxide powder is added to nitric acid solution and warmed gently."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "В оксиде — ионы Cu²⁺ и O²⁻. В кислоте — ионы H⁺ и нитрат-ионы NO₃⁻, плоские треугольники.",
+        "uz": "Oksidda Cu²⁺ va O²⁻ ionlari bor. Kislotada H⁺ ionlari va NO₃⁻ nitrat ionlari — yassi uchburchaklar bor.",
+        "en": "The oxide is made of Cu²⁺ and O²⁻ ions. The acid contains H⁺ ions and nitrate ions NO₃⁻, flat triangles."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "O²⁻ забирает два H⁺",
+        "uz": "O²⁻ ikkita H⁺ ni oladi",
+        "en": "O²⁻ takes two H⁺ ions"
+      },
+      "text": {
+        "ru": "Два иона H⁺ подходят к иону O²⁻ на поверхности крупинки и вместе с ним образуют молекулу воды.",
+        "uz": "Ikkita H⁺ ioni zarracha sirtidagi O²⁻ ioniga yaqinlashib, u bilan birga suv molekulasini hosil qiladi.",
+        "en": "Two H⁺ ions come up to an O²⁻ ion on the surface of a grain and form a water molecule with it."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Кислотный остаток",
+        "uz": "Kislota qoldigʻi",
+        "en": "The acid residue"
+      },
+      "text": {
+        "ru": "Нитрат-ионы не менялись — это кислотный остаток. Ион Cu²⁺, потеряв соседа, уходит в раствор, и его окружают молекулы воды.",
+        "uz": "Nitrat ionlari oʻzgarmadi — bu kislota qoldigʻi. Qoʻshnisini yoʻqotgan Cu²⁺ ioni eritmaga oʻtadi va uni suv molekulalari oʻrab oladi.",
+        "en": "The nitrate ions did not change: they are the acid residue. The Cu²⁺ ion, having lost its neighbour, passes into solution, and water molecules surround it."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Раствор синеет",
+        "uz": "Eritma koʻkaradi",
+        "en": "The solution turns blue"
+      },
+      "text": {
+        "ru": "Чёрный порошок исчезает, а раствор становится голубым: так окрашены ионы Cu²⁺ в воде. При выпаривании растут синие кристаллы.",
+        "uz": "Qora kukun yoʻqoladi, eritma esa havorang boʻladi: suvdagi Cu²⁺ ionlari shunday rangda. Bugʻlatilganda koʻk kristallar oʻsadi.",
+        "en": "The black powder disappears and the solution turns blue: that is the colour of Cu²⁺ ions in water. On evaporation blue crystals grow."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "В нитрате меди(II) на один ион Cu²⁺ приходится два нитрат-иона. Синие кристаллы содержат воду и расплываются на влажном воздухе.",
+        "uz": "Mis(II) nitratda bitta Cu²⁺ ioniga ikkita nitrat ioni toʻgʻri keladi. Koʻk kristallar tarkibida suv bor va nam havoda yoyilib ketadi.",
+        "en": "In copper(II) nitrate there are two nitrate ions for each Cu²⁺ ion. The blue crystals contain water and turn liquid in damp air."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Cu²⁺ и NO₃⁻",
+        "uz": "ion bogʻ: Cu²⁺ va NO₃⁻",
+        "en": "ionic bond: Cu²⁺ and NO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "синие кристаллы · растворим",
+        "uz": "koʻk kristallar · eriydi",
+        "en": "blue crystals · soluble"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Из раствора растут кристаллы с водой, Cu(NO₃)₂·3H₂O; модель показывает соль без воды",
+        "uz": "Eritmadan suvli kristallar oʻsadi, Cu(NO₃)₂·3H₂O; modelda suvsiz tuz koʻrsatilgan",
+        "en": "Crystals with water, Cu(NO₃)₂·3H₂O, grow from solution; the model shows the salt without water"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "синие кристаллы; раствор голубой",
+      "uz": "koʻk kristallar; eritmasi havorang",
+      "en": "blue crystals; the solution is blue"
+    }
+  },
+  "unique": {
+    "beat": "blackToBlue",
+    "text": {
+      "ru": "Чёрное становится голубым: кислота снимает с крупинки ионы O²⁻, и освобождённые ионы Cu²⁺ окрашивают раствор",
+      "uz": "Qora havorangga aylanadi: kislota zarrachadan O²⁻ ionlarini oladi va boʻshagan Cu²⁺ ionlari eritmani boʻyaydi",
+      "en": "Black turns to blue: the acid strips O²⁻ ions from the grain, and the freed Cu²⁺ ions colour the solution"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 39",
+    "page": 166
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Cu²⁺",
+      "NO₃⁻"
+    ]
+  }
+}

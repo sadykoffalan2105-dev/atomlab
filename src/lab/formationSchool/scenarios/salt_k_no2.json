@@ -1,0 +1,308 @@
+{
+  "v": 1,
+  "id": "salt_k_no2",
+  "formula": "KNO₂",
+  "name": {
+    "ru": "Нитрит калия",
+    "uz": "Kaliy nitriti",
+    "en": "Potassium nitrite"
+  },
+  "cls": "salt",
+  "archetype": "decomposition",
+  "variant": "nitrate-heat",
+  "equation": {
+    "text": "2KNO₃ → 2KNO₂ + O₂↑",
+    "cond": "t°",
+    "arrow": {
+      "step": "gas",
+      "at": 2.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "KNO₃",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "нитрат калия · кристаллы",
+        "uz": "kaliy nitrat · kristallar",
+        "en": "potassium nitrate · crystals"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KNO₂",
+      "n": 2,
+      "state": "s"
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "KNO₃",
+      "n": 2,
+      "ions": [
+        {
+          "f": "K⁺",
+          "n": 2
+        },
+        {
+          "f": "NO₃⁻",
+          "n": 2
+        }
+      ],
+      "tint": "white"
+    },
+    "direction": "heat",
+    "condition": "t°",
+    "breaks": [
+      {
+        "in": "NO₃⁻",
+        "bond": "N–O",
+        "n": 1
+      }
+    ],
+    "redox": {
+      "halfReactions": [
+        "N⁺⁵ + 2e⁻ → N⁺³ | ×2",
+        "2O⁻² − 4e⁻ → O₂⁰"
+      ],
+      "focusEl": "N",
+      "from": 5,
+      "to": 3
+    },
+    "gas": {
+      "f": "O₂",
+      "n": 1,
+      "test": "splint",
+      "bubblesInMelt": true
+    },
+    "anionChange": {
+      "from": "NO₃⁻",
+      "to": "NO₂⁻",
+      "shapeFrom": "triangle",
+      "shapeTo": "bent"
+    },
+    "residue": [
+      {
+        "f": "KNO₂",
+        "tint": "white",
+        "focus": true
+      }
+    ]
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "NO₂⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; NO₂⁻: уголок; одна N=O, одна N–O⁻, у N неподелённая пара"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Калийная селитра",
+        "uz": "Kaliyli selitra",
+        "en": "Saltpetre"
+      },
+      "text": {
+        "ru": "Нитрат калия — калийная селитра, бесцветные кристаллы. Щепотку соли нагревают в сухой пробирке.",
+        "uz": "Kaliy nitrat — kaliyli selitra, rangsiz kristallar. Bir chimdim tuz quruq probirkada qizdiriladi.",
+        "en": "Potassium nitrate, saltpetre, is colourless crystals. A pinch of the salt is heated in a dry test tube."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Селитра плавится",
+        "uz": "Selitra suyuqlanadi",
+        "en": "The saltpetre melts"
+      },
+      "text": {
+        "ru": "Селитра плавится в прозрачную жидкость. При дальнейшем нагревании в расплаве появляются пузырьки газа.",
+        "uz": "Selitra suyuqlanib, tiniq suyuqlikka aylanadi. Yana qizdirilganda suyuqlanmada gaz pufakchalari paydo boʻladi.",
+        "en": "The saltpetre melts to a clear liquid. On further heating gas bubbles appear in the melt."
+      }
+    },
+    {
+      "id": "break",
+      "dur": 6.5,
+      "title": {
+        "ru": "Азот: из +5 в +3",
+        "uz": "Azot: +5 dan +3 ga",
+        "en": "Nitrogen: from +5 to +3"
+      },
+      "text": {
+        "ru": "Азот в нитрат-ионе принимает от кислорода два электрона: из +5 он становится +3. Два атома кислорода отдают четыре электрона двум атомам азота.",
+        "uz": "Nitrat ionidagi azot kisloroddan ikkita elektron qabul qiladi: u +5 dan +3 ga oʻtadi. Ikki kislorod atomi ikkita azot atomiga toʻrtta elektron beradi.",
+        "en": "Nitrogen in the nitrate ion takes two electrons from oxygen: it goes from +5 to +3. Two oxygen atoms give four electrons to two nitrogen atoms."
+      }
+    },
+    {
+      "id": "gas",
+      "dur": 6,
+      "title": {
+        "ru": "Уголёк вспыхивает",
+        "uz": "Koʻmir choʻgʻi alangalanadi",
+        "en": "The charcoal flares up"
+      },
+      "text": {
+        "ru": "Пузырьки — это кислород. Уголёк, брошенный в расплав, ярко вспыхивает и прыгает по поверхности.",
+        "uz": "Pufakchalar — bu kislorod. Suyuqlanmaga tashlangan koʻmir choʻgʻi yorqin alangalanib, sirtda sakraydi.",
+        "en": "The bubbles are oxygen. A bit of charcoal dropped into the melt flares up brightly and jumps about on the surface."
+      }
+    },
+    {
+      "id": "residue",
+      "dur": 6.5,
+      "title": {
+        "ru": "Что осталось",
+        "uz": "Nima qoldi",
+        "en": "What is left"
+      },
+      "text": {
+        "ru": "В расплаве остаются ионы K⁺ и нитрит-ионы NO₂⁻ — уголки из атома азота и двух атомов кислорода.",
+        "uz": "Suyuqlanmada K⁺ ionlari va NO₂⁻ nitrit ionlari — bir azot va ikki kislorod atomidan iborat burchaklar qoladi.",
+        "en": "K⁺ ions and nitrite ions NO₂⁻, bent ions of one nitrogen atom and two oxygen atoms, stay in the melt."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Нитрит калия — белые кристаллы, которые притягивают влагу из воздуха. Азот в нём +3: он может и отдавать, и принимать электроны.",
+        "uz": "Kaliy nitrit — havodan namni tortadigan oq kristallar. Undagi azot +3: u elektron bera ham, qabul qila ham oladi.",
+        "en": "Potassium nitrite is white crystals that attract moisture from the air. Nitrogen in it is +3: it can both give and take electrons."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "break",
+      "at": 4.2,
+      "text": {
+        "ru": "2O⁻² − 4e⁻ → O₂⁰",
+        "uz": "2O⁻² − 4e⁻ → O₂⁰",
+        "en": "2O⁻² − 4e⁻ → O₂⁰"
+      }
+    },
+    {
+      "step": "residue",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и NO₂⁻",
+        "uz": "ion bogʻ: K⁺ va NO₂⁻",
+        "en": "ionic bond: K⁺ and NO₂⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · азот +3",
+        "uz": "oq kristallar · azot +3",
+        "en": "white crystals · nitrogen +3"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactant",
+        "heat"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    },
+    {
+      "steps": [
+        "break",
+        "gas"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "residue",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "saltpeterBubbles",
+    "text": {
+      "ru": "Расплав селитры кипит пузырьками кислорода, и брошенный в него уголёк вспыхивает: азот +5 забрал у кислорода два электрона",
+      "uz": "Selitra suyuqlanmasi kislorod pufakchalari bilan qaynaydi va unga tashlangan koʻmir choʻgʻi alangalanadi: +5 azot kisloroddan ikkita elektron oldi",
+      "en": "Molten saltpetre boils with oxygen bubbles, and charcoal dropped into it flares up: nitrogen +5 has taken two electrons from oxygen"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 4.4",
+    "page": 92
+  },
+  "checks": {
+    "electronsTransferred": 4,
+    "ions": [
+      "K⁺",
+      "NO₂⁻"
+    ]
+  }
+}

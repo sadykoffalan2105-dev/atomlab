@@ -1,0 +1,328 @@
+{
+  "v": 1,
+  "id": "salt_fe2_cl",
+  "formula": "FeCl₂",
+  "name": {
+    "ru": "Хлорид железа(II)",
+    "uz": "Temir(II) xloridi",
+    "en": "Iron(II) chloride"
+  },
+  "cls": "salt",
+  "archetype": "redox",
+  "variant": "metal-acid",
+  "equation": {
+    "text": "Fe + 2HCl → FeCl₂ + H₂↑",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Fe",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "железо · металл",
+        "uz": "temir · metall",
+        "en": "iron · metal"
+      }
+    },
+    {
+      "f": "HCl",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "соляная кислота · раствор",
+        "uz": "xlorid kislota · eritma",
+        "en": "hydrochloric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "FeCl₂",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "pattern": "metalAcid",
+    "reducer": {
+      "f": "Fe",
+      "el": "Fe",
+      "from": 0,
+      "to": 2,
+      "e": 2,
+      "n": 1,
+      "atom": {
+        "el": "Fe",
+        "mode": "core",
+        "shells": [
+          2,
+          8,
+          14,
+          2
+        ],
+        "n": 1
+      }
+    },
+    "oxidizer": {
+      "f": "H⁺",
+      "el": "H",
+      "from": 1,
+      "to": 0,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "Fe⁰ − 2e⁻ → Fe²⁺",
+      "2H⁺ + 2e⁻ → H₂⁰"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [
+      "Cl⁻"
+    ],
+    "gas": {
+      "f": "H₂",
+      "tint": null,
+      "n": 1
+    },
+    "colorChange": {
+      "from": null,
+      "to": "pale-green"
+    },
+    "products": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 2
+      }
+    ],
+    "isolate": "evaporate",
+    "ionicFull": "Fe + 2H⁺ + 2Cl⁻ → Fe²⁺ + 2Cl⁻ + H₂↑",
+    "ionicNet": "Fe + 2H⁺ → Fe²⁺ + H₂↑"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "layeredCdCl2",
+    "cn": [
+      6,
+      3
+    ],
+    "ions": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "слоистая (тип CdCl₂), 6:3"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Железо и соляная кислота",
+        "uz": "Temir va xlorid kislota",
+        "en": "Iron and hydrochloric acid"
+      },
+      "text": {
+        "ru": "Железный гвоздь опускают в соляную кислоту. В растворе кислоты свободно движутся ионы H⁺ и хлорид-ионы Cl⁻.",
+        "uz": "Temir mix xlorid kislotaga tushiriladi. Kislota eritmasida H⁺ ionlari va Cl⁻ xlorid ionlari erkin harakatlanadi.",
+        "en": "An iron nail is put into hydrochloric acid. H⁺ ions and chloride ions Cl⁻ move freely in the acid solution."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У железа в металле степень окисления 0, у иона H⁺ она +1. У хлорид-иона −1: ниже у хлора не бывает, и электронов он не берёт.",
+        "uz": "Metalldagi temirning oksidlanish darajasi 0, H⁺ ioniniki +1. Xlorid ioniniki −1: xlorda bundan pasti boʻlmaydi va u elektron olmaydi.",
+        "en": "Iron in the metal has oxidation state 0, and the H⁺ ion has +1. The chloride ion has −1, the lowest for chlorine, so it takes no electrons."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Окислитель здесь — ион H⁺, и он слабый: забирает у атома железа только два внешних электрона. Два иона H⁺ принимают их по одному.",
+        "uz": "Bu yerda oksidlovchi — H⁺ ioni, u kuchsiz: temir atomidan faqat ikkita tashqi elektronni oladi. Ikki H⁺ ioni ularni bittadan qabul qiladi.",
+        "en": "The oxidising agent here is the H⁺ ion, and it is weak: it takes only the two outer electrons of an iron atom. Two H⁺ ions take one each."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Только два электрона",
+        "uz": "Faqat ikkita elektron",
+        "en": "Only two electrons"
+      },
+      "text": {
+        "ru": "Два электрона железа переходят к двум ионам H⁺. Третий электрон, с предпоследнего слоя, остаётся у железа: получается ион Fe²⁺.",
+        "uz": "Temirning ikki elektroni ikkita H⁺ ioniga oʻtadi. Tashqaridan ikkinchi qavatdagi uchinchi elektron temirda qoladi: Fe²⁺ ioni hosil boʻladi.",
+        "en": "Two electrons of iron move to two H⁺ ions. A third electron, in the next-to-outer shell, stays with iron: an Fe²⁺ ion forms."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Водород и ионы Fe²⁺",
+        "uz": "Vodorod va Fe²⁺ ionlari",
+        "en": "Hydrogen and Fe²⁺ ions"
+      },
+      "text": {
+        "ru": "Атомы водорода соединяются в молекулы H₂ и поднимаются пузырьками. В растворе остаются ионы Fe²⁺ и Cl⁻, он становится бледно-зелёным.",
+        "uz": "Vodorod atomlari H₂ molekulalariga birikib, pufakchalar boʻlib koʻtariladi. Eritmada Fe²⁺ va Cl⁻ ionlari qoladi, u och yashil tusga kiradi.",
+        "en": "Hydrogen atoms join into H₂ molecules and rise as bubbles. Fe²⁺ and Cl⁻ ions stay in the solution, which turns pale green."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "В кристалле хлорида железа(II) ионы уложены слоями: у иона Fe²⁺ шесть соседей Cl⁻. С газом хлором железо отдало бы три электрона.",
+        "uz": "Temir(II) xlorid kristallida ionlar qavat-qavat joylashgan: Fe²⁺ ionining oltita Cl⁻ qoʻshnisi bor. Xlor gazi bilan temir uchta elektron bergan boʻlardi.",
+        "en": "In a crystal of iron(II) chloride the ions lie in layers: each Fe²⁺ ion has six Cl⁻ neighbours. With chlorine gas iron would give away three electrons."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Fe²⁺ и Cl⁻",
+        "uz": "ion bogʻ: Fe²⁺ va Cl⁻",
+        "en": "ionic bond: Fe²⁺ and Cl⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "слоистая решётка · 6 и 3 соседа",
+        "uz": "qavatli panjara · 6 va 3 qoʻshni",
+        "en": "layered lattice · 6 and 3 neighbours"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer",
+        "products"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы; раствор бледно-зелёный",
+      "uz": "oq kristallar; eritmasi och yashil",
+      "en": "white crystals; the solution is pale green"
+    }
+  },
+  "unique": {
+    "beat": "onlyTwoWithHCl",
+    "text": {
+      "ru": "Одно и то же железо даёт две разные соли: слабый окислитель H⁺ снимает с атома два электрона, а сильный хлор снял бы три",
+      "uz": "Bitta temirning oʻzi ikki xil tuz beradi: kuchsiz oksidlovchi H⁺ atomdan ikkita elektron oladi, kuchli xlor esa uchtasini olgan boʻlardi",
+      "en": "The same iron gives two different salts: the weak oxidising agent H⁺ removes two electrons from an atom, while strong chlorine would remove three"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 2.12",
+    "page": 70
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Fe²⁺",
+      "Cl⁻"
+    ],
+    "cn": [
+      6,
+      3
+    ]
+  }
+}

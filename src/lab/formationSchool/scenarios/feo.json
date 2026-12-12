@@ -1,0 +1,274 @@
+{
+  "v": 1,
+  "id": "feo",
+  "formula": "FeO",
+  "name": {
+    "ru": "Оксид железа(II)",
+    "uz": "Temir(II) oksidi",
+    "en": "Iron(II) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "dehydration",
+  "variant": "hydroxide-no-air",
+  "equation": {
+    "text": "Fe(OH)₂ → FeO + H₂O",
+    "cond": "t°",
+    "arrow": {
+      "step": "waterOut",
+      "at": 3
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Fe(OH)₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "гидроксид железа(II) · осадок",
+        "uz": "temir(II) gidroksid · choʻkma",
+        "en": "iron(II) hydroxide · precipitate"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "FeO",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "Fe(OH)₂",
+      "n": 1,
+      "kind": "hydroxide",
+      "ions": [
+        {
+          "f": "Fe²⁺",
+          "n": 1
+        },
+        {
+          "f": "OH⁻",
+          "n": 2
+        }
+      ],
+      "tint": "white"
+    },
+    "groups": 2,
+    "waterOut": 1,
+    "agent": null,
+    "heat": "t°",
+    "result": {
+      "kind": "oxideIon",
+      "cation": "Fe²⁺",
+      "anion": "O²⁻"
+    },
+    "noAir": true
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "rocksalt",
+    "cn": [
+      6,
+      6
+    ],
+    "ions": [
+      {
+        "f": "Fe²⁺",
+        "n": 1
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "black",
+    "source": "типа NaCl, 6:6"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Гидроксид железа(II)",
+        "uz": "Temir(II) gidroksid",
+        "en": "Iron(II) hydroxide"
+      },
+      "text": {
+        "ru": "Гидроксид железа(II) — почти белый осадок с зеленоватым оттенком. На один ион Fe²⁺ в нём приходится два иона OH⁻.",
+        "uz": "Temir(II) gidroksid — yashilroq tusli deyarli oq choʻkma. Unda bitta Fe²⁺ ioniga ikkita OH⁻ ioni toʻgʻri keladi.",
+        "en": "Iron(II) hydroxide is an almost white precipitate with a greenish tint. In it there are two OH⁻ ions for each Fe²⁺ ion."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Нагревание без воздуха",
+        "uz": "Havosiz qizdirish",
+        "en": "Heating without air"
+      },
+      "text": {
+        "ru": "Осадок нагревают без доступа воздуха. На воздухе кислород забрал бы у иона Fe²⁺ ещё один электрон.",
+        "uz": "Choʻkma havo kirmaydigan sharoitda qizdiriladi. Havoda kislorod Fe²⁺ ionidan yana bitta elektronni olgan boʻlardi.",
+        "en": "The precipitate is heated without access of air. In air, oxygen would take one more electron from the Fe²⁺ ion."
+      }
+    },
+    {
+      "id": "approach",
+      "dur": 6,
+      "title": {
+        "ru": "Две группы O–H",
+        "uz": "Ikkita O–H guruhi",
+        "en": "Two O–H groups"
+      },
+      "text": {
+        "ru": "Два соседних иона OH⁻ колеблются и сближаются. Водород одного оказывается возле неподелённой пары кислорода другого.",
+        "uz": "Ikki qoʻshni OH⁻ ioni tebranib, yaqinlashadi. Birining vodorodi ikkinchisining kislorodidagi taqsimlanmagan juft yonida boʻlib qoladi.",
+        "en": "Two neighbouring OH⁻ ions vibrate and come closer. The hydrogen of one ends up beside a lone pair on the oxygen of the other."
+      }
+    },
+    {
+      "id": "waterOut",
+      "dur": 6,
+      "title": {
+        "ru": "Вода уходит",
+        "uz": "Suv chiqib ketadi",
+        "en": "Water leaves"
+      },
+      "text": {
+        "ru": "Ион H⁺ переходит от одного иона OH⁻ к другому. Получается молекула воды — она улетает паром.",
+        "uz": "H⁺ ioni bir OH⁻ ionidan ikkinchisiga oʻtadi. Suv molekulasi hosil boʻladi — u bugʻ boʻlib uchib ketadi.",
+        "en": "An H⁺ ion passes from one OH⁻ ion to the other. A water molecule forms and flies off as steam."
+      }
+    },
+    {
+      "id": "result",
+      "dur": 6.5,
+      "title": {
+        "ru": "Остаётся ион O²⁻",
+        "uz": "O²⁻ ioni qoladi",
+        "en": "An O²⁻ ion is left"
+      },
+      "text": {
+        "ru": "Ион, отдавший H⁺, стал ионом O²⁻ и остался рядом с ионом Fe²⁺. Ионы выстраиваются в решётку: у каждого шесть соседей.",
+        "uz": "H⁺ ni bergan ion O²⁻ ioniga aylandi va Fe²⁺ ioni yonida qoldi. Ionlar panjaraga tiziladi: har birining oltita qoʻshnisi bor.",
+        "en": "The ion that gave up H⁺ has become an O²⁻ ion and stays beside the Fe²⁺ ion. The ions line up in a lattice: each has six neighbours."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид железа(II) — чёрный порошок. Он неустойчив на воздухе: легко присоединяет кислород.",
+        "uz": "Temir(II) oksid — qora kukun. U havoda beqaror: kislorodni oson biriktiradi.",
+        "en": "Iron(II) oxide is a black powder. It is unstable in air: it readily takes up oxygen."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "waterOut",
+      "at": 4,
+      "text": {
+        "ru": "ионная связь: Fe²⁺ и O²⁻",
+        "uz": "ion bogʻ: Fe²⁺ va O²⁻",
+        "en": "ionic bond: Fe²⁺ and O²⁻"
+      }
+    },
+    {
+      "step": "result",
+      "at": 3.4,
+      "text": {
+        "ru": "решётка типа NaCl · 6 соседей",
+        "uz": "NaCl tipidagi panjara · 6 ta qoʻshni",
+        "en": "NaCl-type lattice · 6 neighbours"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "чёрный порошок · боится воздуха",
+        "uz": "qora kukun · havodan qoʻrqadi",
+        "en": "black powder · spoiled by air"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "heat",
+        "approach",
+        "waterOut"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "result",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "чёрный порошок",
+      "uz": "qora kukun",
+      "en": "black powder"
+    }
+  },
+  "unique": {
+    "beat": "noAirBlack",
+    "text": {
+      "ru": "Этот опыт идёт только «взаперти»: без воздуха два иона OH⁻ отдают молекулу воды, и остаётся чёрный оксид с ионами Fe²⁺",
+      "uz": "Bu tajriba faqat «qamoqda» boradi: havosiz ikki OH⁻ ioni suv molekulasini beradi va Fe²⁺ ionli qora oksid qoladi",
+      "en": "This experiment works only “locked in”: without air two OH⁻ ions give up a water molecule, and a black oxide with Fe²⁺ ions is left"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 2",
+    "page": 16
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Fe²⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      6,
+      6
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "v": 1,
+  "id": "salt_ca_sio3",
+  "formula": "CaSiO₃",
+  "name": {
+    "ru": "Силикат кальция",
+    "uz": "Kalsiy silikati",
+    "en": "Calcium silicate"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "melt-oxide-bridges",
+  "equation": {
+    "text": "SiO₂ + CaO → CaSiO₃",
+    "cond": "t°",
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "SiO₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид кремния(IV) · песок",
+        "uz": "kremniy(IV) oksid · qum",
+        "en": "silicon dioxide · sand"
+      }
+    },
+    {
+      "f": "CaO",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид кальция · негашёная известь",
+        "uz": "kalsiy oksid · soʻndirilmagan ohak",
+        "en": "calcium oxide · quicklime"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "CaSiO₃",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "mechanism": "breakBridges",
+    "donor": {
+      "f": "CaO",
+      "particle": "O²⁻",
+      "n": 1,
+      "cation": {
+        "f": "Ca²⁺",
+        "n": 1
+      }
+    },
+    "acceptor": {
+      "f": "SiO₂",
+      "center": "Si",
+      "n": 1,
+      "kind": "framework",
+      "bridge": "Si–O–Si"
+    },
+    "anion": {
+      "f": "SiO₃²⁻",
+      "shape": "tetrahedron",
+      "angle": 109.5,
+      "bonds": [
+        [
+          "Si",
+          "O",
+          1,
+          4
+        ]
+      ],
+      "lonePairOnCenter": false,
+      "polymer": {
+        "unit": "SiO₄",
+        "links": 3,
+        "shared": 2
+      }
+    },
+    "water": 0,
+    "medium": "melt",
+    "colorChange": null,
+    "note": null
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ca²⁺",
+        "n": 1
+      },
+      {
+        "f": "SiO₃²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; SiO₃²⁻: в кристалле — ЦЕПИ тетраэдров SiO₄ с общими вершинами ((SiO₃²⁻)ₙ): показать фрагмент цепи из 3 тетраэдров, не отдельный ион"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Песок и известь в печи",
+        "uz": "Pechdagi qum va ohak",
+        "en": "Sand and quicklime in a furnace"
+      },
+      "text": {
+        "ru": "Песок и негашёную известь нагревают в печи, пока смесь не начнёт плавиться.",
+        "uz": "Qum va soʻndirilmagan ohak pechda aralashma suyuqlana boshlaguncha qizdiriladi.",
+        "en": "Sand and quicklime are heated in a furnace until the mixture begins to melt."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "Кварц — каркас тетраэдров с мостиками Si–O–Si. В извести — ионы Ca²⁺ и O²⁻; воды и водорода здесь нет совсем.",
+        "uz": "Kvars — Si–O–Si koʻprikchali tetraedrlar karkasi. Ohakda Ca²⁺ va O²⁻ ionlari bor; bu yerda suv ham, vodorod ham umuman yoʻq.",
+        "en": "Quartz is a framework of tetrahedra with Si–O–Si bridges. Quicklime is made of Ca²⁺ and O²⁻ ions; there is no water or hydrogen here at all."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "O²⁻ разрезает каркас",
+        "uz": "O²⁻ karkasni kesadi",
+        "en": "O²⁻ cuts the framework"
+      },
+      "text": {
+        "ru": "Ион O²⁻ присоединяется своей парой к атому кремния, и мостик Si–O–Si разрывается. На его месте — два атома кислорода с зарядом.",
+        "uz": "O²⁻ ioni oʻz jufti bilan kremniy atomiga birikadi va Si–O–Si koʻprikchasi uziladi. Uning oʻrnida zaryadli ikkita kislorod atomi qoladi.",
+        "en": "An O²⁻ ion joins a silicon atom with its pair, and an Si–O–Si bridge breaks. In its place there are two oxygen atoms with a charge."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Цепи вместо каркаса",
+        "uz": "Karkas oʻrniga zanjirlar",
+        "en": "Chains instead of a framework"
+      },
+      "text": {
+        "ru": "От каркаса остаются цепи тетраэдров: у каждого атома кремния два кислорода общие с соседями и два — с зарядом.",
+        "uz": "Karkasdan tetraedrlar zanjirlari qoladi: har bir kremniy atomining ikki kislorodi qoʻshnilar bilan umumiy, ikkitasi zaryadli.",
+        "en": "Chains of tetrahedra are left of the framework: each silicon atom shares two oxygens with neighbours and has two with a charge."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Ионы Ca²⁺ между цепями",
+        "uz": "Zanjirlar orasida Ca²⁺ ionlari",
+        "en": "Ca²⁺ ions between the chains"
+      },
+      "text": {
+        "ru": "Ионы Ca²⁺ встают между цепями и стягивают их: у иона заряд 2+, поэтому он держит сразу два заряженных кислорода.",
+        "uz": "Ca²⁺ ionlari zanjirlar orasiga joylashib, ularni tortib turadi: ionning zaryadi 2+, shuning uchun u birdaniga ikkita zaryadli kislorodni ushlaydi.",
+        "en": "Ca²⁺ ions settle between the chains and pull them together: the ion has a 2+ charge, so it holds two charged oxygens at once."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Силикат кальция — белое вещество, нерастворимое в воде. В доменной печи он всплывает лёгким шлаком и уносит пустую породу.",
+        "uz": "Kalsiy silikat — suvda erimaydigan oq modda. Domna pechida u yengil shlak boʻlib yuzaga chiqadi va keraksiz jinsni olib ketadi.",
+        "en": "Calcium silicate is a white substance insoluble in water. In a blast furnace it floats up as light slag and carries away the waste rock."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "цепи; формула простейшая",
+        "uz": "zanjirlar; formula eng oddiy",
+        "en": "chains; the formula is the simplest"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый · нерастворим · шлак",
+        "uz": "oq · erimaydi · shlak",
+        "en": "white · insoluble · slag"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: показан маленький фрагмент; тетраэдры нарисованы плоско",
+        "uz": "Model: kichik boʻlak koʻrsatilgan; tetraedrlar tekis chizilgan",
+        "en": "Model: a small piece is shown; the tetrahedra are drawn flat"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент цепи из трёх звеньев; цепь продолжается в обе стороны",
+        "uz": "Model: uch boʻgʻinli zanjir boʻlagi; zanjir ikki tomonga davom etadi",
+        "en": "Model: a piece of chain with three units; the chain goes on in both directions"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белое твёрдое вещество",
+      "uz": "oq qattiq modda",
+      "en": "white solid"
+    }
+  },
+  "unique": {
+    "beat": "slag",
+    "text": {
+      "ru": "Здесь всё идёт без воды: ион O²⁻ сам режет каркас кварца на цепи, а расплав застывает шлаком — он легче чугуна и плавает сверху",
+      "uz": "Bu yerda hammasi suvsiz boradi: O²⁻ ionining oʻzi kvars karkasini zanjirlarga kesadi, suyuqlanma esa shlak boʻlib qotadi — u choʻyandan yengil va ustida suzadi",
+      "en": "Everything here happens without water: an O²⁻ ion itself cuts the quartz framework into chains, and the melt sets as slag, which is lighter than iron and floats on top"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 13",
+    "page": 63
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ca²⁺",
+      "SiO₃²⁻"
+    ]
+  }
+}

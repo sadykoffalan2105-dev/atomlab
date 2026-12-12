@@ -1,0 +1,305 @@
+{
+  "v": 1,
+  "id": "cu2o",
+  "formula": "Cu₂O",
+  "name": {
+    "ru": "Оксид меди(I)",
+    "uz": "Mis(I) oksidi",
+    "en": "Copper(I) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "decomposition",
+  "variant": "oxide-loses-oxygen",
+  "equation": {
+    "text": "4CuO → 2Cu₂O + O₂↑",
+    "cond": "1100 °C",
+    "arrow": {
+      "step": "gas",
+      "at": 2.6
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "CuO",
+      "n": 4,
+      "state": "s",
+      "label": {
+        "ru": "оксид меди(II) · порошок",
+        "uz": "mis(II) oksid · kukun",
+        "en": "copper(II) oxide · powder"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Cu₂O",
+      "n": 2,
+      "state": "s"
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "source": {
+      "f": "CuO",
+      "n": 4,
+      "ions": [
+        {
+          "f": "Cu²⁺",
+          "n": 4
+        },
+        {
+          "f": "O²⁻",
+          "n": 4
+        }
+      ],
+      "tint": "black"
+    },
+    "direction": "heat",
+    "condition": "1100 °C",
+    "breaks": [
+      {
+        "in": "CuO",
+        "bond": "Cu–O",
+        "n": 2
+      }
+    ],
+    "redox": {
+      "halfReactions": [
+        "Cu²⁺ + 1e⁻ → Cu⁺ | ×4",
+        "2O²⁻ − 4e⁻ → O₂⁰"
+      ],
+      "focusEl": "Cu",
+      "from": 2,
+      "to": 1
+    },
+    "gas": {
+      "f": "O₂",
+      "n": 1,
+      "test": "splint"
+    },
+    "residue": [
+      {
+        "f": "Cu₂O",
+        "tint": "red",
+        "focus": true
+      }
+    ],
+    "anionChange": null
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "cuprite",
+    "cn": [
+      2,
+      4
+    ],
+    "ions": [
+      {
+        "f": "Cu⁺",
+        "n": 2
+      },
+      {
+        "f": "O²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "red",
+    "source": "куприт: Cu⁺ 2, O²⁻ 4"
+  },
+  "steps": [
+    {
+      "id": "reactant",
+      "dur": 5.5,
+      "title": {
+        "ru": "Чёрный оксид меди",
+        "uz": "Qora mis oksid",
+        "en": "Black copper oxide"
+      },
+      "text": {
+        "ru": "Оксид меди(II) — чёрный порошок. В его решётке на каждый ион Cu²⁺ приходится один ион O²⁻.",
+        "uz": "Mis(II) oksid — qora kukun. Uning panjarasida har bir Cu²⁺ ioniga bitta O²⁻ ioni toʻgʻri keladi.",
+        "en": "Copper(II) oxide is a black powder. In its lattice there is one O²⁻ ion for each Cu²⁺ ion."
+      }
+    },
+    {
+      "id": "heat",
+      "dur": 5,
+      "title": {
+        "ru": "Прокаливание",
+        "uz": "Kuydirish",
+        "en": "Strong heating"
+      },
+      "text": {
+        "ru": "Порошок прокаливают при 1100 °C — это чуть выше температуры плавления меди. Ионы в решётке колеблются очень сильно.",
+        "uz": "Kukun 1100 °C da kuydiriladi — bu misning suyuqlanish temperaturasidan sal yuqori. Panjaradagi ionlar juda kuchli tebranadi.",
+        "en": "The powder is heated to 1100 °C, just above the melting point of copper. The ions in the lattice vibrate very strongly."
+      }
+    },
+    {
+      "id": "break",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электрон возвращается к меди",
+        "uz": "Elektron misga qaytadi",
+        "en": "An electron returns to copper"
+      },
+      "text": {
+        "ru": "Каждый второй ион O²⁻ покидает решётку и отдаёт два электрона двум ионам меди. Каждый ион Cu²⁺ получает по одному.",
+        "uz": "Har ikkinchi O²⁻ ioni panjarani tark etadi va ikkita elektronini ikkita mis ioniga beradi. Har bir Cu²⁺ ioni bittadan oladi.",
+        "en": "Every second O²⁻ ion leaves the lattice and gives its two electrons to two copper ions. Each Cu²⁺ ion gets one."
+      }
+    },
+    {
+      "id": "gas",
+      "dur": 6,
+      "title": {
+        "ru": "Газ улетает",
+        "uz": "Gaz uchib ketadi",
+        "en": "The gas flies off"
+      },
+      "text": {
+        "ru": "Два атома кислорода соединяются в молекулу O₂, и газ улетает. Теперь на один оставшийся ион кислорода приходится два иона меди.",
+        "uz": "Ikki kislorod atomi O₂ molekulasiga birikadi va gaz uchib ketadi. Endi qolgan bitta kislorod ioniga ikkita mis ioni toʻgʻri keladi.",
+        "en": "Two oxygen atoms join into an O₂ molecule, and the gas flies off. Now there are two copper ions for each oxygen ion that is left."
+      }
+    },
+    {
+      "id": "residue",
+      "dur": 6.5,
+      "title": {
+        "ru": "Из чёрного в красный",
+        "uz": "Qoradan qizilga",
+        "en": "From black to red"
+      },
+      "text": {
+        "ru": "Ион меди с зарядом 1+ — уже другой ион, и цвет вещества меняется: из чёрного оно становится красным.",
+        "uz": "1+ zaryadli mis ioni — endi boshqa ion va moddaning rangi oʻzgaradi: u qoradan qizilga aylanadi.",
+        "en": "A copper ion with a 1+ charge is a different ion, and the colour of the substance changes: from black it becomes red."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид меди(I) — красные кристаллы, в природе это минерал куприт. У каждого иона кислорода четыре соседа-иона меди, у иона меди — два.",
+        "uz": "Mis(I) oksid — qizil kristallar, tabiatda bu kuprit minerali. Har bir kislorod ionining toʻrtta mis ioni qoʻshnisi, mis ionining ikkita qoʻshnisi bor.",
+        "en": "Copper(I) oxide is red crystals; in nature it is the mineral cuprite. Each oxygen ion has four copper ions as neighbours, and each copper ion has two."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "break",
+      "at": 4.2,
+      "text": {
+        "ru": "Cu²⁺ + 1e⁻ → Cu⁺",
+        "uz": "Cu²⁺ + 1e⁻ → Cu⁺",
+        "en": "Cu²⁺ + 1e⁻ → Cu⁺"
+      }
+    },
+    {
+      "step": "residue",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Cu⁺ и O²⁻",
+        "uz": "ion bogʻ: Cu⁺ va O²⁻",
+        "en": "ionic bond: Cu⁺ and O²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "красные кристаллы · 2 и 4 соседа",
+        "uz": "qizil kristallar · 2 va 4 qoʻshni",
+        "en": "red crystals · 2 and 4 neighbours"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactant",
+        "heat"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    },
+    {
+      "steps": [
+        "break",
+        "gas"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "residue",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: связь Cu–O считаем ионной, хотя в ней есть доля ковалентной",
+        "uz": "Model: Cu–O bogʻini ion bogʻ deb olamiz, garchi unda kovalent bogʻ ulushi boʻlsa ham",
+        "en": "Model: we treat the Cu–O bond as ionic, though it is partly covalent"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "красные кристаллы",
+      "uz": "qizil kristallar",
+      "en": "red crystals"
+    }
+  },
+  "unique": {
+    "beat": "blackToRed",
+    "text": {
+      "ru": "Обычно ионы металла электроны отдают, а здесь в сильном жару получают один обратно — от уходящего кислорода: чёрный порошок краснеет",
+      "uz": "Odatda metall ionlari elektron beradi, bu yerda esa kuchli jaziramada ketayotgan kisloroddan bittasini qaytarib oladi: qora kukun qizaradi",
+      "en": "Metal ions usually give electrons away, but here in fierce heat they get one back from the departing oxygen: the black powder turns red"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 28",
+    "page": 133
+  },
+  "checks": {
+    "ions": [
+      "Cu⁺",
+      "O²⁻"
+    ],
+    "cn": [
+      2,
+      4
+    ]
+  }
+}

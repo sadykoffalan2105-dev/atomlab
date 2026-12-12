@@ -1,0 +1,341 @@
+{
+  "v": 1,
+  "id": "salt_na_clo2",
+  "formula": "NaClO₂",
+  "name": {
+    "ru": "Хлорит натрия",
+    "uz": "Natriy xloriti",
+    "en": "Sodium chlorite"
+  },
+  "cls": "salt",
+  "archetype": "redox",
+  "variant": "peroxide-reducer",
+  "equation": {
+    "text": "2ClO₂ + 2NaOH + H₂O₂ → 2NaClO₂ + O₂↑ + 2H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "ClO₂",
+      "n": 2,
+      "state": "g",
+      "label": {
+        "ru": "оксид хлора(IV) · газ",
+        "uz": "xlor(IV) oksid · gaz",
+        "en": "chlorine dioxide · gas"
+      }
+    },
+    {
+      "f": "NaOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид натрия · раствор",
+        "uz": "natriy gidroksid · eritma",
+        "en": "sodium hydroxide · solution"
+      }
+    },
+    {
+      "f": "H₂O₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "пероксид водорода · раствор",
+        "uz": "vodorod peroksid · eritma",
+        "en": "hydrogen peroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "NaClO₂",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "O₂",
+      "n": 1,
+      "state": "g"
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "pattern": "peroxideReduce",
+    "reducer": {
+      "f": "H₂O₂",
+      "el": "O",
+      "from": -1,
+      "to": 0,
+      "e": 1,
+      "n": 2
+    },
+    "oxidizer": {
+      "f": "ClO₂",
+      "el": "Cl",
+      "from": 4,
+      "to": 3,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "2O⁻¹ − 2e⁻ → O₂⁰",
+      "Cl⁺⁴ + 1e⁻ → Cl⁺³ | ×2"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [
+      "Na⁺"
+    ],
+    "gas": {
+      "f": "O₂",
+      "tint": null,
+      "n": 1
+    },
+    "colorChange": {
+      "from": "yellow-green",
+      "to": null
+    },
+    "products": [
+      {
+        "f": "ClO₂⁻",
+        "n": 2,
+        "shape": "bent"
+      },
+      {
+        "f": "Na⁺",
+        "n": 2
+      }
+    ],
+    "isolate": "evaporate",
+    "ionicFull": "2ClO₂ + 2Na⁺ + 2OH⁻ + H₂O₂ → 2Na⁺ + 2ClO₂⁻ + O₂↑ + 2H₂O",
+    "ionicNet": "2ClO₂ + H₂O₂ + 2OH⁻ → 2ClO₂⁻ + O₂↑ + 2H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Na⁺",
+        "n": 1
+      },
+      {
+        "f": "ClO₂⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; ClO₂⁻: уголок; Cl⁺³"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Газ, щёлочь и пероксид",
+        "uz": "Gaz, ishqor va peroksid",
+        "en": "A gas, an alkali and a peroxide"
+      },
+      "text": {
+        "ru": "Жёлто-зелёный газ ClO₂ пропускают в раствор гидроксида натрия, к которому добавлен пероксид водорода.",
+        "uz": "Sariq-yashil ClO₂ gazi vodorod peroksid qoʻshilgan natriy gidroksid eritmasiga yuboriladi.",
+        "en": "The yellow-green gas ClO₂ is passed into a solution of sodium hydroxide to which hydrogen peroxide has been added."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У хлора в этом газе степень окисления +4. У кислорода в пероксиде водорода −1 — между 0 и −2, поэтому он может и отдавать электроны.",
+        "uz": "Bu gazdagi xlorning oksidlanish darajasi +4. Vodorod peroksiddagi kislorodniki −1 — 0 bilan −2 oraligʻida, shuning uchun u elektron bera ham oladi.",
+        "en": "Chlorine in this gas has oxidation state +4. Oxygen in hydrogen peroxide has −1, between 0 and −2, so it can also give electrons away."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Здесь пероксид водорода — <b>восстановитель</b>: два его атома кислорода отдают по электрону. Два атома хлора принимают по одному: из +4 в +3.",
+        "uz": "Bu yerda vodorod peroksid — <b>qaytaruvchi</b>: uning ikki kislorod atomi bittadan elektron beradi. Ikki xlor atomi bittadan qabul qiladi: +4 dan +3 ga.",
+        "en": "Here hydrogen peroxide is the <b>reducing agent</b>: its two oxygen atoms give one electron each. Two chlorine atoms take one each, going from +4 to +3."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "От кислорода к хлору",
+        "uz": "Kisloroddan xlorga",
+        "en": "From oxygen to chlorine"
+      },
+      "text": {
+        "ru": "Электроны переходят от атомов кислорода пероксида к атомам хлора. Сами атомы кислорода остаются вместе — теперь их связывает двойная связь.",
+        "uz": "Elektronlar peroksidning kislorod atomlaridan xlor atomlariga oʻtadi. Kislorod atomlarining oʻzi birga qoladi — endi ularni qoʻsh bogʻ bogʻlaydi.",
+        "en": "Electrons move from the oxygen atoms of the peroxide to chlorine atoms. The oxygen atoms themselves stay together, now joined by a double bond."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Кислород улетает",
+        "uz": "Kislorod uchib ketadi",
+        "en": "Oxygen flies off"
+      },
+      "text": {
+        "ru": "Молекула кислорода улетает пузырьком. Ионы H⁺ пероксида соединяются с ионами OH⁻ в воду, а в растворе остаются ионы Na⁺ и ClO₂⁻.",
+        "uz": "Kislorod molekulasi pufakcha boʻlib uchib ketadi. Peroksidning H⁺ ionlari OH⁻ ionlari bilan suvga birikadi, eritmada esa Na⁺ va ClO₂⁻ ionlari qoladi.",
+        "en": "The oxygen molecule leaves as a bubble. The H⁺ ions of the peroxide join OH⁻ ions to make water, and Na⁺ and ClO₂⁻ ions stay in the solution."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорит натрия — белые кристаллы из ионов Na⁺ и хлорит-ионов; хлорит-ион имеет форму уголка. Соль применяют для отбеливания.",
+        "uz": "Natriy xlorit — Na⁺ ionlari va xlorit ionlaridan iborat oq kristallar; xlorit ioni burchak shaklida. Tuz oqartirish uchun ishlatiladi.",
+        "en": "Sodium chlorite is white crystals of Na⁺ ions and chlorite ions; the chlorite ion is bent. The salt is used for bleaching."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Na⁺ и ClO₂⁻",
+        "uz": "ion bogʻ: Na⁺ va ClO₂⁻",
+        "en": "ionic bond: Na⁺ and ClO₂⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · отбеливатель",
+        "uz": "oq kristallar · oqartiruvchi",
+        "en": "white crystals · a bleach"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Промышленный способ; электронную схему молекулы ClO₂ не показываем",
+        "uz": "Sanoat usuli; ClO₂ molekulasining elektron sxemasi koʻrsatilmaydi",
+        "en": "An industrial method; the electron diagram of the ClO₂ molecule is not shown"
+      }
+    },
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer",
+        "products"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "peroxideGivesE",
+    "text": {
+      "ru": "Пероксид водорода привыкли считать окислителем, но рядом с хлором +4 он сам отдаёт электроны — и уходит пузырьками кислорода",
+      "uz": "Vodorod peroksidni oksidlovchi deb bilishga oʻrganganmiz, lekin +4 xlor yonida uning oʻzi elektron beradi — va kislorod pufakchalari boʻlib chiqib ketadi",
+      "en": "We are used to hydrogen peroxide as an oxidising agent, but next to chlorine +4 it gives away electrons itself and leaves as oxygen bubbles"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 27",
+    "page": 117
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Na⁺",
+      "ClO₂⁻"
+    ]
+  }
+}

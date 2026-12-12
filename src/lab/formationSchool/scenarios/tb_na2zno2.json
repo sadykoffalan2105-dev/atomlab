@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "id": "tb_na2zno2",
+  "formula": "Na₂ZnO₂",
+  "name": {
+    "ru": "Цинкат натрия",
+    "uz": "Natriy sinkati",
+    "en": "Sodium zincate"
+  },
+  "cls": "salt",
+  "archetype": "oxideToSalt",
+  "variant": "melt-amphoteric",
+  "equation": {
+    "text": "ZnO + 2NaOH → Na₂ZnO₂ + H₂O",
+    "cond": "t°",
+    "arrow": {
+      "step": "attack",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "ZnO",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "оксид цинка · порошок",
+        "uz": "rux oksid · kukun",
+        "en": "zinc oxide · powder"
+      }
+    },
+    {
+      "f": "NaOH",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "гидроксид натрия · расплав",
+        "uz": "natriy gidroksid · suyuqlanma",
+        "en": "sodium hydroxide · melt"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Na₂ZnO₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "mechanism": "breakBridges",
+    "donor": {
+      "f": "NaOH",
+      "particle": "OH⁻",
+      "n": 2,
+      "cation": {
+        "f": "Na⁺",
+        "n": 2
+      }
+    },
+    "acceptor": {
+      "f": "ZnO",
+      "center": "Zn",
+      "n": 1,
+      "kind": "lattice",
+      "bridge": "Zn–O–Zn"
+    },
+    "anion": {
+      "f": "ZnO₂²⁻",
+      "n": 1,
+      "shape": "schema",
+      "bonds": [
+        [
+          "Zn",
+          "O",
+          1,
+          2
+        ]
+      ],
+      "lonePairOnCenter": false,
+      "polymer": null
+    },
+    "water": 1,
+    "medium": "melt",
+    "colorChange": null,
+    "note": "inSolutionComplex"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Na⁺",
+        "n": 2
+      },
+      {
+        "f": "ZnO₂²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystal",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; ZnO₂²⁻: схема; в растворе — [Zn(OH)₄]²⁻"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Оксид цинка и щёлочь",
+        "uz": "Rux oksid va ishqor",
+        "en": "Zinc oxide and an alkali"
+      },
+      "text": {
+        "ru": "Белый порошок оксида цинка сплавляют с твёрдым гидроксидом натрия.",
+        "uz": "Rux oksidning oq kukuni qattiq natriy gidroksid bilan birga suyuqlantiriladi.",
+        "en": "White zinc oxide powder is melted together with solid sodium hydroxide."
+      }
+    },
+    {
+      "id": "particles",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы и заряды",
+        "uz": "Zarrachalar va zaryadlar",
+        "en": "Particles and charges"
+      },
+      "text": {
+        "ru": "В оксиде — ионы Zn²⁺ и O²⁻. В расплаве щёлочи — ионы Na⁺ и OH⁻; у кислорода гидроксид-иона три неподелённые пары.",
+        "uz": "Oksidda Zn²⁺ va O²⁻ ionlari bor. Ishqor suyuqlanmasida Na⁺ va OH⁻ ionlari bor; gidroksid ionining kislorodida uchta taqsimlanmagan juft bor.",
+        "en": "The oxide is made of Zn²⁺ and O²⁻ ions. The molten alkali holds Na⁺ and OH⁻ ions; the oxygen of a hydroxide ion has three lone pairs."
+      }
+    },
+    {
+      "id": "attack",
+      "dur": 6.5,
+      "title": {
+        "ru": "OH⁻ — к цинку",
+        "uz": "OH⁻ — ruxga",
+        "en": "OH⁻ goes to zinc"
+      },
+      "text": {
+        "ru": "Два иона OH⁻ подходят к оксиду: один присоединяется к цинку парой кислорода, другой отнимает у него ион H⁺ — получается вода.",
+        "uz": "Ikkita OH⁻ ioni oksidga yaqinlashadi: biri kislorod jufti bilan ruxga birikadi, ikkinchisi undan H⁺ ionini tortib oladi — suv hosil boʻladi.",
+        "en": "Two OH⁻ ions come up to the oxide: one joins zinc with an oxygen pair, the other takes an H⁺ ion from it, and water forms."
+      }
+    },
+    {
+      "id": "anion",
+      "dur": 6,
+      "title": {
+        "ru": "Цинк в анионе",
+        "uz": "Rux anionda",
+        "en": "Zinc in the anion"
+      },
+      "text": {
+        "ru": "Цинк вместе с двумя атомами кислорода образует анион ZnO₂²⁻. В обычных солях цинк — катион, а здесь он в кислотном остатке.",
+        "uz": "Rux ikkita kislorod atomi bilan birga ZnO₂²⁻ anionini hosil qiladi. Oddiy tuzlarda rux — kation, bu yerda esa u kislota qoldigʻi tarkibida.",
+        "en": "Zinc together with two oxygen atoms forms the anion ZnO₂²⁻. In ordinary salts zinc is a cation, but here it is in the acid residue."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Расплав застывает",
+        "uz": "Suyuqlanma qotadi",
+        "en": "The melt sets"
+      },
+      "text": {
+        "ru": "Расплав застывает в белую твёрдую массу: на каждый цинкат-ион приходится два иона Na⁺.",
+        "uz": "Suyuqlanma oq qattiq massaga aylanib qotadi: har bir sinkat ioniga ikkita Na⁺ ioni toʻgʻri keladi.",
+        "en": "The melt sets to a white solid mass: two Na⁺ ions for each zincate ion."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Цинкат натрия — белая соль. Оксид цинка амфотерный: с кислотой он дал бы соль с ионом Zn²⁺, а со щёлочью дал <b>цинкат</b>.",
+        "uz": "Natriy sinkat — oq tuz. Rux oksid amfoter: kislota bilan u Zn²⁺ ionli tuz bergan boʻlardi, ishqor bilan esa <b>sinkat</b> berdi.",
+        "en": "Sodium zincate is a white salt. Zinc oxide is amphoteric: with an acid it would give a salt with the Zn²⁺ ion, but with an alkali it gave a <b>zincate</b>."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "anion",
+      "at": 3.2,
+      "text": {
+        "ru": "в ионе — ковалентная полярная связь",
+        "uz": "ionda — qutbli kovalent bogʻ",
+        "en": "inside the ion: polar covalent bonds"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Na⁺ и ZnO₂²⁻",
+        "uz": "ion bogʻ: Na⁺ va ZnO₂²⁻",
+        "en": "ionic bond: Na⁺ and ZnO₂²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белая соль · амфотерный оксид",
+        "uz": "oq tuz · amfoter oksid",
+        "en": "white salt · amphoteric oxide"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "particles",
+        "attack",
+        "anion"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: соотношение ионов 2 : 1; в водном растворе вместо ZnO₂²⁻ — ион [Zn(OH)₄]²⁻",
+        "uz": "Sxema: ionlar nisbati 2 : 1; suvli eritmada ZnO₂²⁻ oʻrnida [Zn(OH)₄]²⁻ ioni boʻladi",
+        "en": "Diagram: 2 : 1 ratio of ions; in water solution the ion is [Zn(OH)₄]²⁻ instead of ZnO₂²⁻"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белое твёрдое вещество",
+      "uz": "oq qattiq modda",
+      "en": "white solid"
+    }
+  },
+  "unique": {
+    "beat": "znInAnion",
+    "text": {
+      "ru": "Тот же белый оксид цинка, что в кислоте даёт катион Zn²⁺, в расплаве щёлочи прячет цинк в анион — две роли одного оксида",
+      "uz": "Kislotada Zn²⁺ kationini beradigan oʻsha oq rux oksid ishqor suyuqlanmasida ruxni anionga yashiradi — bitta oksidning ikki roli",
+      "en": "The same white zinc oxide that gives the Zn²⁺ cation in acid hides zinc inside an anion in molten alkali: two roles of one oxide"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 3",
+    "page": 20
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Na⁺",
+      "ZnO₂²⁻"
+    ]
+  }
+}

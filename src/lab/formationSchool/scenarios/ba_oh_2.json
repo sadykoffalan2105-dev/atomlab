@@ -1,0 +1,321 @@
+{
+  "v": 1,
+  "id": "ba_oh_2",
+  "formula": "Ba(OH)₂",
+  "name": {
+    "ru": "Гидроксид бария",
+    "uz": "Bariy gidroksidi",
+    "en": "Barium hydroxide"
+  },
+  "cls": "base",
+  "archetype": "redox",
+  "variant": "metal-water-2e",
+  "equation": {
+    "text": "Ba + 2H₂O → Ba(OH)₂ + H₂↑",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Ba",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "барий · металл",
+        "uz": "bariy · metall",
+        "en": "barium · metal"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ba(OH)₂",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "pattern": "metalWater",
+    "reducer": {
+      "f": "Ba",
+      "el": "Ba",
+      "from": 0,
+      "to": 2,
+      "e": 2,
+      "n": 1,
+      "atom": {
+        "el": "Ba",
+        "mode": "core",
+        "shells": [
+          2,
+          8,
+          18,
+          18,
+          8,
+          2
+        ],
+        "n": 1
+      }
+    },
+    "oxidizer": {
+      "f": "H₂O",
+      "el": "H",
+      "from": 1,
+      "to": 0,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "Ba⁰ − 2e⁻ → Ba²⁺",
+      "2H⁺ + 2e⁻ → H₂⁰"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [],
+    "gas": {
+      "f": "H₂",
+      "tint": null,
+      "n": 1
+    },
+    "colorChange": null,
+    "products": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "isolate": "evaporate",
+    "ionicFull": "Ba + 2H₂O → Ba²⁺ + 2OH⁻ + H₂↑",
+    "ionicNet": "Ba + 2H₂O → Ba²⁺ + 2OH⁻ + H₂↑"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; OH⁻: O–H ковалентная полярная + 1 e⁻ от металла на O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Барий и вода",
+        "uz": "Bariy va suv",
+        "en": "Barium and water"
+      },
+      "text": {
+        "ru": "Кусочек бария опускают в воду. Барий тяжелее воды и тонет, но реагирует с ней уже при комнатной температуре.",
+        "uz": "Bariy boʻlakchasi suvga tushiriladi. Bariy suvdan ogʻir va choʻkadi, lekin u bilan xona temperaturasidayoq reaksiyaga kirishadi.",
+        "en": "A piece of barium is put into water. Barium is heavier than water and sinks, but it reacts with water even at room temperature."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У бария в металле степень окисления 0. У водорода в воде она +1: каждая молекула воды может принять один электрон.",
+        "uz": "Metalldagi bariyning oksidlanish darajasi 0. Suvdagi vodorodniki +1: har bir suv molekulasi bitta elektron qabul qila oladi.",
+        "en": "Barium in the metal has oxidation state 0. Hydrogen in water has +1: each water molecule can take one electron."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "На внешнем слое бария два электрона, и он отдаёт оба — он <b>восстановитель</b>. Их принимают две молекулы воды, по одному каждая.",
+        "uz": "Bariyning tashqi qavatida ikkita elektron bor va u ikkalasini ham beradi — u <b>qaytaruvchi</b>. Ularni ikki suv molekulasi bittadan qabul qiladi.",
+        "en": "Barium has two outer electrons and gives away both: it is the <b>reducing agent</b>. Two water molecules take them, one each."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два электрона — двум молекулам",
+        "uz": "Ikki elektron — ikki molekulaga",
+        "en": "Two electrons to two molecules"
+      },
+      "text": {
+        "ru": "Первый электрон уходит к одной молекуле воды, второй — к другой. Каждая молекула распадается на атом водорода и ион OH⁻.",
+        "uz": "Birinchi elektron bir suv molekulasiga, ikkinchisi boshqasiga oʻtadi. Har bir molekula vodorod atomi va OH⁻ ioniga ajraladi.",
+        "en": "The first electron goes to one water molecule and the second to another. Each molecule splits into a hydrogen atom and an OH⁻ ion."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Водород и два иона OH⁻",
+        "uz": "Vodorod va ikkita OH⁻ ioni",
+        "en": "Hydrogen and two OH⁻ ions"
+      },
+      "text": {
+        "ru": "Два атома водорода соединяются в молекулу H₂ и улетают пузырьком. В растворе на один ион Ba²⁺ приходится два иона OH⁻.",
+        "uz": "Ikki vodorod atomi H₂ molekulasiga birikib, pufakcha boʻlib uchib ketadi. Eritmada bitta Ba²⁺ ioniga ikkita OH⁻ ioni toʻgʻri keladi.",
+        "en": "Two hydrogen atoms join into an H₂ molecule and leave as a bubble. In the solution there are two OH⁻ ions for each Ba²⁺ ion."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Гидроксид бария — белое твёрдое вещество, щёлочь. Его раствор называют баритовой водой; соединения бария ядовиты.",
+        "uz": "Bariy gidroksid — oq qattiq modda, ishqor. Uning eritmasi barit suvi deyiladi; bariy birikmalari zaharli.",
+        "en": "Barium hydroxide is a white solid, an alkali. Its solution is called baryta water; barium compounds are poisonous."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Ba²⁺ и OH⁻",
+        "uz": "ion bogʻ: Ba²⁺ va OH⁻",
+        "en": "ionic bond: Ba²⁺ and OH⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · щёлочь",
+        "uz": "oq kristallar · ishqor",
+        "en": "white crystals · an alkali"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "products",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 2; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 2 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 2 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "twoWatersTwoE",
+    "text": {
+      "ru": "У атома бария два внешних электрона, поэтому ему нужны сразу две молекулы воды: каждая берёт по электрону и оставляет ион OH⁻",
+      "uz": "Bariy atomining ikkita tashqi elektroni bor, shuning uchun unga birdaniga ikki suv molekulasi kerak: har biri bittadan elektron olib, OH⁻ ionini qoldiradi",
+      "en": "A barium atom has two outer electrons, so it needs two water molecules at once: each takes one electron and leaves an OH⁻ ion"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.4",
+    "page": 139
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "Ba²⁺",
+      "OH⁻"
+    ]
+  }
+}

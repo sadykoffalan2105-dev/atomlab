@@ -1,0 +1,315 @@
+{
+  "v": 1,
+  "id": "salt_k_mno4",
+  "formula": "KMnO₄",
+  "name": {
+    "ru": "Перманганат калия",
+    "uz": "Kaliy permanganati",
+    "en": "Potassium permanganate"
+  },
+  "cls": "salt",
+  "archetype": "redox",
+  "variant": "ion-oxidation",
+  "equation": {
+    "text": "2K₂MnO₄ + Cl₂ → 2KMnO₄ + 2KCl",
+    "cond": null,
+    "arrow": {
+      "step": "products",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "K₂MnO₄",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "манганат калия · раствор",
+        "uz": "kaliy manganat · eritma",
+        "en": "potassium manganate · solution"
+      }
+    },
+    {
+      "f": "Cl₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлор · газ",
+        "uz": "xlor · gaz",
+        "en": "chlorine · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KMnO₄",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "KCl",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "pattern": "ionOxidation",
+    "reducer": {
+      "f": "K₂MnO₄",
+      "el": "Mn",
+      "from": 6,
+      "to": 7,
+      "e": 1,
+      "n": 2,
+      "ion": "MnO₄²⁻",
+      "shapeKept": "tetrahedron"
+    },
+    "oxidizer": {
+      "f": "Cl₂",
+      "el": "Cl",
+      "from": 0,
+      "to": -1,
+      "e": 1,
+      "n": 2
+    },
+    "halfReactions": [
+      "MnO₄²⁻ − 1e⁻ → MnO₄⁻ | ×2",
+      "Cl₂⁰ + 2e⁻ → 2Cl⁻"
+    ],
+    "electrons": 2,
+    "covalent": false,
+    "spectators": [
+      "K⁺"
+    ],
+    "gas": null,
+    "colorChange": {
+      "from": "dark-green",
+      "to": "violet"
+    },
+    "products": [
+      {
+        "f": "MnO₄⁻",
+        "n": 2
+      },
+      {
+        "f": "Cl⁻",
+        "n": 2
+      },
+      {
+        "f": "K⁺",
+        "n": 4
+      }
+    ],
+    "isolate": "evaporate",
+    "ionicFull": "4K⁺ + 2MnO₄²⁻ + Cl₂ → 4K⁺ + 2MnO₄⁻ + 2Cl⁻",
+    "ionicNet": "Cl₂ + 2MnO₄²⁻ → 2MnO₄⁻ + 2Cl⁻"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "MnO₄⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "dark-violet",
+    "source": "ионная решётка катионов и многоатомных ионов; MnO₄⁻: тетраэдр; Mn⁺⁷: три Mn=O, одна Mn–O⁻ (школьная запись)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Зелёный раствор и хлор",
+        "uz": "Yashil eritma va xlor",
+        "en": "A green solution and chlorine"
+      },
+      "text": {
+        "ru": "Через тёмно-зелёный раствор манганата калия пропускают хлор. Зелёный цвет раствору дают ионы MnO₄²⁻.",
+        "uz": "Kaliy manganatning toʻq yashil eritmasi orqali xlor oʻtkaziladi. Eritmaga yashil rangni MnO₄²⁻ ionlari beradi.",
+        "en": "Chlorine is passed through a dark green solution of potassium manganate. MnO₄²⁻ ions give the solution its green colour."
+      }
+    },
+    {
+      "id": "states",
+      "dur": 5.5,
+      "title": {
+        "ru": "Степени окисления",
+        "uz": "Oksidlanish darajalari",
+        "en": "Oxidation states"
+      },
+      "text": {
+        "ru": "У марганца в манганат-ионе степень окисления +6, у хлора в молекуле 0. До высшей степени +7 марганцу остаётся один шаг.",
+        "uz": "Manganat ionidagi marganesning oksidlanish darajasi +6, molekuladagi xlorniki 0. Eng yuqori +7 darajagacha marganesga bir qadam qoldi.",
+        "en": "Manganese in the manganate ion has oxidation state +6, and chlorine in its molecule has 0. Manganese is one step from its highest state, +7."
+      }
+    },
+    {
+      "id": "balance",
+      "dur": 6.5,
+      "title": {
+        "ru": "Электронный баланс",
+        "uz": "Elektron balans",
+        "en": "Electron balance"
+      },
+      "text": {
+        "ru": "Манганат-ион отдаёт один электрон — он <b>восстановитель</b>. Молекула хлора принимает два, поэтому манганат-ионов нужно два.",
+        "uz": "Manganat ioni bitta elektron beradi — u <b>qaytaruvchi</b>. Xlor molekulasi ikkitasini qabul qiladi, shuning uchun ikkita manganat ioni kerak.",
+        "en": "A manganate ion gives away one electron: it is the <b>reducing agent</b>. A chlorine molecule takes two, so two manganate ions are needed."
+      }
+    },
+    {
+      "id": "transfer",
+      "dur": 6.5,
+      "title": {
+        "ru": "Один электрон от иона",
+        "uz": "Iondan bitta elektron",
+        "en": "One electron from the ion"
+      },
+      "text": {
+        "ru": "Электрон уходит от манганат-иона к атому хлора. Тетраэдр из четырёх атомов кислорода остаётся прежним, меняется только заряд: был 2−, стал 1−.",
+        "uz": "Elektron manganat ionidan xlor atomiga oʻtadi. Toʻrtta kislorod atomidan iborat tetraedr oʻzgarmaydi, faqat zaryad oʻzgaradi: 2− edi, 1− boʻldi.",
+        "en": "An electron leaves the manganate ion for a chlorine atom. The tetrahedron of four oxygen atoms stays as it was; only the charge changes, from 2− to 1−."
+      }
+    },
+    {
+      "id": "products",
+      "dur": 6,
+      "title": {
+        "ru": "Из зелёного в фиолетовый",
+        "uz": "Yashildan binafshaga",
+        "en": "From green to violet"
+      },
+      "text": {
+        "ru": "Раствор из зелёного становится фиолетовым: теперь в нём перманганат-ионы MnO₄⁻. Атомы хлора превратились в ионы Cl⁻.",
+        "uz": "Eritma yashildan binafsha rangga oʻtadi: endi unda MnO₄⁻ permanganat ionlari bor. Xlor atomlari Cl⁻ ionlariga aylandi.",
+        "en": "The solution turns from green to violet: it now holds permanganate ions MnO₄⁻. The chlorine atoms have become Cl⁻ ions."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Из раствора растут тёмно-фиолетовые, почти чёрные кристаллы перманганата калия — марганцовки. Её слабый розовый раствор обеззараживает.",
+        "uz": "Eritmadan kaliy permanganatning — margansovkaning toʻq binafsha, deyarli qora kristallari oʻsadi. Uning kuchsiz pushti eritmasi zararsizlantiradi.",
+        "en": "Dark violet, almost black crystals of potassium permanganate grow from the solution. Its weak pink solution is used as a disinfectant."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "balance",
+      "at": 4.2,
+      "text": {
+        "ru": "отдано 2 e⁻ = принято 2 e⁻",
+        "uz": "berildi 2 e⁻ = qabul qilindi 2 e⁻",
+        "en": "2 e⁻ given = 2 e⁻ taken"
+      }
+    },
+    {
+      "step": "products",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и MnO₄⁻",
+        "uz": "ion bogʻ: K⁺ va MnO₄⁻",
+        "en": "ionic bond: K⁺ and MnO₄⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "тёмно-фиолетовые кристаллы",
+        "uz": "toʻq binafsha kristallar",
+        "en": "dark violet crystals"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "states",
+        "balance"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Степень окисления — условный заряд атома в соединении",
+        "uz": "Oksidlanish darajasi — atomning birikmadagi shartli zaryadi",
+        "en": "An oxidation state is a notional charge of an atom in a compound"
+      }
+    },
+    {
+      "steps": [
+        "transfer",
+        "products"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "тёмно-фиолетовые кристаллы",
+      "uz": "toʻq binafsha kristallar",
+      "en": "dark violet crystals"
+    }
+  },
+  "unique": {
+    "beat": "greenToViolet",
+    "text": {
+      "ru": "Ион не теряет ни одного атома — только один электрон, и этого хватает, чтобы зелёный раствор стал фиолетовым",
+      "uz": "Ion birorta ham atomini yoʻqotmaydi — faqat bitta elektronini, yashil eritma binafsha boʻlishi uchun shuning oʻzi yetadi",
+      "en": "The ion loses not a single atom, only one electron, and that is enough to turn the green solution violet"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 33",
+    "page": 157
+  },
+  "checks": {
+    "electronsTransferred": 2,
+    "ions": [
+      "K⁺",
+      "MnO₄⁻"
+    ]
+  }
+}
