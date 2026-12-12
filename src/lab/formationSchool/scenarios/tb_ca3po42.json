@@ -1,0 +1,317 @@
+{
+  "v": 1,
+  "id": "tb_ca3po42",
+  "formula": "Ca₃(PO₄)₂",
+  "name": {
+    "ru": "Фосфат кальция",
+    "uz": "Kalsiy fosfati",
+    "en": "Calcium phosphate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "precip-3-2",
+  "equation": {
+    "text": "2H₃PO₄ + 3Ca(OH)₂ → Ca₃(PO₄)₂↓ + 6H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "H₃PO₄",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "фосфорная кислота · раствор",
+        "uz": "ortofosfat kislota · eritma",
+        "en": "phosphoric acid · solution"
+      }
+    },
+    {
+      "f": "Ca(OH)₂",
+      "n": 3,
+      "state": "aq",
+      "label": {
+        "ru": "известковая вода",
+        "uz": "ohakli suv",
+        "en": "limewater"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ca₃(PO₄)₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "H₂O",
+      "n": 6,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "H₃PO₄",
+      "n": 2,
+      "weak": true,
+      "ions": [
+        {
+          "f": "H₃PO₄",
+          "n": 2
+        }
+      ]
+    },
+    "base": {
+      "f": "Ca(OH)₂",
+      "n": 3,
+      "soluble": true,
+      "tint": null,
+      "ions": [
+        {
+          "f": "Ca²⁺",
+          "n": 3
+        },
+        {
+          "f": "OH⁻",
+          "n": 6
+        }
+      ]
+    },
+    "protons": 6,
+    "stepwise": [
+      "H₂PO₄⁻",
+      "HPO₄²⁻",
+      "PO₄³⁻"
+    ],
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "Ca²⁺",
+        "n": 3
+      },
+      "anion": {
+        "f": "PO₄³⁻",
+        "n": 2
+      }
+    },
+    "indicator": null,
+    "isolate": "precipitate",
+    "solutionTint": {
+      "before": null,
+      "after": null
+    },
+    "ionicFull": "2H₃PO₄ + 3Ca²⁺ + 6OH⁻ → Ca₃(PO₄)₂↓ + 6H₂O",
+    "ionicNet": "2H₃PO₄ + 3Ca²⁺ + 6OH⁻ → Ca₃(PO₄)₂↓ + 6H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ca²⁺",
+        "n": 3
+      },
+      {
+        "f": "PO₄³⁻",
+        "n": 2
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; PO₄³⁻: тетраэдр; одна P=O, три P–O⁻"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Известковая вода и кислота",
+        "uz": "Ohakli suv va kislota",
+        "en": "Limewater and an acid"
+      },
+      "text": {
+        "ru": "Известковая вода — прозрачный раствор гидроксида кальция. К ней по каплям приливают раствор фосфорной кислоты.",
+        "uz": "Ohakli suv — kalsiy gidroksidning tiniq eritmasi. Unga tomchilab ortofosfat kislota eritmasi quyiladi.",
+        "en": "Limewater is a clear solution of calcium hydroxide. Phosphoric acid solution is added to it drop by drop."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы и молекулы кислоты",
+        "uz": "Ionlar va kislota molekulalari",
+        "en": "Ions and acid molecules"
+      },
+      "text": {
+        "ru": "В известковой воде — ионы Ca²⁺ и OH⁻. Фосфорная кислота в растворе — в основном целые молекулы H₃PO₄ с тремя группами O–H.",
+        "uz": "Ohakli suvda Ca²⁺ va OH⁻ ionlari bor. Ortofosfat kislota eritmada asosan uchta O–H guruhli butun H₃PO₄ molekulalari holida boʻladi.",
+        "en": "Limewater holds Ca²⁺ and OH⁻ ions. Phosphoric acid in solution is mostly whole H₃PO₄ molecules with three O–H groups."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 7.5,
+      "title": {
+        "ru": "Шесть H⁺ — шесть молекул воды",
+        "uz": "Oltita H⁺ — olti molekula suv",
+        "en": "Six H⁺ — six water molecules"
+      },
+      "text": {
+        "ru": "Ионы OH⁻ отрывают от двух молекул кислоты все шесть ионов H⁺. Получается шесть молекул воды — идёт <b>реакция нейтрализации</b>.",
+        "uz": "OH⁻ ionlari kislotaning ikki molekulasidan oltita H⁺ ionining hammasini uzib oladi. Olti molekula suv hosil boʻladi — <b>neytrallanish reaksiyasi</b> boradi.",
+        "en": "OH⁻ ions pull all six H⁺ ions off two acid molecules. Six water molecules form — this is <b>neutralisation</b>."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Три Ca²⁺ и два фосфат-иона",
+        "uz": "Uchta Ca²⁺ va ikkita fosfat ioni",
+        "en": "Three Ca²⁺ and two phosphate ions"
+      },
+      "text": {
+        "ru": "Остались два фосфат-иона PO₄³⁻ и три иона Ca²⁺. Заряды сходятся: шесть «минусов» и шесть «плюсов».",
+        "uz": "Ikkita PO₄³⁻ fosfat ioni va uchta Ca²⁺ ioni qoldi. Zaryadlar mos keladi: oltita «minus» va oltita «plyus».",
+        "en": "Two phosphate ions PO₄³⁻ and three Ca²⁺ ions are left. The charges match: six “minuses” and six “pluses”."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Белый осадок",
+        "uz": "Oq choʻkma",
+        "en": "A white precipitate"
+      },
+      "text": {
+        "ru": "Ионы с зарядами 2+ и 3− притягиваются очень сильно, вода не может их удержать. Выпадает белый осадок: три иона кальция на два фосфат-иона.",
+        "uz": "2+ va 3− zaryadli ionlar juda kuchli tortishadi, suv ularni ushlab tura olmaydi. Oq choʻkma tushadi: ikkita fosfat ioniga uchta kalsiy ioni.",
+        "en": "Ions with charges 2+ and 3− attract very strongly, and water cannot hold them. A white precipitate falls out: three calcium ions for two phosphate ions."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Фосфат кальция — белое вещество, нерастворимое в воде. Это основа костей и зубов, минералов фосфорита и апатита.",
+        "uz": "Kalsiy fosfat — suvda erimaydigan oq modda. U suyak va tishlarning, fosforit va apatit minerallarining asosidir.",
+        "en": "Calcium phosphate is a white substance that does not dissolve in water. It is the basis of bones and teeth and of the minerals phosphorite and apatite."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Ca²⁺ и PO₄³⁻",
+        "uz": "ion bogʻ: Ca²⁺ va PO₄³⁻",
+        "en": "ionic bond: Ca²⁺ and PO₄³⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый осадок · основа костей",
+        "uz": "oq choʻkma · suyaklar asosi",
+        "en": "white precipitate · basis of bones"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: кислота показана молекулами; небольшая их часть в растворе распадается на ионы",
+        "uz": "Model: kislota molekulalar bilan koʻrsatilgan; ularning oz qismi eritmada ionlarga ajraladi",
+        "en": "Model: the acid is shown as molecules; a small part of them splits into ions in solution"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 3 : 2; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 3 : 2 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 3 : 2 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый осадок",
+      "uz": "oq choʻkma",
+      "en": "white precipitate"
+    }
+  },
+  "unique": {
+    "beat": "boneMineral",
+    "text": {
+      "ru": "В пробирке за секунды выпадает то же вещество, из которого природа строит кости, зубы и пласты фосфоритов",
+      "uz": "Probirkada tabiat suyak, tish va fosforit qatlamlarini quradigan moddaning oʻzi bir necha soniyada choʻkadi",
+      "en": "In a test tube, within seconds, the same substance falls out that nature uses to build bones, teeth and beds of phosphorite"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 2",
+    "page": 16
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ca²⁺",
+      "PO₄³⁻"
+    ]
+  }
+}

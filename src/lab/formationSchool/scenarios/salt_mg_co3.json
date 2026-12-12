@@ -1,0 +1,335 @@
+{
+  "v": 1,
+  "id": "salt_mg_co3",
+  "formula": "MgCO₃",
+  "name": {
+    "ru": "Карбонат магния",
+    "uz": "Magniy karbonati",
+    "en": "Magnesium carbonate"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "precip-salt",
+  "equation": {
+    "text": "MgCl₂ + Na₂CO₃ → MgCO₃↓ + 2NaCl",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "MgCl₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорид магния · раствор",
+        "uz": "magniy xlorid · eritma",
+        "en": "magnesium chloride · solution"
+      }
+    },
+    {
+      "f": "Na₂CO₃",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "карбонат натрия · раствор",
+        "uz": "natriy karbonat · eritma",
+        "en": "sodium carbonate · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "MgCO₃",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "NaCl",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "MgCl₂",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Mg²⁺",
+            "n": 1
+          },
+          {
+            "f": "Cl⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "Na₂CO₃",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "CO₃²⁻",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Mg²⁺",
+        "n": 1
+      },
+      {
+        "f": "CO₃²⁻",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "Cl⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "MgCO₃",
+      "tint": "white",
+      "texture": "powder"
+    },
+    "byproducts": [],
+    "mechanism": null,
+    "after": null,
+    "ionicFull": "Mg²⁺ + 2Cl⁻ + 2Na⁺ + CO₃²⁻ → MgCO₃↓ + 2Na⁺ + 2Cl⁻",
+    "ionicNet": "Mg²⁺ + CO₃²⁻ → MgCO₃↓"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Mg²⁺",
+        "n": 1
+      },
+      {
+        "f": "CO₃²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; CO₃²⁻: плоский треугольник; одна C=O, две C–O⁻"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор хлорида магния и раствор соды — карбоната натрия — бесцветные. Их сливают вместе.",
+        "uz": "Magniy xlorid eritmasi va soda — natriy karbonat eritmasi rangsiz. Ular birga quyiladi.",
+        "en": "Magnesium chloride solution and soda (sodium carbonate) solution are colourless. They are poured together."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе плавают ионы Mg²⁺ и Cl⁻, Na⁺ и CO₃²⁻. Карбонат-ион плоский: атом углерода и три атома кислорода вокруг него.",
+        "uz": "Eritmada Mg²⁺ va Cl⁻, Na⁺ va CO₃²⁻ ionlari suzib yuradi. Karbonat ioni yassi: uglerod atomi va uning atrofida uchta kislorod atomi.",
+        "en": "Mg²⁺ and Cl⁻, Na⁺ and CO₃²⁻ ions drift in the solution. The carbonate ion is flat: a carbon atom with three oxygen atoms around it."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Заряды 2+ и 2−",
+        "uz": "2+ va 2− zaryadlar",
+        "en": "Charges 2+ and 2−"
+      },
+      "text": {
+        "ru": "У иона Mg²⁺ заряд 2+, у карбонат-иона 2−. Одного на один хватает, чтобы заряды дали ноль, — ионы сближаются.",
+        "uz": "Mg²⁺ ionining zaryadi 2+, karbonat ioniniki 2−. Zaryadlar yigʻindisi nol boʻlishi uchun bittaga bitta yetadi — ionlar yaqinlashadi.",
+        "en": "The Mg²⁺ ion has a 2+ charge, the carbonate ion 2−. One of each is enough for the charges to add up to zero — the ions move closer."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Белый осадок",
+        "uz": "Oq choʻkma",
+        "en": "A white precipitate"
+      },
+      "text": {
+        "ru": "Ионы магния и карбонат-ионы соединяются: выпадает белый <b>осадок</b> MgCO₃. Раствор над ним остаётся прозрачным.",
+        "uz": "Magniy ionlari va karbonat ionlari birikadi: oq <b>choʻkma</b> MgCO₃ tushadi. Uning ustidagi eritma tiniq qoladi.",
+        "en": "Magnesium ions and carbonate ions join: a white <b>precipitate</b> of MgCO₃ forms. The solution above it stays clear."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Na⁺ и Cl⁻ — «зрители»: они есть и до реакции, и после. <b>Сокращённое ионное уравнение</b> записывают без них.",
+        "uz": "Na⁺ va Cl⁻ ionlari — «tomoshabinlar»: ular reaksiyadan oldin ham, keyin ham bor. <b>Qisqa ionli tenglama</b> ularsiz yoziladi.",
+        "en": "The Na⁺ and Cl⁻ ions are spectators: they are there before and after the reaction. The <b>net ionic equation</b> is written without them."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в осадке",
+        "uz": "Choʻkmadagi ionlar",
+        "en": "Ions in the precipitate"
+      },
+      "text": {
+        "ru": "В осадке на каждый ион Mg²⁺ приходится один плоский треугольник CO₃²⁻. Внутри него атомы связаны общими электронными парами.",
+        "uz": "Choʻkmada har bir Mg²⁺ ioniga bitta yassi uchburchak CO₃²⁻ toʻgʻri keladi. Uning ichida atomlar umumiy elektron juftlar bilan bogʻlangan.",
+        "en": "In the precipitate there is one flat CO₃²⁻ triangle for each Mg²⁺ ion. Inside it the atoms are held by shared electron pairs."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Карбонат магния — белое вещество, в воде почти не растворяется. В природе это минерал магнезит.",
+        "uz": "Magniy karbonat — oq modda, suvda deyarli erimaydi. Tabiatda bu magnezit minerali.",
+        "en": "Magnesium carbonate is a white substance that hardly dissolves in water. In nature it is the mineral magnesite."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Mg²⁺ и CO₃²⁻",
+        "uz": "ion bogʻ: Mg²⁺ va CO₃²⁻",
+        "en": "ionic bond: Mg²⁺ and CO₃²⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "C–O: ковалентная полярная связь",
+        "uz": "C–O: qutbli kovalent bogʻ",
+        "en": "C–O: polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белый осадок · минерал магнезит",
+        "uz": "oq choʻkma · magnezit minerali",
+        "en": "white precipitate · the mineral magnesite"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "sign",
+        "net"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Школьная запись: на деле вместе с MgCO₃ выпадает и основная соль магния",
+        "uz": "Maktab yozuvi: aslida MgCO₃ bilan birga magniyning asosli tuzi ham choʻkadi",
+        "en": "School notation: in fact a basic magnesium salt precipitates together with MgCO₃"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый осадок",
+      "uz": "oq choʻkma",
+      "en": "white precipitate"
+    }
+  },
+  "unique": {
+    "beat": "flatCarbonate",
+    "text": {
+      "ru": "Ион Mg²⁺ встречает плоский треугольник CO₃²⁻: белый осадок того же состава, что минерал магнезит",
+      "uz": "Mg²⁺ ioni yassi uchburchak CO₃²⁻ bilan uchrashadi: tarkibi magnezit minerali bilan bir xil oq choʻkma",
+      "en": "An Mg²⁺ ion meets the flat CO₃²⁻ triangle: a white precipitate with the same composition as the mineral magnesite"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 10",
+    "page": 52
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Mg²⁺",
+      "CO₃²⁻"
+    ]
+  }
+}

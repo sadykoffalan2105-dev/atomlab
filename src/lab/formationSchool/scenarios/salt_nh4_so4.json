@@ -1,0 +1,291 @@
+{
+  "v": 1,
+  "id": "salt_nh4_so4",
+  "formula": "(NH₄)₂SO₄",
+  "name": {
+    "ru": "Сульфат аммония",
+    "uz": "Ammoniy sulfati",
+    "en": "Ammonium sulfate"
+  },
+  "cls": "salt",
+  "archetype": "protonTransfer",
+  "variant": "solution-2",
+  "equation": {
+    "text": "2NH₃ + H₂SO₄ → (NH₄)₂SO₄",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "NH₃",
+      "n": 2,
+      "state": "g",
+      "label": {
+        "ru": "аммиак · газ",
+        "uz": "ammiak · gaz",
+        "en": "ammonia · gas"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · раствор",
+        "uz": "sulfat kislota · eritma",
+        "en": "sulfuric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "(NH₄)₂SO₄",
+      "n": 1,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "acceptor": {
+      "f": "NH₃",
+      "atom": "N",
+      "lonePairs": 1,
+      "n": 2,
+      "kind": "molecule"
+    },
+    "donor": {
+      "f": "H₂SO₄",
+      "protons": 2,
+      "n": 1,
+      "anion": "SO₄²⁻",
+      "medium": "solution"
+    },
+    "transfers": 2,
+    "cation": {
+      "f": "NH₄⁺",
+      "shape": "tetrahedron",
+      "angle": 109.5,
+      "n": 2
+    },
+    "anion": {
+      "f": "SO₄²⁻",
+      "n": 1,
+      "remainsH": 0
+    },
+    "pre": null,
+    "sign": "crystals",
+    "ionicFull": "2NH₃ + 2H⁺ + SO₄²⁻ → 2NH₄⁺ + SO₄²⁻",
+    "ionicNet": "NH₃ + H⁺ → NH₄⁺"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "NH₄⁺",
+        "n": 2
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; NH₄⁺: тетраэдр; NH₃ + H⁺ — ДОНОРНО-АКЦЕПТОРНАЯ связь (неподелённая пара N → пустая орбиталь H⁺), §15 с.69–70, §37 с.160; SO₄²⁻: тетраэдр; S центр, две S=O и две S–O⁻ (школьная формула), 2 e⁻ от металла достраивают октеты O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Аммиак и серная кислота",
+        "uz": "Ammiak va sulfat kislota",
+        "en": "Ammonia and sulfuric acid"
+      },
+      "text": {
+        "ru": "Аммиак пропускают через раствор серной кислоты. Каждая молекула кислоты даёт в воде два иона H⁺ и сульфат-ион.",
+        "uz": "Ammiak sulfat kislota eritmasidan oʻtkaziladi. Kislotaning har bir molekulasi suvda ikkita H⁺ ioni va sulfat ioni beradi.",
+        "en": "Ammonia is passed through sulfuric acid solution. In water each acid molecule gives two H⁺ ions and a sulfate ion."
+      }
+    },
+    {
+      "id": "lonePair",
+      "dur": 6,
+      "title": {
+        "ru": "Две молекулы — две пары",
+        "uz": "Ikki molekula — ikki juft",
+        "en": "Two molecules — two pairs"
+      },
+      "text": {
+        "ru": "У каждой молекулы аммиака одна неподелённая пара на атоме азота. Двум ионам H⁺ нужны две такие молекулы.",
+        "uz": "Har bir ammiak molekulasining azot atomida bitta taqsimlanmagan elektron juft bor. Ikkita H⁺ ioniga shunday ikkita molekula kerak.",
+        "en": "Each ammonia molecule has one lone pair on its nitrogen atom. Two H⁺ ions need two such molecules."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два перехода H⁺",
+        "uz": "H⁺ ning ikki oʻtishi",
+        "en": "Two H⁺ transfers"
+      },
+      "text": {
+        "ru": "Первый ион H⁺ присоединяется к паре одного азота, второй — к паре другого. Обе новые связи — <b>донорно-акцепторные</b>.",
+        "uz": "Birinchi H⁺ ioni bir azotning juftiga, ikkinchisi boshqasining juftiga birikadi. Ikkala yangi bogʻ ham <b>donor-akseptor bogʻ</b>.",
+        "en": "The first H⁺ ion attaches to the pair of one nitrogen, the second to the pair of the other. Both new bonds are <b>donor–acceptor bonds</b>."
+      }
+    },
+    {
+      "id": "cation",
+      "dur": 6,
+      "title": {
+        "ru": "Два иона аммония",
+        "uz": "Ikkita ammoniy ioni",
+        "en": "Two ammonium ions"
+      },
+      "text": {
+        "ru": "Получились два иона NH₄⁺. В каждом четыре связи N–H одинаковы, хотя одна из них образовалась иначе, чем три другие.",
+        "uz": "Ikkita NH₄⁺ ioni hosil boʻldi. Har birida toʻrtta N–H bogʻi bir xil, garchi ulardan biri qolgan uchtasidan boshqacha hosil boʻlgan boʻlsa ham.",
+        "en": "Two NH₄⁺ ions have formed. In each, the four N–H bonds are alike, though one of them formed differently from the other three."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два к одному",
+        "uz": "Ikkiga bir",
+        "en": "Two to one"
+      },
+      "text": {
+        "ru": "При выпаривании на один сульфат-ион с зарядом 2− приходится два иона аммония с зарядом 1+. Так они и складываются в кристалл.",
+        "uz": "Bugʻlatilganda 2− zaryadli bitta sulfat ioniga 1+ zaryadli ikkita ammoniy ioni toʻgʻri keladi. Ular shunday kristallga yigʻiladi.",
+        "en": "On evaporation there are two ammonium ions with a 1+ charge for each sulfate ion with a 2− charge. That is how they build the crystal."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сульфат аммония — белые кристаллы, растворимые в воде. Его вносят в почву как азотное удобрение.",
+        "uz": "Ammoniy sulfat — suvda eriydigan oq kristallar. U tuproqqa azotli oʻgʻit sifatida solinadi.",
+        "en": "Ammonium sulfate forms white crystals that dissolve in water. It is added to soil as a nitrogen fertiliser."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.4,
+      "text": {
+        "ru": "донорно-акцепторная связь",
+        "uz": "donor-akseptor bogʻ",
+        "en": "donor–acceptor bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: NH₄⁺ и SO₄²⁻",
+        "uz": "ion bogʻ: NH₄⁺ va SO₄²⁻",
+        "en": "ionic bond: NH₄⁺ and SO₄²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · удобрение",
+        "uz": "oq kristallar · oʻgʻit",
+        "en": "white crystals · fertiliser"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "lonePair",
+        "proton",
+        "cation"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "twoProtonsTwoNH3",
+    "text": {
+      "ru": "Двухосновная кислота делит свои два H⁺ между двумя молекулами аммиака: два NH₄⁺ на один SO₄²⁻",
+      "uz": "Ikki asosli kislota ikkita H⁺ ini ikki ammiak molekulasiga boʻlib beradi: bitta SO₄²⁻ ga ikkita NH₄⁺",
+      "en": "A dibasic acid shares its two H⁺ between two ammonia molecules: two NH₄⁺ for one SO₄²⁻"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 37",
+    "page": 161
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "NH₄⁺",
+      "SO₄²⁻"
+    ]
+  }
+}

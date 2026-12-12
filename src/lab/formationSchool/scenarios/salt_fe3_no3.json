@@ -1,0 +1,316 @@
+{
+  "v": 1,
+  "id": "salt_fe3_no3",
+  "formula": "Fe(NO₃)₃",
+  "name": {
+    "ru": "Нитрат железа(III)",
+    "uz": "Temir(III) nitrati",
+    "en": "Iron(III) nitrate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "insoluble-base-3",
+  "equation": {
+    "text": "Fe(OH)₃ + 3HNO₃ → Fe(NO₃)₃ + 3H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Fe(OH)₃",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "гидроксид железа(III) · осадок",
+        "uz": "temir(III) gidroksid · choʻkma",
+        "en": "iron(III) hydroxide · precipitate"
+      }
+    },
+    {
+      "f": "HNO₃",
+      "n": 3,
+      "state": "aq",
+      "label": {
+        "ru": "азотная кислота · раствор",
+        "uz": "nitrat kislota · eritma",
+        "en": "nitric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Fe(NO₃)₃",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 3,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "HNO₃",
+      "n": 3,
+      "ions": [
+        {
+          "f": "H⁺",
+          "n": 3
+        },
+        {
+          "f": "NO₃⁻",
+          "n": 3
+        }
+      ]
+    },
+    "base": {
+      "f": "Fe(OH)₃",
+      "n": 1,
+      "soluble": false,
+      "tint": "brown",
+      "ions": [
+        {
+          "f": "Fe³⁺",
+          "n": 1
+        },
+        {
+          "f": "OH⁻",
+          "n": 3
+        }
+      ]
+    },
+    "protons": 3,
+    "stepwise": null,
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "Fe³⁺",
+        "n": 1
+      },
+      "anion": {
+        "f": "NO₃⁻",
+        "n": 3
+      }
+    },
+    "indicator": null,
+    "isolate": "evaporate",
+    "solutionTint": {
+      "before": null,
+      "after": "yellow-brown"
+    },
+    "ionicFull": "Fe(OH)₃ + 3H⁺ + 3NO₃⁻ → Fe³⁺ + 3NO₃⁻ + 3H₂O",
+    "ionicNet": "Fe(OH)₃ + 3H⁺ → Fe³⁺ + 3H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Fe³⁺",
+        "n": 1
+      },
+      {
+        "f": "NO₃⁻",
+        "n": 3
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "pale-violet",
+    "source": "ионная решётка катионов и многоатомных ионов; NO₃⁻: плоский треугольник; одна N=O, одна N–O⁻, одна N→O (донорно-акцепторная, §15/§37)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Бурый осадок и кислота",
+        "uz": "Qoʻngʻir choʻkma va kislota",
+        "en": "A brown precipitate and an acid"
+      },
+      "text": {
+        "ru": "К бурому осадку гидроксида железа(III) приливают раствор азотной кислоты. Осадок начинает растворяться.",
+        "uz": "Temir(III) gidroksidning qoʻngʻir choʻkmasiga nitrat kislota eritmasi quyiladi. Choʻkma eriy boshlaydi.",
+        "en": "Nitric acid solution is added to the brown precipitate of iron(III) hydroxide. The precipitate begins to dissolve."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в осадке и в кислоте",
+        "uz": "Choʻkmadagi va kislotadagi ionlar",
+        "en": "Ions in the precipitate and the acid"
+      },
+      "text": {
+        "ru": "В осадке — ионы Fe³⁺ и OH⁻, один к трём. В кислоте — ионы H⁺ и плоские нитрат-ионы.",
+        "uz": "Choʻkmada Fe³⁺ va OH⁻ ionlari bor, birga uch nisbatda. Kislotada — H⁺ ionlari va yassi nitrat ionlari.",
+        "en": "The precipitate holds Fe³⁺ and OH⁻ ions, one to three. The acid holds H⁺ ions and flat nitrate ions."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 7.5,
+      "title": {
+        "ru": "Три H⁺ освобождают Fe³⁺",
+        "uz": "Uchta H⁺ Fe³⁺ ni boʻshatadi",
+        "en": "Three H⁺ free the Fe³⁺"
+      },
+      "text": {
+        "ru": "Три иона H⁺ связывают три иона OH⁻ в три молекулы воды. В этой <b>реакции нейтрализации</b> ион Fe³⁺ освобождается и уходит в раствор.",
+        "uz": "Uchta H⁺ ioni uchta OH⁻ ionini uch molekula suvga bogʻlaydi. Bu <b>neytrallanish reaksiyasida</b> Fe³⁺ ioni boʻshab, eritmaga oʻtadi.",
+        "en": "Three H⁺ ions bind three OH⁻ ions into three water molecules. In this <b>neutralisation</b> the Fe³⁺ ion is set free and passes into solution."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Жёлто-бурый раствор",
+        "uz": "Sargʻish-qoʻngʻir eritma",
+        "en": "A yellow-brown solution"
+      },
+      "text": {
+        "ru": "В растворе ионы Fe³⁺ и нитрат-ионы — один к трём. Раствор жёлто-бурый: так его окрашивают ионы Fe³⁺, реагируя с водой.",
+        "uz": "Eritmada Fe³⁺ ionlari va nitrat ionlari — birga uch nisbatda. Eritma sargʻish-qoʻngʻir: uni suv bilan reaksiyaga kirishayotgan Fe³⁺ ionlari shunday boʻyaydi.",
+        "en": "The solution holds Fe³⁺ ions and nitrate ions, one to three. It is yellow-brown: Fe³⁺ ions colour it so as they react with water."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Кристаллы другого цвета",
+        "uz": "Boshqa rangdagi kristallar",
+        "en": "Crystals of another colour"
+      },
+      "text": {
+        "ru": "Раствор упаривают и охлаждают. Растут кристаллы — неожиданно бледно-фиолетовые: в них ион Fe³⁺ окружён молекулами воды.",
+        "uz": "Eritma bugʻlatib quyultiriladi va sovitiladi. Kristallar oʻsadi — kutilmaganda och binafsha: ularda Fe³⁺ ioni suv molekulalari bilan oʻralgan.",
+        "en": "The solution is boiled down and cooled. Crystals grow — unexpectedly pale violet: in them the Fe³⁺ ion is surrounded by water molecules."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Нитрат железа(III) — бледно-фиолетовые кристаллы, очень хорошо растворимые в воде. На влажном воздухе они расплываются.",
+        "uz": "Temir(III) nitrat — suvda juda yaxshi eriydigan och binafsha kristallar. Nam havoda ular suyuqlanib ketadi.",
+        "en": "Iron(III) nitrate forms pale violet crystals that dissolve very well in water. In damp air they turn to liquid."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Fe³⁺ и NO₃⁻",
+        "uz": "ion bogʻ: Fe³⁺ va NO₃⁻",
+        "en": "ionic bond: Fe³⁺ and NO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бледно-фиолетовые кристаллы",
+        "uz": "och binafsha kristallar",
+        "en": "pale violet crystals"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: показан край крупинки осадка; ионы увеличены в миллионы раз",
+        "uz": "Model: choʻkma zarrasining cheti koʻrsatilgan; ionlar millionlab marta kattalashtirilgan",
+        "en": "Model: the edge of a grain of precipitate is shown; ions are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Кристаллы содержат воду — Fe(NO₃)₃·9H₂O; модель показывает соль без воды",
+        "uz": "Kristallar tarkibida suv bor — Fe(NO₃)₃·9H₂O; modelda suvsiz tuz koʻrsatilgan",
+        "en": "The crystals contain water — Fe(NO₃)₃·9H₂O; the model shows the salt without water"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бледно-фиолетовые кристаллы",
+      "uz": "och binafsha kristallar",
+      "en": "pale violet crystals"
+    }
+  },
+  "unique": {
+    "beat": "paleVioletCrystals",
+    "text": {
+      "ru": "Три цвета одного иона: бурый осадок, жёлто-бурый раствор и бледно-фиолетовые кристаллы после упаривания",
+      "uz": "Bir ionning uch rangi: qoʻngʻir choʻkma, sargʻish-qoʻngʻir eritma va bugʻlatilgandan keyingi och binafsha kristallar",
+      "en": "Three colours of one ion: a brown precipitate, a yellow-brown solution and pale violet crystals after evaporation"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 39",
+    "page": 166
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Fe³⁺",
+      "NO₃⁻"
+    ]
+  }
+}

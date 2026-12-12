@@ -1,0 +1,317 @@
+{
+  "v": 1,
+  "id": "salt_k_no3",
+  "formula": "KNO₃",
+  "name": {
+    "ru": "Нитрат калия",
+    "uz": "Kaliy nitrati",
+    "en": "Potassium nitrate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "strong-1-crystal",
+  "equation": {
+    "text": "HNO₃ + KOH → KNO₃ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "HNO₃",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "азотная кислота · раствор",
+        "uz": "nitrat kislota · eritma",
+        "en": "nitric acid · solution"
+      }
+    },
+    {
+      "f": "KOH",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · раствор",
+        "uz": "kaliy gidroksid · eritma",
+        "en": "potassium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KNO₃",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "HNO₃",
+      "n": 1,
+      "ions": [
+        {
+          "f": "H⁺",
+          "n": 1
+        },
+        {
+          "f": "NO₃⁻",
+          "n": 1
+        }
+      ]
+    },
+    "base": {
+      "f": "KOH",
+      "n": 1,
+      "soluble": true,
+      "tint": null,
+      "ions": [
+        {
+          "f": "K⁺",
+          "n": 1
+        },
+        {
+          "f": "OH⁻",
+          "n": 1
+        }
+      ]
+    },
+    "protons": 1,
+    "stepwise": null,
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "K⁺",
+        "n": 1
+      },
+      "anion": {
+        "f": "NO₃⁻",
+        "n": 1
+      },
+      "habit": "needles"
+    },
+    "indicator": null,
+    "isolate": "evaporate",
+    "solutionTint": {
+      "before": null,
+      "after": null
+    },
+    "ionicFull": "H⁺ + NO₃⁻ + K⁺ + OH⁻ → K⁺ + NO₃⁻ + H₂O",
+    "ionicNet": "H⁺ + OH⁻ → H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 1
+      },
+      {
+        "f": "NO₃⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; NO₃⁻: плоский треугольник; одна N=O, одна N–O⁻, одна N→O (донорно-акцепторная, §15/§37)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Кислота и щёлочь",
+        "uz": "Kislota va ishqor",
+        "en": "An acid and an alkali"
+      },
+      "text": {
+        "ru": "К раствору азотной кислоты приливают раствор гидроксида калия, пока кислота не будет нейтрализована полностью.",
+        "uz": "Nitrat kislota eritmasiga kislota toʻliq neytrallanguncha kaliy gidroksid eritmasi quyiladi.",
+        "en": "Potassium hydroxide solution is added to nitric acid solution until the acid is completely neutralised."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворах",
+        "uz": "Eritmalardagi ionlar",
+        "en": "Ions in the solutions"
+      },
+      "text": {
+        "ru": "Кислота в воде распалась на ионы H⁺ и нитрат-ионы, щёлочь — на ионы K⁺ и OH⁻. Ионов H⁺ и OH⁻ поровну.",
+        "uz": "Kislota suvda H⁺ ionlari va nitrat ionlariga, ishqor esa K⁺ va OH⁻ ionlariga ajralgan. H⁺ va OH⁻ ionlari teng miqdorda.",
+        "en": "In water the acid has split into H⁺ ions and nitrate ions, the alkali into K⁺ and OH⁻ ions. There are equal numbers of H⁺ and OH⁻ ions."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "H⁺ + OH⁻ → H₂O",
+        "uz": "H⁺ + OH⁻ → H₂O",
+        "en": "H⁺ + OH⁻ → H₂O"
+      },
+      "text": {
+        "ru": "Ион H⁺ встречает ион OH⁻, и пара электронов кислорода становится общей. Так в <b>реакции нейтрализации</b> получается вода.",
+        "uz": "H⁺ ioni OH⁻ ioni bilan uchrashadi va kislorodning elektron jufti umumiy boʻladi. <b>Neytrallanish reaksiyasida</b> suv shunday hosil boʻladi.",
+        "en": "An H⁺ ion meets an OH⁻ ion, and an electron pair of the oxygen becomes shared. That is how water forms in <b>neutralisation</b>."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Ионы соли остаются",
+        "uz": "Tuz ionlari qoladi",
+        "en": "The salt ions remain"
+      },
+      "text": {
+        "ru": "В растворе остались ионы K⁺ и нитрат-ионы — один к одному. Раствор нейтральный и по-прежнему бесцветный.",
+        "uz": "Eritmada K⁺ ionlari va nitrat ionlari qoldi — birga bir nisbatda. Eritma neytral va avvalgidek rangsiz.",
+        "en": "K⁺ ions and nitrate ions are left in the solution, one to one. The solution is neutral and still colourless."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Растут иглы",
+        "uz": "Ignalar oʻsadi",
+        "en": "Needles grow"
+      },
+      "text": {
+        "ru": "Раствор упаривают и дают ему остыть. Ионы выстраиваются ряд за рядом — растут длинные прозрачные иглы.",
+        "uz": "Eritma bugʻlatib quyultiriladi va sovishga qoʻyiladi. Ionlar qator-qator tiziladi — uzun tiniq ignalar oʻsadi.",
+        "en": "The solution is boiled down and left to cool. The ions line up row after row, and long clear needles grow."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Нитрат калия — бесцветные игольчатые кристаллы, калийная селитра. Это удобрение сразу с двумя элементами питания: калием и азотом.",
+        "uz": "Kaliy nitrat — rangsiz ignasimon kristallar, kaliyli selitra. Bu birdaniga ikki oziq element — kaliy va azot saqlaydigan oʻgʻit.",
+        "en": "Potassium nitrate forms colourless needle-like crystals — saltpetre. It is a fertiliser with two nutrients at once: potassium and nitrogen."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и NO₃⁻",
+        "uz": "ion bogʻ: K⁺ va NO₃⁻",
+        "en": "ionic bond: K⁺ and NO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "игольчатые кристаллы · селитра",
+        "uz": "ignasimon kristallar · selitra",
+        "en": "needle-like crystals · saltpetre"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветные кристаллы",
+      "uz": "rangsiz kristallar",
+      "en": "colourless crystals"
+    }
+  },
+  "unique": {
+    "beat": "needleCrystals",
+    "text": {
+      "ru": "Нейтральный раствор остывает — и ионы K⁺ и NO₃⁻ выстраиваются в длинные прозрачные иглы калийной селитры",
+      "uz": "Neytral eritma soviydi — K⁺ va NO₃⁻ ionlari kaliyli selitraning uzun tiniq ignalariga tiziladi",
+      "en": "The neutral solution cools, and K⁺ and NO₃⁻ ions line up into long clear needles of saltpetre"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.6",
+    "page": 143
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "K⁺",
+      "NO₃⁻"
+    ]
+  }
+}

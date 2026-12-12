@@ -1,0 +1,316 @@
+{
+  "v": 1,
+  "id": "salt_cu_so4",
+  "formula": "CuSO₄",
+  "name": {
+    "ru": "Сульфат меди(II)",
+    "uz": "Mis(II) sulfati",
+    "en": "Copper(II) sulfate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "insoluble-base-2",
+  "equation": {
+    "text": "Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Cu(OH)₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "гидроксид меди(II) · осадок",
+        "uz": "mis(II) gidroksid · choʻkma",
+        "en": "copper(II) hydroxide · precipitate"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · раствор",
+        "uz": "sulfat kislota · eritma",
+        "en": "sulfuric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "CuSO₄",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "H₂SO₄",
+      "n": 1,
+      "ions": [
+        {
+          "f": "H⁺",
+          "n": 2
+        },
+        {
+          "f": "SO₄²⁻",
+          "n": 1
+        }
+      ]
+    },
+    "base": {
+      "f": "Cu(OH)₂",
+      "n": 1,
+      "soluble": false,
+      "tint": "blue",
+      "ions": [
+        {
+          "f": "Cu²⁺",
+          "n": 1
+        },
+        {
+          "f": "OH⁻",
+          "n": 2
+        }
+      ]
+    },
+    "protons": 2,
+    "stepwise": null,
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      "anion": {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    },
+    "indicator": null,
+    "isolate": "evaporate",
+    "solutionTint": {
+      "before": null,
+      "after": "blue"
+    },
+    "ionicFull": "Cu(OH)₂ + 2H⁺ + SO₄²⁻ → Cu²⁺ + SO₄²⁻ + 2H₂O",
+    "ionicNet": "Cu(OH)₂ + 2H⁺ → Cu²⁺ + 2H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Cu²⁺",
+        "n": 1
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; SO₄²⁻: тетраэдр; S центр, две S=O и две S–O⁻ (школьная формула), 2 e⁻ от металла достраивают октеты O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Голубой осадок и кислота",
+        "uz": "Havorang choʻkma va kislota",
+        "en": "A blue precipitate and an acid"
+      },
+      "text": {
+        "ru": "Гидроксид меди(II) — голубой осадок, в воде он не растворяется. К нему приливают раствор серной кислоты.",
+        "uz": "Mis(II) gidroksid — havorang choʻkma, u suvda erimaydi. Unga sulfat kislota eritmasi quyiladi.",
+        "en": "Copper(II) hydroxide is a blue precipitate that does not dissolve in water. Sulfuric acid solution is added to it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в осадке и в кислоте",
+        "uz": "Choʻkmadagi va kislotadagi ionlar",
+        "en": "Ions in the precipitate and the acid"
+      },
+      "text": {
+        "ru": "В осадке ионы Cu²⁺ и OH⁻ прочно держат друг друга; ионы OH⁻ есть и на поверхности. В кислоте свободно движутся ионы H⁺ и сульфат-ионы.",
+        "uz": "Choʻkmada Cu²⁺ va OH⁻ ionlari bir-birini mahkam ushlab turadi; OH⁻ ionlari sirtda ham bor. Kislotada H⁺ ionlari va sulfat ionlari erkin harakatlanadi.",
+        "en": "In the precipitate Cu²⁺ and OH⁻ ions hold each other firmly; there are OH⁻ ions on the surface too. In the acid H⁺ ions and sulfate ions move freely."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "H⁺ забирают OH⁻ с поверхности",
+        "uz": "H⁺ ionlari sirtdagi OH⁻ ni oladi",
+        "en": "H⁺ ions take OH⁻ off the surface"
+      },
+      "text": {
+        "ru": "Ион H⁺ подходит к иону OH⁻ на поверхности осадка и соединяется с ним в молекулу воды. Так идёт <b>реакция нейтрализации</b>.",
+        "uz": "H⁺ ioni choʻkma sirtidagi OH⁻ ioniga yaqinlashib, u bilan suv molekulasiga birikadi. <b>Neytrallanish reaksiyasi</b> shunday boradi.",
+        "en": "An H⁺ ion comes up to an OH⁻ ion on the surface of the precipitate and joins it to make a water molecule. This is how <b>neutralisation</b> goes."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Осадок тает",
+        "uz": "Choʻkma eriydi",
+        "en": "The precipitate melts away"
+      },
+      "text": {
+        "ru": "Оставшись без ионов OH⁻, ионы Cu²⁺ уходят в раствор, и осадок тает слой за слоем. Раствор голубеет: его окрашивают ионы Cu²⁺ в воде.",
+        "uz": "OH⁻ ionlarisiz qolgan Cu²⁺ ionlari eritmaga oʻtadi va choʻkma qavatma-qavat eriydi. Eritma havorang tusga kiradi: uni suvdagi Cu²⁺ ionlari boʻyaydi.",
+        "en": "Left without OH⁻ ions, the Cu²⁺ ions pass into solution, and the precipitate melts away layer by layer. The solution turns blue: Cu²⁺ ions in water colour it."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Выпаривание",
+        "uz": "Bugʻlatish",
+        "en": "Evaporation"
+      },
+      "text": {
+        "ru": "Воду выпаривают, и ионы Cu²⁺ с сульфат-ионами складываются в кристалл — один к одному.",
+        "uz": "Suv bugʻlatiladi va Cu²⁺ ionlari sulfat ionlari bilan birga bir nisbatda kristallga yigʻiladi.",
+        "en": "The water is evaporated, and Cu²⁺ ions and sulfate ions build a crystal, one to one."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сульфат меди(II) без воды — белый порошок. Из раствора растут синие кристаллы с водой: это медный купорос.",
+        "uz": "Suvsiz mis(II) sulfat — oq kukun. Eritmadan suvli koʻk kristallar oʻsadi: bu mis kuporosi.",
+        "en": "Copper(II) sulfate without water is a white powder. Blue crystals with water grow from the solution: this is blue vitriol."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Cu²⁺ и SO₄²⁻",
+        "uz": "ion bogʻ: Cu²⁺ va SO₄²⁻",
+        "en": "ionic bond: Cu²⁺ and SO₄²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "без воды белый · с водой синий",
+        "uz": "suvsiz oq · suv bilan koʻk",
+        "en": "white without water · blue with it"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: показан край крупинки осадка; ионы увеличены в миллионы раз",
+        "uz": "Model: choʻkma zarrasining cheti koʻrsatilgan; ionlar millionlab marta kattalashtirilgan",
+        "en": "Model: the edge of a grain of precipitate is shown; ions are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Синие кристаллы — CuSO₄·5H₂O; модель показывает соль без воды",
+        "uz": "Koʻk kristallar — CuSO₄·5H₂O; modelda suvsiz tuz koʻrsatilgan",
+        "en": "The blue crystals are CuSO₄·5H₂O; the model shows the salt without water"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белый порошок",
+      "uz": "oq kukun",
+      "en": "white powder"
+    }
+  },
+  "unique": {
+    "beat": "blueMelts",
+    "text": {
+      "ru": "Кислота не ждёт, пока осадок растворится: H⁺ снимают ионы OH⁻ с его поверхности, и голубые крупинки тают",
+      "uz": "Kislota choʻkma erishini kutmaydi: H⁺ ionlari uning sirtidan OH⁻ ionlarini oladi va havorang zarrachalar eriydi",
+      "en": "The acid does not wait for the precipitate to dissolve: H⁺ ions strip OH⁻ ions from its surface, and the blue grains melt away"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 28",
+    "page": 135
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Cu²⁺",
+      "SO₄²⁻"
+    ]
+  }
+}

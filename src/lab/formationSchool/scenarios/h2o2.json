@@ -1,0 +1,315 @@
+{
+  "v": 1,
+  "id": "h2o2",
+  "formula": "H₂O₂",
+  "name": {
+    "ru": "Пероксид водорода",
+    "uz": "Vodorod peroksidi",
+    "en": "Hydrogen peroxide"
+  },
+  "cls": "oxide",
+  "archetype": "exchangeSolution",
+  "variant": "weak-molecule",
+  "equation": {
+    "text": "Na₂O₂ + H₂SO₄ → Na₂SO₄ + H₂O₂",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Na₂O₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "пероксид натрия · порошок",
+        "uz": "natriy peroksid · kukun",
+        "en": "sodium peroxide · powder"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · холодный раствор",
+        "uz": "sulfat kislota · sovuq eritma",
+        "en": "sulfuric acid · cold solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Na₂SO₄",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O₂",
+      "n": 1,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Na₂O₂",
+        "solid": true,
+        "tint": "pale-yellow",
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "O₂²⁻",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "f": "H₂SO₄",
+        "tint": null,
+        "cold": true,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 2
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Na₂O₂",
+        "n": 1
+      },
+      {
+        "f": "H⁺",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "SO₄²⁻"
+    ],
+    "sign": "weak",
+    "product": {
+      "f": "H₂O₂",
+      "tint": null,
+      "shape": "openBook"
+    },
+    "byproducts": [],
+    "mechanism": "protonToAnion",
+    "after": null,
+    "ionicFull": "Na₂O₂ + 2H⁺ + SO₄²⁻ → 2Na⁺ + SO₄²⁻ + H₂O₂",
+    "ionicNet": "Na₂O₂ + 2H⁺ → 2Na⁺ + H₂O₂"
+  },
+  "final": {
+    "kind": "liquid",
+    "molecule": "H₂O₂",
+    "hbonds": true
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Пероксид и холодная кислота",
+        "uz": "Peroksid va sovuq kislota",
+        "en": "A peroxide and cold acid"
+      },
+      "text": {
+        "ru": "Желтоватый порошок пероксида натрия понемногу всыпают в холодный разбавленный раствор серной кислоты.",
+        "uz": "Natriy peroksidning sargʻish kukuni sovuq suyultirilgan sulfat kislota eritmasiga oz-ozdan solinadi.",
+        "en": "Yellowish sodium peroxide powder is added little by little to cold dilute sulfuric acid solution."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ион из двух атомов кислорода",
+        "uz": "Ikki kislorod atomidan iborat ion",
+        "en": "An ion of two oxygen atoms"
+      },
+      "text": {
+        "ru": "В порошке — ионы Na⁺ и пероксид-ионы O₂²⁻: два атома кислорода, связанные общей парой. В кислоте — ионы H⁺ и сульфат-ионы.",
+        "uz": "Kukunda Na⁺ ionlari va O₂²⁻ peroksid ionlari bor: umumiy juft bilan bogʻlangan ikkita kislorod atomi. Kislotada — H⁺ ionlari va sulfat ionlari.",
+        "en": "The powder holds Na⁺ ions and peroxide ions O₂²⁻: two oxygen atoms joined by a shared pair. The acid holds H⁺ ions and sulfate ions."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два H⁺ к пероксид-иону",
+        "uz": "Peroksid ioniga ikkita H⁺",
+        "en": "Two H⁺ to the peroxide ion"
+      },
+      "text": {
+        "ru": "Пероксид-ион принимает два иона H⁺: по одному на каждый атом кислорода. Связь O–O при этом не рвётся.",
+        "uz": "Peroksid ioni ikkita H⁺ ionini qabul qiladi: har bir kislorod atomiga bittadan. Bunda O–O bogʻi uzilmaydi.",
+        "en": "The peroxide ion takes two H⁺ ions: one for each oxygen atom. The O–O bond does not break."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Молекула H–O–O–H",
+        "uz": "H–O–O–H molekulasi",
+        "en": "The H–O–O–H molecule"
+      },
+      "text": {
+        "ru": "Получилась молекула пероксида водорода H₂O₂. Она почти не распадается на ионы и остаётся в растворе целой.",
+        "uz": "Vodorod peroksid molekulasi H₂O₂ hosil boʻldi. U ionlarga deyarli ajralmaydi va eritmada butun holda qoladi.",
+        "en": "A hydrogen peroxide molecule H₂O₂ has formed. It hardly splits into ions and stays whole in the solution."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Сульфат-ионы — «зрители». В <b>сокращённом ионном уравнении</b> — порошок, два иона H⁺, два иона натрия и молекула пероксида.",
+        "uz": "Sulfat ionlari — «tomoshabinlar». <b>Qisqa ionli tenglamada</b> — kukun, ikkita H⁺ ioni, ikkita natriy ioni va peroksid molekulasi.",
+        "en": "The sulfate ions are spectators. The <b>net ionic equation</b> has the powder, two H⁺ ions, two sodium ions and the peroxide molecule."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Раскрытая книга",
+        "uz": "Ochilgan kitob",
+        "en": "An open book"
+      },
+      "text": {
+        "ru": "Связь O–O неполярная: общая пара ровно посередине. Связи O–H полярные, а сама молекула изогнута, как раскрытая книга.",
+        "uz": "O–O bogʻi qutbsiz: umumiy juft aynan oʻrtada. O–H bogʻlari qutbli, molekulaning oʻzi esa ochilgan kitobdek bukilgan.",
+        "en": "The O–O bond is non-polar: the shared pair lies exactly in the middle. The O–H bonds are polar, and the molecule itself is bent like an open book."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Пероксид водорода — бесцветная жидкость; степень окисления кислорода в нём −1. Его 3 %-й раствор — антисептик.",
+        "uz": "Vodorod peroksid — rangsiz suyuqlik; undagi kislorodning oksidlanish darajasi −1. Uning 3 % li eritmasi — antiseptik.",
+        "en": "Hydrogen peroxide is a colourless liquid; oxygen in it has an oxidation state of −1. Its 3 % solution is an antiseptic."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "O–H: ковалентная полярная связь",
+        "uz": "O–H: qutbli kovalent bogʻ",
+        "en": "O–H: polar covalent bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "O–O: ковалентная неполярная связь",
+        "uz": "O–O: qutbsiz kovalent bogʻ",
+        "en": "O–O: non-polar covalent bond"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветная жидкость · антисептик",
+        "uz": "rangsiz suyuqlik · antiseptik",
+        "en": "colourless liquid · antiseptic"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "liquid",
+    "color": {
+      "ru": "бесцветная жидкость",
+      "uz": "rangsiz suyuqlik",
+      "en": "colourless liquid"
+    }
+  },
+  "unique": {
+    "beat": "openBook",
+    "text": {
+      "ru": "Пероксид-ион O₂²⁻ берёт два H⁺, не разрывая связь O–O: молекула H–O–O–H изогнута, как раскрытая книга",
+      "uz": "Peroksid ioni O₂²⁻ O–O bogʻini uzmasdan ikkita H⁺ oladi: H–O–O–H molekulasi ochilgan kitobdek bukilgan",
+      "en": "The peroxide ion O₂²⁻ takes two H⁺ without breaking the O–O bond: the H–O–O–H molecule is bent like an open book"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 21",
+    "page": 104
+  },
+  "checks": {
+    "protons": 2
+  }
+}

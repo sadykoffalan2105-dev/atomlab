@@ -1,0 +1,320 @@
+{
+  "v": 1,
+  "id": "salt_k_so4",
+  "formula": "K₂SO₄",
+  "name": {
+    "ru": "Сульфат калия",
+    "uz": "Kaliy sulfati",
+    "en": "Potassium sulfate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "strong-2-indicator",
+  "equation": {
+    "text": "H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · раствор",
+        "uz": "sulfat kislota · eritma",
+        "en": "sulfuric acid · solution"
+      }
+    },
+    {
+      "f": "KOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · раствор",
+        "uz": "kaliy gidroksid · eritma",
+        "en": "potassium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "K₂SO₄",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 2,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "H₂SO₄",
+      "n": 1,
+      "ions": [
+        {
+          "f": "H⁺",
+          "n": 2
+        },
+        {
+          "f": "SO₄²⁻",
+          "n": 1
+        }
+      ]
+    },
+    "base": {
+      "f": "KOH",
+      "n": 2,
+      "soluble": true,
+      "tint": null,
+      "ions": [
+        {
+          "f": "K⁺",
+          "n": 2
+        },
+        {
+          "f": "OH⁻",
+          "n": 2
+        }
+      ]
+    },
+    "protons": 2,
+    "stepwise": null,
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "K⁺",
+        "n": 2
+      },
+      "anion": {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    },
+    "indicator": {
+      "name": "litmus",
+      "from": "red",
+      "to": "violet"
+    },
+    "isolate": "evaporate",
+    "solutionTint": {
+      "before": null,
+      "after": null
+    },
+    "ionicFull": "2H⁺ + SO₄²⁻ + 2K⁺ + 2OH⁻ → 2K⁺ + SO₄²⁻ + 2H₂O",
+    "ionicNet": "H⁺ + OH⁻ → H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 2
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; SO₄²⁻: тетраэдр; S центр, две S=O и две S–O⁻ (школьная формула), 2 e⁻ от металла достраивают октеты O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Кислота с лакмусом",
+        "uz": "Lakmusli kislota",
+        "en": "Acid with litmus"
+      },
+      "text": {
+        "ru": "В раствор серной кислоты добавили лакмус — он стал красным. К нему по каплям приливают раствор гидроксида калия.",
+        "uz": "Sulfat kislota eritmasiga lakmus qoʻshildi — u qizil boʻldi. Unga tomchilab kaliy gidroksid eritmasi quyiladi.",
+        "en": "Litmus was added to sulfuric acid solution, and it turned red. Potassium hydroxide solution is added to it drop by drop."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворах",
+        "uz": "Eritmalardagi ionlar",
+        "en": "Ions in the solutions"
+      },
+      "text": {
+        "ru": "Красный цвет лакмусу дают ионы H⁺ кислоты. В растворе щёлочи — ионы K⁺ и OH⁻.",
+        "uz": "Lakmusga qizil rangni kislotaning H⁺ ionlari beradi. Ishqor eritmasida K⁺ va OH⁻ ionlari bor.",
+        "en": "The red colour of litmus comes from the H⁺ ions of the acid. The alkali solution holds K⁺ and OH⁻ ions."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "H⁺ + OH⁻ → H₂O",
+        "uz": "H⁺ + OH⁻ → H₂O",
+        "en": "H⁺ + OH⁻ → H₂O"
+      },
+      "text": {
+        "ru": "Ион H⁺ присоединяется к неподелённой паре кислорода иона OH⁻ — получается молекула воды. Идёт <b>реакция нейтрализации</b>.",
+        "uz": "H⁺ ioni OH⁻ ionidagi kislorodning taqsimlanmagan juftiga birikadi — suv molekulasi hosil boʻladi. <b>Neytrallanish reaksiyasi</b> boradi.",
+        "en": "An H⁺ ion attaches to a lone pair of the oxygen in an OH⁻ ion, and a water molecule forms. This is <b>neutralisation</b>."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Лакмус стал фиолетовым",
+        "uz": "Lakmus binafsha boʻldi",
+        "en": "Litmus turns violet"
+      },
+      "text": {
+        "ru": "Когда ионов H⁺ и OH⁻ стало поровну, свободных не осталось — лакмус фиолетовый. В растворе только ионы K⁺ и сульфат-ионы.",
+        "uz": "H⁺ va OH⁻ ionlari teng boʻlganda, erkinlari qolmadi — lakmus binafsha. Eritmada faqat K⁺ ionlari va sulfat ionlari bor.",
+        "en": "When the H⁺ and OH⁻ ions became equal in number, none were left free — litmus is violet. Only K⁺ ions and sulfate ions are in the solution."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Выпаривание",
+        "uz": "Bugʻlatish",
+        "en": "Evaporation"
+      },
+      "text": {
+        "ru": "При выпаривании вода уходит, а ионы K⁺ и сульфат-ионы притягиваются друг к другу. Растут бесцветные кристаллы.",
+        "uz": "Bugʻlatilganda suv ketadi, K⁺ ionlari va sulfat ionlari esa bir-biriga tortiladi. Rangsiz kristallar oʻsadi.",
+        "en": "On evaporation the water leaves, and K⁺ ions and sulfate ions attract each other. Colourless crystals grow."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сульфат калия — бесцветные кристаллы, растворимые в воде. Это калийное удобрение, в котором нет хлора.",
+        "uz": "Kaliy sulfat — suvda eriydigan rangsiz kristallar. Bu tarkibida xlor boʻlmagan kaliyli oʻgʻit.",
+        "en": "Potassium sulfate forms colourless crystals that dissolve in water. It is a potassium fertiliser that contains no chlorine."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: K⁺ и SO₄²⁻",
+        "uz": "ion bogʻ: K⁺ va SO₄²⁻",
+        "en": "ionic bond: K⁺ and SO₄²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветные кристаллы · удобрение",
+        "uz": "rangsiz kristallar · oʻgʻit",
+        "en": "colourless crystals · fertiliser"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветные кристаллы",
+      "uz": "rangsiz kristallar",
+      "en": "colourless crystals"
+    }
+  },
+  "unique": {
+    "beat": "litmusViolet",
+    "text": {
+      "ru": "Лакмус следит за счётом ионов: красный, пока H⁺ в избытке, и фиолетовый в тот миг, когда H⁺ и OH⁻ сравнялись",
+      "uz": "Lakmus ionlar hisobini kuzatadi: H⁺ ortiqcha boʻlganda qizil, H⁺ va OH⁻ tenglashgan lahzada esa binafsha",
+      "en": "Litmus keeps count of the ions: red while H⁺ is in excess, and violet at the moment H⁺ and OH⁻ become equal"
+    }
+  },
+  "textbook": {
+    "grade": 7,
+    "section": "§ 6.6",
+    "page": 143
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "K⁺",
+      "SO₄²⁻"
+    ]
+  }
+}

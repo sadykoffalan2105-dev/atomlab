@@ -1,0 +1,334 @@
+{
+  "v": 1,
+  "id": "tb_sih4",
+  "formula": "SiH₄",
+  "name": {
+    "ru": "Силан",
+    "uz": "Silan",
+    "en": "Silane"
+  },
+  "cls": "binary",
+  "archetype": "exchangeSolution",
+  "variant": "gas-out",
+  "equation": {
+    "text": "Mg₂Si + 4HCl → 2MgCl₂ + SiH₄↑",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Mg₂Si",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "силицид магния · порошок",
+        "uz": "magniy silitsid · kukun",
+        "en": "magnesium silicide · powder"
+      }
+    },
+    {
+      "f": "HCl",
+      "n": 4,
+      "state": "aq",
+      "label": {
+        "ru": "соляная кислота · раствор",
+        "uz": "xlorid kislota · eritma",
+        "en": "hydrochloric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "MgCl₂",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "SiH₄",
+      "n": 1,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Mg₂Si",
+        "solid": true,
+        "tint": null,
+        "ions": [
+          {
+            "f": "Mg²⁺",
+            "n": 2
+          },
+          {
+            "f": "Si⁴⁻",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "f": "HCl",
+        "tint": null,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 4
+          },
+          {
+            "f": "Cl⁻",
+            "n": 4
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Mg₂Si",
+        "n": 1
+      },
+      {
+        "f": "H⁺",
+        "n": 4
+      }
+    ],
+    "spectators": [
+      "Cl⁻"
+    ],
+    "sign": "gas",
+    "product": {
+      "f": "SiH₄",
+      "tint": null,
+      "shape": "tetrahedron",
+      "angle": 109.5,
+      "polarity": {
+        "H": "δ−",
+        "Si": "δ+"
+      }
+    },
+    "byproducts": [],
+    "mechanism": "protonToAnion",
+    "after": {
+      "text": "selfIgnites"
+    },
+    "ionicFull": "Mg₂Si + 4H⁺ + 4Cl⁻ → 2Mg²⁺ + 4Cl⁻ + SiH₄↑",
+    "ionicNet": "Mg₂Si + 4H⁺ → 2Mg²⁺ + SiH₄↑"
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "SiH₄",
+    "count": 6
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Силицид и кислота",
+        "uz": "Silitsid va kislota",
+        "en": "A silicide and an acid"
+      },
+      "text": {
+        "ru": "Порошок силицида магния всыпают в соляную кислоту. Сразу начинают идти пузырьки газа.",
+        "uz": "Magniy silitsid kukuni xlorid kislotaga solinadi. Darhol gaz pufakchalari chiqa boshlaydi.",
+        "en": "Magnesium silicide powder is dropped into hydrochloric acid. Gas bubbles start to rise at once."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Частицы до встречи",
+        "uz": "Uchrashuvgacha zarrachalar",
+        "en": "The particles before they meet"
+      },
+      "text": {
+        "ru": "В силициде на два иона Mg²⁺ приходится атом кремния с зарядом 4−: на его внешнем слое восемь электронов. В кислоте — ионы H⁺ и Cl⁻.",
+        "uz": "Silitsidda ikkita Mg²⁺ ioniga 4− zaryadli kremniy atomi toʻgʻri keladi: uning tashqi qavatida sakkizta elektron bor. Kislotada — H⁺ va Cl⁻ ionlari.",
+        "en": "In the silicide there is a silicon atom with a 4− charge for every two Mg²⁺ ions: it has eight electrons in its outer shell. The acid holds H⁺ and Cl⁻ ions."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Четыре H⁺ — по одному",
+        "uz": "Toʻrtta H⁺ — birin-ketin",
+        "en": "Four H⁺ — one at a time"
+      },
+      "text": {
+        "ru": "Кремний принимает четыре иона H⁺ по одному: каждая из четырёх его электронных пар становится общей с водородом.",
+        "uz": "Kremniy toʻrtta H⁺ ionini birin-ketin qabul qiladi: uning toʻrtta elektron juftining har biri vodorod bilan umumiy boʻladi.",
+        "en": "Silicon takes four H⁺ ions, one at a time: each of its four electron pairs becomes shared with hydrogen."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Пузырьки силана",
+        "uz": "Silan pufakchalari",
+        "en": "Bubbles of silane"
+      },
+      "text": {
+        "ru": "Получается молекула силана SiH₄ — это газ, он уходит пузырьками. Ионы Mg²⁺ переходят в раствор.",
+        "uz": "Silan molekulasi SiH₄ hosil boʻladi — bu gaz, u pufakchalar boʻlib chiqib ketadi. Mg²⁺ ionlari eritmaga oʻtadi.",
+        "en": "A silane molecule SiH₄ forms — it is a gas and leaves as bubbles. The Mg²⁺ ions pass into the solution."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Cl⁻ — «зрители». В <b>сокращённом ионном уравнении</b> — твёрдый силицид, четыре иона H⁺, два иона магния и газ.",
+        "uz": "Cl⁻ ionlari — «tomoshabinlar». <b>Qisqa ionli tenglamada</b> — qattiq silitsid, toʻrtta H⁺ ioni, ikkita magniy ioni va gaz.",
+        "en": "The Cl⁻ ions are spectators. The <b>net ionic equation</b> has the solid silicide, four H⁺ ions, two magnesium ions and the gas."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Тетраэдр 109,5°",
+        "uz": "Tetraedr 109,5°",
+        "en": "A tetrahedron, 109.5°"
+      },
+      "text": {
+        "ru": "Молекула силана — тетраэдр с углом 109,5°. Общие пары чуть смещены к водороду: у него δ−, у кремния δ+ — наоборот, чем в метане.",
+        "uz": "Silan molekulasi — burchagi 109,5° boʻlgan tetraedr. Umumiy juftlar biroz vodorodga siljigan: unda δ−, kremniyda δ+ — metandagining aksi.",
+        "en": "The silane molecule is a tetrahedron with an angle of 109.5°. The shared pairs are shifted slightly towards hydrogen: it has δ−, silicon δ+ — the opposite of methane."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Силан — бесцветный газ. На воздухе его пузырьки вспыхивают сами: получаются оксид кремния и вода.",
+        "uz": "Silan — rangsiz gaz. Havoda uning pufakchalari oʻz-oʻzidan alangalanadi: kremniy oksid va suv hosil boʻladi.",
+        "en": "Silane is a colourless gas. In air its bubbles catch fire by themselves, giving silicon oxide and water."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "Si–H: ковалентная слабополярная связь",
+        "uz": "Si–H: kuchsiz qutbli kovalent bogʻ",
+        "en": "Si–H: weakly polar covalent bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "тетраэдр 109,5° · H δ−, Si δ+",
+        "uz": "tetraedr 109,5° · H δ−, Si δ+",
+        "en": "tetrahedron 109.5° · H δ−, Si δ+"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветный газ · вспыхивает на воздухе",
+        "uz": "rangsiz gaz · havoda alangalanadi",
+        "en": "colourless gas · ignites in air"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: заряд 4− у кремния в силициде — условная запись",
+        "uz": "Model: silitsiddagi kremniyning 4− zaryadi — shartli yozuv",
+        "en": "Model: the 4− charge on silicon in the silicide is a formal notation"
+      }
+    },
+    {
+      "steps": [
+        "meet"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are enlarged millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "gas",
+    "color": {
+      "ru": "бесцветный газ",
+      "uz": "rangsiz gaz",
+      "en": "colourless gas"
+    }
+  },
+  "unique": {
+    "beat": "selfIgniteSiH4",
+    "text": {
+      "ru": "Кремний из силицида принимает четыре H⁺ подряд, а пузырьки силана загораются на воздухе без спички",
+      "uz": "Silitsiddagi kremniy ketma-ket toʻrtta H⁺ ni qabul qiladi, silan pufakchalari esa havoda gugurtsiz yonadi",
+      "en": "Silicon from the silicide takes four H⁺ in a row, and the silane bubbles catch fire in air without a match"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 13",
+    "page": 63
+  },
+  "checks": {
+    "sharedPairs": 4,
+    "lonePairs": 0,
+    "angle": 109.5
+  }
+}

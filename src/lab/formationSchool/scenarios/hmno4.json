@@ -1,0 +1,334 @@
+{
+  "v": 1,
+  "id": "hmno4",
+  "formula": "HMnO₄",
+  "name": {
+    "ru": "Марганцовая кислота",
+    "uz": "Permanganat kislota",
+    "en": "Permanganic acid"
+  },
+  "cls": "acid",
+  "archetype": "exchangeSolution",
+  "variant": "precip-byproduct",
+  "equation": {
+    "text": "Ba(MnO₄)₂ + H₂SO₄ → BaSO₄↓ + 2HMnO₄",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Ba(MnO₄)₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "перманганат бария · раствор",
+        "uz": "bariy permanganat · eritma",
+        "en": "barium permanganate · solution"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · раствор",
+        "uz": "sulfat kislota · eritma",
+        "en": "sulfuric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "BaSO₄",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "HMnO₄",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Ba(MnO₄)₂",
+        "tint": "violet",
+        "ions": [
+          {
+            "f": "Ba²⁺",
+            "n": 1
+          },
+          {
+            "f": "MnO₄⁻",
+            "n": 2,
+            "tint": "violet"
+          }
+        ]
+      },
+      {
+        "f": "H₂SO₄",
+        "tint": null,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 2
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "H⁺",
+      "MnO₄⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "HMnO₄",
+      "tint": "violet"
+    },
+    "byproducts": [
+      {
+        "f": "BaSO₄",
+        "sign": "precipitate",
+        "tint": "white",
+        "texture": "powder",
+        "filter": true
+      }
+    ],
+    "mechanism": null,
+    "after": {
+      "text": "onlySolution"
+    },
+    "ionicFull": "Ba²⁺ + 2MnO₄⁻ + 2H⁺ + SO₄²⁻ → BaSO₄↓ + 2H⁺ + 2MnO₄⁻",
+    "ionicNet": "Ba²⁺ + SO₄²⁻ → BaSO₄↓"
+  },
+  "final": {
+    "kind": "solution",
+    "species": [
+      "H⁺",
+      "MnO₄⁻"
+    ],
+    "tint": "violet"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор перманганата бария — фиолетовый. К нему приливают бесцветный разбавленный раствор серной кислоты.",
+        "uz": "Bariy permanganat eritmasi — binafsha. Unga rangsiz suyultirilgan sulfat kislota eritmasi quyiladi.",
+        "en": "Barium permanganate solution is violet. Colourless dilute sulfuric acid solution is added to it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "Фиолетовый цвет дают перманганат-ионы MnO₄⁻. Кроме них в растворе ионы Ba²⁺, ионы H⁺ и сульфат-ионы.",
+        "uz": "Binafsha rangni MnO₄⁻ permanganat ionlari beradi. Ulardan tashqari eritmada Ba²⁺ ionlari, H⁺ ionlari va sulfat ionlari bor.",
+        "en": "The violet colour comes from permanganate ions MnO₄⁻. Besides them the solution holds Ba²⁺ ions, H⁺ ions and sulfate ions."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Барий находит сульфат",
+        "uz": "Bariy sulfatni topadi",
+        "en": "Barium finds sulfate"
+      },
+      "text": {
+        "ru": "Ион Ba²⁺ и сульфат-ион притягиваются и соединяются. Ионы H⁺ и перманганат-ионы при этом остаются свободными.",
+        "uz": "Ba²⁺ ioni va sulfat ioni tortishib, birikadi. H⁺ ionlari va permanganat ionlari esa erkin qoladi.",
+        "en": "A Ba²⁺ ion and a sulfate ion attract and join. The H⁺ ions and permanganate ions stay free."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Белый осадок уходит на дно",
+        "uz": "Oq choʻkma tubga tushadi",
+        "en": "A white precipitate sinks"
+      },
+      "text": {
+        "ru": "Выпадает белый <b>осадок</b> BaSO₄ и опускается на дно. Раствор над ним остаётся фиолетовым.",
+        "uz": "Oq <b>choʻkma</b> BaSO₄ tushadi va tubga choʻkadi. Uning ustidagi eritma binafsha boʻlib qoladi.",
+        "en": "A white <b>precipitate</b> of BaSO₄ forms and sinks to the bottom. The solution above it stays violet."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "В <b>сокращённом ионном уравнении</b> — только осадок. А оставшиеся в растворе ионы H⁺ и перманганат-ионы — это и есть кислота.",
+        "uz": "<b>Qisqa ionli tenglamada</b> — faqat choʻkma. Eritmada qolgan H⁺ ionlari va permanganat ionlari esa aynan kislotaning oʻzidir.",
+        "en": "The <b>net ionic equation</b> shows only the precipitate. The H⁺ ions and permanganate ions left in solution are the acid itself."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Перманганат-ион",
+        "uz": "Permanganat ioni",
+        "en": "The permanganate ion"
+      },
+      "text": {
+        "ru": "Перманганат-ион — тетраэдр: атом марганца в центре, четыре атома кислорода по вершинам. Степень окисления марганца +7.",
+        "uz": "Permanganat ioni — tetraedr: markazda marganets atomi, uchlarida toʻrtta kislorod atomi. Marganetsning oksidlanish darajasi +7.",
+        "en": "The permanganate ion is a tetrahedron: manganese in the centre, four oxygen atoms at the corners. The oxidation state of manganese is +7."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Марганцовая кислота — сильная кислота, раствор фиолетовый. Она существует только в растворе: без воды её выделить нельзя.",
+        "uz": "Permanganat kislota — kuchli kislota, eritmasi binafsha. U faqat eritmada mavjud: suvsiz holda uni ajratib boʻlmaydi.",
+        "en": "Permanganic acid is a strong acid; its solution is violet. It exists only in solution: it cannot be isolated without water."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "structure",
+      "at": 1,
+      "text": {
+        "ru": "Mn–O: ковалентная полярная связь",
+        "uz": "Mn–O: qutbli kovalent bogʻ",
+        "en": "Mn–O: polar covalent bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.8,
+      "text": {
+        "ru": "MnO₄⁻ — тетраэдр · марганец +7",
+        "uz": "MnO₄⁻ — tetraedr · marganets +7",
+        "en": "MnO₄⁻ — a tetrahedron · manganese +7"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "сильная кислота · только в растворе",
+        "uz": "kuchli kislota · faqat eritmada",
+        "en": "strong acid · only in solution"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: в растворе кислота полностью распалась на ионы",
+        "uz": "Model: eritmada kislota ionlarga toʻliq ajralgan",
+        "en": "Model: in solution the acid has split into ions completely"
+      }
+    }
+  ],
+  "labels": {
+    "filter": {
+      "ru": "фильтр",
+      "uz": "filtr",
+      "en": "filter"
+    }
+  },
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "фиолетовый раствор",
+      "uz": "binafsha eritma",
+      "en": "violet solution"
+    }
+  },
+  "unique": {
+    "beat": "violetOnlySolution",
+    "text": {
+      "ru": "Белый BaSO₄ ложится на дно, а над ним остаётся фиолетовый раствор кислоты, которой без воды не бывает",
+      "uz": "Oq BaSO₄ tubga choʻkadi, uning ustida esa suvsiz mavjud boʻlmaydigan kislotaning binafsha eritmasi qoladi",
+      "en": "White BaSO₄ settles to the bottom, and above it stays the violet solution of an acid that cannot exist without water"
+    }
+  },
+  "textbook": {
+    "grade": 11,
+    "section": "§ 28",
+    "page": 131
+  },
+  "checks": {
+    "protons": 1
+  }
+}

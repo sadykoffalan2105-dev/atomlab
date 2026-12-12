@@ -1,0 +1,304 @@
+{
+  "v": 1,
+  "id": "salt_nh4_co3",
+  "formula": "(NH₄)₂CO₃",
+  "name": {
+    "ru": "Карбонат аммония",
+    "uz": "Ammoniy karbonati",
+    "en": "Ammonium carbonate"
+  },
+  "cls": "salt",
+  "archetype": "protonTransfer",
+  "variant": "via-carbonic",
+  "equation": {
+    "text": "2NH₃ + CO₂ + H₂O → (NH₄)₂CO₃",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "NH₃",
+      "n": 2,
+      "state": "g",
+      "label": {
+        "ru": "аммиак · газ",
+        "uz": "ammiak · gaz",
+        "en": "ammonia · gas"
+      }
+    },
+    {
+      "f": "CO₂",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "углекислый газ",
+        "uz": "karbonat angidrid",
+        "en": "carbon dioxide"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "(NH₄)₂CO₃",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "acceptor": {
+      "f": "NH₃",
+      "atom": "N",
+      "lonePairs": 1,
+      "n": 2,
+      "kind": "molecule"
+    },
+    "donor": {
+      "f": "H₂CO₃",
+      "protons": 2,
+      "n": 1,
+      "anion": "CO₃²⁻",
+      "medium": "solution"
+    },
+    "transfers": 2,
+    "cation": {
+      "f": "NH₄⁺",
+      "shape": "tetrahedron",
+      "angle": 109.5,
+      "n": 2
+    },
+    "anion": {
+      "f": "CO₃²⁻",
+      "n": 1,
+      "remainsH": 0
+    },
+    "pre": {
+      "eq": "CO₂ + H₂O ⇄ H₂CO₃",
+      "see": "h2co3"
+    },
+    "sign": "crystals",
+    "ionicFull": "2NH₃ + CO₂ + H₂O → 2NH₄⁺ + CO₃²⁻",
+    "ionicNet": "2NH₃ + CO₂ + H₂O → 2NH₄⁺ + CO₃²⁻"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "NH₄⁺",
+        "n": 2
+      },
+      {
+        "f": "CO₃²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; NH₄⁺: тетраэдр; NH₃ + H⁺ — ДОНОРНО-АКЦЕПТОРНАЯ связь (неподелённая пара N → пустая орбиталь H⁺), §15 с.69–70, §37 с.160; CO₃²⁻: плоский треугольник; одна C=O, две C–O⁻"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два газа и вода",
+        "uz": "Ikki gaz va suv",
+        "en": "Two gases and water"
+      },
+      "text": {
+        "ru": "В воду пропускают два газа: аммиак и углекислый газ. Сначала реагирует углекислый газ — с водой он даёт угольную кислоту.",
+        "uz": "Suvga ikki gaz yuboriladi: ammiak va karbonat angidrid. Avval karbonat angidrid reaksiyaga kirishadi — suv bilan u karbonat kislota beradi.",
+        "en": "Two gases are passed into water: ammonia and carbon dioxide. Carbon dioxide reacts first — with water it gives carbonic acid."
+      }
+    },
+    {
+      "id": "lonePair",
+      "dur": 6,
+      "title": {
+        "ru": "Кислота и две пары азота",
+        "uz": "Kislota va azotning ikki jufti",
+        "en": "The acid and two nitrogen pairs"
+      },
+      "text": {
+        "ru": "В молекуле угольной кислоты H₂CO₃ два атома водорода с зарядом δ+. Напротив — две молекулы аммиака, у каждой неподелённая пара.",
+        "uz": "Karbonat kislota molekulasi H₂CO₃ da δ+ zaryadli ikkita vodorod atomi bor. Qarshisida — ikkita ammiak molekulasi, har birida taqsimlanmagan elektron juft.",
+        "en": "The carbonic acid molecule H₂CO₃ has two hydrogen atoms with a δ+ charge. Facing it are two ammonia molecules, each with a lone pair."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два H⁺ — двум молекулам",
+        "uz": "Ikkita H⁺ — ikki molekulaga",
+        "en": "Two H⁺ for two molecules"
+      },
+      "text": {
+        "ru": "Кислота отдаёт два иона H⁺ — по одному каждой молекуле аммиака. Пара азота становится общей: <b>донорно-акцепторная связь</b>.",
+        "uz": "Kislota ikkita H⁺ ionini beradi — har bir ammiak molekulasiga bittadan. Azotning jufti umumiy boʻladi: <b>donor-akseptor bogʻ</b>.",
+        "en": "The acid gives away two H⁺ ions — one to each ammonia molecule. The nitrogen pair becomes shared: a <b>donor–acceptor bond</b>."
+      }
+    },
+    {
+      "id": "cation",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы аммония и карбонат",
+        "uz": "Ammoniy ionlari va karbonat",
+        "en": "Ammonium ions and carbonate"
+      },
+      "text": {
+        "ru": "Два тетраэдра NH₄⁺ и один карбонат-ион: плоский треугольник с зарядом 2−. Все его атомы водорода ушли к азоту.",
+        "uz": "Ikkita NH₄⁺ tetraedri va bitta karbonat ioni: 2− zaryadli yassi uchburchak. Uning barcha vodorod atomlari azotga oʻtib ketdi.",
+        "en": "Two NH₄⁺ tetrahedra and one carbonate ion: a flat triangle with a 2− charge. All its hydrogen atoms have gone to nitrogen."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Кристаллы соли",
+        "uz": "Tuz kristallari",
+        "en": "Crystals of the salt"
+      },
+      "text": {
+        "ru": "Ионы аммония и карбонат-ионы собираются в кристалл в соотношении два к одному. Раствор для этого охлаждают, а не нагревают.",
+        "uz": "Ammoniy ionlari va karbonat ionlari ikkiga bir nisbatda kristallga yigʻiladi. Buning uchun eritma qizdirilmaydi, balki sovitiladi.",
+        "en": "Ammonium ions and carbonate ions gather into a crystal in a ratio of two to one. For this the solution is cooled, not heated."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Карбонат аммония — белые кристаллы. Он неустойчив: уже при 25 °C пахнет аммиаком, а в тесте работает как разрыхлитель.",
+        "uz": "Ammoniy karbonat — oq kristallar. U beqaror: 25 °C dayoq ammiak hidi keladi, xamirda esa koʻpirtiruvchi vazifasini bajaradi.",
+        "en": "Ammonium carbonate forms white crystals. It is unstable: even at 25 °C it smells of ammonia, and in dough it works as a raising agent."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.4,
+      "text": {
+        "ru": "донорно-акцепторная связь",
+        "uz": "donor-akseptor bogʻ",
+        "en": "donor–acceptor bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: NH₄⁺ и CO₃²⁻",
+        "uz": "ion bogʻ: NH₄⁺ va CO₃²⁻",
+        "en": "ionic bond: NH₄⁺ and CO₃²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "неустойчив · пахнет аммиаком",
+        "uz": "beqaror · ammiak hidi keladi",
+        "en": "unstable · smells of ammonia"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "reactants"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: реакция CO₂ с водой обратима; подробно — в сцене «Угольная кислота»",
+        "uz": "Sxema: CO₂ ning suv bilan reaksiyasi qaytar; batafsil — «Karbonat kislota» sahnasida",
+        "en": "Diagram: the reaction of CO₂ with water is reversible; see the scene “Carbonic acid”"
+      }
+    },
+    {
+      "steps": [
+        "lonePair",
+        "proton",
+        "cation"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Уже при 25 °C соль понемногу распадается на NH₃, CO₂ и H₂O",
+        "uz": "25 °C dayoq tuz asta-sekin NH₃, CO₂ va H₂O ga parchalanadi",
+        "en": "Even at 25 °C the salt slowly breaks down into NH₃, CO₂ and H₂O"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "smellingSalt",
+    "text": {
+      "ru": "Протоны для аммиака даёт угольная кислота из CO₂ и воды; готовая соль пахнет аммиаком уже при 25 °C",
+      "uz": "Ammiak uchun protonlarni CO₂ va suvdan hosil boʻlgan karbonat kislota beradi; tayyor tuzdan 25 °C dayoq ammiak hidi keladi",
+      "en": "The protons for ammonia come from carbonic acid made of CO₂ and water; the finished salt smells of ammonia even at 25 °C"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 37",
+    "page": 162
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "NH₄⁺",
+      "CO₃²⁻"
+    ]
+  }
+}

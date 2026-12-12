@@ -1,0 +1,343 @@
+{
+  "v": 1,
+  "id": "salt_pb_i",
+  "formula": "PbI₂",
+  "name": {
+    "ru": "Иодид свинца(II)",
+    "uz": "Qoʻrgʻoshin(II) yodidi",
+    "en": "Lead(II) iodide"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "precip-salt-recrystallize",
+  "equation": {
+    "text": "Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Pb(NO₃)₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "нитрат свинца(II) · раствор",
+        "uz": "qoʻrgʻoshin(II) nitrat · eritma",
+        "en": "lead(II) nitrate · solution"
+      }
+    },
+    {
+      "f": "KI",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "иодид калия · раствор",
+        "uz": "kaliy yodid · eritma",
+        "en": "potassium iodide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "PbI₂",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "KNO₃",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Pb(NO₃)₂",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Pb²⁺",
+            "n": 1
+          },
+          {
+            "f": "NO₃⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "KI",
+        "tint": null,
+        "ions": [
+          {
+            "f": "K⁺",
+            "n": 2
+          },
+          {
+            "f": "I⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Pb²⁺",
+        "n": 1
+      },
+      {
+        "f": "I⁻",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "K⁺",
+      "NO₃⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "PbI₂",
+      "tint": "yellow",
+      "texture": "powder"
+    },
+    "byproducts": [],
+    "mechanism": null,
+    "after": {
+      "text": "recrystallize",
+      "texture": "flakes",
+      "tint": "golden-yellow"
+    },
+    "ionicFull": "Pb²⁺ + 2NO₃⁻ + 2K⁺ + 2I⁻ → PbI₂↓ + 2K⁺ + 2NO₃⁻",
+    "ionicNet": "Pb²⁺ + 2I⁻ → PbI₂↓"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "layeredCdI2",
+    "cn": [
+      6,
+      3
+    ],
+    "ions": [
+      {
+        "f": "Pb²⁺",
+        "n": 1
+      },
+      {
+        "f": "I⁻",
+        "n": 2
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "golden-yellow",
+    "source": "слоистая (тип CdI₂), 6:3"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор нитрата свинца(II) и раствор иодида калия бесцветны. Одна капля одного в другой — и появляется яркий цвет.",
+        "uz": "Qoʻrgʻoshin(II) nitrat eritmasi va kaliy yodid eritmasi rangsiz. Birining bir tomchisi ikkinchisiga tushishi bilan yorqin rang paydo boʻladi.",
+        "en": "Lead(II) nitrate solution and potassium iodide solution are colourless. One drop of one into the other — and a bright colour appears."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе ионы Pb²⁺ и NO₃⁻, K⁺ и I⁻. Ни один из них сам по себе раствор не окрашивает.",
+        "uz": "Eritmada Pb²⁺ va NO₃⁻, K⁺ va I⁻ ionlari bor. Ularning hech biri yolgʻiz oʻzi eritmani boʻyamaydi.",
+        "en": "The solution holds Pb²⁺ and NO₃⁻, K⁺ and I⁻ ions. None of them colours the solution on its own."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Pb²⁺ и два I⁻",
+        "uz": "Pb²⁺ va ikkita I⁻",
+        "en": "Pb²⁺ and two I⁻"
+      },
+      "text": {
+        "ru": "У иона Pb²⁺ заряд 2+, поэтому ему нужны два иона I⁻. Они подходят к нему с двух сторон.",
+        "uz": "Pb²⁺ ionining zaryadi 2+, shuning uchun unga ikkita I⁻ ioni kerak. Ular unga ikki tomondan yaqinlashadi.",
+        "en": "The Pb²⁺ ion has a 2+ charge, so it needs two I⁻ ions. They approach it from two sides."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Ярко-жёлтый осадок",
+        "uz": "Yorqin sariq choʻkma",
+        "en": "A bright yellow precipitate"
+      },
+      "text": {
+        "ru": "Выпадает ярко-жёлтый <b>осадок</b> PbI₂. Цвет появился только тогда, когда ионы свинца и иода соединились.",
+        "uz": "Yorqin sariq <b>choʻkma</b> PbI₂ tushadi. Rang faqat qoʻrgʻoshin va yod ionlari birikkandagina paydo boʻldi.",
+        "en": "A bright yellow <b>precipitate</b> of PbI₂ forms. The colour appeared only when the lead and iodide ions joined."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы K⁺ и NO₃⁻ остались в растворе без изменений. В <b>сокращённом ионном уравнении</b> — ион свинца, два иодид-иона и осадок.",
+        "uz": "K⁺ va NO₃⁻ ionlari eritmada oʻzgarishsiz qoldi. <b>Qisqa ionli tenglamada</b> — qoʻrgʻoshin ioni, ikkita yodid ioni va choʻkma.",
+        "en": "The K⁺ and NO₃⁻ ions stayed in solution unchanged. The <b>net ionic equation</b> has a lead ion, two iodide ions and the precipitate."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Слои ионов",
+        "uz": "Ion qatlamlari",
+        "en": "Layers of ions"
+      },
+      "text": {
+        "ru": "Слой ионов Pb²⁺ зажат между двумя слоями ионов I⁻. У каждого иона свинца шесть соседей, а соседние «бутерброды» держатся слабо.",
+        "uz": "Pb²⁺ ionlari qatlami ikki qatlam I⁻ ionlari orasida joylashgan. Har bir qoʻrgʻoshin ionining oltita qoʻshnisi bor, qoʻshni qatlamlar esa kuchsiz ushlanadi.",
+        "en": "A layer of Pb²⁺ ions sits between two layers of I⁻ ions. Each lead ion has six neighbours, and neighbouring sandwiches hold together only weakly."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 6.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Иодид свинца(II) — жёлтое вещество. В горячей воде осадок растворяется, а при остывании падает золотыми блёстками — «золотой дождь».",
+        "uz": "Qoʻrgʻoshin(II) yodid — sariq modda. Issiq suvda choʻkma eriydi, soviganda esa oltin zarrachalar boʻlib tushadi — «oltin yomgʻir».",
+        "en": "Lead(II) iodide is a yellow substance. The precipitate dissolves in hot water and, on cooling, falls as golden spangles — “golden rain”."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Pb²⁺ и I⁻",
+        "uz": "ion bogʻ: Pb²⁺ va I⁻",
+        "en": "ionic bond: Pb²⁺ and I⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "слоистая решётка · у Pb²⁺ 6 соседей",
+        "uz": "qatlamli panjara · Pb²⁺ ning 6 ta qoʻshnisi",
+        "en": "layered lattice · Pb²⁺ has 6 neighbours"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "«золотой дождь» из горячей воды",
+        "uz": "issiq suvdan «oltin yomgʻir»",
+        "en": "“golden rain” from hot water"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: связь Pb–I считаем ионной, хотя она во многом ковалентная",
+        "uz": "Model: Pb–I bogʻini ion bogʻ deb olamiz, garchi u koʻp jihatdan kovalent boʻlsa ham",
+        "en": "Model: we treat the Pb–I bond as ionic, though it is largely covalent"
+      }
+    }
+  ],
+  "labels": {
+    "hot": {
+      "ru": "горячая вода",
+      "uz": "issiq suv",
+      "en": "hot water"
+    },
+    "cool": {
+      "ru": "остывает",
+      "uz": "soviydi",
+      "en": "cooling"
+    }
+  },
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "ярко-жёлтый осадок",
+      "uz": "yorqin sariq choʻkma",
+      "en": "bright yellow precipitate"
+    }
+  },
+  "unique": {
+    "beat": "goldenRain",
+    "text": {
+      "ru": "Жёлтый осадок исчезает в горячей воде и возвращается золотыми чешуйками — опыт «золотой дождь»",
+      "uz": "Sariq choʻkma issiq suvda yoʻqoladi va oltin tangachalar boʻlib qaytadi — «oltin yomgʻir» tajribasi",
+      "en": "The yellow precipitate vanishes in hot water and comes back as golden flakes — the “golden rain” experiment"
+    }
+  },
+  "textbook": {
+    "grade": 11,
+    "section": "§ 10",
+    "page": 55
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Pb²⁺",
+      "I⁻"
+    ],
+    "cn": [
+      6,
+      3
+    ]
+  }
+}

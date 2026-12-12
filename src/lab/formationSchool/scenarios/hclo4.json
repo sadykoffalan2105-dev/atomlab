@@ -1,0 +1,285 @@
+{
+  "v": 1,
+  "id": "hclo4",
+  "formula": "HClO₄",
+  "name": {
+    "ru": "Хлорная кислота",
+    "uz": "Perxlorat kislota",
+    "en": "Perchloric acid"
+  },
+  "cls": "acid",
+  "archetype": "exchangeSolution",
+  "variant": "volatile-acid",
+  "equation": {
+    "text": "KClO₄ + H₂SO₄ → KHSO₄ + HClO₄",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "KClO₄",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "перхлорат калия · кристаллы",
+        "uz": "kaliy perxlorat · kristallar",
+        "en": "potassium perchlorate · crystals"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "серная кислота · концентрированная",
+        "uz": "sulfat kislota · konsentrlangan",
+        "en": "sulfuric acid · concentrated"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "KHSO₄",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "HClO₄",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "KClO₄",
+        "solid": true,
+        "tint": null,
+        "ions": [
+          {
+            "f": "K⁺",
+            "n": 1
+          },
+          {
+            "f": "ClO₄⁻",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "f": "H₂SO₄",
+        "tint": null,
+        "conc": true,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 1
+          },
+          {
+            "f": "HSO₄⁻",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "ClO₄⁻",
+        "n": 1
+      },
+      {
+        "f": "H⁺",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "K⁺",
+      "HSO₄⁻"
+    ],
+    "sign": "distill",
+    "product": {
+      "f": "HClO₄",
+      "tint": null
+    },
+    "byproducts": [],
+    "mechanism": "protonToAnion",
+    "after": null
+  },
+  "final": {
+    "kind": "liquid",
+    "molecule": "HClO₄"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Кристаллы и крепкая кислота",
+        "uz": "Kristallar va kuchli kislota",
+        "en": "Crystals and strong acid"
+      },
+      "text": {
+        "ru": "Кристаллы перхлората калия заливают концентрированной серной кислотой и осторожно нагревают.",
+        "uz": "Kaliy perxlorat kristallari ustiga konsentrlangan sulfat kislota quyiladi va ehtiyotkorlik bilan qizdiriladi.",
+        "en": "Crystals of potassium perchlorate are covered with concentrated sulfuric acid and gently heated."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы соли и H⁺ кислоты",
+        "uz": "Tuz ionlari va kislotaning H⁺ i",
+        "en": "Ions of the salt and H⁺ of the acid"
+      },
+      "text": {
+        "ru": "В кристалле — ионы K⁺ и перхлорат-ионы ClO₄⁻: тетраэдр из четырёх атомов кислорода вокруг хлора. Кислота отдаёт ион H⁺.",
+        "uz": "Kristallda K⁺ ionlari va ClO₄⁻ perxlorat ionlari bor: xlor atrofida toʻrtta kislorod atomidan iborat tetraedr. Kislota H⁺ ionini beradi.",
+        "en": "The crystal holds K⁺ ions and perchlorate ions ClO₄⁻: a tetrahedron of four oxygen atoms around chlorine. The acid gives away an H⁺ ion."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "H⁺ — на один из четырёх O",
+        "uz": "H⁺ — toʻrtta O dan biriga",
+        "en": "H⁺ onto one of the four O"
+      },
+      "text": {
+        "ru": "Ион H⁺ присоединяется к одному из четырёх атомов кислорода перхлорат-иона. Неподелённая пара кислорода становится общей.",
+        "uz": "H⁺ ioni perxlorat ionining toʻrtta kislorod atomidan biriga birikadi. Kislorodning taqsimlanmagan jufti umumiy boʻladi.",
+        "en": "An H⁺ ion attaches to one of the four oxygen atoms of the perchlorate ion. A lone pair of that oxygen becomes shared."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Кислота улетает",
+        "uz": "Kislota uchib ketadi",
+        "en": "The acid distils off"
+      },
+      "text": {
+        "ru": "Получилась молекула хлорной кислоты HClO₄. Она летучая: при нагревании улетает из смеси и собирается в приёмнике.",
+        "uz": "Perxlorat kislota molekulasi HClO₄ hosil boʻldi. U uchuvchan: qizdirilganda aralashmadan uchib chiqib, yigʻgichda toʻplanadi.",
+        "en": "A molecule of perchloric acid HClO₄ has formed. It is volatile: on heating it leaves the mixture and collects in the receiver."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 7,
+      "title": {
+        "ru": "H–O–ClO₃",
+        "uz": "H–O–ClO₃",
+        "en": "H–O–ClO₃"
+      },
+      "text": {
+        "ru": "Атом хлора в центре тетраэдра из четырёх атомов кислорода, на одном из них — водород. Степень окисления хлора +7 — высшая.",
+        "uz": "Xlor atomi toʻrtta kislorod atomidan iborat tetraedr markazida, ulardan birida vodorod bor. Xlorning oksidlanish darajasi +7 — eng yuqorisi.",
+        "en": "The chlorine atom sits in the centre of a tetrahedron of four oxygen atoms, one of which carries hydrogen. The oxidation state of chlorine is +7 — its highest."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорная кислота — летучая жидкость, одна из самых сильных кислот. В воде она полностью распадается на ионы.",
+        "uz": "Perxlorat kislota — uchuvchan suyuqlik, eng kuchli kislotalardan biri. Suvda u ionlarga toʻliq ajraladi.",
+        "en": "Perchloric acid is a volatile liquid and one of the strongest acids. In water it splits into ions completely."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "Cl–O и O–H: ковалентные полярные",
+        "uz": "Cl–O va O–H: qutbli kovalent",
+        "en": "Cl–O and O–H: polar covalent"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "H–O–ClO₃ · тетраэдр вокруг Cl",
+        "uz": "H–O–ClO₃ · Cl atrofida tetraedr",
+        "en": "H–O–ClO₃ · a tetrahedron around Cl"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "жидкость · одна из сильнейших кислот",
+        "uz": "suyuqlik · eng kuchli kislotalardan biri",
+        "en": "liquid · one of the strongest acids"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: в концентрированной кислоте ионов мало; H⁺ отдают её молекулы",
+        "uz": "Sxema: konsentrlangan kislotada ionlar kam; H⁺ ni uning molekulalari beradi",
+        "en": "Diagram: concentrated acid has few ions; its molecules give away H⁺"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    }
+  ],
+  "labels": {
+    "receiver": {
+      "ru": "приёмник",
+      "uz": "yigʻgich",
+      "en": "receiver"
+    }
+  },
+  "facts": {
+    "state25": "liquid"
+  },
+  "unique": {
+    "beat": "strongestAcid",
+    "text": {
+      "ru": "Тетраэдр ClO₄⁻ получает H⁺ на один из четырёх кислородов — и одна из самых сильных кислот улетает в приёмник",
+      "uz": "ClO₄⁻ tetraedri toʻrtta kisloroddan biriga H⁺ oladi — eng kuchli kislotalardan biri yigʻgichga uchib oʻtadi",
+      "en": "The ClO₄⁻ tetrahedron gets an H⁺ on one of its four oxygens, and one of the strongest acids distils into the receiver"
+    }
+  },
+  "textbook": null,
+  "checks": {
+    "protons": 1
+  }
+}

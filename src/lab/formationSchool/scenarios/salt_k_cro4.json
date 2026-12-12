@@ -1,0 +1,338 @@
+{
+  "v": 1,
+  "id": "salt_k_cro4",
+  "formula": "K₂CrO₄",
+  "name": {
+    "ru": "Хромат калия",
+    "uz": "Kaliy xromati",
+    "en": "Potassium chromate"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "split-anion",
+  "equation": {
+    "text": "K₂Cr₂O₇ + 2KOH → 2K₂CrO₄ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "K₂Cr₂O₇",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "дихромат калия · раствор",
+        "uz": "kaliy dixromat · eritma",
+        "en": "potassium dichromate · solution"
+      }
+    },
+    {
+      "f": "KOH",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид калия · раствор",
+        "uz": "kaliy gidroksid · eritma",
+        "en": "potassium hydroxide · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "K₂CrO₄",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "K₂Cr₂O₇",
+        "tint": "orange",
+        "ions": [
+          {
+            "f": "K⁺",
+            "n": 2
+          },
+          {
+            "f": "Cr₂O₇²⁻",
+            "n": 1,
+            "tint": "orange"
+          }
+        ]
+      },
+      {
+        "f": "KOH",
+        "tint": null,
+        "ions": [
+          {
+            "f": "K⁺",
+            "n": 2
+          },
+          {
+            "f": "OH⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Cr₂O₇²⁻",
+        "n": 1
+      },
+      {
+        "f": "OH⁻",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "K⁺"
+    ],
+    "sign": "color",
+    "product": {
+      "f": "K₂CrO₄",
+      "tint": "yellow",
+      "texture": "crystals",
+      "anion": "CrO₄²⁻"
+    },
+    "byproducts": [
+      {
+        "f": "H₂O",
+        "sign": "weak"
+      }
+    ],
+    "mechanism": "split",
+    "intermediate": {
+      "f": "HCrO₄⁻",
+      "n": 1
+    },
+    "after": {
+      "text": "reversible",
+      "see": "salt_k2cr2o7",
+      "from": "orange",
+      "to": "yellow"
+    },
+    "ionicFull": "4K⁺ + Cr₂O₇²⁻ + 2OH⁻ → 4K⁺ + 2CrO₄²⁻ + H₂O",
+    "ionicNet": "Cr₂O₇²⁻ + 2OH⁻ → 2CrO₄²⁻ + H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "K⁺",
+        "n": 2
+      },
+      {
+        "f": "CrO₄²⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "yellow",
+    "source": "ионная решётка катионов и многоатомных ионов; CrO₄²⁻: тетраэдр; Cr⁺⁶: две Cr=O, две Cr–O⁻"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Оранжевый раствор и щёлочь",
+        "uz": "Toʻq sariq eritma va ishqor",
+        "en": "An orange solution and an alkali"
+      },
+      "text": {
+        "ru": "Раствор дихромата калия — оранжевый. К нему приливают бесцветный раствор гидроксида калия.",
+        "uz": "Kaliy dixromat eritmasi — toʻq sariq. Unga rangsiz kaliy gidroksid eritmasi quyiladi.",
+        "en": "Potassium dichromate solution is orange. Colourless potassium hydroxide solution is added to it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "Оранжевый цвет даёт дихромат-ион Cr₂O₇²⁻: два тетраэдра, соединённые общим атомом кислорода. Щёлочь принесла ионы OH⁻.",
+        "uz": "Toʻq sariq rangni dixromat ioni Cr₂O₇²⁻ beradi: umumiy kislorod atomi bilan bogʻlangan ikkita tetraedr. Ishqor OH⁻ ionlarini olib keldi.",
+        "en": "The orange colour comes from the dichromate ion Cr₂O₇²⁻: two tetrahedra joined by a shared oxygen atom. The alkali has brought OH⁻ ions."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "OH⁻ рвёт мостик",
+        "uz": "OH⁻ koʻprikni uzadi",
+        "en": "OH⁻ breaks the bridge"
+      },
+      "text": {
+        "ru": "Первый ион OH⁻ присоединяется к атому хрома, и мостик Cr–O–Cr рвётся. Второй ион OH⁻ забирает у этой половинки ион H⁺.",
+        "uz": "Birinchi OH⁻ ioni xrom atomiga birikadi va Cr–O–Cr koʻprigi uziladi. Ikkinchi OH⁻ ioni shu yarmidan H⁺ ionini oladi.",
+        "en": "The first OH⁻ ion attaches to a chromium atom, and the Cr–O–Cr bridge breaks. The second OH⁻ ion takes an H⁺ ion from that half."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Раствор жёлтый",
+        "uz": "Eritma sariq",
+        "en": "The solution turns yellow"
+      },
+      "text": {
+        "ru": "Получились два отдельных тетраэдра CrO₄²⁻ и молекула воды. Раствор из оранжевого стал жёлтым.",
+        "uz": "Ikkita alohida CrO₄²⁻ tetraedri va bir molekula suv hosil boʻldi. Eritma toʻq sariqdan sariqqa oʻtdi.",
+        "en": "Two separate CrO₄²⁻ tetrahedra and a water molecule have formed. The solution turns from orange to yellow."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы K⁺ в реакции не изменились. В <b>сокращённом ионном уравнении</b> — дихромат-ион, два иона OH⁻, два хромат-иона и вода.",
+        "uz": "K⁺ ionlari reaksiyada oʻzgarmadi. <b>Qisqa ionli tenglamada</b> — dixromat ioni, ikkita OH⁻ ioni, ikkita xromat ioni va suv.",
+        "en": "The K⁺ ions did not change in the reaction. The <b>net ionic equation</b> has a dichromate ion, two OH⁻ ions, two chromate ions and water."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Хромат-ион",
+        "uz": "Xromat ioni",
+        "en": "The chromate ion"
+      },
+      "text": {
+        "ru": "Хромат-ион CrO₄²⁻ — тетраэдр: атом хрома в центре, четыре атома кислорода по вершинам. Степень окисления хрома по-прежнему +6.",
+        "uz": "Xromat ioni CrO₄²⁻ — tetraedr: markazda xrom atomi, uchlarida toʻrtta kislorod atomi. Xromning oksidlanish darajasi avvalgidek +6.",
+        "en": "The chromate ion CrO₄²⁻ is a tetrahedron: chromium in the centre, four oxygen atoms at the corners. The oxidation state of chromium is still +6."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хромат калия — жёлтые кристаллы. Реакция обратима: от кислоты раствор снова становится оранжевым.",
+        "uz": "Kaliy xromat — sariq kristallar. Reaksiya qaytar: kislota taʼsirida eritma yana toʻq sariq boʻladi.",
+        "en": "Potassium chromate forms yellow crystals. The reaction is reversible: acid turns the solution orange again."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: K⁺ и CrO₄²⁻",
+        "uz": "ion bogʻ: K⁺ va CrO₄²⁻",
+        "en": "ionic bond: K⁺ and CrO₄²⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "CrO₄²⁻ — тетраэдр · хром +6",
+        "uz": "CrO₄²⁻ — tetraedr · xrom +6",
+        "en": "CrO₄²⁻ — a tetrahedron · chromium +6"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "жёлтые кристаллы · ядовит",
+        "uz": "sariq kristallar · zaharli",
+        "en": "yellow crystals · poisonous"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "жёлтые кристаллы",
+      "uz": "sariq kristallar",
+      "en": "yellow crystals"
+    }
+  },
+  "unique": {
+    "beat": "orangeToYellow",
+    "text": {
+      "ru": "Щёлочь разрезает оранжевый дихромат-ион по кислородному мостику на два жёлтых хромат-иона",
+      "uz": "Ishqor toʻq sariq dixromat ionini kislorod koʻprigidan ikkita sariq xromat ioniga ajratadi",
+      "en": "Alkali cuts the orange dichromate ion at its oxygen bridge into two yellow chromate ions"
+    }
+  },
+  "textbook": {
+    "grade": 11,
+    "section": "§ 28",
+    "page": 132
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "K⁺",
+      "CrO₄²⁻"
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "v": 1,
+  "id": "h2sio3",
+  "formula": "H₂SiO₃",
+  "name": {
+    "ru": "Кремниевая кислота",
+    "uz": "Silikat kislota",
+    "en": "Silicic acid"
+  },
+  "cls": "acid",
+  "archetype": "exchangeSolution",
+  "variant": "gel-polymer",
+  "equation": {
+    "text": "Na₂SiO₃ + 2HCl → 2NaCl + H₂SiO₃↓",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Na₂SiO₃",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "силикат натрия · раствор",
+        "uz": "natriy silikat · eritma",
+        "en": "sodium silicate · solution"
+      }
+    },
+    {
+      "f": "HCl",
+      "n": 2,
+      "state": "aq",
+      "label": {
+        "ru": "соляная кислота · раствор",
+        "uz": "xlorid kislota · eritma",
+        "en": "hydrochloric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "NaCl",
+      "n": 2,
+      "state": "aq"
+    },
+    {
+      "f": "H₂SiO₃",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Na₂SiO₃",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Na⁺",
+            "n": 2
+          },
+          {
+            "f": "SiO₃²⁻",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "f": "HCl",
+        "tint": null,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 2
+          },
+          {
+            "f": "Cl⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "SiO₃²⁻",
+        "n": 1
+      },
+      {
+        "f": "H⁺",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "Na⁺",
+      "Cl⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "H₂SiO₃",
+      "tint": null,
+      "texture": "gel"
+    },
+    "byproducts": [],
+    "mechanism": "protonToAnion",
+    "after": null,
+    "ionicFull": "2Na⁺ + SiO₃²⁻ + 2H⁺ + 2Cl⁻ → 2Na⁺ + 2Cl⁻ + H₂SiO₃↓",
+    "ionicNet": "2H⁺ + SiO₃²⁻ → H₂SiO₃↓"
+  },
+  "final": {
+    "kind": "chain",
+    "unit": "SiO₄",
+    "links": 3,
+    "side": "O–H",
+    "habit": "gel"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор силиката натрия — «жидкое стекло» — бесцветный и вязкий. К нему приливают соляную кислоту.",
+        "uz": "Natriy silikat eritmasi — «suyuq shisha» — rangsiz va qovushqoq. Unga xlorid kislota quyiladi.",
+        "en": "Sodium silicate solution — “water glass” — is colourless and thick. Hydrochloric acid is added to it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе ионы Na⁺ и силикат-ионы SiO₃²⁻, ионы H⁺ и Cl⁻. В силикат-ионах атом кремния окружён атомами кислорода.",
+        "uz": "Eritmada Na⁺ ionlari va SiO₃²⁻ silikat ionlari, H⁺ va Cl⁻ ionlari bor. Silikat ionlarida kremniy atomi kislorod atomlari bilan oʻralgan.",
+        "en": "The solution holds Na⁺ ions and silicate ions SiO₃²⁻, H⁺ and Cl⁻ ions. In silicate ions a silicon atom is surrounded by oxygen atoms."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "H⁺ садятся на кислород",
+        "uz": "H⁺ ionlari kislorodga oʻtiradi",
+        "en": "H⁺ ions settle on oxygen"
+      },
+      "text": {
+        "ru": "Ионы H⁺ присоединяются к атомам кислорода с отрицательным зарядом. На цепочках силиката появляются группы O–H.",
+        "uz": "H⁺ ionlari manfiy zaryadli kislorod atomlariga birikadi. Silikat zanjirlarida O–H guruhlari paydo boʻladi.",
+        "en": "H⁺ ions attach to the negatively charged oxygen atoms. O–H groups appear on the silicate chains."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Раствор застывает",
+        "uz": "Eritma qotadi",
+        "en": "The solution sets"
+      },
+      "text": {
+        "ru": "Цепочки без заряда больше не отталкиваются и сцепляются друг с другом. Раствор застывает в студень — это <b>осадок</b>-гель.",
+        "uz": "Zaryadsiz zanjirlar endi itarishmaydi va bir-biriga ilashadi. Eritma iviqqa aylanib qotadi — bu gelsimon <b>choʻkma</b>.",
+        "en": "Chains with no charge no longer repel each other and link together. The solution sets into a jelly — a gel <b>precipitate</b>."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Ионы Na⁺ и Cl⁻ остались в растворе. В <b>сокращённом ионном уравнении</b> — два иона H⁺, силикат-ион и кислота.",
+        "uz": "Na⁺ va Cl⁻ ionlari eritmada qoldi. <b>Qisqa ionli tenglamada</b> — ikkita H⁺ ioni, silikat ioni va kislota.",
+        "en": "The Na⁺ and Cl⁻ ions stayed in solution. The <b>net ionic equation</b> has two H⁺ ions, a silicate ion and the acid."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Цепь тетраэдров",
+        "uz": "Tetraedrlar zanjiri",
+        "en": "A chain of tetrahedra"
+      },
+      "text": {
+        "ru": "У каждого атома кремния четыре атома кислорода, два из них общие с соседями. Поэтому на один атом Si приходится три атома O.",
+        "uz": "Har bir kremniy atomida toʻrtta kislorod atomi bor, ulardan ikkitasi qoʻshnilar bilan umumiy. Shuning uchun bitta Si atomiga uchta O atomi toʻgʻri keladi.",
+        "en": "Each silicon atom has four oxygen atoms, two of them shared with neighbours. So there are three O atoms for each Si atom."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Кремниевая кислота — студенистый осадок, в воде не растворяется. Это очень слабая кислота; её формула — простейшая.",
+        "uz": "Silikat kislota — iviqsimon choʻkma, suvda erimaydi. Bu juda kuchsiz kislota; uning formulasi — eng oddiy formula.",
+        "en": "Silicic acid is a jelly-like precipitate that does not dissolve in water. It is a very weak acid; its formula is the simplest one."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "Si–O: ковалентная полярная связь",
+        "uz": "Si–O: qutbli kovalent bogʻ",
+        "en": "Si–O: polar covalent bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "полимер · формула простейшая",
+        "uz": "polimer · eng oddiy formula",
+        "en": "polymer · simplest formula"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "студенистый осадок · слабая кислота",
+        "uz": "iviqsimon choʻkma · kuchsiz kislota",
+        "en": "jelly-like precipitate · weak acid"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: силикат-ион показан цепочкой тетраэдров; состав геля переменный",
+        "uz": "Sxema: silikat ioni tetraedrlar zanjiri sifatida koʻrsatilgan; gel tarkibi oʻzgaruvchan",
+        "en": "Diagram: the silicate ion is shown as a chain of tetrahedra; the gel varies in composition"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: показан короткий отрезок цепи; настоящие цепи длинные и сшиты между собой",
+        "uz": "Model: zanjirning qisqa boʻlagi koʻrsatilgan; haqiqiy zanjirlar uzun va oʻzaro tikilgan",
+        "en": "Model: a short piece of chain is shown; real chains are long and cross-linked"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "студенистый осадок",
+      "uz": "iviqsimon choʻkma",
+      "en": "jelly-like precipitate"
+    }
+  },
+  "unique": {
+    "beat": "silicaGel",
+    "text": {
+      "ru": "Прозрачный раствор на глазах застывает в студень: цепи тетраэдров SiO₄ обрастают группами O–H и сцепляются",
+      "uz": "Tiniq eritma koʻz oldida iviqqa aylanadi: SiO₄ tetraedrlari zanjirlari O–H guruhlari bilan qoplanib, bir-biriga ilashadi",
+      "en": "A clear solution sets into a jelly before your eyes: chains of SiO₄ tetrahedra gain O–H groups and link together"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 13",
+    "page": 64
+  },
+  "checks": {
+    "protons": 2
+  }
+}

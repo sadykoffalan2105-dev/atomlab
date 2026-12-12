@@ -1,0 +1,267 @@
+{
+  "v": 1,
+  "id": "tb_ph3",
+  "formula": "PH₃",
+  "name": {
+    "ru": "Фосфин",
+    "uz": "Fosfin",
+    "en": "Phosphine"
+  },
+  "cls": "binary",
+  "archetype": "protonTransfer",
+  "variant": "hydrolysis",
+  "equation": {
+    "text": "Ca₃P₂ + 6H₂O → 3Ca(OH)₂ + 2PH₃↑",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Ca₃P₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "фосфид кальция · кристаллы",
+        "uz": "kalsiy fosfid · kristallar",
+        "en": "calcium phosphide · crystals"
+      }
+    },
+    {
+      "f": "H₂O",
+      "n": 6,
+      "state": "l",
+      "label": {
+        "ru": "вода",
+        "uz": "suv",
+        "en": "water"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ca(OH)₂",
+      "n": 3,
+      "state": "s"
+    },
+    {
+      "f": "PH₃",
+      "n": 2,
+      "state": "g"
+    }
+  ],
+  "focus": {
+    "acceptor": {
+      "f": "P³⁻",
+      "atom": "P",
+      "kind": "ion",
+      "from": "Ca₃P₂",
+      "n": 2,
+      "lonePairs": 4,
+      "becomes": {
+        "f": "PH₃",
+        "shape": "pyramid",
+        "angle": 93.5,
+        "lonePairs": 1
+      }
+    },
+    "donor": {
+      "f": "H₂O",
+      "protons": 1,
+      "n": 6,
+      "anion": "OH⁻",
+      "medium": "water"
+    },
+    "transfers": 6,
+    "cation": null,
+    "anion": {
+      "f": "OH⁻",
+      "n": 6,
+      "with": "Ca²⁺"
+    },
+    "pre": null,
+    "sign": "gasSmell"
+  },
+  "final": {
+    "kind": "gas",
+    "molecule": "PH₃",
+    "count": 6
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Фосфид кальция и вода",
+        "uz": "Kalsiy fosfid va suv",
+        "en": "Calcium phosphide and water"
+      },
+      "text": {
+        "ru": "Фосфид кальция — кристалл из ионов Ca²⁺ и P³⁻. На него капают воду.",
+        "uz": "Kalsiy fosfid — Ca²⁺ va P³⁻ ionlaridan iborat kristall. Unga suv tomiziladi.",
+        "en": "Calcium phosphide is a crystal of Ca²⁺ and P³⁻ ions. Water is dripped onto it."
+      }
+    },
+    {
+      "id": "lonePair",
+      "dur": 6,
+      "title": {
+        "ru": "Четыре пары иона P³⁻",
+        "uz": "P³⁻ ionining toʻrt jufti",
+        "en": "Four pairs of the P³⁻ ion"
+      },
+      "text": {
+        "ru": "У иона P³⁻ на внешнем слое восемь электронов — четыре пары, и все свободны. В молекуле воды у атомов водорода заряд δ+.",
+        "uz": "P³⁻ ionining tashqi qavatida sakkizta elektron — toʻrtta juft bor, hammasi boʻsh. Suv molekulasida vodorod atomlarida δ+ zaryad bor.",
+        "en": "The P³⁻ ion has eight electrons in its outer shell — four pairs, all free. In a water molecule the hydrogen atoms carry a δ+ charge."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 7.5,
+      "title": {
+        "ru": "Три H⁺ — по одному",
+        "uz": "Uchta H⁺ — birin-ketin",
+        "en": "Three H⁺ — one at a time"
+      },
+      "text": {
+        "ru": "Ион P³⁻ отрывает ион H⁺ у молекулы воды, потом у второй и у третьей. От каждой молекулы воды остаётся ион OH⁻.",
+        "uz": "P³⁻ ioni suv molekulasidan H⁺ ionini uzib oladi, keyin ikkinchisidan va uchinchisidan. Har bir suv molekulasidan OH⁻ ioni qoladi.",
+        "en": "The P³⁻ ion pulls an H⁺ ion off a water molecule, then off a second and a third. Each water molecule is left as an OH⁻ ion."
+      }
+    },
+    {
+      "id": "cation",
+      "dur": 6,
+      "title": {
+        "ru": "Пирамида PH₃",
+        "uz": "PH₃ piramidasi",
+        "en": "The PH₃ pyramid"
+      },
+      "text": {
+        "ru": "Три пары иона стали общими с водородом, четвёртая осталась неподелённой. Молекула фосфина PH₃ — пирамида с углом 93,5°.",
+        "uz": "Ionning uchta jufti vodorod bilan umumiy boʻldi, toʻrtinchisi taqsimlanmagan holda qoldi. Fosfin molekulasi PH₃ — burchagi 93,5° boʻlgan piramida.",
+        "en": "Three of the pairs are now shared with hydrogen; the fourth is still a lone pair. The phosphine molecule PH₃ is a pyramid with an angle of 93.5°."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Что осталось",
+        "uz": "Nima qoldi",
+        "en": "What is left"
+      },
+      "text": {
+        "ru": "Ионы Ca²⁺ и OH⁻ остаются вместе — это гидроксид кальция. Молекулы фосфина собираются в пузырьки и уходят вверх.",
+        "uz": "Ca²⁺ va OH⁻ ionlari birga qoladi — bu kalsiy gidroksid. Fosfin molekulalari pufakchalarga yigʻilib, yuqoriga koʻtariladi.",
+        "en": "The Ca²⁺ and OH⁻ ions stay together — this is calcium hydroxide. The phosphine molecules gather into bubbles and rise."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Фосфин — бесцветный ядовитый газ с неприятным запахом. Полученный так газ на воздухе вспыхивает сам.",
+        "uz": "Fosfin — yoqimsiz hidli rangsiz zaharli gaz. Shu yoʻl bilan olingan gaz havoda oʻz-oʻzidan alangalanadi.",
+        "en": "Phosphine is a colourless poisonous gas with an unpleasant smell. Gas made this way catches fire in air by itself."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.4,
+      "text": {
+        "ru": "P–H: ковалентная, почти неполярная",
+        "uz": "P–H: kovalent, deyarli qutbsiz",
+        "en": "P–H: covalent, almost non-polar"
+      }
+    },
+    {
+      "step": "cation",
+      "at": 3.2,
+      "text": {
+        "ru": "пирамида · неподелённая пара у P",
+        "uz": "piramida · P da taqsimlanmagan juft",
+        "en": "pyramid · lone pair on P"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветный ядовитый газ",
+        "uz": "rangsiz zaharli gaz",
+        "en": "colourless poisonous gas"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "lonePair",
+        "proton",
+        "cation"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: молекулы увеличены в миллионы раз",
+        "uz": "Model: molekulalar millionlab marta kattalashtirilgan",
+        "en": "Model: molecules are enlarged millions of times"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "gas",
+    "color": {
+      "ru": "бесцветный газ",
+      "uz": "rangsiz gaz",
+      "en": "colourless gas"
+    }
+  },
+  "unique": {
+    "beat": "p3minusTakes3H",
+    "text": {
+      "ru": "Ион P³⁻ один за другим забирает три иона H⁺ у трёх молекул воды и улетает ядовитым газом",
+      "uz": "P³⁻ ioni uchta suv molekulasidan birin-ketin uchta H⁺ ionini oladi va zaharli gaz boʻlib uchib ketadi",
+      "en": "A P³⁻ ion takes three H⁺ ions, one after another, from three water molecules and flies off as a poisonous gas"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 40",
+    "page": 176
+  },
+  "checks": {
+    "sharedPairs": 3,
+    "lonePairs": 1,
+    "angle": 93.5,
+    "protons": 6
+  }
+}

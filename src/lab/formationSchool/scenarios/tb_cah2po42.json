@@ -1,0 +1,314 @@
+{
+  "v": 1,
+  "id": "tb_cah2po42",
+  "formula": "Ca(H₂PO₄)₂",
+  "name": {
+    "ru": "Дигидрофосфат кальция",
+    "uz": "Kalsiy digidrofosfati",
+    "en": "Calcium dihydrogen phosphate"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "proton-to-anion",
+  "equation": {
+    "text": "Ca₃(PO₄)₂ + 4H₃PO₄ → 3Ca(H₂PO₄)₂",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Ca₃(PO₄)₂",
+      "n": 1,
+      "state": "s",
+      "label": {
+        "ru": "фосфат кальция · порошок",
+        "uz": "kalsiy fosfat · kukun",
+        "en": "calcium phosphate · powder"
+      }
+    },
+    {
+      "f": "H₃PO₄",
+      "n": 4,
+      "state": "aq",
+      "label": {
+        "ru": "фосфорная кислота · раствор",
+        "uz": "ortofosfat kislota · eritma",
+        "en": "phosphoric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ca(H₂PO₄)₂",
+      "n": 3,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Ca₃(PO₄)₂",
+        "solid": true,
+        "tint": "white",
+        "ions": [
+          {
+            "f": "Ca²⁺",
+            "n": 3
+          },
+          {
+            "f": "PO₄³⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "H₃PO₄",
+        "tint": null,
+        "weak": true,
+        "ions": [
+          {
+            "f": "H₃PO₄",
+            "n": 4
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Ca₃(PO₄)₂",
+        "n": 1
+      },
+      {
+        "f": "H₃PO₄",
+        "n": 4
+      }
+    ],
+    "spectators": [],
+    "sign": "dissolve",
+    "product": {
+      "f": "Ca(H₂PO₄)₂",
+      "tint": null,
+      "texture": "crystals",
+      "anion": "H₂PO₄⁻"
+    },
+    "byproducts": [],
+    "mechanism": "protonToAnion",
+    "after": null,
+    "ionicFull": "Ca₃(PO₄)₂ + 4H₃PO₄ → 3Ca²⁺ + 6H₂PO₄⁻",
+    "ionicNet": "Ca₃(PO₄)₂ + 4H₃PO₄ → 3Ca²⁺ + 6H₂PO₄⁻"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ca²⁺",
+        "n": 1
+      },
+      {
+        "f": "H₂PO₄⁻",
+        "n": 2
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; H₂PO₄⁻: тетраэдр; одна P=O, одна P–O⁻, две P–O–H"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Фосфат и кислота",
+        "uz": "Fosfat va kislota",
+        "en": "A phosphate and an acid"
+      },
+      "text": {
+        "ru": "Фосфат кальция — белый порошок, в воде он не растворяется. Его обрабатывают раствором фосфорной кислоты.",
+        "uz": "Kalsiy fosfat — oq kukun, u suvda erimaydi. Unga ortofosfat kislota eritmasi bilan ishlov beriladi.",
+        "en": "Calcium phosphate is a white powder that does not dissolve in water. It is treated with phosphoric acid solution."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы и молекулы",
+        "uz": "Ionlar va molekulalar",
+        "en": "Ions and molecules"
+      },
+      "text": {
+        "ru": "В порошке — ионы Ca²⁺ и фосфат-ионы PO₄³⁻ с зарядом 3−. Фосфорная кислота распадается на ионы лишь частично: в растворе в основном её молекулы.",
+        "uz": "Kukunda Ca²⁺ ionlari va zaryadi 3− boʻlgan PO₄³⁻ fosfat ionlari bor. Ortofosfat kislota ionlarga qisman ajraladi: eritmada asosan uning molekulalari bor.",
+        "en": "The powder holds Ca²⁺ ions and phosphate ions PO₄³⁻ with a 3− charge. Phosphoric acid splits into ions only partly: the solution holds mostly its molecules."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два H⁺ для фосфат-иона",
+        "uz": "Fosfat ioni uchun ikkita H⁺",
+        "en": "Two H⁺ for the phosphate ion"
+      },
+      "text": {
+        "ru": "Две молекулы кислоты отдают фосфат-иону по одному иону H⁺. Ион H⁺ садится на атом кислорода — получается группа O–H.",
+        "uz": "Ikki kislota molekulasi fosfat ioniga bittadan H⁺ ioni beradi. H⁺ ioni kislorod atomiga oʻtiradi — O–H guruhi hosil boʻladi.",
+        "en": "Two acid molecules each give one H⁺ ion to the phosphate ion. The H⁺ ion settles on an oxygen atom, making an O–H group."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Порошок растворяется",
+        "uz": "Kukun eriydi",
+        "en": "The powder dissolves"
+      },
+      "text": {
+        "ru": "И фосфат-ион, и обе молекулы кислоты стали одинаковыми ионами H₂PO₄⁻. Их заряд всего 1−, и порошок переходит в раствор.",
+        "uz": "Fosfat ioni ham, ikkala kislota molekulasi ham bir xil H₂PO₄⁻ ionlariga aylandi. Ularning zaryadi atigi 1−, va kukun eritmaga oʻtadi.",
+        "en": "The phosphate ion and both acid molecules have become identical H₂PO₄⁻ ions. Their charge is only 1−, and the powder passes into solution."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Ионное уравнение",
+        "uz": "Ionli tenglama",
+        "en": "Ionic equation"
+      },
+      "text": {
+        "ru": "Зрителей здесь нет. В <b>ионном уравнении</b> порошок и кислота записаны целиком, а справа — ионы кальция и дигидрофосфат-ионы.",
+        "uz": "Bu yerda tomoshabin ionlar yoʻq. <b>Ionli tenglamada</b> kukun va kislota butun yozilgan, oʻngda esa kalsiy ionlari va digidrofosfat ionlari.",
+        "en": "There are no spectators here. In the <b>ionic equation</b> the powder and the acid are written whole, with calcium ions and dihydrogen phosphate ions on the right."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Ион H₂PO₄⁻",
+        "uz": "H₂PO₄⁻ ioni",
+        "en": "The H₂PO₄⁻ ion"
+      },
+      "text": {
+        "ru": "Ион H₂PO₄⁻ — тетраэдр: атом фосфора в центре, вокруг четыре атома кислорода, на двух из них — атомы водорода.",
+        "uz": "H₂PO₄⁻ ioni — tetraedr: markazda fosfor atomi, atrofida toʻrtta kislorod atomi, ulardan ikkitasida vodorod atomlari bor.",
+        "en": "The H₂PO₄⁻ ion is a tetrahedron: phosphorus in the centre, four oxygen atoms around it, and hydrogen atoms on two of them."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Дигидрофосфат кальция — белые кристаллы, растворимые в воде. Это двойной суперфосфат: растения берут из него фосфор.",
+        "uz": "Kalsiy digidrofosfat — suvda eriydigan oq kristallar. Bu qoʻsh superfosfat: oʻsimliklar undan fosfor oladi.",
+        "en": "Calcium dihydrogen phosphate forms white crystals that dissolve in water. It is double superphosphate: plants take phosphorus from it."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Ca²⁺ и H₂PO₄⁻",
+        "uz": "ion bogʻ: Ca²⁺ va H₂PO₄⁻",
+        "en": "ionic bond: Ca²⁺ and H₂PO₄⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "кислая соль: в анионе два атома H",
+        "uz": "nordon tuz: anionda ikkita H atomi",
+        "en": "acid salt: two H atoms in the anion"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "двойной суперфосфат · удобрение",
+        "uz": "qoʻsh superfosfat · oʻgʻit",
+        "en": "double superphosphate · fertiliser"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 2; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 2 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 2 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "superphosphate",
+    "text": {
+      "ru": "Нерастворимый фосфат становится растворимым: ион PO₄³⁻ получает два H⁺, и его заряд падает с 3− до 1−",
+      "uz": "Erimaydigan fosfat eriydigan boʻladi: PO₄³⁻ ioni ikkita H⁺ oladi va zaryadi 3− dan 1− gacha kamayadi",
+      "en": "An insoluble phosphate becomes soluble: the PO₄³⁻ ion gets two H⁺ and its charge drops from 3− to 1−"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 43",
+    "page": 191
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ca²⁺",
+      "H₂PO₄⁻"
+    ]
+  }
+}

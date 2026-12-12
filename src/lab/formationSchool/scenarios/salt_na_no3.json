@@ -1,0 +1,317 @@
+{
+  "v": 1,
+  "id": "salt_na_no3",
+  "formula": "NaNO₃",
+  "name": {
+    "ru": "Нитрат натрия",
+    "uz": "Natriy nitrati",
+    "en": "Sodium nitrate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "strong-1",
+  "equation": {
+    "text": "NaOH + HNO₃ → NaNO₃ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "NaOH",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "гидроксид натрия · раствор",
+        "uz": "natriy gidroksid · eritma",
+        "en": "sodium hydroxide · solution"
+      }
+    },
+    {
+      "f": "HNO₃",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "азотная кислота · раствор",
+        "uz": "nitrat kislota · eritma",
+        "en": "nitric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "NaNO₃",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "HNO₃",
+      "n": 1,
+      "ions": [
+        {
+          "f": "H⁺",
+          "n": 1
+        },
+        {
+          "f": "NO₃⁻",
+          "n": 1
+        }
+      ]
+    },
+    "base": {
+      "f": "NaOH",
+      "n": 1,
+      "soluble": true,
+      "tint": null,
+      "ions": [
+        {
+          "f": "Na⁺",
+          "n": 1
+        },
+        {
+          "f": "OH⁻",
+          "n": 1
+        }
+      ]
+    },
+    "protons": 1,
+    "stepwise": null,
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "Na⁺",
+        "n": 1
+      },
+      "anion": {
+        "f": "NO₃⁻",
+        "n": 1,
+        "shape": "trigonalPlanar"
+      }
+    },
+    "indicator": null,
+    "isolate": "evaporate",
+    "solutionTint": {
+      "before": null,
+      "after": null
+    },
+    "ionicFull": "Na⁺ + OH⁻ + H⁺ + NO₃⁻ → Na⁺ + NO₃⁻ + H₂O",
+    "ionicNet": "H⁺ + OH⁻ → H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Na⁺",
+        "n": 1
+      },
+      {
+        "f": "NO₃⁻",
+        "n": 1
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; NO₃⁻: плоский треугольник; одна N=O, одна N–O⁻, одна N→O (донорно-акцепторная, §15/§37)"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Щёлочь и кислота",
+        "uz": "Ishqor va kislota",
+        "en": "An alkali and an acid"
+      },
+      "text": {
+        "ru": "К раствору гидроксида натрия приливают раствор азотной кислоты. Оба раствора бесцветные, смесь слегка теплеет.",
+        "uz": "Natriy gidroksid eritmasiga nitrat kislota eritmasi quyiladi. Ikkala eritma ham rangsiz, aralashma biroz iliydi.",
+        "en": "Nitric acid solution is added to sodium hydroxide solution. Both solutions are colourless; the mixture warms slightly."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворах",
+        "uz": "Eritmalardagi ionlar",
+        "en": "Ions in the solutions"
+      },
+      "text": {
+        "ru": "В щёлочи — ионы Na⁺ и OH⁻, в кислоте — ионы H⁺ и нитрат-ионы NO₃⁻. Нитрат-ион — плоский треугольник.",
+        "uz": "Ishqorda Na⁺ va OH⁻ ionlari, kislotada H⁺ ionlari va NO₃⁻ nitrat ionlari bor. Nitrat ioni — yassi uchburchak.",
+        "en": "The alkali holds Na⁺ and OH⁻ ions; the acid holds H⁺ ions and nitrate ions NO₃⁻. The nitrate ion is a flat triangle."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "Вся реакция — один шаг",
+        "uz": "Butun reaksiya — bir qadam",
+        "en": "The whole reaction is one step"
+      },
+      "text": {
+        "ru": "Ион H⁺ присоединяется к паре кислорода иона OH⁻ — получается молекула воды. Больше в <b>реакции нейтрализации</b> ничего не меняется.",
+        "uz": "H⁺ ioni OH⁻ ionidagi kislorodning juftiga birikadi — suv molekulasi hosil boʻladi. <b>Neytrallanish reaksiyasida</b> boshqa hech narsa oʻzgarmaydi.",
+        "en": "An H⁺ ion attaches to a pair of the oxygen in an OH⁻ ion, and a water molecule forms. Nothing else changes in <b>neutralisation</b>."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Нитрат-ион — «зритель»",
+        "uz": "Nitrat ioni — «tomoshabin»",
+        "en": "The nitrate ion is a spectator"
+      },
+      "text": {
+        "ru": "Плоские нитрат-ионы и ионы Na⁺ остались такими же, как были. Они только «смотрели» на реакцию.",
+        "uz": "Yassi nitrat ionlari va Na⁺ ionlari qanday boʻlsa, shundayligicha qoldi. Ular reaksiyani faqat «tomosha qildi».",
+        "en": "The flat nitrate ions and the Na⁺ ions stayed just as they were. They only “watched” the reaction."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Выпаривание",
+        "uz": "Bugʻlatish",
+        "en": "Evaporation"
+      },
+      "text": {
+        "ru": "Воду выпаривают, и «зрители» собираются в кристалл: каждый ион Na⁺ окружён нитрат-ионами, каждый нитрат-ион — ионами Na⁺.",
+        "uz": "Suv bugʻlatiladi va «tomoshabinlar» kristallga yigʻiladi: har bir Na⁺ ioni nitrat ionlari bilan, har bir nitrat ioni Na⁺ ionlari bilan oʻralgan.",
+        "en": "The water is evaporated, and the spectators gather into a crystal: each Na⁺ ion is surrounded by nitrate ions, each nitrate ion by Na⁺ ions."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Нитрат натрия — бесцветные кристаллы, очень хорошо растворимые в воде. Это натриевая селитра, азотное удобрение.",
+        "uz": "Natriy nitrat — suvda juda yaxshi eriydigan rangsiz kristallar. Bu natriyli selitra, azotli oʻgʻit.",
+        "en": "Sodium nitrate forms colourless crystals that dissolve very well in water. It is Chile saltpetre, a nitrogen fertiliser."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Na⁺ и NO₃⁻",
+        "uz": "ion bogʻ: Na⁺ va NO₃⁻",
+        "en": "ionic bond: Na⁺ and NO₃⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветные кристаллы · селитра",
+        "uz": "rangsiz kristallar · selitra",
+        "en": "colourless crystals · saltpetre"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "бесцветные кристаллы",
+      "uz": "rangsiz kristallar",
+      "en": "colourless crystals"
+    }
+  },
+  "unique": {
+    "beat": "nitrateWatches",
+    "text": {
+      "ru": "Треугольный ион NO₃⁻ проходит через всю реакцию нетронутым и лишь в конце встаёт в кристалл рядом с Na⁺",
+      "uz": "Uchburchak NO₃⁻ ioni butun reaksiyadan oʻzgarishsiz oʻtadi va faqat oxirida kristallda Na⁺ yonidan joy oladi",
+      "en": "The triangular NO₃⁻ ion passes through the whole reaction untouched and only at the end takes its place in the crystal beside Na⁺"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 2",
+    "page": 16
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Na⁺",
+      "NO₃⁻"
+    ]
+  }
+}

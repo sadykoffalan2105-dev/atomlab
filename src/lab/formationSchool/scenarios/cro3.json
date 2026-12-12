@@ -1,0 +1,300 @@
+{
+  "v": 1,
+  "id": "cro3",
+  "formula": "CrO₃",
+  "name": {
+    "ru": "Оксид хрома(VI)",
+    "uz": "Xrom(VI) oksidi",
+    "en": "Chromium(VI) oxide"
+  },
+  "cls": "oxide",
+  "archetype": "exchangeSolution",
+  "variant": "acid-anhydride-chain",
+  "equation": {
+    "text": "K₂Cr₂O₇ + H₂SO₄ → K₂SO₄ + 2CrO₃ + H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "K₂Cr₂O₇",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "дихромат калия · раствор",
+        "uz": "kaliy dixromat · eritma",
+        "en": "potassium dichromate · solution"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "l",
+      "label": {
+        "ru": "серная кислота · концентрированная",
+        "uz": "sulfat kislota · konsentrlangan",
+        "en": "sulfuric acid · concentrated"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "K₂SO₄",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "CrO₃",
+      "n": 2,
+      "state": "s"
+    },
+    {
+      "f": "H₂O",
+      "n": 1,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "K₂Cr₂O₇",
+        "tint": "orange",
+        "ions": [
+          {
+            "f": "K⁺",
+            "n": 2
+          },
+          {
+            "f": "Cr₂O₇²⁻",
+            "n": 1,
+            "tint": "orange"
+          }
+        ]
+      },
+      {
+        "f": "H₂SO₄",
+        "tint": null,
+        "conc": true,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 2
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Cr₂O₇²⁻",
+        "n": 1
+      },
+      {
+        "f": "H⁺",
+        "n": 2
+      }
+    ],
+    "spectators": [
+      "K⁺",
+      "SO₄²⁻"
+    ],
+    "sign": "dehydrate",
+    "product": {
+      "f": "CrO₃",
+      "tint": "dark-red",
+      "texture": "needles"
+    },
+    "byproducts": [
+      {
+        "f": "H₂O",
+        "sign": "weak"
+      }
+    ],
+    "mechanism": "dehydrate",
+    "after": null
+  },
+  "final": {
+    "kind": "chain",
+    "unit": "CrO₄",
+    "links": 4,
+    "tint": "dark-red"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Соль и крепкая кислота",
+        "uz": "Tuz va kuchli kislota",
+        "en": "A salt and strong acid"
+      },
+      "text": {
+        "ru": "К оранжевому раствору дихромата калия осторожно приливают концентрированную серную кислоту. Смесь разогревается.",
+        "uz": "Kaliy dixromatning toʻq sariq eritmasiga ehtiyotkorlik bilan konsentrlangan sulfat kislota quyiladi. Aralashma qiziydi.",
+        "en": "Concentrated sulfuric acid is carefully added to orange potassium dichromate solution. The mixture warms up."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Дихромат-ионы и H⁺",
+        "uz": "Dixromat ionlari va H⁺",
+        "en": "Dichromate ions and H⁺"
+      },
+      "text": {
+        "ru": "Оранжевый дихромат-ион Cr₂O₇²⁻ — два тетраэдра с общим атомом кислорода. Кислота даёт много ионов H⁺ и отнимает воду.",
+        "uz": "Toʻq sariq dixromat ioni Cr₂O₇²⁻ — umumiy kislorod atomli ikkita tetraedr. Kislota koʻp H⁺ ionlari beradi va suvni tortib oladi.",
+        "en": "The orange dichromate ion Cr₂O₇²⁻ is two tetrahedra sharing an oxygen atom. The acid supplies many H⁺ ions and takes up water."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Два H⁺ на концах иона",
+        "uz": "Ionning uchlarida ikkita H⁺",
+        "en": "Two H⁺ at the ends of the ion"
+      },
+      "text": {
+        "ru": "Два иона H⁺ присоединяются к атомам кислорода на двух концах дихромат-иона. Там появляются группы O–H.",
+        "uz": "Ikkita H⁺ ioni dixromat ionining ikki uchidagi kislorod atomlariga birikadi. U yerda O–H guruhlari paydo boʻladi.",
+        "en": "Two H⁺ ions attach to oxygen atoms at the two ends of the dichromate ion. O–H groups appear there."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Вода уходит — растут иглы",
+        "uz": "Suv ketadi — ignalar oʻsadi",
+        "en": "Water leaves — needles grow"
+      },
+      "text": {
+        "ru": "Группы O–H соседних частиц отщепляют воду, и тетраэдры сцепляются вершинами в длинные цепи. Выпадают тёмно-красные иглы.",
+        "uz": "Qoʻshni zarrachalarning O–H guruhlari suv ajratadi va tetraedrlar uchlari bilan uzun zanjirlarga ulanadi. Toʻq qizil ignalar tushadi.",
+        "en": "O–H groups of neighbouring particles split off water, and the tetrahedra link corner to corner into long chains. Dark red needles fall out."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 7,
+      "title": {
+        "ru": "Цепь тетраэдров CrO₄",
+        "uz": "CrO₄ tetraedrlari zanjiri",
+        "en": "A chain of CrO₄ tetrahedra"
+      },
+      "text": {
+        "ru": "У каждого атома хрома четыре атома кислорода, два из них общие с соседями. На один атом хрома приходится три атома кислорода — CrO₃.",
+        "uz": "Har bir xrom atomida toʻrtta kislorod atomi bor, ulardan ikkitasi qoʻshnilar bilan umumiy. Bitta xrom atomiga uchta kislorod atomi toʻgʻri keladi — CrO₃.",
+        "en": "Each chromium atom has four oxygen atoms, two of them shared with neighbours. So there are three oxygen atoms for each chromium atom — CrO₃."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Оксид хрома(VI) — тёмно-красные кристаллы-иглы, сильный окислитель; ядовит. С водой он даёт хромовую кислоту.",
+        "uz": "Xrom(VI) oksid — toʻq qizil ignasimon kristallar, kuchli oksidlovchi; zaharli. Suv bilan u xromat kislota beradi.",
+        "en": "Chromium(VI) oxide forms dark red needle-like crystals; it is a strong oxidising agent and poisonous. With water it gives chromic acid."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "Cr–O: ковалентная полярная связь",
+        "uz": "Cr–O: qutbli kovalent bogʻ",
+        "en": "Cr–O: polar covalent bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "цепи тетраэдров · формула простейшая",
+        "uz": "tetraedrlar zanjiri · eng oddiy formula",
+        "en": "chains of tetrahedra · simplest formula"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "тёмно-красные иглы · кислотный оксид",
+        "uz": "toʻq qizil ignalar · kislotali oksid",
+        "en": "dark red needles · acidic oxide"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: в концентрированной кислоте ионов мало; H⁺ отдают её молекулы",
+        "uz": "Sxema: konsentrlangan kislotada ionlar kam; H⁺ ni uning molekulalari beradi",
+        "en": "Diagram: concentrated acid has few ions; its molecules give away H⁺"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: показан короткий отрезок цепи; настоящие цепи тянутся через весь кристалл",
+        "uz": "Model: zanjirning qisqa boʻlagi koʻrsatilgan; haqiqiy zanjirlar butun kristall boʻylab choʻzilgan",
+        "en": "Model: a short piece of chain is shown; real chains run through the whole crystal"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "тёмно-красные кристаллы",
+      "uz": "toʻq qizil kristallar",
+      "en": "dark red crystals"
+    }
+  },
+  "unique": {
+    "beat": "redNeedles",
+    "text": {
+      "ru": "Крепкая кислота отнимает воду у дихромата — и из оранжевого раствора растут тёмно-красные иглы-цепи тетраэдров CrO₄",
+      "uz": "Kuchli kislota dixromatdan suvni tortib oladi — toʻq sariq eritmadan CrO₄ tetraedrlari zanjiridan iborat toʻq qizil ignalar oʻsadi",
+      "en": "Strong acid takes water from dichromate, and dark red needles — chains of CrO₄ tetrahedra — grow from the orange solution"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 32",
+    "page": 148
+  },
+  "checks": {
+    "electronsTransferred": 0
+  }
+}

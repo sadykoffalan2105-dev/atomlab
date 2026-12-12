@@ -1,0 +1,316 @@
+{
+  "v": 1,
+  "id": "salt_fe3_so4",
+  "formula": "Fe₂(SO₄)₃",
+  "name": {
+    "ru": "Сульфат железа(III)",
+    "uz": "Temir(III) sulfati",
+    "en": "Iron(III) sulfate"
+  },
+  "cls": "salt",
+  "archetype": "neutralization",
+  "variant": "insoluble-base-6",
+  "equation": {
+    "text": "2Fe(OH)₃ + 3H₂SO₄ → Fe₂(SO₄)₃ + 6H₂O",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.2
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Fe(OH)₃",
+      "n": 2,
+      "state": "s",
+      "label": {
+        "ru": "гидроксид железа(III) · осадок",
+        "uz": "temir(III) gidroksid · choʻkma",
+        "en": "iron(III) hydroxide · precipitate"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 3,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · раствор",
+        "uz": "sulfat kislota · eritma",
+        "en": "sulfuric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Fe₂(SO₄)₃",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "H₂O",
+      "n": 6,
+      "state": "l"
+    }
+  ],
+  "focus": {
+    "acid": {
+      "f": "H₂SO₄",
+      "n": 3,
+      "ions": [
+        {
+          "f": "H⁺",
+          "n": 6
+        },
+        {
+          "f": "SO₄²⁻",
+          "n": 3
+        }
+      ]
+    },
+    "base": {
+      "f": "Fe(OH)₃",
+      "n": 2,
+      "soluble": false,
+      "tint": "brown",
+      "ions": [
+        {
+          "f": "Fe³⁺",
+          "n": 2
+        },
+        {
+          "f": "OH⁻",
+          "n": 6
+        }
+      ]
+    },
+    "protons": 6,
+    "stepwise": null,
+    "remainsH": 0,
+    "salt": {
+      "cation": {
+        "f": "Fe³⁺",
+        "n": 2
+      },
+      "anion": {
+        "f": "SO₄²⁻",
+        "n": 3
+      }
+    },
+    "indicator": null,
+    "isolate": "evaporate",
+    "solutionTint": {
+      "before": null,
+      "after": "yellow"
+    },
+    "ionicFull": "2Fe(OH)₃ + 6H⁺ + 3SO₄²⁻ → 2Fe³⁺ + 3SO₄²⁻ + 6H₂O",
+    "ionicNet": "Fe(OH)₃ + 3H⁺ → Fe³⁺ + 3H₂O"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Fe³⁺",
+        "n": 2
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 3
+      }
+    ],
+    "habit": "crystalFromSolution",
+    "tint": "white",
+    "source": "ионная решётка катионов и многоатомных ионов; SO₄²⁻: тетраэдр; S центр, две S=O и две S–O⁻ (школьная формула), 2 e⁻ от металла достраивают октеты O"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Бурый осадок и кислота",
+        "uz": "Qoʻngʻir choʻkma va kislota",
+        "en": "A brown precipitate and an acid"
+      },
+      "text": {
+        "ru": "Гидроксид железа(III) — бурый осадок цвета ржавчины. К нему приливают раствор серной кислоты.",
+        "uz": "Temir(III) gidroksid — zang rangidagi qoʻngʻir choʻkma. Unga sulfat kislota eritmasi quyiladi.",
+        "en": "Iron(III) hydroxide is a brown precipitate the colour of rust. Sulfuric acid solution is added to it."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в осадке и в кислоте",
+        "uz": "Choʻkmadagi va kislotadagi ionlar",
+        "en": "Ions in the precipitate and the acid"
+      },
+      "text": {
+        "ru": "В осадке на каждый ион Fe³⁺ — три иона OH⁻. Чтобы связать их все, нужны три иона H⁺ кислоты.",
+        "uz": "Choʻkmada har bir Fe³⁺ ioniga uchta OH⁻ ioni toʻgʻri keladi. Ularning hammasini bogʻlash uchun kislotaning uchta H⁺ ioni kerak.",
+        "en": "In the precipitate there are three OH⁻ ions for each Fe³⁺ ion. To bind them all, three H⁺ ions of the acid are needed."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 7.5,
+      "title": {
+        "ru": "Три H⁺ на каждый Fe³⁺",
+        "uz": "Har bir Fe³⁺ ga uchta H⁺",
+        "en": "Three H⁺ for each Fe³⁺"
+      },
+      "text": {
+        "ru": "Ионы H⁺ по одному соединяются с ионами OH⁻ осадка в молекулы воды. На два иона Fe³⁺ уходит шесть ионов H⁺ — <b>реакция нейтрализации</b>.",
+        "uz": "H⁺ ionlari bittadan choʻkmaning OH⁻ ionlari bilan suv molekulalariga birikadi. Ikkita Fe³⁺ ioniga oltita H⁺ ioni sarflanadi — <b>neytrallanish reaksiyasi</b>.",
+        "en": "One by one, H⁺ ions join the OH⁻ ions of the precipitate to make water molecules. Two Fe³⁺ ions take six H⁺ ions — this is <b>neutralisation</b>."
+      }
+    },
+    {
+      "id": "salt",
+      "dur": 5,
+      "title": {
+        "ru": "Раствор желтеет",
+        "uz": "Eritma sargʻayadi",
+        "en": "The solution turns yellow"
+      },
+      "text": {
+        "ru": "Бурый осадок исчезает: ионы Fe³⁺ перешли в раствор и окрасили его в жёлтый цвет. С ними остались сульфат-ионы.",
+        "uz": "Qoʻngʻir choʻkma yoʻqoladi: Fe³⁺ ionlari eritmaga oʻtib, uni sariq rangga boʻyadi. Ular bilan sulfat ionlari qoldi.",
+        "en": "The brown precipitate disappears: the Fe³⁺ ions have passed into solution and coloured it yellow. The sulfate ions are left with them."
+      }
+    },
+    {
+      "id": "crystal",
+      "dur": 6.5,
+      "title": {
+        "ru": "Выпаривание",
+        "uz": "Bugʻlatish",
+        "en": "Evaporation"
+      },
+      "text": {
+        "ru": "При выпаривании ионы собираются в кристалл: два иона Fe³⁺ на три сульфат-иона. Заряды 6+ и 6− уравновешены.",
+        "uz": "Bugʻlatilganda ionlar kristallga yigʻiladi: uchta sulfat ioniga ikkita Fe³⁺ ioni. 6+ va 6− zaryadlar muvozanatlashgan.",
+        "en": "On evaporation the ions gather into a crystal: two Fe³⁺ ions for three sulfate ions. Charges 6+ and 6− are balanced."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Сульфат железа(III) хорошо растворим в воде, его раствор жёлто-бурый. Соль применяют для очистки воды.",
+        "uz": "Temir(III) sulfat suvda yaxshi eriydi, uning eritmasi sargʻish-qoʻngʻir. Tuz suvni tozalashda qoʻllanadi.",
+        "en": "Iron(III) sulfate dissolves well in water; its solution is yellow-brown. The salt is used to clean water."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.2,
+      "text": {
+        "ru": "H⁺ + OH⁻ → H₂O · нейтрализация",
+        "uz": "H⁺ + OH⁻ → H₂O · neytrallanish",
+        "en": "H⁺ + OH⁻ → H₂O · neutralisation"
+      }
+    },
+    {
+      "step": "crystal",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная связь: Fe³⁺ и SO₄²⁻",
+        "uz": "ion bogʻ: Fe³⁺ va SO₄²⁻",
+        "en": "ionic bond: Fe³⁺ and SO₄²⁻"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "растворим · раствор жёлто-бурый",
+        "uz": "eriydi · eritmasi sargʻish-qoʻngʻir",
+        "en": "soluble · yellow-brown solution"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "proton",
+        "salt"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: показан край крупинки осадка; ионы увеличены в миллионы раз",
+        "uz": "Model: choʻkma zarrasining cheti koʻrsatilgan; ionlar millionlab marta kattalashtirilgan",
+        "en": "Model: the edge of a grain of precipitate is shown; ions are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "crystal",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 2 : 3; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 2 : 3 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 2 : 3 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "желтоватые кристаллы",
+      "uz": "sargʻish kristallar",
+      "en": "yellowish crystals"
+    }
+  },
+  "unique": {
+    "beat": "brownToYellow",
+    "text": {
+      "ru": "Цвет меняется вместе с частицами: бурые крупинки гидроксида тают, и те же ионы Fe³⁺ делают раствор жёлтым",
+      "uz": "Rang zarrachalar bilan birga oʻzgaradi: gidroksidning qoʻngʻir zarralari eriydi va oʻsha Fe³⁺ ionlari eritmani sariq qiladi",
+      "en": "The colour changes along with the particles: brown grains of hydroxide melt away, and the same Fe³⁺ ions make the solution yellow"
+    }
+  },
+  "textbook": {
+    "grade": 9,
+    "section": "§ 35",
+    "page": 164
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Fe³⁺",
+      "SO₄²⁻"
+    ]
+  }
+}

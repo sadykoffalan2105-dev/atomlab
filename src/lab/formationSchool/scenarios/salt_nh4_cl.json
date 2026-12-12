@@ -1,0 +1,282 @@
+{
+  "v": 1,
+  "id": "salt_nh4_cl",
+  "formula": "NH₄Cl",
+  "name": {
+    "ru": "Хлорид аммония",
+    "uz": "Ammoniy xloridi",
+    "en": "Ammonium chloride"
+  },
+  "cls": "salt",
+  "archetype": "protonTransfer",
+  "variant": "gas-smoke",
+  "equation": {
+    "text": "NH₃ + HCl → NH₄Cl",
+    "cond": null,
+    "arrow": {
+      "step": "proton",
+      "at": 3.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "NH₃",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "аммиак · газ",
+        "uz": "ammiak · gaz",
+        "en": "ammonia · gas"
+      }
+    },
+    {
+      "f": "HCl",
+      "n": 1,
+      "state": "g",
+      "label": {
+        "ru": "хлороводород · газ",
+        "uz": "vodorod xlorid · gaz",
+        "en": "hydrogen chloride · gas"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "NH₄Cl",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "acceptor": {
+      "f": "NH₃",
+      "atom": "N",
+      "lonePairs": 1,
+      "n": 1,
+      "kind": "molecule"
+    },
+    "donor": {
+      "f": "HCl",
+      "protons": 1,
+      "n": 1,
+      "anion": "Cl⁻",
+      "medium": "gas"
+    },
+    "transfers": 1,
+    "cation": {
+      "f": "NH₄⁺",
+      "shape": "tetrahedron",
+      "angle": 109.5,
+      "n": 1
+    },
+    "anion": {
+      "f": "Cl⁻",
+      "n": 1,
+      "remainsH": 0
+    },
+    "pre": null,
+    "sign": "whiteSmoke"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "cscl",
+    "gen": "cscl",
+    "cn": [
+      8,
+      8
+    ],
+    "ions": [
+      {
+        "f": "NH₄⁺",
+        "n": 1
+      },
+      {
+        "f": "Cl⁻",
+        "n": 1
+      }
+    ],
+    "habit": "smoke",
+    "tint": "white",
+    "source": "типа CsCl, 8:8; тетраэдр; NH₃ + H⁺ — ДОНОРНО-АКЦЕПТОРНАЯ связь (неподелённая пара N → пустая орбиталь H⁺), §15 с.69–70, §37 с.160"
+  },
+  "steps": [
+    {
+      "id": "reactants",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два бесцветных газа",
+        "uz": "Ikki rangsiz gaz",
+        "en": "Two colourless gases"
+      },
+      "text": {
+        "ru": "Аммиак и хлороводород — бесцветные газы с резким запахом. Их молекулы летят навстречу друг другу.",
+        "uz": "Ammiak va vodorod xlorid — oʻtkir hidli rangsiz gazlar. Ularning molekulalari bir-biriga qarab uchadi.",
+        "en": "Ammonia and hydrogen chloride are colourless gases with a sharp smell. Their molecules fly towards each other."
+      }
+    },
+    {
+      "id": "lonePair",
+      "dur": 6,
+      "title": {
+        "ru": "Неподелённая пара азота",
+        "uz": "Azotning taqsimlanmagan jufti",
+        "en": "The lone pair of nitrogen"
+      },
+      "text": {
+        "ru": "У атома азота в аммиаке три общие пары с водородом и одна неподелённая. У водорода в HCl частичный заряд δ+.",
+        "uz": "Ammiakdagi azot atomida vodorod bilan uchta umumiy juft va bitta taqsimlanmagan elektron juft bor. HCl dagi vodorodda qisman δ+ zaryad bor.",
+        "en": "The nitrogen atom in ammonia has three shared pairs with hydrogen and one lone pair. The hydrogen in HCl carries a partial charge δ+."
+      }
+    },
+    {
+      "id": "proton",
+      "dur": 6.5,
+      "title": {
+        "ru": "Переход иона H⁺",
+        "uz": "H⁺ ionining oʻtishi",
+        "en": "The H⁺ ion moves"
+      },
+      "text": {
+        "ru": "Ион H⁺ — ядро атома водорода без электрона — переходит от хлора к азоту. Азот даёт пару, H⁺ — свободное место: <b>донорно-акцепторная связь</b>.",
+        "uz": "H⁺ ioni — elektronsiz vodorod atomi yadrosi — xlordan azotga oʻtadi. Azot juftini, H⁺ esa boʻsh joyini beradi: bu <b>donor-akseptor bogʻ</b>.",
+        "en": "An H⁺ ion — a hydrogen nucleus with no electron — moves from chlorine to nitrogen. Nitrogen provides the pair, H⁺ the empty place: a <b>donor–acceptor bond</b>."
+      }
+    },
+    {
+      "id": "cation",
+      "dur": 6,
+      "title": {
+        "ru": "Ион аммония",
+        "uz": "Ammoniy ioni",
+        "en": "The ammonium ion"
+      },
+      "text": {
+        "ru": "Получился ион аммония NH₄⁺ — тетраэдр с углом 109,5°, все четыре связи N–H одинаковы. Хлор остался ионом Cl⁻.",
+        "uz": "Ammoniy ioni NH₄⁺ hosil boʻldi — burchagi 109,5° boʻlgan tetraedr, toʻrtala N–H bogʻi bir xil. Xlor Cl⁻ ioni boʻlib qoldi.",
+        "en": "An ammonium ion NH₄⁺ has formed — a tetrahedron with an angle of 109.5°; all four N–H bonds are alike. Chlorine is left as a Cl⁻ ion."
+      }
+    },
+    {
+      "id": "lattice",
+      "dur": 6.5,
+      "title": {
+        "ru": "Белый дым",
+        "uz": "Oq tutun",
+        "en": "White smoke"
+      },
+      "text": {
+        "ru": "Ионы NH₄⁺ и Cl⁻ притягиваются и прямо в воздухе собираются в крошечные кристаллы — белый дым. У каждого иона восемь соседей.",
+        "uz": "NH₄⁺ va Cl⁻ ionlari tortishadi va havoning oʻzida mayda kristallarga yigʻiladi — oq tutun. Har bir ionning sakkizta qoʻshnisi bor.",
+        "en": "NH₄⁺ and Cl⁻ ions attract and gather into tiny crystals right in the air — white smoke. Each ion has eight neighbours."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорид аммония, нашатырь, — белое твёрдое вещество, растворимое в воде. При нагревании он снова распадается на два газа.",
+        "uz": "Ammoniy xlorid, novshadil, — suvda eriydigan oq qattiq modda. Qizdirilganda u yana ikki gazga parchalanadi.",
+        "en": "Ammonium chloride, sal ammoniac, is a white solid that dissolves in water. On heating it breaks down into the two gases again."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "proton",
+      "at": 4.4,
+      "text": {
+        "ru": "донорно-акцепторная связь",
+        "uz": "donor-akseptor bogʻ",
+        "en": "donor–acceptor bond"
+      }
+    },
+    {
+      "step": "lattice",
+      "at": 3.4,
+      "text": {
+        "ru": "ионная решётка · у иона 8 соседей",
+        "uz": "ionli panjara · ionning 8 ta qoʻshnisi",
+        "en": "ionic lattice · 8 neighbours per ion"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "белые кристаллы · нашатырь",
+        "uz": "oq kristallar · novshadil",
+        "en": "white crystals · sal ammoniac"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "lonePair",
+        "proton",
+        "cation"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Схема: размеры атомов и длины связей условны",
+        "uz": "Sxema: atomlarning oʻlchami va bogʻ uzunliklari shartli",
+        "en": "Diagram: sizes of atoms and bond lengths are not to scale"
+      }
+    },
+    {
+      "steps": [
+        "lattice",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
+        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
+        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "белые кристаллы",
+      "uz": "oq kristallar",
+      "en": "white crystals"
+    }
+  },
+  "unique": {
+    "beat": "whiteSmoke",
+    "text": {
+      "ru": "Два бесцветных газа встречаются над столом — и в воздухе повисает белый дым мельчайших кристаллов",
+      "uz": "Ikki rangsiz gaz stol ustida uchrashadi — va havoda mayda kristallardan iborat oq tutun paydo boʻladi",
+      "en": "Two colourless gases meet above the bench, and a white smoke of tiny crystals hangs in the air"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 37",
+    "page": 160
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "NH₄⁺",
+      "Cl⁻"
+    ],
+    "cn": [
+      8,
+      8
+    ]
+  }
+}

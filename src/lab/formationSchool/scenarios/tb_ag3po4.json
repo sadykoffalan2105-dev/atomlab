@@ -1,0 +1,331 @@
+{
+  "v": 1,
+  "id": "tb_ag3po4",
+  "formula": "Ag₃PO₄",
+  "name": {
+    "ru": "Фосфат серебра",
+    "uz": "Kumush fosfati",
+    "en": "Silver phosphate"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "precip-salt",
+  "equation": {
+    "text": "3AgNO₃ + H₃PO₄ → Ag₃PO₄↓ + 3HNO₃",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "AgNO₃",
+      "n": 3,
+      "state": "aq",
+      "label": {
+        "ru": "нитрат серебра · раствор",
+        "uz": "kumush nitrat · eritma",
+        "en": "silver nitrate · solution"
+      }
+    },
+    {
+      "f": "H₃PO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "фосфорная кислота · раствор",
+        "uz": "ortofosfat kislota · eritma",
+        "en": "phosphoric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Ag₃PO₄",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "HNO₃",
+      "n": 3,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "AgNO₃",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Ag⁺",
+            "n": 3
+          },
+          {
+            "f": "NO₃⁻",
+            "n": 3
+          }
+        ]
+      },
+      {
+        "f": "H₃PO₄",
+        "tint": null,
+        "weak": true,
+        "ions": [
+          {
+            "f": "H₃PO₄",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Ag⁺",
+        "n": 3
+      },
+      {
+        "f": "H₃PO₄",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "NO₃⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "Ag₃PO₄",
+      "tint": "yellow",
+      "texture": "powder"
+    },
+    "byproducts": [],
+    "mechanism": null,
+    "after": null,
+    "ionicFull": "3Ag⁺ + 3NO₃⁻ + H₃PO₄ → Ag₃PO₄↓ + 3H⁺ + 3NO₃⁻",
+    "ionicNet": "H₃PO₄ + 3Ag⁺ → Ag₃PO₄↓ + 3H⁺"
+  },
+  "final": {
+    "kind": "ionicLattice",
+    "lattice": "schema",
+    "cn": [
+      null,
+      null
+    ],
+    "ions": [
+      {
+        "f": "Ag⁺",
+        "n": 3
+      },
+      {
+        "f": "PO₄³⁻",
+        "n": 1
+      }
+    ],
+    "habit": "precipitate",
+    "tint": "yellow",
+    "source": "ионная решётка катионов и многоатомных ионов; PO₄³⁻: тетраэдр; одна P=O, три P–O⁻"
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "К раствору нитрата серебра приливают раствор фосфорной кислоты. Обе жидкости бесцветные.",
+        "uz": "Kumush nitrat eritmasiga ortofosfat kislota eritmasi quyiladi. Ikkala suyuqlik ham rangsiz.",
+        "en": "Phosphoric acid solution is added to silver nitrate solution. Both liquids are colourless."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы и молекулы",
+        "uz": "Ionlar va molekulalar",
+        "en": "Ions and molecules"
+      },
+      "text": {
+        "ru": "Нитрат серебра в воде — ионы Ag⁺ и NO₃⁻. Фосфорная кислота распадается на ионы слабо, в растворе в основном её молекулы.",
+        "uz": "Kumush nitrat suvda — Ag⁺ va NO₃⁻ ionlari. Ortofosfat kislota ionlarga kuchsiz ajraladi, eritmada asosan uning molekulalari bor.",
+        "en": "Silver nitrate in water is Ag⁺ and NO₃⁻ ions. Phosphoric acid splits into ions only slightly; the solution holds mostly its molecules."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Три Ag⁺ на один фосфат",
+        "uz": "Bitta fosfatga uchta Ag⁺",
+        "en": "Three Ag⁺ for one phosphate"
+      },
+      "text": {
+        "ru": "Три иона Ag⁺ занимают места трёх атомов водорода кислоты. Вытесненные ионы H⁺ уходят в раствор.",
+        "uz": "Uchta Ag⁺ ioni kislotaning uchta vodorod atomi oʻrnini egallaydi. Siqib chiqarilgan H⁺ ionlari eritmaga oʻtadi.",
+        "en": "Three Ag⁺ ions take the places of the three hydrogen atoms of the acid. The displaced H⁺ ions pass into the solution."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Жёлтый осадок",
+        "uz": "Sariq choʻkma",
+        "en": "A yellow precipitate"
+      },
+      "text": {
+        "ru": "Выпадает жёлтый <b>осадок</b> Ag₃PO₄: три заряда 1+ и один заряд 3− дают ноль. По этому осадку узнают фосфат-ион.",
+        "uz": "Sariq <b>choʻkma</b> Ag₃PO₄ tushadi: uchta 1+ zaryad va bitta 3− zaryad nol beradi. Shu choʻkmaga qarab fosfat ioni aniqlanadi.",
+        "en": "A yellow <b>precipitate</b> of Ag₃PO₄ forms: three 1+ charges and one 3− charge add up to zero. This precipitate is the test for the phosphate ion."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "Нитрат-ионы не участвуют. В <b>сокращённом ионном уравнении</b> — молекула кислоты, три иона серебра, осадок и три иона H⁺.",
+        "uz": "Nitrat ionlari qatnashmaydi. <b>Qisqa ionli tenglamada</b> — kislota molekulasi, uchta kumush ioni, choʻkma va uchta H⁺ ioni.",
+        "en": "The nitrate ions take no part. The <b>net ionic equation</b> has an acid molecule, three silver ions, the precipitate and three H⁺ ions."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Тетраэдр и три иона",
+        "uz": "Tetraedr va uchta ion",
+        "en": "A tetrahedron and three ions"
+      },
+      "text": {
+        "ru": "Фосфат-ион PO₄³⁻ — тетраэдр: атом фосфора и четыре атома кислорода. На один такой тетраэдр в осадке приходится три иона Ag⁺.",
+        "uz": "Fosfat ioni PO₄³⁻ — tetraedr: fosfor atomi va toʻrtta kislorod atomi. Choʻkmada bitta shunday tetraedrga uchta Ag⁺ ioni toʻgʻri keladi.",
+        "en": "The phosphate ion PO₄³⁻ is a tetrahedron: a phosphorus atom and four oxygen atoms. In the precipitate there are three Ag⁺ ions for each such tetrahedron."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Фосфат серебра — жёлтое вещество, в воде не растворяется. В азотной кислоте осадок растворяется снова.",
+        "uz": "Kumush fosfat — sariq modda, suvda erimaydi. Nitrat kislotada choʻkma yana eriydi.",
+        "en": "Silver phosphate is a yellow substance that does not dissolve in water. In nitric acid the precipitate dissolves again."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "sign",
+      "at": 3.2,
+      "text": {
+        "ru": "ионная связь: Ag⁺ и PO₄³⁻",
+        "uz": "ion bogʻ: Ag⁺ va PO₄³⁻",
+        "en": "ionic bond: Ag⁺ and PO₄³⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "PO₄³⁻ — тетраэдр",
+        "uz": "PO₄³⁻ — tetraedr",
+        "en": "PO₄³⁻ — a tetrahedron"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "жёлтый осадок · проба на фосфат-ион",
+        "uz": "sariq choʻkma · fosfat ioniga sinama",
+        "en": "yellow precipitate · test for phosphate"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "sign",
+        "net"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В лаборатории берут раствор фосфата: в сильной кислоте этот осадок растворяется",
+        "uz": "Laboratoriyada fosfat eritmasi olinadi: kuchli kislotada bu choʻkma eriydi",
+        "en": "In the lab a phosphate solution is used: this precipitate dissolves in strong acid"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Схема: показано соотношение ионов 3 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 3 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 3 : 1 ratio of ions; the real order in the crystal is more complex"
+      }
+    }
+  ],
+  "facts": {
+    "state25": "solid",
+    "color": {
+      "ru": "жёлтый осадок",
+      "uz": "sariq choʻkma",
+      "en": "yellow precipitate"
+    }
+  },
+  "unique": {
+    "beat": "yellowPhosphate",
+    "text": {
+      "ru": "Три иона Ag⁺ встают вокруг одного тетраэдра PO₄³⁻ — жёлтый осадок выдаёт фосфат-ион",
+      "uz": "Uchta Ag⁺ ioni bitta PO₄³⁻ tetraedri atrofida turadi — sariq choʻkma fosfat ionini bildiradi",
+      "en": "Three Ag⁺ ions gather around one PO₄³⁻ tetrahedron — the yellow precipitate reveals the phosphate ion"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 41",
+    "page": 178
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Ag⁺",
+      "PO₄³⁻"
+    ]
+  }
+}

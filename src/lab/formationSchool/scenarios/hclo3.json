@@ -1,0 +1,337 @@
+{
+  "v": 1,
+  "id": "hclo3",
+  "formula": "HClO₃",
+  "name": {
+    "ru": "Хлорноватая кислота",
+    "uz": "Xlorat kislota",
+    "en": "Chloric acid"
+  },
+  "cls": "acid",
+  "archetype": "exchangeSolution",
+  "variant": "precip-byproduct",
+  "equation": {
+    "text": "Ba(ClO₃)₂ + H₂SO₄ → BaSO₄↓ + 2HClO₃",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "Ba(ClO₃)₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "хлорат бария · раствор",
+        "uz": "bariy xlorat · eritma",
+        "en": "barium chlorate · solution"
+      }
+    },
+    {
+      "f": "H₂SO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "серная кислота · раствор",
+        "uz": "sulfat kislota · eritma",
+        "en": "sulfuric acid · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "BaSO₄",
+      "n": 1,
+      "state": "s"
+    },
+    {
+      "f": "HClO₃",
+      "n": 2,
+      "state": "aq"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "Ba(ClO₃)₂",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Ba²⁺",
+            "n": 1
+          },
+          {
+            "f": "ClO₃⁻",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "f": "H₂SO₄",
+        "tint": null,
+        "ions": [
+          {
+            "f": "H⁺",
+            "n": 2
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "H⁺",
+      "ClO₃⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "HClO₃",
+      "tint": null,
+      "anion": {
+        "f": "ClO₃⁻",
+        "shape": "pyramid",
+        "lonePairs": 1
+      }
+    },
+    "byproducts": [
+      {
+        "f": "BaSO₄",
+        "sign": "precipitate",
+        "tint": "white",
+        "texture": "powder",
+        "filter": true
+      }
+    ],
+    "mechanism": null,
+    "after": {
+      "text": "onlySolution"
+    },
+    "ionicFull": "Ba²⁺ + 2ClO₃⁻ + 2H⁺ + SO₄²⁻ → BaSO₄↓ + 2H⁺ + 2ClO₃⁻",
+    "ionicNet": "Ba²⁺ + SO₄²⁻ → BaSO₄↓"
+  },
+  "final": {
+    "kind": "solution",
+    "species": [
+      "H⁺",
+      "ClO₃⁻"
+    ]
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Оба раствора бесцветные: хлорат бария и разбавленная серная кислота. Их сливают, отмерив ровно столько кислоты, сколько нужно.",
+        "uz": "Ikkala eritma ham rangsiz: bariy xlorat va suyultirilgan sulfat kislota. Kislotadan aynan keraklicha oʻlchab, ular qoʻshiladi.",
+        "en": "Both solutions are colourless: barium chlorate and dilute sulfuric acid. They are mixed, with exactly as much acid measured out as is needed."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе ионы Ba²⁺ и хлорат-ионы ClO₃⁻, ионы H⁺ и сульфат-ионы. Все они бесцветны.",
+        "uz": "Eritmada Ba²⁺ ionlari va ClO₃⁻ xlorat ionlari, H⁺ ionlari va sulfat ionlari bor. Ularning hammasi rangsiz.",
+        "en": "The solution holds Ba²⁺ ions and chlorate ions ClO₃⁻, H⁺ ions and sulfate ions. All of them are colourless."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Лишние ионы сходятся",
+        "uz": "Ortiqcha ionlar birlashadi",
+        "en": "The unwanted ions meet"
+      },
+      "text": {
+        "ru": "Ионы Ba²⁺ и сульфат-ионы притягиваются сильнее всех. Они и соединяются — те ионы, которые в кислоте не нужны.",
+        "uz": "Ba²⁺ ionlari va sulfat ionlari hammadan kuchliroq tortishadi. Aynan ular — kislotada kerak boʻlmagan ionlar — birikadi.",
+        "en": "Ba²⁺ ions and sulfate ions attract most strongly of all. It is they — the ions the acid does not need — that join."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Осадок отфильтрован",
+        "uz": "Choʻkma filtrlandi",
+        "en": "The precipitate is filtered off"
+      },
+      "text": {
+        "ru": "Выпадает белый <b>осадок</b> BaSO₄, его отфильтровывают. В прозрачном растворе остаются ионы H⁺ и хлорат-ионы.",
+        "uz": "Oq <b>choʻkma</b> BaSO₄ tushadi, u filtrlab olinadi. Tiniq eritmada H⁺ ionlari va xlorat ionlari qoladi.",
+        "en": "A white <b>precipitate</b> of BaSO₄ forms and is filtered off. H⁺ ions and chlorate ions are left in the clear solution."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Сокращённое уравнение",
+        "uz": "Qisqa ionli tenglama",
+        "en": "Net ionic equation"
+      },
+      "text": {
+        "ru": "<b>Сокращённое ионное уравнение</b> описывает только осадок. Кислота в него не попала: её ионы остались «зрителями».",
+        "uz": "<b>Qisqa ionli tenglama</b> faqat choʻkmani tasvirlaydi. Kislota unga kirmadi: uning ionlari «tomoshabin» boʻlib qoldi.",
+        "en": "The <b>net ionic equation</b> describes only the precipitate. The acid is not in it: its ions stayed as spectators."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Пирамида хлорат-иона",
+        "uz": "Xlorat ioni piramidasi",
+        "en": "The chlorate ion pyramid"
+      },
+      "text": {
+        "ru": "Хлорат-ион ClO₃⁻ — пирамида: три атома кислорода в основании, атом хлора в вершине. У хлора осталась неподелённая пара.",
+        "uz": "Xlorat ioni ClO₃⁻ — piramida: asosida uchta kislorod atomi, uchida xlor atomi. Xlorda taqsimlanmagan elektron juft qolgan.",
+        "en": "The chlorate ion ClO₃⁻ is a pyramid: three oxygen atoms at the base, the chlorine atom at the top. Chlorine still has a lone pair."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Хлорноватая кислота — сильная кислота и окислитель, хлор в ней +5. Она есть только в растворе: в чистом виде неустойчива.",
+        "uz": "Xlorat kislota — kuchli kislota va oksidlovchi, undagi xlor +5. U faqat eritmada boʻladi: sof holda beqaror.",
+        "en": "Chloric acid is a strong acid and an oxidising agent; chlorine in it is +5. It exists only in solution: in pure form it is unstable."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "structure",
+      "at": 1,
+      "text": {
+        "ru": "Cl–O: ковалентная полярная связь",
+        "uz": "Cl–O: qutbli kovalent bogʻ",
+        "en": "Cl–O: polar covalent bond"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.8,
+      "text": {
+        "ru": "ClO₃⁻ — пирамида · пара у хлора",
+        "uz": "ClO₃⁻ — piramida · xlorda juft",
+        "en": "ClO₃⁻ — a pyramid · lone pair on Cl"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "бесцветный раствор · хлор +5",
+        "uz": "rangsiz eritma · xlor +5",
+        "en": "colourless solution · chlorine +5"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "В растворе ион H⁺ не свободен: он связан с молекулой воды (H₃O⁺)",
+        "uz": "Eritmada H⁺ ioni erkin emas: u suv molekulasi bilan bogʻlangan (H₃O⁺)",
+        "en": "In solution the H⁺ ion is not free: it is bound to a water molecule (H₃O⁺)"
+      }
+    },
+    {
+      "steps": [
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: в растворе кислота полностью распалась на ионы",
+        "uz": "Model: eritmada kislota ionlarga toʻliq ajralgan",
+        "en": "Model: in solution the acid has split into ions completely"
+      }
+    }
+  ],
+  "labels": {
+    "filter": {
+      "ru": "фильтр",
+      "uz": "filtr",
+      "en": "filter"
+    }
+  },
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "бесцветный раствор",
+      "uz": "rangsiz eritma",
+      "en": "colourless solution"
+    }
+  },
+  "unique": {
+    "beat": "pyramidClO3",
+    "text": {
+      "ru": "У иона ClO₃⁻ на хлоре осталась неподелённая пара, поэтому он — пирамида; кислота живёт только в растворе",
+      "uz": "ClO₃⁻ ionida xlorda taqsimlanmagan juft qolgan, shuning uchun u piramida; kislota faqat eritmada mavjud",
+      "en": "The ClO₃⁻ ion keeps a lone pair on chlorine, so it is a pyramid; the acid lives only in solution"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 27",
+    "page": 118
+  },
+  "checks": {
+    "protons": 1
+  }
+}

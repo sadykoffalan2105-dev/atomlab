@@ -1,0 +1,329 @@
+{
+  "v": 1,
+  "id": "salt_fe2_no3",
+  "formula": "Fe(NO₃)₂",
+  "name": {
+    "ru": "Нитрат железа(II)",
+    "uz": "Temir(II) nitrati",
+    "en": "Iron(II) nitrate"
+  },
+  "cls": "salt",
+  "archetype": "exchangeSolution",
+  "variant": "byproduct-precip",
+  "equation": {
+    "text": "FeSO₄ + Ba(NO₃)₂ → Fe(NO₃)₂ + BaSO₄↓",
+    "cond": null,
+    "arrow": {
+      "step": "sign",
+      "at": 2.4
+    },
+    "final": {
+      "step": "final",
+      "at": 0.5
+    }
+  },
+  "reactants": [
+    {
+      "f": "FeSO₄",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "сульфат железа(II) · раствор",
+        "uz": "temir(II) sulfat · eritma",
+        "en": "iron(II) sulfate · solution"
+      }
+    },
+    {
+      "f": "Ba(NO₃)₂",
+      "n": 1,
+      "state": "aq",
+      "label": {
+        "ru": "нитрат бария · раствор",
+        "uz": "bariy nitrat · eritma",
+        "en": "barium nitrate · solution"
+      }
+    }
+  ],
+  "products": [
+    {
+      "f": "Fe(NO₃)₂",
+      "n": 1,
+      "state": "aq"
+    },
+    {
+      "f": "BaSO₄",
+      "n": 1,
+      "state": "s"
+    }
+  ],
+  "focus": {
+    "solutions": [
+      {
+        "f": "FeSO₄",
+        "tint": "pale-green",
+        "ions": [
+          {
+            "f": "Fe²⁺",
+            "n": 1,
+            "tint": "pale-green"
+          },
+          {
+            "f": "SO₄²⁻",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "f": "Ba(NO₃)₂",
+        "tint": null,
+        "ions": [
+          {
+            "f": "Ba²⁺",
+            "n": 1
+          },
+          {
+            "f": "NO₃⁻",
+            "n": 2
+          }
+        ]
+      }
+    ],
+    "meet": [
+      {
+        "f": "Ba²⁺",
+        "n": 1
+      },
+      {
+        "f": "SO₄²⁻",
+        "n": 1
+      }
+    ],
+    "spectators": [
+      "Fe²⁺",
+      "NO₃⁻"
+    ],
+    "sign": "precipitate",
+    "product": {
+      "f": "Fe(NO₃)₂",
+      "tint": "pale-green",
+      "texture": "crystals"
+    },
+    "byproducts": [
+      {
+        "f": "BaSO₄",
+        "sign": "precipitate",
+        "tint": "white",
+        "texture": "powder",
+        "filter": true
+      }
+    ],
+    "mechanism": null,
+    "after": {
+      "text": "oxidizesInAir"
+    },
+    "ionicFull": "Fe²⁺ + SO₄²⁻ + Ba²⁺ + 2NO₃⁻ → Fe²⁺ + 2NO₃⁻ + BaSO₄↓",
+    "ionicNet": "Ba²⁺ + SO₄²⁻ → BaSO₄↓"
+  },
+  "final": {
+    "kind": "solution",
+    "species": [
+      "Fe²⁺",
+      "NO₃⁻"
+    ],
+    "tint": "pale-green",
+    "thenCrystal": true
+  },
+  "steps": [
+    {
+      "id": "solutions",
+      "dur": 5.5,
+      "title": {
+        "ru": "Два раствора",
+        "uz": "Ikki eritma",
+        "en": "Two solutions"
+      },
+      "text": {
+        "ru": "Раствор сульфата железа(II) — бледно-зелёный, раствор нитрата бария — бесцветный. Их сливают.",
+        "uz": "Temir(II) sulfat eritmasi — och yashil, bariy nitrat eritmasi — rangsiz. Ular qoʻshiladi.",
+        "en": "Iron(II) sulfate solution is pale green; barium nitrate solution is colourless. They are mixed."
+      }
+    },
+    {
+      "id": "ions",
+      "dur": 6,
+      "title": {
+        "ru": "Ионы в растворе",
+        "uz": "Eritmadagi ionlar",
+        "en": "Ions in solution"
+      },
+      "text": {
+        "ru": "В растворе ионы Fe²⁺ и SO₄²⁻, Ba²⁺ и нитрат-ионы. Зеленоватый цвет даёт ион железа.",
+        "uz": "Eritmada Fe²⁺ va SO₄²⁻, Ba²⁺ ionlari va nitrat ionlari bor. Yashilroq rangni temir ioni beradi.",
+        "en": "The solution holds Fe²⁺ and SO₄²⁻ ions, Ba²⁺ ions and nitrate ions. The iron ion gives the greenish colour."
+      }
+    },
+    {
+      "id": "meet",
+      "dur": 6.5,
+      "title": {
+        "ru": "Ba²⁺ и сульфат-ион",
+        "uz": "Ba²⁺ va sulfat ioni",
+        "en": "Ba²⁺ and the sulfate ion"
+      },
+      "text": {
+        "ru": "Сходятся не те ионы, что нам нужны: ион Ba²⁺ притягивает сульфат-ион и уже не отпускает.",
+        "uz": "Bizga kerakli ionlar emas, boshqalari birlashadi: Ba²⁺ ioni sulfat ionini tortadi va endi qoʻyib yubormaydi.",
+        "en": "The ions that meet are not the ones we need: a Ba²⁺ ion attracts a sulfate ion and does not let go."
+      }
+    },
+    {
+      "id": "sign",
+      "dur": 5.5,
+      "title": {
+        "ru": "Побочный осадок",
+        "uz": "Qoʻshimcha choʻkma",
+        "en": "A by-product precipitate"
+      },
+      "text": {
+        "ru": "Выпадает белый <b>осадок</b> BaSO₄. Это побочный продукт: он уносит из раствора ненужные ионы.",
+        "uz": "Oq <b>choʻkma</b> BaSO₄ tushadi. Bu qoʻshimcha mahsulot: u eritmadan keraksiz ionlarni olib ketadi.",
+        "en": "A white <b>precipitate</b> of BaSO₄ forms. It is a by-product: it carries the unwanted ions out of the solution."
+      }
+    },
+    {
+      "id": "net",
+      "dur": 5,
+      "title": {
+        "ru": "Зрители — наша соль",
+        "uz": "Tomoshabinlar — bizning tuz",
+        "en": "The spectators are our salt"
+      },
+      "text": {
+        "ru": "В <b>сокращённом ионном уравнении</b> — только осадок. А «зрители», ионы Fe²⁺ и нитрат-ионы, и есть нужная соль.",
+        "uz": "<b>Qisqa ionli tenglamada</b> — faqat choʻkma. «Tomoshabinlar» — Fe²⁺ ionlari va nitrat ionlari esa aynan kerakli tuzdir.",
+        "en": "The <b>net ionic equation</b> shows only the precipitate. The spectators — Fe²⁺ ions and nitrate ions — are the very salt we need."
+      }
+    },
+    {
+      "id": "structure",
+      "dur": 6,
+      "title": {
+        "ru": "Осадок отфильтрован",
+        "uz": "Choʻkma filtrlandi",
+        "en": "The precipitate is filtered off"
+      },
+      "text": {
+        "ru": "Осадок отделяют фильтром. В растворе остаются ионы Fe²⁺ и по два плоских иона NO₃⁻ на каждый из них.",
+        "uz": "Choʻkma filtr bilan ajratiladi. Eritmada Fe²⁺ ionlari va ularning har biriga ikkitadan yassi NO₃⁻ ioni qoladi.",
+        "en": "The precipitate is filtered off. The solution keeps Fe²⁺ ions with two flat NO₃⁻ ions for each of them."
+      }
+    },
+    {
+      "id": "final",
+      "dur": 5.5,
+      "title": {
+        "ru": "Итог",
+        "uz": "Xulosa",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "Нитрат железа(II) — зеленоватая соль; её кристаллы получают, осторожно выпаривая раствор. Она неустойчива: ион Fe²⁺ легко окисляется.",
+        "uz": "Temir(II) nitrat — yashilroq tuz; uning kristallari eritmani ehtiyotkorlik bilan bugʻlatib olinadi. U beqaror: Fe²⁺ ioni oson oksidlanadi.",
+        "en": "Iron(II) nitrate is a greenish salt; its crystals are obtained by carefully evaporating the solution. It is unstable: the Fe²⁺ ion is easily oxidised."
+      }
+    }
+  ],
+  "chips": [
+    {
+      "step": "net",
+      "at": 3,
+      "text": {
+        "ru": "ионная связь: Fe²⁺ и NO₃⁻",
+        "uz": "ion bogʻ: Fe²⁺ va NO₃⁻",
+        "en": "ionic bond: Fe²⁺ and NO₃⁻"
+      }
+    },
+    {
+      "step": "structure",
+      "at": 3.4,
+      "text": {
+        "ru": "NO₃⁻ — плоский треугольник",
+        "uz": "NO₃⁻ — yassi uchburchak",
+        "en": "NO₃⁻ — a flat triangle"
+      }
+    },
+    {
+      "step": "final",
+      "at": 0.9,
+      "text": {
+        "ru": "зеленоватый раствор · неустойчива",
+        "uz": "yashilroq eritma · beqaror",
+        "en": "greenish solution · unstable"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "steps": [
+        "ions",
+        "meet",
+        "sign"
+      ],
+      "at": 1,
+      "until": -0.1,
+      "text": {
+        "ru": "Модель: ионы и молекулы воды увеличены в миллионы раз",
+        "uz": "Model: ionlar va suv molekulalari millionlab marta kattalashtirilgan",
+        "en": "Model: ions and water molecules are enlarged millions of times"
+      }
+    },
+    {
+      "steps": [
+        "structure",
+        "final"
+      ],
+      "at": 0.7,
+      "until": 0,
+      "text": {
+        "ru": "Модель: в растворе ионы соли окружены молекулами воды",
+        "uz": "Model: eritmada tuz ionlari suv molekulalari bilan oʻralgan",
+        "en": "Model: in solution the ions of the salt are surrounded by water molecules"
+      }
+    }
+  ],
+  "labels": {
+    "filter": {
+      "ru": "фильтр",
+      "uz": "filtr",
+      "en": "filter"
+    }
+  },
+  "facts": {
+    "state25": "solution",
+    "color": {
+      "ru": "бледно-зелёный раствор",
+      "uz": "och yashil eritma",
+      "en": "pale green solution"
+    }
+  },
+  "unique": {
+    "beat": "filterOutBaSO4",
+    "text": {
+      "ru": "Обмен наоборот: осадок BaSO₄ выбрасывают, а нужная соль остаётся в зеленоватом растворе",
+      "uz": "Teskari almashinish: BaSO₄ choʻkmasi tashlab yuboriladi, kerakli tuz esa yashilroq eritmada qoladi",
+      "en": "Exchange in reverse: the BaSO₄ precipitate is thrown away, and the salt we need stays in the greenish solution"
+    }
+  },
+  "textbook": {
+    "grade": 8,
+    "section": "§ 2",
+    "page": 16
+  },
+  "checks": {
+    "electronsTransferred": 0,
+    "ions": [
+      "Fe²⁺",
+      "NO₃⁻"
+    ]
+  }
+}
