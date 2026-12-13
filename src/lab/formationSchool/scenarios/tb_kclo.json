@@ -115,25 +115,12 @@
     "ionicNet": "Cl₂ + 2OH⁻ → ClO⁻ + Cl⁻ + H₂O"
   },
   "final": {
-    "kind": "ionicLattice",
-    "lattice": "schema",
-    "cn": [
-      null,
-      null
-    ],
-    "ions": [
-      {
-        "f": "K⁺",
-        "n": 1
-      },
-      {
-        "f": "ClO⁻",
-        "n": 1
-      }
-    ],
-    "habit": "crystalFromSolution",
-    "tint": "white",
-    "source": "ионная решётка катионов и многоатомных ионов; ClO⁻: Cl–O⁻ одинарная"
+    "kind": "solution",
+    "species": [
+      "K⁺",
+      "ClO⁻",
+      "Cl⁻"
+    ]
   },
   "steps": [
     {
@@ -296,9 +283,9 @@
       "at": 0.7,
       "until": 0,
       "text": {
-        "ru": "Соль известна в растворе; схема показывает соотношение её ионов 1 : 1",
-        "uz": "Tuz eritmada maʼlum; sxemada uning ionlari nisbati 1 : 1 koʻrsatilgan",
-        "en": "The salt is known in solution; the diagram shows the 1 : 1 ratio of its ions"
+        "ru": "Твёрдую соль KClO не выделяют: она известна только в растворе, рядом с ионами Cl⁻ от KCl",
+        "uz": "Qattiq KClO tuzi ajratib olinmaydi: u faqat eritmada, KCl dan kelgan Cl⁻ ionlari bilan birga maʼlum",
+        "en": "Solid KClO is not isolated: it is known only in solution, next to the Cl⁻ ions from KCl"
       }
     }
   ],

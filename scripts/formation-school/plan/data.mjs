@@ -193,7 +193,7 @@ export const PLAN = {
   // ───────── G12: redox — неметаллы, диспропорционирование (13)
   salt_k_mno4: ['G12', 'ion-oxidation', 'greenToViolet', 'Ион MnO₄²⁻ отдаёт один электрон хлору: зелёный раствор становится фиолетовым', null, []],
   salt_k_clo3: ['G12', 'disproportionation-hot', 'fiveToOne', 'В горячей щёлочи один атом Cl отдаёт пять электронов пяти другим: +5 и −1', null, []],
-  tb_kclo: ['G12', 'disproportionation-cold', 'oneGivesOneTakes', 'На холоде один атом из Cl₂ отдаёт электрон, другой принимает: ClO⁻ и Cl⁻', null, []],
+  tb_kclo: ['G12', 'disproportionation-cold', 'oneGivesOneTakes', 'На холоде один атом из Cl₂ отдаёт электрон, другой принимает: ClO⁻ и Cl⁻', sol(['K⁺', 'ClO⁻', 'Cl⁻']), []], // KClO известен только в растворе (решение 13.12)
   tb_caocl2: ['G12', 'disproportionation-mixed-salt', 'bleachTwoChlorines', 'Смешанная соль: у одного Ca²⁺ сразу Cl⁻ и ClO⁻ — хлор −1 и хлор +1; белит ткань', null, []],
   hclo: ['G12', 'disproportionation-water', 'chlorineWater', 'Хлорная вода: молекула Cl₂ делится на хлор −1 в HCl и хлор +1 в H–O–Cl', sol(['HClO', 'H⁺', 'Cl⁻', 'Cl₂'], 'pale-yellow-green', { weak: true }), []],
   salt_na_clo2: ['G12', 'peroxide-reducer', 'peroxideGivesE', 'Редкий случай: H₂O₂ — восстановитель, отдаёт электроны хлору +4, улетает O₂', null, ['путь: промышленный, в Kimyo нет; ClO₂ — молекула с нечётным электроном: показать только баланс (Cl⁺⁴ + 1e⁻ → Cl⁺³; 2O⁻¹ − 2e⁻ → O₂⁰), без электронной схемы ClO₂']],
