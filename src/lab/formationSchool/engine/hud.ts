@@ -151,6 +151,13 @@ export class Hud {
     })
     if (o.progress === false) prog.style.display = 'none'
     this.note = new Css(el('div', 'note', L))
+    // сноска кончается до полоски шагов (она по центру внизу: n сегментов по 40 px, не уже 14 px, через 7 px) с
+    // запасом 18 px: длинный текст переносится на вторую строку вверх, а не наезжает на полоску; низ сноски — на
+    // 10 px от края кадра, чтобы и две строки не доставали до подписи шага (её низ — 44 px)
+    const n = rt.steps.length, ns = this.note.d.style
+    ns.maxWidth = `min(calc(560px * var(--s)), calc(50% - ${n} * max(7px, calc(20px * var(--s))) - ${((n - 1) * 3.5 + 64).toFixed(1)}px * var(--s)))`
+    ns.lineHeight = '1.2'
+    ns.bottom = 'calc(10px * var(--s))'
     const intro = el('div', 'intro', L)
     this.iK = el('div', 'k', intro); this.iN = el('div', 'n', intro); this.iF = el('div', 'f', intro)
     this.iC = el('div', 'chipc c', intro)
@@ -200,8 +207,25 @@ export class Hud {
     this.curStep = -2
   }
 
-  /** перемерить стрелки уравнения (после загрузки шрифта, смены размера кадра) */
+  /** перемерить уравнение (после загрузки шрифта, смены размера кадра): стрелки, а длинное уравнение
+   *  (tb_cuoh2co3) не должно заходить на название — ужимаем его шрифт (не меньше 62 %, с запасом на пульс
+   *  ×1,1 в итоге), а если и так не влезает — укорачиваем название (оно обрезается многоточием) */
   layout(): void {
+    const e = this.eq.d, h = this.hdr.d, s = this.S.s, gap = 28 * s
+    e.style.fontSize = ''; h.style.maxWidth = ''
+    this.layoutArrows()
+    if (!e.offsetWidth || !h.offsetWidth || e.offsetParent !== h.offsetParent) return
+    const eqR = e.offsetLeft + e.offsetWidth, room = (): number => eqR - (h.offsetLeft + h.offsetWidth) - gap
+    const need = e.offsetWidth * 1.1
+    if (need <= room()) return
+    const fs = parseFloat(getComputedStyle(e).fontSize) || 25
+    e.style.fontSize = `${(fs * Math.max(0.62, room() / need)).toFixed(2)}px`
+    this.layoutArrows()
+    const need2 = e.offsetWidth * 1.1
+    if (need2 > room()) h.style.maxWidth = `${Math.max(0, eqR - need2 - gap - h.offsetLeft).toFixed(1)}px`
+  }
+
+  private layoutArrows(): void {
     if (!this.arrows.length) return
     const fs = parseFloat(getComputedStyle(this.eq.d).fontSize) || 25
     for (const a of this.arrows) {

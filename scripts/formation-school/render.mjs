@@ -8,7 +8,8 @@
 //   node scripts/formation-school/render.mjs check <id1,id2,...|--all|--group G03,G04> [--step 0.25] [--theme dark] [--locale uz]
 //     — автопроверка кадров (шаг ~0,25 с + начало, середина и конец каждого шага): подписи сцены не налезают друг на
 //     друга, на уравнение, ярлыки, шапку, подпись шага и сноску; подписи и атомы (с кольцами) — в безопасной зоне 46 px;
-//     подписи не лежат на чужих шариках и электронах; провалы console.assert и ошибки страницы. Сводка — в консоль,
+//     подписи не лежат на чужих шариках и электронах; сноска не наезжает на полоску шагов и подпись шага; уравнение не подходит к названию; провалы
+//     console.assert и ошибки страницы. Сводка — в консоль,
 //     подробно — .tmp/fs/check/<id>.json.
 // Флаги: --compact (узкий кадр с подписью шага под ним), --keep (не удалять сборку). Провалы console.assert и ошибки
 // страницы → список и код выхода 1. Результаты — в .tmp/fs/{stills,sheets,video,check}/.
@@ -351,6 +352,14 @@ function probeFrames(times) {
     // 2. подписи и атомы — против уравнения, ярлыков, шапки, подписи шага, сноски
     for (const l of own) for (const h of hud) if (inter(l, h)) P.push({ type: 'hud', a: l.name, b: h.name })
     for (const d of discs) for (const h of hud) if (circ(d, d.R, h)) P.push({ type: 'hud', a: d.name, b: h.name })
+    // 2а. сноска внизу слева не наезжает на полоску шагов и на строки подписи шага (длинные сноски переносятся)
+    for (const n of hud.filter((h) => h.name.startsWith('сноска'))) {
+      for (const h of hud) if ((h.name.startsWith('полоска шагов') || h.name.startsWith('подпись шага')) && inter(n, h)) P.push({ type: 'note', a: n.name, b: h.name })
+    }
+    // 2б. длинное уравнение справа не подходит к названию слева ближе 12 px (tb_cuoh2co3)
+    for (const q of hud.filter((h) => h.name.startsWith('уравнение'))) {
+      for (const h of hud) if (h.name.startsWith('шапка') && inter({ ...q, x0: q.x0 - 12 }, h)) P.push({ type: 'eqHead', a: q.name, b: h.name })
+    }
     // 3. безопасная зона 46 px
     for (const l of own) if (outside(l)) P.push({ type: 'safe', a: l.name, b: bx(l) })
     for (const d of discs) { const b = { x0: d.x - d.R, y0: d.y - d.R, x1: d.x + d.R, y1: d.y + d.R }; if (outside(b)) P.push({ type: 'safe', a: d.name, b: bx(b) }) }
