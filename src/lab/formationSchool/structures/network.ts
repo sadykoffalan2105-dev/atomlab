@@ -39,6 +39,8 @@ export type NetworkOpts = {
   d?: number
   zoom?: number
   view?: StructView
+  /** элемент в центре тетраэдров (по умолчанию Si; Al — каркас алюмината): геометрия та же, меняется подпись */
+  el?: string
 }
 export type Network = Struct & { /** число Si и O во фрагменте и угол Si–O–Si (проверка) */ counts: { Si: number; O: number }; bridgeAngle: number }
 export function network(S: Stage, o: NetworkOpts = {}): Network {
@@ -66,7 +68,7 @@ export function network(S: Stage, o: NetworkOpts = {}): Network {
   const cen = centroid(order.map((i) => si[i]))
   for (const i of order) {
     const u: Unit = { center: defs.length, atoms: [defs.length] }
-    defs.push({ el: 'Si', p: mul(sub(si[i], cen), k), r: elStyle('Si').r * 0.62, part: units.length, label: true })
+    defs.push({ el: o.el ?? 'Si', p: mul(sub(si[i], cen), k), r: elStyle(o.el ?? 'Si').r * 0.62, part: units.length, label: true })
     for (const q of oOf[i]) {
       if (!oIdx.has(q)) { oIdx.set(q, defs.length); u.atoms.push(defs.length); defs.push({ el: 'O', p: mul(sub(ox[q], cen), k), r: elStyle('O').r * 0.62, part: units.length, label: true }) }
       bonds.push({ a: u.center, b: oIdx.get(q)!, order: 1, kind: 'bond' })
@@ -74,7 +76,7 @@ export function network(S: Stage, o: NetworkOpts = {}): Network {
     units.push(u)
   }
   const unitNb = order.map((i) => nbSi[i].map((j) => order.indexOf(j)).filter((x) => x >= 0))
-  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, 'SiO₄', 0, { view: o.view, zoom: o.zoom }) as Network
+  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, (o.el ?? 'Si') + 'O₄', 0, { view: o.view, zoom: o.zoom }) as Network
   st.labelsDefault = 0
   // проверки: у каждого Si 4 атома O; мостиковый O — у двух Si; угол Si–O–Si = 143,7° (Levien 1980)
   const bridge = [...siOfO.entries()].find(([, s]) => s.length === 2 && order.includes(s[0]) && order.includes(s[1]))
@@ -159,7 +161,9 @@ export function chain(S: Stage, o: ChainOpts = {}): Struct {
     const z = chargeOf(o.cation.f), el = parseElems(o.cation.f)[0].el
     for (let i = 0; i < n; i++) for (let c = 0; c < o.cation.n; c++) {
       const sg = c % 2 ? -1 : 1
-      const p: V3 = [MP[i][0] + (c > 1 ? 0.9 : 0), MP[i][1] - L * 2.1, sg * L * 1.6]
+      // два катиона на звено (Na₂SiO₃): один под цепью, другой над ней — иначе в проекции они ложатся друг на друга
+      const two = o.cation.n > 1
+      const p: V3 = two ? [MP[i][0] + (c > 1 ? 0.9 : 0), MP[i][1] + sg * -L * 2.1, sg * L * 0.9] : [MP[i][0] + (c > 1 ? 0.9 : 0), MP[i][1] - L * 2.1, sg * L * 1.6]
       units[i].atoms.push(defs.length)
       defs.push({ el, p, r: ionR(el, z), part: i, label: true, q: qText(z) })
     }

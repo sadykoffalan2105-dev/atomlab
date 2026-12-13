@@ -52,13 +52,13 @@ const alphaOf = (tinted: boolean, th: Theme): number => (tinted ? (th === 'dark'
 const cloudAlpha = (tint: string | null | undefined, th: Theme): number => alphaOf(!isColourless(tint), th)
 
 // ================================================================ текстуры (рисуются один раз на Stage)
-type Painter = (x: number, y: number) => [number, number]
+export type Painter = (x: number, y: number) => [number, number]
 const TEX = new WeakMap<Stage, Map<string, CanvasTexture>>()
 const PLANE = new WeakMap<Stage, PlaneGeometry>()
 const smooth = (a: number, b: number, x: number): number => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k) }
 
 /** текстура по «художнику» f(x, y) → [яркость, прозрачность]; x, y ∈ −1…1, y вверх */
-function paint(S: Stage, key: string, w: number, h: number, f: Painter): CanvasTexture {
+export function paint(S: Stage, key: string, w: number, h: number, f: Painter): CanvasTexture {
   let m = TEX.get(S)
   if (!m) { m = new Map(); TEX.set(S, m) }
   const old = m.get(key)
@@ -158,6 +158,11 @@ export function quad(S: Stage, map: CanvasTexture, depthTest = true): Mesh<Plane
   S.onReset(() => { m.visible = false })
   return m
 }
+/** белое вещество (белый / восковой осадок, белые кристаллы): в светлой теме рисуется с тёмным контуром */
+const isWhite = (tint: string | null | undefined): boolean => tint === 'white' || tint === 'waxy-white'
+/** контур белого осадка и молочная муть на светлом фоне */
+const WHITE_EDGE = 0x6b7891
+const WHITE_MURK = 0xbcc6d6
 /** мягкая горизонтальная полоса (свечение у дна, слой осадка) */
 export const bandTexture = (S: Stage): CanvasTexture => paint(S, 'band', 128, 64, bandP)
 /** выставить плоский меш на кадр: центр, размеры, цвет, прозрачность, поворот в плоскости экрана */
@@ -826,7 +831,7 @@ export type PrecipitatePose = {
   zoomAt?: Vec2
   latticePose?: StructPose
 }
-type Flake = { m: Mesh<PlaneGeometry, MeshBasicMaterial>; x0: number; y0: number; xb: number; yb: number; s: number; rot: number; spin: number; ph: number; on: number; d: number }
+type Flake = { m: Mesh<PlaneGeometry, MeshBasicMaterial>; e?: Mesh<PlaneGeometry, MeshBasicMaterial>; x0: number; y0: number; xb: number; yb: number; s: number; rot: number; spin: number; ph: number; on: number; d: number }
 
 export class Precipitate {
   readonly S: Stage
@@ -837,6 +842,8 @@ export class Precipitate {
   private readonly flakes: Flake[] = []
   private readonly murk: Mesh<PlaneGeometry, MeshBasicMaterial>
   private readonly bed: Mesh<PlaneGeometry, MeshBasicMaterial>
+  /** белый осадок: тёмный контур под слоем и хлопьями (на светлом фоне белое иначе не видно) */
+  private readonly bedE: Mesh<PlaneGeometry, MeshBasicMaterial> | null
   private readonly zoomer: LatticeZoom | null
   private readonly lab: FreeLabel | null
   private readonly filt: FreeLabel | null
@@ -856,12 +863,14 @@ export class Precipitate {
     starts.forEach((st, j) => {
       const rank = order.indexOf(j), xb = b.x - b.w * 0.4 + (b.w * 0.8 * (rank + 0.5)) / n + (rnd() - 0.5) * 0.25
       const m = quad(S, flakeTex(S, tex, j % 3))
+      const e = isWhite(o.tint) && tex !== 'jelly' && tex !== 'gel' ? quad(S, flakeTex(S, tex, j % 3)) : undefined
       this.flakes.push({
-        m, x0: st[0], y0: st[1], xb, yb: boxBottom(b) + 0.32 + rnd() * 0.3, s: (0.34 + rnd() * 0.22) * big, rot: rnd() * 6.283,
+        m, e, x0: st[0], y0: st[1], xb, yb: boxBottom(b) + 0.32 + rnd() * 0.3, s: (0.34 + rnd() * 0.22) * big, rot: rnd() * 6.283,
         spin: (rnd() - 0.5) * 1.2, ph: rnd() * 6.283, on: j === 0 && o.from ? 0 : 0.12 + (0.88 * j) / n, d: rnd() * 0.35,
       })
     })
     this.murk = quad(S, paint(S, 'cloud', 128, 128, cloudP)); this.bed = quad(S, bandTexture(S))
+    this.bedE = isWhite(o.tint) ? quad(S, bandTexture(S)) : null
     this.zoomer = o.lattice ? new LatticeZoom(S, o.lattice, b) : null
     this.lattice = this.zoomer ? this.zoomer.lat : null
     // подпись «Cu(OH)₂↓» — справа от слоя осадка, у края «стакана» (не под строкой уравнения внизу по центру)
@@ -876,14 +885,17 @@ export class Precipitate {
     const S = this.S, th = S.theme, b = this.box, A = o.a ?? 1, t = o.t
     const form = clamp(o.form ?? 0), fall = clamp(o.fall ?? 0), zoom = clamp(o.zoom ?? 0), out = clamp(o.out ?? 0)
     const col = tintColor(this.tint), jelly = this.texture === 'jelly' || this.texture === 'gel'
-    // белый осадок в светлой теме — чуть темнее, чтобы был виден на белом фоне; студень — светлее и прозрачнее
-    const fc = th === 'light' && (this.tint === 'white' || this.tint === 'waxy-white') ? mixHex(col, 0xb9c3d3, 0.45) : jelly ? mixHex(col, 0xffffff, 0.22) : col
+    // белый осадок в светлой теме: тело почти белое, но с тёмным контуром и молочной мутью (не серые крошки);
+    // студень — светлее и прозрачнее
+    const wl = th === 'light' && isWhite(this.tint)
+    const fc = wl ? (this.bedE ? mixHex(col, 0xc9d3e2, 0.16) : mixHex(col, 0xb9c3d3, 0.45)) : jelly ? mixHex(col, 0xffffff, 0.22) : col
     // фильтрование: осадок съезжает вниз на 1,6 и тает — ниже начинается подпись шага
     const dy = -out * 1.6, keep = A * (1 - zoom) * (1 - seg(out, 0.25, 0.95))
     // муть: раствор мутнеет, пока хлопья не осели
-    showQuad(this.murk, b.x, b.y + dy, -8.5, b.w * CLOUD_K, b.h * CLOUD_K, col, keep * 0.26 * seg(form, 0, 0.6) * (1 - seg(fall, 0.35, 0.95)))
+    showQuad(this.murk, b.x, b.y + dy, -8.5, b.w * CLOUD_K, b.h * CLOUD_K, wl ? WHITE_MURK : col, keep * (wl ? 0.34 : 0.26) * seg(form, 0, 0.6) * (1 - seg(fall, 0.35, 0.95)))
     // слой осадка на дне
     const bedA = keep * seg(fall, 0.45, 1)
+    if (this.bedE) showQuad(this.bedE, b.x, boxBottom(b) + 0.38 + dy, -1.62, b.w * 1.0, 1.1, wl ? WHITE_EDGE : fc, bedA * (wl ? 0.75 : 0))
     showQuad(this.bed, b.x, boxBottom(b) + 0.38 + dy, -1.6, b.w * 0.98, 0.95, fc, bedA * 0.9)
     for (const F of this.flakes) {
       const on = seg(form, F.on, Math.min(1, F.on + 0.18)), kf = seg(fall, F.d, F.d + 0.62)
@@ -891,6 +903,8 @@ export class Precipitate {
       const x = lerp(F.x0, F.xb, kf) + sway, y = lerp(F.y0, F.yb, ease(kf)) + dy
       const s = F.s * lerp(0.4, 1, on), rot = F.rot + F.spin * (t * 0.3 + kf * 2)
       const w = this.texture === 'needles' ? s * 2.2 : s, h = this.texture === 'needles' ? s * 0.55 : s
+      // белые хлопья — с серой тенью-подложкой чуть ниже (крупинка читается белой, а не серой)
+      if (F.e) showQuad(F.e, x + 0.012, y - 0.035, -1.22, w * 1.06, h * 1.06, WHITE_EDGE, wl ? keep * on * 0.8 : 0, rot)
       showQuad(F.m, x, y, -1.2, w, h, fc, keep * on * (jelly ? 0.8 : 1), rot)
     }
     if (this.lab) {
@@ -1030,7 +1044,7 @@ export class Crystals {
   readonly S: Stage
   readonly box: Box
   readonly lattice: IonicLattice | null
-  private readonly cs: Array<{ m: Mesh<PlaneGeometry, MeshBasicMaterial>; x: number; y: number; s: number; rot: number; on: number }> = []
+  private readonly cs: Array<{ m: Mesh<PlaneGeometry, MeshBasicMaterial>; e?: Mesh<PlaneGeometry, MeshBasicMaterial>; x: number; y: number; s: number; rot: number; on: number }> = []
   private readonly zoomer: LatticeZoom | null
   private readonly o: CrystalsOpts
   constructor(S: Stage, o: CrystalsOpts) {
@@ -1039,21 +1053,23 @@ export class Crystals {
     const tex = shape === 'needle' ? paint(S, 'needle', 128, 32, needleP) : shape === 'plate' ? paint(S, 'plate', 64, 64, plateP) : paint(S, 'cube', 64, 64, cubeP)
     for (let j = 0; j < n; j++) {
       const x = b.x + ((j + 0.5) / n - 0.5) * b.w * 0.74 + (rnd() - 0.5) * 0.3
-      this.cs.push({ m: quad(S, tex), x, y: boxBottom(b) + 0.42 + rnd() * 0.25, s: (shape === 'needle' ? 0.9 : 0.42) + rnd() * 0.25, rot: shape === 'needle' ? (rnd() - 0.5) * 1.4 : (rnd() - 0.5) * 0.3, on: (j * 0.61) % 1 * 0.6 })
+      this.cs.push({ m: quad(S, tex), e: isWhite(o.tint ?? 'white') ? quad(S, tex) : undefined, x, y: boxBottom(b) + 0.42 + rnd() * 0.25, s: (shape === 'needle' ? 0.9 : 0.42) + rnd() * 0.25, rot: shape === 'needle' ? (rnd() - 0.5) * 1.4 : (rnd() - 0.5) * 0.3, on: (j * 0.61) % 1 * 0.6 })
     }
     this.zoomer = o.lattice ? new LatticeZoom(S, o.lattice, b) : null
     this.lattice = this.zoomer ? this.zoomer.lat : null
-    S.onReset(() => { for (const c of this.cs) c.m.visible = false })
+    S.onReset(() => { for (const c of this.cs) { c.m.visible = false; if (c.e) c.e.visible = false } })
   }
   legend(th: Theme = this.S.theme): string { return this.lattice ? this.lattice.legend(th) : '' }
   /** grow — кристаллы растут на дне; zoom — крупно фрагмент решётки */
   pose(o: { t: number; a?: number; grow?: number; zoom?: number; zoomAt?: Vec2; latticePose?: StructPose }): void {
     const th = this.S.theme, A = o.a ?? 1, grow = clamp(o.grow ?? 0), zoom = clamp(o.zoom ?? 0), b = this.box
     const tint = this.o.tint ?? 'white', col0 = tintColor(tint)
-    const col = th === 'light' && (tint === 'white' || tint === 'waxy-white') ? mixHex(col0, 0xc9d2e0, 0.3) : col0
+    const wl = th === 'light' && isWhite(tint)
+    const col = wl ? mixHex(col0, 0xc9d2e0, 0.16) : col0
     const needle = this.o.shape === 'needle'
     for (const c of this.cs) {
       const k = seg(grow, c.on, c.on + 0.4), s = c.s * lerp(0.15, 1, k)
+      if (c.e) showQuad(c.e, c.x, c.y + (needle ? 0 : s * 0.3), -1.02, (needle ? s * 1.9 : s) * 1.16, (needle ? s * 0.42 : s) * (needle ? 1.5 : 1.16), WHITE_EDGE, wl ? A * k * (1 - zoom) * 0.85 : 0, c.rot)
       showQuad(c.m, c.x, c.y + (needle ? 0 : s * 0.3), -1.0, needle ? s * 1.9 : s, needle ? s * 0.42 : s, col, A * k * (1 - zoom), c.rot)
     }
     if (this.zoomer) this.zoomer.pose(zoom, o.t, o.zoomAt ?? [b.x, b.y + 0.1], A, { c: [b.x, boxBottom(b) + 0.6], scale: 0.3 }, o.latticePose)
