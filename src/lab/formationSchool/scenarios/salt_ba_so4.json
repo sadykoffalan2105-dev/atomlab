@@ -295,6 +295,11 @@
       "ru": "лампочка",
       "uz": "lampochka",
       "en": "bulb"
+    },
+    "excess": {
+      "ru": "избыток H₂SO₄: снова есть ионы — лампочка горит",
+      "uz": "ortiqcha H₂SO₄: yana ionlar bor — lampochka yonadi",
+      "en": "excess H₂SO₄: ions again — the bulb is on"
     }
   },
   "facts": {

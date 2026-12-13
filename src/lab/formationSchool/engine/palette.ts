@@ -124,6 +124,8 @@ export const TINTS: Readonly<Record<string, number>> = {
   'pale-yellow-green': 0xdde8a8, orange: 0xf08a24, red: 0xd9363e, 'dark-red': 0x8f1d24, 'red-brown': 0x9c4a2f, 'yellow-red': 0xe0702e,
   brown: 0x8a5a3c, 'pale-brown': 0xc49a7a, 'dark-brown': 0x5a3a28, 'yellow-brown': 0xb8862f, 'brown-black': 0x3d2b22,
   violet: 0x7b4fc4, 'dark-violet': 0x4b2a7a, 'pale-violet': 0xc7b3e6, 'violet-black': 0x2f2238, 'pale-pink': 0xf3c9d3, 'waxy-white': 0xece6d4,
+  // малиновый — фенолфталеин в щёлочи (только индикатор, не цвет вещества)
+  crimson: 0xd6336c,
 }
 /** цвет по слову tint (неизвестное слово — серый и предупреждение) */
 export function tintColor(word: string): number {
