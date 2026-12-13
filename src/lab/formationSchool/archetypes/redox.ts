@@ -53,7 +53,7 @@ const L3 = (ru: string, uz: string, en: string): L10n => ({ ru, uz, en })
 const PHENOL = L3('фенолфталеин', 'fenolftalein', 'phenolphthalein')
 const NO_AIR = L3('без воздуха', 'havosiz', 'no air')
 const BOTH = (el: string): L10n => L3(`${el} — и восстановитель, и окислитель`, `${el} — ham qaytaruvchi, ham oksidlovchi`, `${el} is both the reducing and the oxidising agent`)
-const ONLY_COLD = L3('синяя жидкость — только на сильном холоде', 'koʻk suyuqlik — faqat qattiq sovuqda', 'a blue liquid only when very cold')
+const ONLY_COLD = L3('синяя жидкость — только на сильном холоде', 'koʻk suyuqlik — faqat kuchli sovuqda', 'a blue liquid only when very cold')
 const AT25 = L3('при 25 °C — смесь газов NO и NO₂', '25 °C da — NO va NO₂ gazlari aralashmasi', 'at 25 °C: a mixture of NO and NO₂ gases')
 const COOL_CRYST = L3('при охлаждении — кристаллы', 'sovitilganda — kristallar', 'crystals form on cooling')
 
