@@ -37,6 +37,8 @@ export type FinalSolutionOpts = {
   label?: string | L10n | null
   /** легенда видов слева внизу, как у решёток (по умолчанию — да) */
   legend?: boolean
+  /** высота знака «⇄ обратимо» над молекулой, в долях масштаба (по умолчанию 1,3; крупной молекуле — больше) */
+  signDy?: number
 }
 export type FinalSolutionPose = {
   /** секунды — движение частиц и ритм ⇄ */
@@ -82,7 +84,7 @@ export class FinalSolution {
   /** масштаб частиц (маленький «стакан» — 0,8) */
   readonly scale: number
   /** частицы ⇄: молекула(ы) и ионы, в которые она распадается */
-  private readonly flip: { from: SolParticle[]; to: SolParticle[]; at: Vec2; sign: FreeLabel; known: Set<string> } | null
+  private readonly flip: { from: SolParticle[]; to: SolParticle[]; at: Vec2; sign: FreeLabel; known: Set<string>; dy: number } | null
   private readonly legendL: FreeLabel | null
 
   constructor(S: Stage, o: FinalSolutionOpts) {
@@ -132,7 +134,7 @@ export class FinalSolution {
     const known = new Set(this.sol.species.map((s) => s.f))
     this.flip = fromF && toF ? {
       from: fromF.map((f) => new SolParticle(S, f)), to: toF.map((f) => new SolParticle(S, f, { complex: f.startsWith('[') ? o.complex : null })),
-      at: flipAt, sign: S.label('', { cls: 'muted', size: 19 }), known,
+      at: flipAt, sign: S.label('', { cls: 'muted', size: 19 }), known, dy: o.signDy ?? 1.3,
     } : null
     this.legendL = o.legend === false ? null : S.label('', { fixed: true, ax: 0, size: 19 })
   }
@@ -162,7 +164,7 @@ export class FinalSolution {
       })
       // знак ⇄ над местом распада
       F.sign.html = `⇄ <span style="font-size:0.72em">${S.txt(P2.reversible())}</span>`
-      F.sign.x = x; F.sign.y = y + 1.3 * ks; F.sign.a = A * lab * 0.9
+      F.sign.x = x; F.sign.y = y + F.dy * ks; F.sign.a = A * lab * 0.9
     }
     if (this.legendL) {
       const L = this.legendL
