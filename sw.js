@@ -5,7 +5,7 @@
  * Страница (index.html) — сначала из сети (чтобы новая версия сайта приходила сразу), при обрыве — из кэша. */
 const ASSETS = 'atomlab-assets-v1'
 const PAGES = 'atomlab-pages-v1'
-const MAX_ASSETS = 600 // старые версии файлов после обновлений сайта вытесняются
+const MAX_ASSETS = 1200 // старые версии файлов после обновлений сайта вытесняются (в сборке ~520 файлов: 200 мелких чанков «Как образуется»)
 
 self.addEventListener('install', () => self.skipWaiting())
 
