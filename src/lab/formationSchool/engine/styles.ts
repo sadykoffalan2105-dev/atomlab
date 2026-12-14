@@ -71,7 +71,8 @@ const CSS = `
 .fs-hud .hdr { position: absolute; left: ${px(46)}; top: ${px(30)}; max-width: 54%; }
 .fs-hud .hdr .k { font-size: ${fpx(12.5, 8)}; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .fs-hud .hdr .n { margin-top: ${px(5)}; display: flex; align-items: center; gap: ${px(12)}; min-width: 0; }
-.fs-hud .hdr .n b { font-size: ${fpx(27, 12)}; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fs-hud .hdr .n b { font-size: ${fpx(27, 12)}; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; min-width: 0; }
+.fs-hud .hdr .n b.wrap { white-space: normal; line-height: 1.12; overflow-wrap: normal; }
 .fs-hud .hdr .n .f { font-size: ${fpx(27, 12)}; font-weight: 700; color: var(--accent); white-space: nowrap; }
 .fs-hud .chipc { font-size: ${fpx(13.5, 8)}; font-weight: 700; padding: ${px(5)} ${px(12)}; border-radius: 20px; background: var(--chip); color: var(--chipink); white-space: nowrap; }
 .fs-hud .eq { position: absolute; right: ${px(46)}; top: ${px(34)}; font-size: ${fpx(25, 11)}; font-weight: 700; display: flex; gap: ${px(9)};

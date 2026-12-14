@@ -72,8 +72,9 @@ type CtxSpec = {
   chunk?: { el: string; shape: ChunkShape; place: 'bottom' | 'float' | 'side' }
   /** газ-продукт: пузырьки в растворе или облачко над твёрдым */
   gasOut?: { f: string; tint: string | null; molecule?: string }
-  /** герои чипов на шаге states: [формула частицы, элемент, степень окисления]; «chunk» — главный атом кусочка */
-  heroes: Array<{ f: string; el: string; ox: number }>
+  /** герои чипов на шаге states: [формула частицы, элемент, степень окисления]; «chunk» — главный атом кусочка;
+   *  muted — степень не меняется, но текст шага её называет (бледный чип, частица не приглушается) */
+  heroes: Array<{ f: string; el: string; ox: number; muted?: boolean }>
   /** цвет раствора / газа до и после (tintB не задан — как tintA; null — бесцветный) */
   tintA?: string | null
   tintB?: string | null
@@ -81,6 +82,15 @@ type CtxSpec = {
   indicator?: boolean
 }
 const sp = (f: string, n: number, tint?: string | null): Sp => ({ f, n, tint })
+/** атомы, чья степень окисления не меняется, но названа в тексте шага states числом — им тоже чип (О4) */
+const KEEP_OX: Readonly<Record<string, Array<{ f: string; el: string; ox: number }>>> = {
+  koh: [{ f: 'H₂O', el: 'O', ox: -2 }],
+  hclo: [{ f: 'H₂O', el: 'O', ox: -2 }, { f: 'H₂O', el: 'H', ox: 1 }],
+  no2: [{ f: 'NO', el: 'O', ox: -2 }],
+  salt_fe2_cl: [{ f: 'Cl⁻', el: 'Cl', ox: -1 }],
+  tb_crcl2: [{ f: 'Cl⁻', el: 'Cl', ox: -1 }],
+  tb_cac2: [{ f: 'Ca²⁺', el: 'Ca', ox: 2 }, { f: 'O²⁻', el: 'O', ox: -2 }],
+}
 
 function ctxSpec(sc: Scenario, f: RedoxFocus, beat: RedoxBeat): CtxSpec {
   const id = sc.id, R = f.reducer, O = f.oxidizer, p = f.pattern
@@ -166,6 +176,7 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
   console.assert(halves.length === 2, `${sc.id}: две полуреакции`)
 
   const spec = ctxSpec(sc, f, beat)
+  spec.heroes.push(...(KEEP_OX[sc.id] ?? []).map((h) => ({ ...h, muted: true })))
   const micro = buildMicro({ S, sc, T, f, beat })
   console.assert(micro.tEnd <= T.end('transfer', -0.1), `${sc.id}: главное событие не успевает за шаг transfer (${micro.tEnd.toFixed(2)} > ${T.end('transfer').toFixed(2)})`)
 
@@ -202,6 +213,8 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
   const floatC = spec.chunk?.place === 'float'
   const bub: Bubbles | null = spec.sol && spec.gasOut ? bubbles(S, { box, f: spec.gasOut.f, n: f.gas?.vigorous ? 22 : f.gas?.calm ? 10 : 13, seed: 4, tint: spec.gasOut.tint ?? undefined, molecule: spec.gasOut.molecule, origin: spec.chunk ? { x: chunkAt[0], y: chunkAt[1] + (floatC ? -1.1 : 0.2), spread: floatC ? 1.5 : 1.0 } : undefined }) : null
   const smoke: Puffs | null = !spec.sol && spec.gasOut ? puffs(S, { kind: 'vapor', color: 0xc9d2de, n: 6, seed: 5, size: 1.1 }) : null
+  // угарный газ из печи — чёткая молекула C≡O, а не только дымка (tb_cac2)
+  const coMol = f.pattern === 'carbothermic' ? (() => { const c = S.atom('C'), o = S.atom('O'); return { c, o, s: S.stick(c, o, 3) } })() : null
   const gasLab: ReturnType<typeof S.label> | null = !spec.sol && spec.gasOut ? S.label(`${rich(spec.gasOut.f)}&thinsp;↑`, { cls: 'tag', size: 20 }) : null
   const brown: Puffs | null = spec.gasOut?.tint === 'brown' && spec.sol ? puffs(S, { kind: 'vapor', color: 0xa0522d, n: 6, seed: 8, size: 1.3 }) : null
   const fl: Flame | null = f.gas?.ignites ? flame(S, { color: FLAME[R.el] ?? 0x9b6bff }) : null
@@ -226,17 +239,22 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
     }
     return { yaw: 0.3, pitch: 0.3 }
   }
-  const hero = (h: { f: string; el: string }): Atom | null => {
+  const mutedPs: SolParticle[] = []
+  const hero = (h: { f: string; el: string; muted?: boolean }): Atom | null => {
     if (h.f === 'chunk') return chunk ? chunk.balls[chunk.main] : null
     const pool: SolParticle[] = solA ? solA.all(h.f) : gasA ? gasA.all(h.f) : []
     const pp = pool.length ? pool : patchA ? patchA.all(h.f) : []
-    // в кусочке кристалла — ион верхнего ряда (над ним никого), в растворе — не первый своего вида (у первого подпись)
-    const P = patchA && !pool.length ? [...pp].sort((x, y) => patchA.yOf(y) - patchA.yOf(x))[0] : pp[1] ?? pp[0]
+    // в кусочке кристалла — ион верхнего ряда (над ним никого), в растворе — не первый своего вида (у первого подпись);
+    // бледный чип — на другой частице того же вида, если она есть (чтобы два чипа не теснились на одной молекуле)
+    const used = new Set(heroPs.map((x) => x.p))
+    const P = patchA && !pool.length ? [...pp].sort((x, y) => patchA.yOf(y) - patchA.yOf(x))[0]
+      : h.muted ? pp.slice(1).find((x) => !used.has(x)) ?? pp[1] ?? pp[0] : pp[1] ?? pp[0]
     const A = P?.atoms.find((x) => x.el === h.el) ?? null
-    if (P && A && P.atoms.length > 1) heroPs.push({ p: P, ...orient(P, A) })
+    if (P && A && P.atoms.length > 1 && !used.has(P)) heroPs.push({ p: P, ...orient(P, A) })
+    if (P && h.muted) mutedPs.push(P)
     return A
   }
-  const heroSpecs: OxChipSpec[] = spec.heroes.map((h) => ({ atom: hero(h), from: h.ox })).filter((x): x is OxChipSpec => !!x.atom)
+  const heroSpecs: OxChipSpec[] = spec.heroes.flatMap((h): OxChipSpec[] => { const atom = hero(h); return atom ? [{ atom, from: h.ox, muted: h.muted }] : [] })
   console.assert(heroSpecs.length === spec.heroes.length, `${sc.id}: герои чипов найдены не все`)
   const chipsA = oxChips(T, heroSpecs, { show: { step: 'states', at: 0.6 }, hide: { step: 'balance', at: 0.35 }, dy: 0.05 })
   // на схеме чип — над внешним кольцом атома (не на электронах); у шариков — над шариком
@@ -250,10 +268,16 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
   const rows: BalanceRow[] = micro.rows
     ? micro.rows.map((r, i) => ({ ...r, on: tRow[i] }))
     : halves.map((h, i) => ({ text: h.text, mult: h.mult, role: /−\s*\d*e⁻/.test(h.text) ? 'reducer' : 'oxidizer', on: tRow[i] }))
+  // доска гаснет в начале «продуктов», но итог счётчика держится ≥ 1,5 с после последнего электрона (О8)
+  let tCnt = -Infinity
+  if (micro.counter) {
+    const c = micro.counter, nEnd = c.count(T.at('products'))
+    for (let x = c.t0; x <= T.at('products'); x += 0.05) if (c.count(x) >= nEnd) { tCnt = x; break }
+  }
   const board: BalanceBoard = balanceBoard(S, T, {
     rows,
     counter: micro.counter ? { transfer: micro.counter as unknown as import('../acts/transfer').ElectronTransfer } : undefined,
-    hide: { step: 'products', at: 0.5 },
+    hide: Math.min(T.at('products', 1.2), Math.max(T.at('products', 0.5), tCnt + 1.95)),
   })
   const roleOn = (role: 'reducer' | 'oxidizer'): number => {
     const i = rows.findIndex((r) => r.role === role)
@@ -311,7 +335,7 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       S.view.zoom = evap ? zBack : lerp(zBack, built?.kind === 'gas' ? FIT.gasZoom : FIT.zoom, kF)
 
       // ---------------- контекст A (реагенты) и B (продукты)
-      const heroF = new Set(spec.heroes.map((h) => h.f))
+      const heroF = new Set(spec.heroes.filter((h) => !h.muted).map((h) => h.f))
       const dim: Record<string, number> = {}, hl: Record<string, number> = {}
       for (const x of [...spec.A, ...(spec.patchA ?? [])]) { if (heroF.has(x.f)) hl[x.f] = 0.6 * dimK; else dim[x.f] = dimK }
       const tintK = T.seg(t, 'products', 1.0, 3.6)
@@ -329,6 +353,8 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       if (patchA) patchA.pose({ t, a: aA, labels: labK, dim, hl })
       // у героя подпись вида гаснет, пока над ним чип
       for (const h of heroPs) { h.p.yaw = h.yaw; h.p.pitch = h.pitch; if (h.p.rep) h.p.tagA *= 1 - T.seg(t, 'states', 0.2, 0.6); h.p.apply() }
+      // частица с бледным чипом не приглушается вместе со своим видом (чип виден на ней)
+      if (dimK > 0) for (const P of mutedPs) for (const B of P.atoms) B.a = Math.max(B.a, aA * (1 - 0.15 * dimK))
       if (patchB) patchB.pose({ t, a: aB, labels: T.seg(t, 'products', 1.2, 1.8) })
       // кусочек металла: растворяется на шаге products (на 2 атома из 7–9)
       if (chunk) {
@@ -344,8 +370,16 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       if (brown) brown.pose({ x: chunkAt[0] + 1.3, y: boxTop(box) - 0.25, t, w: 3.0, h: 0.9, k: gOn, rate: 1 })
       if (smoke && gasLab) {
         // CO уходит справа от дуги (подпись разряда — над ней)
-        smoke.pose({ x: arc ? 5.6 : 3.6, y: arc ? 1.4 : 2.1, t, w: 2.4, h: 1.3, k: gOn, rate: 1 })
+        smoke.pose({ x: arc ? 5.6 : 3.6, y: arc ? 1.4 : 2.1, t, w: 2.4, h: 1.3, k: gOn * (coMol ? 0.5 : 1), rate: 1 })
         gasLab.x = arc ? 6.4 : 4.6; gasLab.y = arc ? 2.5 : 3.0; gasLab.a = gOn
+      }
+      if (coMol) {
+        // молекула CO выходит из расплава и уходит вверх вправо, под подпись «CO↑»
+        const u = T.seg(t, 'products', 0.8, 2.8), e = u * u * (3 - 2 * u), bob = 0.06 * Math.sin(t * 2.2)
+        const x = lerp(2.6, 4.9, e), y = lerp(0.1, 1.75, e) + bob, w = 0.64
+        coMol.c.at(x - w, y - 0.12, 0.4).set({ a: gOn, r: 0.42 })
+        coMol.o.at(x + w, y + 0.12, 0.4).set({ a: gOn, r: 0.4 })
+        coMol.s.a = gOn
       }
       if (fl) fl.pose({ x: chunkAt[0] + 0.2, y: chunkAt[1] + 0.8, t, k: T.seg(t, 'products', 1.8, 2.4) * (1 - T.seg(t, 'final', 0, 0.6)), h: 1.8 })
       if (phenol) { phenol.x = box.x + box.w / 2 - 1.7; phenol.y = boxBottom(box) + 0.4; phenol.a = labK * Math.max(aA, aB * (1 - kF)) }
@@ -372,7 +406,8 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       // ---------------- итог
       // заряды многоатомных ионов в решётке не подписываем (гантели C₂²⁻, S₂²⁻, O₂²⁻ — в легенде)
       const latPose = { a: 1, tags: 0 }
-      const aFin = T.seg(t, 'final', 0.45, 1.4)
+      // итог проявляется, когда камера почти отъехала (зум до 1,2 с): иначе крупные частицы у краёв налезают на HUD
+      const aFin = T.seg(t, 'final', 0.7, 1.5)
       if (cryst) {
         const grow = T.seg(t, 'final', f.condition?.crystallizeOnCooling ? 0.4 : 0.8, 2.3)
         cryst.pose({ t, grow, zoom: zoomK, zoomAt: [0, 0.25], latticePose: latPose })

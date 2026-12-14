@@ -225,6 +225,9 @@ export type TransferOpts = {
   lift?: number
   /** заряды на атомах по ходу (по умолчанию да); stepwise — растут с каждым электроном (иначе — после последнего) */
   charges?: boolean
+  /** заряд на доноре (по умолчанию как charges): false — донор остаётся в ковалентной частице (C в CO, Cl в ClO₃⁻),
+   *  его степень окисления — только чипом, не «C²⁺» на шарике (О4) */
+  donorCharges?: boolean
   stepwise?: boolean
   /** в валентном режиме катион сжимается, анион растёт (по умолчанию да) */
   scaleIons?: boolean
@@ -284,12 +287,22 @@ export class ElectronTransfer {
     })
     const outerPick = this.donors.map((d) => [...d.sa.singles, ...d.sa.pairs.flat()])
     // --- время
-    const fly = o.fly ?? 0.9, groupGap = o.groupGap ?? 0.5, unfold = o.unfold ?? 1.0
+    const fly = o.fly ?? 0.9
+    let groupGap = o.groupGap ?? 0.5, unfold = o.unfold ?? 1.0
     const nGroups = order.reduce((n, f, i) => n + (i > 0 && f.to !== order[i - 1].to ? 1 : 0), 0)
     const hasInner = order.some((f) => f.inner)
     let stagger = o.stagger ?? fly + 0.45
     if (o.within !== undefined && order.length > 1) {
-      stagger = clamp((o.within - fly - nGroups * groupGap - (hasInner ? unfold : 0)) / (order.length - 1), 0.4, stagger)
+      const n1 = order.length - 1
+      stagger = clamp((o.within - fly - nGroups * groupGap - (hasInner ? unfold : 0)) / n1, 0.4, stagger)
+      // не влезает и с шагом 0,4 с (Fe₃O₄: 8 e⁻ к четырём O и раскрытие слоя) — паузы между группами и раскрытие
+      // слоя ужимаются (до 40 %), шаг — до 0,3 с; иначе итог счётчика не успевают прочесть (О8)
+      const gaps = nGroups * groupGap + (hasInner ? unfold : 0)
+      if (fly + n1 * stagger + gaps > o.within + 1e-6 && gaps > 0) {
+        const k = clamp((o.within - fly - n1 * 0.3) / gaps, 0.4, 1)
+        groupGap *= k; unfold *= k
+        stagger = clamp((o.within - fly - k * gaps) / n1, 0.3, 0.4)
+      }
     }
     this.t0 = cueT(T, o.start)
     let t = this.t0, innerSeen = false
@@ -346,19 +359,22 @@ export class ElectronTransfer {
         const tl = Math.max(...outer.map((f) => f.t0)), fly = outer[0].t1 - outer[0].t0
         A.ra[A.outer - 1] *= 1 - seg(t, tl + 0.3 * fly, tl + fly + 0.4)
       }
-      const ti = this.firstInner(i)
+      // предпоследний слой разворачивается к первому «внутреннему» электрону; у донора, что из него не отдаёт (Fe²⁺
+      // рядом с Fe³⁺), — в тот же момент, что у соседа
+      const ti0 = this.firstInner(i), ti = ti0 < Infinity ? ti0 : Math.min(...this.donors.map((_, j) => this.firstInner(j)))
       if (ti < Infinity && A.penRing >= 0) A.fold = Math.max(A.fold, 1 - seg(t, ti - (o.unfold ?? 1.0), ti - 0.1))
       for (const f of fs) if (f.inner && t >= f.t0) A.inE[f.inIdx].a = 0
       // заряд «+» растёт, когда электрон уже на полпути (как в эталоне NaCl — заряд после ухода электрона)
       const half = (f: Flight): number => (f.t0 + f.t1) / 2
       const n = fs.filter((f) => t >= half(f)).length, z0 = d.sa.charge
-      if (charges) {
+      if (charges && o.donorCharges !== false) {
         // заряд по ходу: z0 (если донор уже ион) → z0 + отданные
         const z = z0 + (stepwise ? n : n === fs.length ? d.gives : 0), th = Math.min(...fs.map(half))
         if (z !== 0) { A.q = qText(z); A.qA = Math.max(A.qA, a * (z0 !== 0 ? 1 : seg(t, th, th + 0.35))) }
       }
-      // валентный режим: катион сжимается, подпись заряда ядра уходит (на маленьком шарике она не читается)
-      if (scale && A.mode === 'valence') {
+      // валентный режим: катион сжимается, подпись заряда ядра уходит (на маленьком шарике она не читается); донор
+      // без заряда (ковалентная частица) — не катион, не сжимается
+      if (scale && o.donorCharges !== false && A.mode === 'valence') {
         const k = seg(t, this.lastDepart(i), this.lastDepart(i) + 1.0), z1 = z0 + d.gives
         A.r *= lerp(1, ionRadius(d.sa.el, z1, 1) / ionRadius(d.sa.el, z0, 1), k)
         if (z1 !== 0) A.zA *= 1 - k

@@ -853,7 +853,9 @@ export class Precipitate {
     this.S = S; this.o = o; this.box = { ...o.box }; this.tint = o.tint; this.texture = o.texture ?? 'flakes'
     const rnd = rng(o.seed ?? 17), n = o.n ?? 14, b = this.box, tex = this.texture
     // размер хлопка по виду осадка: студень — крупные мягкие хлопья, порошок и кристаллики — мелкие
-    const big = tex === 'jelly' || tex === 'gel' ? 1.75 : tex === 'curdy' ? 1.35 : tex === 'flakes' ? 1.15 : tex === 'powder' ? 0.75 : tex === 'crystals' ? 0.6 : 1
+    // белый порошок / кристаллики (BaSO₄, CaCO₃) — крупнее: мелкие белые крупинки на светлом фоне не читаются
+    const wh = isWhite(o.tint)
+    const big = tex === 'jelly' || tex === 'gel' ? 1.75 : tex === 'curdy' ? 1.35 : tex === 'flakes' ? 1.15 : tex === 'powder' ? (wh ? 1.0 : 0.75) : tex === 'crystals' ? (wh ? 0.85 : 0.6) : 1
     const starts: Array<[number, number]> = []
     for (let j = 0; j < n; j++) {
       starts.push(j === 0 && o.from ? [o.from[0], o.from[1]] : [b.x + (rnd() * 2 - 1) * b.w * 0.4, b.y + (rnd() * 1.4 - 0.4) * b.h * 0.38])
@@ -1178,7 +1180,8 @@ export class Smoke {
     // дымка
     this.haze.forEach((m, j) => {
       const x = b.x + Math.sin(j * 2.4 + t * 0.12) * b.w * 0.34, y = b.y + Math.cos(j * 1.7 + t * 0.1) * b.h * 0.22
-      showQuad(m, x, y, -3, 3.4 + (j % 3), 2.6 + (j % 2), th === 'dark' ? 0xdfe6f5 : 0xb9c3d3, A * k * (1 - zoom * 0.7) * (th === 'dark' ? 0.16 : 0.24))
+      // в тёмной теме дым белёсый и плотнее (было 0,16 — терялся на тёмном фоне; ревью salt_nh4_cl dark)
+      showQuad(m, x, y, -3, 3.4 + (j % 3), 2.6 + (j % 2), th === 'dark' ? 0xe8eefc : 0xb9c3d3, A * k * (1 - zoom * 0.7) * (th === 'dark' ? 0.4 : 0.24))
     })
     // кристаллики
     const vis = A * k * (1 - seg(zoom, 0, 0.6))

@@ -209,20 +209,57 @@ export class Hud {
 
   /** перемерить уравнение (после загрузки шрифта, смены размера кадра): стрелки, а длинное уравнение
    *  (tb_cuoh2co3) не должно заходить на название — ужимаем его шрифт (не меньше 62 %, с запасом на пульс
-   *  ×1,1 в итоге), а если и так не влезает — укорачиваем название (оно обрезается многоточием) */
+   *  ×1,1 в итоге), а если и так не влезает — сужаем шапку, и название вписываем в неё (fitName) */
   layout(): void {
     const e = this.eq.d, h = this.hdr.d, s = this.S.s, gap = 28 * s
     e.style.fontSize = ''; h.style.maxWidth = ''
+    this.resetName()
     this.layoutArrows()
-    if (!e.offsetWidth || !h.offsetWidth || e.offsetParent !== h.offsetParent) return
+    if (!e.offsetWidth || !h.offsetWidth || e.offsetParent !== h.offsetParent) { this.fitName(); return }
     const eqR = e.offsetLeft + e.offsetWidth, room = (): number => eqR - (h.offsetLeft + h.offsetWidth) - gap
     const need = e.offsetWidth * 1.1
-    if (need <= room()) return
-    const fs = parseFloat(getComputedStyle(e).fontSize) || 25
-    e.style.fontSize = `${(fs * Math.max(0.62, room() / need)).toFixed(2)}px`
-    this.layoutArrows()
-    const need2 = e.offsetWidth * 1.1
-    if (need2 > room()) h.style.maxWidth = `${Math.max(0, eqR - need2 - gap - h.offsetLeft).toFixed(1)}px`
+    if (need > room()) {
+      const fs = parseFloat(getComputedStyle(e).fontSize) || 25
+      e.style.fontSize = `${(fs * Math.max(0.62, room() / need)).toFixed(2)}px`
+      this.layoutArrows()
+      const need2 = e.offsetWidth * 1.1
+      if (need2 > room()) h.style.maxWidth = `${Math.max(0, eqR - need2 - gap - h.offsetLeft).toFixed(1)}px`
+    }
+    this.fitName()
+  }
+
+  /** название в шапке никогда не обрезается многоточием (B1: «меди(I…» читалось как медь(I)): если не влезает —
+   *  сначала ужимаем кегль (до 70 %), потом переносим на две строки (кегль 84 → 60 %) */
+  private resetName(): void {
+    const b = this.hN
+    b.style.fontSize = ''; b.style.width = ''; b.style.flex = ''; b.classList.remove('wrap')
+  }
+
+  private fitName(): void {
+    const b = this.hN
+    this.resetName()
+    if (!b.offsetWidth) return
+    const over = (): boolean => b.scrollWidth > b.clientWidth + 0.5
+    if (!over()) return
+    const base = parseFloat(getComputedStyle(b).fontSize) || 27
+    const set = (k: number): void => { b.style.fontSize = `${(base * k).toFixed(2)}px` }
+    for (let k = 0.95; k >= 0.699; k -= 0.05) { set(k); if (!over()) return }
+    b.classList.add('wrap')
+    for (let k = 0.84; k >= 0.599; k -= 0.04) {
+      set(k)
+      const lh = parseFloat(getComputedStyle(b).lineHeight) || base * k * 1.12
+      if (!over() && b.scrollHeight <= lh * 2 + 1) break
+    }
+    // блок переносимого текста шире самой длинной строки — прижать формулу к названию
+    const rg = document.createRange(); rg.selectNodeContents(b)
+    const lines: Array<{ t: number; b: number; l: number; r: number }> = []
+    for (const r of rg.getClientRects()) {
+      if (r.width < 0.5 || r.height < 0.5) continue
+      const L = lines.find((o) => Math.min(o.b, r.bottom) - Math.max(o.t, r.top) > 0.5 * Math.min(o.b - o.t, r.height))
+      if (L) { L.l = Math.min(L.l, r.left); L.r = Math.max(L.r, r.right) } else lines.push({ t: r.top, b: r.bottom, l: r.left, r: r.right })
+    }
+    const w = Math.max(0, ...lines.map((o) => o.r - o.l))
+    if (w > 0 && w < b.clientWidth) { b.style.width = `${Math.ceil(w + 2)}px`; b.style.flex = 'none' }
   }
 
   private layoutArrows(): void {

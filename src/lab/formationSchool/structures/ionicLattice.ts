@@ -219,12 +219,13 @@ export function ionicLattice(S: Stage, o: IonicLatticeOpts): IonicLattice {
   const spOf = (p: FragPart): LatticeSpecies => (p.role === 'cation' ? cats[p.sp] ?? cats[0] : ans[p.sp] ?? ans[0])
   // гантели типа CaC₂ — параллельно (вертикально в кадре); S₂²⁻ пирита — по диагоналям куба (как задала решётка)
   for (const p of F.parts) if (spOf(p).tpl.shape === 'dumbbell' && DUMB_PARALLEL.has(spOf(p).f)) { p.dir = [0, 1, 0]; p.spin = 0 }
-  // цвета: два вида ионов одного элемента (Fe²⁺ и Fe³⁺) — второй светлее; у шпинели O²⁻ — серый каркас
+  // цвета: два вида ионов одного элемента (Fe²⁺ и Fe³⁺) — второй светлее; у шпинели O²⁻ — приглушённый красный каркас
+  // (был серым — цвет кислорода менялся посреди ролика, ревью fe3o4)
   const seenEl = new Map<string, number>()
   const spColor = new Map(species.map((s) => {
     const el = s.tpl.atoms[0].el, n = seenEl.get(el) ?? 0
     seenEl.set(el, n + 1)
-    const own = n && s.tpl.shape === 'mono' ? mixHex(elColor(el, 'light'), 0xffffff, 0.42) : spinel && s.role === 'anion' ? FRAME_GREY : undefined
+    const own = n && s.tpl.shape === 'mono' ? mixHex(elColor(el, 'light'), 0xffffff, 0.42) : spinel && s.role === 'anion' ? mixHex(elColor(el, 'light'), FRAME_GREY, 0.35) : undefined
     return [s, own] as const
   }))
 

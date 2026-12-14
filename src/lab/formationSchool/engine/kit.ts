@@ -54,7 +54,10 @@ export function gas(S: Stage, n: number, spec: MolSpec, seed = 7, box: { cy?: nu
     })
   }
   return {
-    frame(t, t0, alpha) {
+    frame(t, t0, alpha0) {
+      // места рассчитаны на zoom 0,72: пока камера ещё не отъехала (переход к «Итогу»), газ не виден — иначе крупные
+      // молекулы у краёв обрезаны кадром и налезают на HUD
+      const alpha = alpha0 * Math.min(1, Math.max(0, (0.72 / Math.max(1e-6, S.view.zoom) - 0.65) / 0.2))
       const dt = t - t0
       for (const M of mols) {
         const c = [M.bx + M.vx * dt, M.by + M.vy * dt, -1.5]

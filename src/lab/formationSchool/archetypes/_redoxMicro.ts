@@ -314,7 +314,9 @@ function ionOxidation(c: MicroCtx): Micro {
   const hops = new ElectronHops(S, T, { from: ions.map((m) => () => [m.atoms[0].x + 0.55, m.atoms[0].y]), to: [split], start: { step: 'transfer', at: 1.0 }, fly: 1.3, stagger: 1.5, lift: -1.0, showFrom: { step: 'transfer', at: 0.5 } })
   const chips: OxChipSpec[] = [
     ...ions.map((m, i) => ({ atom: m.atoms[0], from: 6, to: 7, change: hops.flights[i].t0 + 0.3 })),
-    { atom: Ca.atom, from: 0, to: -1, change: split.splitAt + 0.5 }, { atom: Cb.atom, from: 0, to: -1, change: split.splitAt + 0.5 },
+    // каждый Cl меняет степень окисления, когда к нему прилетел «его» электрон (не оба после второго; polish)
+    { atom: Ca.atom, from: 0, to: -1, change: Math.min(hops.flights[0].t1 + 0.2, split.splitAt + 0.5) },
+    { atom: Cb.atom, from: 0, to: -1, change: Math.min((hops.flights[1] ?? hops.flights[0]).t1 + 0.2, split.splitAt + 0.5) },
   ]
   return {
     zoom: 0.95, chips, counter: hops, tEnd: split.splitAt + 1.0,
@@ -412,7 +414,8 @@ function fanFive(c: MicroCtx): Micro {
   const keepA = 54 + 180 / nAcc + 360 / nAcc
   const center = schemeAtom(S, red.el, { mode: 'valence', spec: [...faces.map((a) => ({ a: a + 6, n: 1 })), { a: keepA, n: 2 }] })
   const accs = aP.map((p) => schemeAtom(S, red.el, { mode: 'valence', facing: dirOf(p, C) }))
-  const tx = electronTransfer(S, T, { donors: [{ sa: center, gives: red.e }], acceptors: accs.map((sa) => new AtomAcceptor(sa, 1)), start: { step: 'transfer', at: 1.0 }, fly: 0.95, within: T.dur('transfer') - 2.1 })
+  // центр уходит в ион ClO₃⁻ — не «Cl⁵⁺» на шарике (О4): +5 — чипом; соседи — настоящие ионы Cl⁻
+  const tx = electronTransfer(S, T, { donors: [{ sa: center, gives: red.e }], acceptors: accs.map((sa) => new AtomAcceptor(sa, 1)), start: { step: 'transfer', at: 1.0 }, fly: 0.95, within: T.dur('transfer') - 2.1, donorCharges: false })
   const chips: OxChipSpec[] = [{ atom: center.atom, from: 0, to: red.to, change: tx.t1 }, ...accs.map((sa, j) => ({ atom: sa.atom, from: 0, to: -1, change: tx.lastLand(j) }))]
   return {
     // у нижнего соседа электрон садится на верх кольца — чипы соседей чуть выше
@@ -626,7 +629,9 @@ function carbothermic(c: MicroCtx): Micro {
   const C3 = schemeAtom(S, 'C', { mode: 'valence', spec: [{ a: 215 }, { a: 180 }, { a: 145 }, { a: 0 }] })
   const p1: Vec2 = [-2.6, 0.15], p2: Vec2 = [1.6, 2.0], p3: Vec2 = [2.9, -1.7]
   const q2: Vec2 = [1.5, 0.35], q3: Vec2 = [3.1, 0.35]
-  const tx = electronTransfer(S, T, { donors: [{ sa: C1, gives: 2 }], acceptors: [new AtomAcceptor(C2, 1, [205]), new AtomAcceptor(C3, 1, [335])], start: { step: 'transfer', at: 0.5 }, fly: 0.9, stagger: 1.0 })
+  // зарядов на шариках нет (B3, О4): C₁ уходит в молекулу CO — не ион «C²⁺», его +2 — только чипом; у гантели —
+  // общий заряд скобкой «[C≡C]²⁻», а не «C⁻» на каждом атоме
+  const tx = electronTransfer(S, T, { donors: [{ sa: C1, gives: 2 }], acceptors: [new AtomAcceptor(C2, 1, [205]), new AtomAcceptor(C3, 1, [335])], start: { step: 'transfer', at: 0.5 }, fly: 0.9, stagger: 1.0, charges: false, donorCharges: false })
   const tri = sharedPairs(S, T, { a: C2, b: C3, order: 3, ea: [C2.es[0], C2.es[1], C2.es[2]], eb: [C3.es[0], C3.es[1], C3.es[2]], start: tx.t1 + 0.6, move: 0.5, gap: 0.12 })
   const br = ionBrackets(S, [C2.atom, C3.atom], '2−', { rings: true, pad: 0.12 })
   // CaO: Ca²⁺ (тусклый) и O²⁻ — атом O уходит к C₁ (CO)

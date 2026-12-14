@@ -18,6 +18,8 @@ export default function co2(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
   const caps = [0, 1, 2, 3].map(() => S.cap())
   const plus = S.label('+', { cls: 'big', size: 54 })
   const lC = S.label(sc.reactants[0].label ?? 'C', { cls: 'muted', size: 17 }), lO = S.label(sc.reactants[1].label ?? 'O₂', { cls: 'muted', size: 17 })
+  // «8 … у каждого атома» — одной подписью под молекулой: под C она налезала на «8» у соседних O (polish)
+  const each8 = S.label(sc.labels?.each8 ?? '', { cls: 'muted', size: 15 })
   const form = S.label('O=C=O', { size: 34 }), ang = S.label(P.angle('O–C–O', '180'), { cls: 'tag', size: 20 })
   const dCO = D(1.16), dOO = D(1.21)
   const g = gas(S, 8, { atoms: [{ el: 'O', p: [-dCO, 0, 0] }, { el: 'C', p: [0, 0, 0] }, { el: 'O', p: [dCO, 0, 0] }], bonds: [[1, 0, 2], [1, 2, 2]] }, 5)
@@ -81,12 +83,13 @@ export default function co2(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
       const sub = (A: Atom, cfg: string, en: string): void => {
         A.sub[0] = early ? cfg : `<b>${num(S, en)}</b>` + (A === C ? `<span class="s">${S.tr(P.en())}</span>` : '')
         A.subA[0] = early ? win(t, at('shells', 2.2), at('shells', 2.8), at('pairs', 0.2), at('pairs', 0.6)) : T.win(t, 'polar', 0.5, 1.1, 4.7, 5.0)
-        A.sub[1] = '<b>8</b>' + (A === C ? `<span class="s">${S.txt(sc.labels?.each8)}</span>` : '')
+        A.sub[1] = '<b>8</b>'
         A.subA[1] = win(t, at('pairs', 3.6), at('pairs', 4.1), at('polar', -0.3), at('polar', 0))
       }
       sub(C, `2, <b>4</b><span class="s">${S.tr(P.outer(4))}</span>`, '2,55')
       const o6 = `2, <b>6</b><span class="s">${S.tr(P.outer(6))}</span>`
       sub(OL, o6, '3,44'); sub(OR, o6, '3,44')
+      each8.x = C.x; each8.y = C.y - 2.5; each8.a = sc.labels?.each8 ? C.subA[1] : 0
       const dq = T.seg(t, 'polar', 2.2, 2.8)
       C.dq = 'δ+'; OL.dq = OR.dq = 'δ−'; C.dqA = OL.dqA = OR.dqA = dq * (1 - kG); C.dqUp = OL.dqUp = OR.dqUp = kM
 

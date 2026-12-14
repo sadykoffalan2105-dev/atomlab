@@ -19,8 +19,8 @@ import type { SharedPairs } from '../acts/covalent'
 import { balanceBoard, oxChips } from '../acts/redox'
 import type { BalanceBoard, BalanceRow, OxChips } from '../acts/redox'
 import { attraction } from '../acts/marks'
-import { FLAME, flame, flash, puffs, sample } from '../acts/props'
-import type { Flame, Flash, Puffs, Sample, SampleShape } from '../acts/props'
+import { FLAME, flame, flash, magnet, puffs, sample } from '../acts/props'
+import type { Flame, Flash, Magnet, Puffs, Sample, SampleShape } from '../acts/props'
 import { FIT, ionicLattice } from '../structures'
 import type { IonicLattice } from '../structures'
 
@@ -100,6 +100,8 @@ export type IonicBeat = {
   reverse?: boolean
   /** «Итог»: рядом с кусочком — второй, с примесью (корунд + Cr³⁺ → рубин): цвет и ион примеси */
   doped?: { tint: string; ion: string }
+  /** «Итог»: подковообразный магнит над горкой, крупинки подпрыгивают к полюсам (Fe₃O₄) */
+  magnet?: boolean
 }
 
 /** механизмы по unique.beat (director §6 и записки групп G03–G05) */
@@ -141,6 +143,8 @@ const BEATS: Readonly<Record<string, IonicBeat>> = {
   violetScales: { layers: 2 },
   twelveElectrons: { gasOut: 'CH₄' },
   sixToTwoP: { gasOut: 'PH₃' },
+  // Fe₃O₄: «притягивается магнитом» — реквизитом, не только чипом (ревью О3)
+  twoIronIons: { magnet: true },
 }
 
 // ================================================================ подписи
@@ -318,11 +322,15 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
     } else {
       const U = unitLayout(nm, nn, { cy: 0.35, dx: 2.5, gap: 2.2 })
       mP = U.left; nP = U.right; mFace = mP.map(() => [0]); nFace = nP.map(() => 180); UZ = Math.min(1.1, U.zoom)
+      // два вида катионов (Fe²⁺ и Fe³⁺) — у обоих подписи в две строки: катионы во всю высоту столбца анионов,
+      // иначе подпись верхнего иона ложится на соседний (ревью fe3o4)
+      if (extra.length && nm >= 2 && nn > nm) mP = mP.map(([x, y]): Vec2 => [x, 0.35 + (y - 0.35) * (nn - 1) / (nm - 1)])
     }
     mList.forEach((m, i) => {
       const og = m.gives - m.fromInner, two = mFace[i].length > 1
       const faces = two ? mFace[i] : singleFacings(og, mFace[i][0])
-      const sa = schemeAtom(S, m.el, { mode: 'valence', penult: m.fromInner > 0, spec: donorSpec(m.el, og, faces, two ? 90 : mFace[i][0] + 180) })
+      // предпоследний слой — у всех ионов элемента, если хоть один отдаёт из него (Fe²⁺ рядом с Fe³⁺: 14 и 13 точек)
+      const sa = schemeAtom(S, m.el, { mode: 'valence', penult: mList.some((x) => x.el === m.el && x.fromInner > 0), spec: donorSpec(m.el, og, faces, two ? 90 : mFace[i][0] + 180) })
       metals.push(sa)
       slots.push({ sa, p: mP[i], role: 'm', ion: m.ion })
       donors.push({ sa, gives: m.gives, fromInner: m.fromInner, facing: two ? 180 : mFace[i][0] })
@@ -349,7 +357,8 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
     donors, acceptors, start: { step: 'transfer', at: mode === 'pair' ? 1.4 : 1.55 },
     fly: mode === 'pair' ? (f.electrons === 1 ? 1.8 : 1.15) : 0.9,
     stagger: mode === 'pair' ? 1.65 : undefined,
-    within: mode === 'unit' ? T.dur('transfer') - 2.35 : undefined,
+    // последний электрон садится за ≥ 1,6 с до конца шага: итог «отдано n = принято n» успевают прочесть (О8)
+    within: mode === 'unit' ? T.dur('transfer') - 3.15 : undefined,
     unfold: 0.9, groupGap: 0.35,
   })
   console.assert(tx.flights.length === f.electrons, `${sc.id}: летит ${tx.flights.length} e⁻, нужно ${f.electrons}`)
@@ -418,6 +427,7 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
   const [eqL, eqR] = sc.equation.text.split('→').map((x) => x.trim())
   const revLab = beat.reverse && eqR ? S.label(`<b>t°↑</b>&nbsp;&nbsp;${rich(eqR)} → ${rich(eqL)}`, { cls: 'tag', size: 18 }) : null
   const pool = S.glow()
+  const mag: Magnet | null = beat.magnet ? magnet(S, { grains: 4, grainColor: S.theme === 'dark' ? 0x4a505c : 0x2a2d33 }) : null
   const dop = beat.doped ? sample(S, { shape: 'cubes', tint: beat.doped.tint, size: 0.95 }) : null
   const dopLab = beat.doped ? S.label(`+&thinsp;${rich(beat.doped.ion)}`, { cls: 'tag', size: 17 }) : null
 
@@ -656,6 +666,7 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
         const hot = sb.hot ? T.win(t, 'final', 1.9, 2.6, 3.7, 4.5) : 0
         smp.pose({ x: samplePos[0], y: samplePos[1], k: kSmp, t: tf, tintTo: sb.hot ?? (sb.from ? fin.tint : null), tintK: sb.hot ? hot : sb.from ? T.seg(t, 'final', 1.8, 3.2) : 0 })
       }
+      mag?.pose({ x: samplePos[0], y: samplePos[1] + 1.55, k: T.seg(t, 'final', 1.7, 2.5), pull: T.seg(t, 'final', 2.6, 3.9), from: [samplePos[0], samplePos[1] + 0.1] })
       fl?.pose({ x: samplePos[0], y: samplePos[1] + 0.7, t, k: T.win(t, 'final', 2.0, 2.6, 5.0, 5.5), h: 2.0 })
       drops?.pose({ x: samplePos[0], y: samplePos[1] + 0.45, t: tf, k: T.win(t, 'final', 1.8, 2.2, 4.8, 5.3), w: 1.4, h: 2.2 })
       smoke?.pose({ x: samplePos[0], y: samplePos[1] + 0.9, t: tf, k: T.win(t, 'final', 1.6, 2.2, 4.9, 5.5), w: 1.2, h: 2.2 })

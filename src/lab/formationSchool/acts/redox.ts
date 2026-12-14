@@ -15,6 +15,8 @@ export type OxChipSpec = {
   /** после (если меняется) и момент смены (обычно — уход последнего / приход последнего электрона) */
   to?: number
   change?: Cue
+  /** степень не меняется, а текст шага её называет (O в воде, Ca²⁺ и O²⁻ в извести): чип бледнее (О4) */
+  muted?: boolean
 }
 
 /** чипы степеней окисления над атомами: появляются в show, меняются в свой момент со вспышкой, гаснут в hide */
@@ -34,7 +36,7 @@ export class OxChips {
       const A = c.atom, tc = c.tc
       A.ox = oxText(t < tc ? c.from : (c.to ?? c.from))
       // смена: чип на миг гаснет, загорается новым числом и вспыхивает оранжевым
-      A.oxA = Math.max(A.oxA, a * w * (1 - 0.85 * pulse(t, tc - 0.22, tc + 0.22)))
+      A.oxA = Math.max(A.oxA, a * w * (c.muted ? 0.62 : 1) * (1 - 0.85 * pulse(t, tc - 0.22, tc + 0.22)))
       A.oxHot = Math.max(A.oxHot, win(t, tc, tc + 0.05, tc + 1.0, tc + 1.4))
       A.oxDy = this.dy
     }

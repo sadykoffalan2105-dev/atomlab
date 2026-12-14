@@ -81,7 +81,8 @@ export function buildNetwork(S: Stage, sc: Scenario, T: Timeline): SceneRuntime 
   }
   const tm = toModel(S, [center.atom, ...ligs.map((l) => l.atom)], unitSpec, { angle: !isV, r: unitEl.map((el) => (el === 'O' ? 0.42 : Math.min(0.62, elStyle(el).r))) })
   const st: Struct = isV ? layer(S) : network(S, { gen: 'quartz', units: 7 })
-  // угол у мостика: у кварца — из структуры (≈ 144°), у V₂O₅ — 125°
+  // угол у мостика: у кварца — из структуры (≈ 144°, подписывается числом); у V₂O₅ в слое мостики разные, плана
+  // с числом нет — подпись без градусов (B2), а 125° здесь только раскладка второй пирамиды в кадре
   const bAng = isV ? 125 : Math.round((st as Struct & { bridgeAngle?: number }).bridgeAngle || 144)
   // мостик — O справа (в плоскости кадра); вторая единица — та же, повёрнутая вокруг мостика так, что угол
   // центр–O–центр равен bAng (поворот в плоскости кадра)
@@ -95,11 +96,13 @@ export function buildNetwork(S: Stage, sc: Scenario, T: Timeline): SceneRuntime 
   // штрихи свободных связей у O (не у мостика второй единицы и не у вершины пирамиды)
   const stubEnds: Atom[] = sDir.map(() => S.atom('O'))
   const stubs: Stick[] = sDir.map((_, k) => S.stick(ligs[k].atom, stubEnds[k], 1, { r: 0.05 }))
+  // квадратное основание пирамиды VO₅ — тонкие рёбра O…O (не связи): иначе пять O вокруг V читаются как «ёж»
+  const baseQ = isV ? [[1, 3], [3, 2], [2, 4], [4, 1]].map(([i, j]) => S.link(ligs[i].atom, ligs[j].atom)) : []
   const ZM = 1.35, MC = [0, 0.2, 0]
   // подписи
   const lC = S.label('', { cls: 'sub', size: 17, ax: 1 }), lO = S.label('', { cls: 'sub', size: 17, ax: 0 })
   const shifted = S.label(isV ? L3('5 электронов смещены к O', '5 ta elektron O tomon siljigan', '5 electrons shifted towards O') : '', { cls: 'tag', size: 17 })
-  const bridgeLab = S.label(`${C.el}–O–${C.el} · ${bAng}°`, { cls: 'tag', size: 20 })
+  const bridgeLab = S.label(isV ? L3(`мостик ${C.el}–O–${C.el}`, `${C.el}–O–${C.el} koʻprigi`, `${C.el}–O–${C.el} bridge`) : `${C.el}–O–${C.el} · ${bAng}°`, { cls: 'tag', size: 20 })
   const ratio = S.label(`${C.el} : O = ${f.ratio}`, { size: 30, ax: 1 })
   // реагенты: кусочек твёрдого вещества и молекулы O₂
   const rC = Math.min(0.62, elStyle(C.el).r), rO = Math.min(0.62, elStyle('O').r)
@@ -166,7 +169,11 @@ export function buildNetwork(S: Stage, sc: Scenario, T: Timeline): SceneRuntime 
 
       // --- единица → мостик со второй единицей
       const tl = T.local(t, 'unit') + (t >= at('link') ? T.dur('unit') : 0)
-      const yaw = 0.42 + 0.22 * Math.sin(Math.max(0, tl - 1.2) * 0.5) * (1 - kL), pitch = 0.3
+      // у пирамиды — взгляд сверху сильнее (основание-квадрат видно); на мостике пару доворачиваем, чтобы передний O не
+      // закрывал второй V
+      const yaw = 0.42 + 0.22 * Math.sin(Math.max(0, tl - 1.2) * 0.5) * (1 - kL) + (isV ? 0.25 * kL : 0)
+      const pitch = isV ? lerp(0.5, 0.3, kL) : 0.3
+      baseQ.forEach((s) => { s.a = T.seg(t, 'unit', 1.4, 2.2) * out1 * lerp(0.6, 0.3, kL) })
       const shift = pose(pB, [0, 0, 0], yaw, pitch)
       const c1 = [MC[0] - shift[0] * kL, MC[1] - shift[1] * kL, 0]
       if (kM > 0) {

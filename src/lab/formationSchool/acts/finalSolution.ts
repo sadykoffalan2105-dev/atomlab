@@ -52,6 +52,9 @@ export type FinalSolutionPose = {
   water?: number
   /** период ⇄, с (по умолчанию 6) */
   period?: number
+  /** «стакан» меняет цвет (индикатор): к tintTo на долю tintK */
+  tintTo?: string | null
+  tintK?: number
 }
 
 type Norm = { f: string; n?: number; complex: ComplexSpec | null; tint: string | null; q: number }
@@ -144,7 +147,7 @@ export class FinalSolution {
 
   pose(o: FinalSolutionPose): void {
     const S = this.S, A = o.a ?? 1, t = o.t, lab = clamp(o.labels ?? 1)
-    this.sol.pose({ t, a: A, clouds: o.cloud ?? 1, water: o.water ?? 1, labels: lab, cloudLabels: 1 })
+    this.sol.pose({ t, a: A, clouds: o.cloud ?? 1, water: o.water ?? 1, labels: lab, cloudLabels: 1, ...(o.tintTo ? { tintTo: o.tintTo, tintK: o.tintK ?? 1 } : {}) })
     if (this.flip) {
       // ритм ⇄: молекула → (переход 0,6 с) → ионы расходятся → (0,6 с) → снова молекула
       const P = o.period ?? 6, u = ((t % P) + P) % P / P, ks = this.scale, F = this.flip

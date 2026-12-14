@@ -4,7 +4,7 @@
 // (спрайты S.glow) и спокойные значки-подписи. Кадр — функция времени: pose({ t, k … }).
 import type { Mesh, MeshBasicMaterial, PlaneGeometry } from 'three'
 import { clamp, lerp, pulse, rich } from '../engine'
-import type { FreeLabel, Glow, L10n, Stage, Vec2 } from '../engine'
+import type { Arrow, FreeLabel, Glow, L10n, Stage, Vec2 } from '../engine'
 import { P2 } from './_phrases2'
 import { SOL_BOX, bandTexture, boxBottom, quad, showQuad } from './solution'
 import type { Box } from './solution'
@@ -103,6 +103,10 @@ export type SparkOpts = {
   label?: L10n | string | null
   /** размер вспышки, единицы сцены (по умолчанию 3,2) */
   size?: number
+  /** молния-зигзаг через точку вспышки: длина, единицы сцены (по умолчанию — нет) */
+  bolt?: number
+  /** кегль значка с подписью, px (по умолчанию 17) */
+  badgeSize?: number
 }
 export class SparkFlash {
   readonly S: Stage
@@ -110,6 +114,7 @@ export class SparkFlash {
   private readonly halo: Glow
   private readonly haloDark: Glow
   private readonly badge: FreeLabel | null
+  private readonly bolt: Arrow[]
   private readonly o: SparkOpts
   constructor(S: Stage, o: SparkOpts = {}) {
     this.S = S; this.o = o
@@ -118,7 +123,8 @@ export class SparkFlash {
     this.halo = S.glow(uv ? HEAT_COLORS.uv : 0x5d9cff)
     this.haloDark = S.glow(uv ? HEAT_COLORS.uv : HEAT_COLORS.spark)
     this.core = S.glow(uv ? 0xe4d9ff : 0xeef5ff)
-    this.badge = o.badge === false ? null : S.label('', { size: 17 })
+    this.badge = o.badge === false ? null : S.label('', { size: o.badgeSize ?? 17 })
+    this.bolt = o.bolt ? [0, 1, 2, 3].map(() => S.arrow({ tone: 'hot', w: 4, head: 'none' })) : []
   }
   /** flash — яркость вспышки сейчас 0…1 (T.pulse … или blink(t)); k — значок и подпись 0…1 */
   pose(o: { flash: number; k?: number; a?: number }): void {
@@ -126,6 +132,16 @@ export class SparkFlash {
     const dark = S.theme === 'dark', H = dark ? this.haloDark : this.halo
     H.x = at[0]; H.y = at[1]; H.z = 2; H.s = size * lerp(0.7, 1.15, f); H.a = f * (dark ? 0.75 : 0.62)
     this.core.x = at[0]; this.core.y = at[1]; this.core.z = 2.1; this.core.s = size * 0.36 * lerp(0.6, 1, f); this.core.a = f * 0.9
+    if (this.bolt.length) {
+      // молния: зигзаг сверху вниз через точку вспышки, вспыхивает вместе с ней и чуть мерцает
+      const L = this.o.bolt ?? 2, pts: Vec2[] = [[-0.25, 0.5], [0.22, 0.17], [-0.16, -0.12], [0.18, -0.5], [0.02, -0.62]]
+      const fl = f > 0.05 ? clamp(f * 1.6) * (0.75 + 0.25 * Math.sin(f * 40)) : 0
+      this.bolt.forEach((b, i) => {
+        b.x0 = at[0] + pts[i][0] * L * 0.6; b.y0 = at[1] + pts[i][1] * L
+        b.x1 = at[0] + pts[i + 1][0] * L * 0.6; b.y1 = at[1] + pts[i + 1][1] * L
+        b.a = fl; b.k = 1
+      })
+    }
     if (this.badge) {
       const ka = clamp(o.k ?? 1) * A
       this.badge.a = ka

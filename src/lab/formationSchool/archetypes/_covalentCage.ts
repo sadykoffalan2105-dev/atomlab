@@ -13,7 +13,7 @@ import { toModel } from '../acts/covalent'
 import type { ModelSpec } from '../acts/covalent'
 import { flash, puffs } from '../acts/props'
 import { num } from '../acts/_util'
-import { FIT, molModel, molecularCrystal } from '../structures'
+import { FIT, bestView, molModel, molecularCrystal } from '../structures'
 
 const L3 = (ru: string, uz: string, en: string): L10n => ({ ru, uz, en })
 const en = (el: string): number => getElement(el as ElementSymbol).electronegativity ?? 2
@@ -145,7 +145,11 @@ export function buildCage(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
     atoms: mapAll.map((mi) => ({ el: m0.atoms[mi].el, p: rotP(m0.atoms[mi].p) })),
     bonds: m0.bonds.map(([i, j, o]) => [mapAll.indexOf(i), mapAll.indexOf(j), o || 1] as [number, number, number]),
   }
-  const tm = toModel(S, atoms, spec, { r: atoms.map((_, i) => elStyle(i < 4 ? 'P' : 'O').r * 0.8), angle: false })
+  const rM = atoms.map((_, i) => elStyle(i < 4 ? 'P' : 'O').r * 0.8)
+  const tm = toModel(S, atoms, spec, { r: rM, angle: false })
+  // ракурс клетки — где шарики меньше всего закрывают друг друга (О5: «клубок» на шаге «Молекула-клетка»); покачивание
+  // ±0,2 рад вокруг него; P важнее O
+  const BV = bestView(spec.atoms.map((a, i) => ({ p: a.p, r: rM[i] })), { pitch: [-0.75, 0.75], sway: 0.2, w: atoms.map((_, i) => (i < 4 ? 2 : 1)) })
   const ZM = clamp(2.9 / m0.R, 0.9, 1.6)
   const MC = [0, 0.05, 0]
   const crystal = molecularCrystal(S, m0, { packing: 'cages' })
@@ -174,24 +178,28 @@ export function buildCage(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
       const off = 1 - T.seg(t, 'shape', 0, 0.8)
       S.view.zoom = lerp(lerp(lerp(lerp(1.25, 1.15, kS), ZF, kF), ZM, kM), FIT.zoom, kG)
       const tl = T.local(t, 'shape')
-      const yaw = 0.5 * Math.sin(Math.max(0, tl - 1.2) * 0.55), pitch = 0.38
+      const yaw = BV.yaw + 0.2 * Math.sin(Math.max(0, tl - 1.2) * 0.55), pitch = BV.pitch
 
       // --- реагенты
       const aP = T.seg(t, 'reactants', 0.1, 0.9), aO = T.seg(t, 'reactants', 0.7, 1.5), fade = 1 - T.seg(t, 'shells', 0, 0.7)
       const PC: Vec2 = [-3.6, 0.2]
       const spin = 0.35 * t
+      // тетраэдр видно чуть сверху (≈ 29°): при любом повороте все четыре P видны (сбоку два шарика основания
+      // закрывали друг друга — «тетраэдр из трёх атомов»)
+      const tp = 0.5, ctp = Math.cos(tp), stp = Math.sin(tp)
       pBalls.forEach((b, i) => {
         if (b === cP.atom) return
         let x: number, y: number, z = 0
         if (empirical) { x = PC[0] + heap[i][0]; y = PC[1] + heap[i][1] } else {
-          const q = tet[i], c = Math.cos(spin), s = Math.sin(spin)
-          x = PC[0] + (q[0] * c + q[2] * s) * 1.05; y = PC[1] + q[1] * 1.05; z = (-q[0] * s + q[2] * c) * 1.05
+          const q = tet[i], c = Math.cos(spin), s = Math.sin(spin), zz = -q[0] * s + q[2] * c
+          x = PC[0] + (q[0] * c + q[2] * s) * 1.05; y = PC[1] + (q[1] * ctp - zz * stp) * 1.05; z = (q[1] * stp + zz * ctp) * 1.05
         }
         b.at(x - 1.0 * (1 - fade), y, z).set({ a: aP * fade }); b.r = rPb
       })
       for (const s of pSticks) s.a = aP * (1 - T.seg(t, 'shells', 0, 0.5))
       const p0: Vec2 = empirical ? [PC[0] + heap[0][0], PC[1] + heap[0][1]] : (() => {
-        const q = tet[0], c = Math.cos(spin * (1 - kS)), s = Math.sin(spin * (1 - kS)); return [PC[0] + (q[0] * c + q[2] * s) * 1.05, PC[1] + q[1] * 1.05] as Vec2
+        const q = tet[0], c = Math.cos(spin * (1 - kS)), s = Math.sin(spin * (1 - kS)), zz = -q[0] * s + q[2] * c
+        return [PC[0] + (q[0] * c + q[2] * s) * 1.05, PC[1] + (q[1] * ctp - zz * stp) * 1.05] as Vec2
       })()
       const OC: Vec2 = [3.4, 0.2]
       o2.forEach(([a, b, st], m) => {

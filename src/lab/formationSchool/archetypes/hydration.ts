@@ -42,6 +42,8 @@ export type HydrationFocus = {
   water: {
     n?: number; none?: boolean; shape?: string | null; extra?: { n: number; to: string; bond: string } | null
     shared?: boolean; layers?: boolean; around?: string; nearCation?: number; bond?: string; hbond?: string
+    /** NH₃·H₂O: малая часть даёт ионы; индикатор итога */
+    ionises?: { to?: string[]; share?: string; indicator?: { name: string; to: string } | null }
   }
   tintAfter?: string | null
   showInScene?: number
@@ -187,7 +189,8 @@ export function buildHydration(S: Stage, sc: Scenario, T: Timeline, hooks: Hydra
     pt = protonTransfer(S, T, {
       h: wat.h[hi].atom, start: { step: 'color', at: 0.9 }, fly: 1.4,
       from: { atom: wat.o.atom, angle: wat.dirs[hi], dist: WATER_DS, R: 1.55, pair: [sl.ea, sl.eb], cap: sl.cap, q: ['', '−'] },
-      to: { atom: nAt.atom, angle: 180, dist: WATER_DS, R: 1.55, pair: [nAt.es[lp[0]], nAt.es[lp[1]]], q: ['', '+'] },
+      // заряд иона — только у скобки [NH₄]⁺ (не «N⁺» на шарике и «]⁺» сразу, О4)
+      to: { atom: nAt.atom, angle: 180, dist: WATER_DS, R: 1.55, pair: [nAt.es[lp[0]], nAt.es[lp[1]]], q: ['', ''] },
     })
     br = ionBrackets(S, [nAt.atom, ...nHs.map((h) => h.atom), wat.h[hi].atom], '+', { pad: 0.22, rings: true })
   }
@@ -211,6 +214,10 @@ export function buildHydration(S: Stage, sc: Scenario, T: Timeline, hooks: Hydra
   const meltLab = beat.melt ? S.label(beat.melt, { cls: 'tag', size: 18 }) : null
   const melt: Puffs | null = beat.melt ? puffs(S, { kind: 'drops', color: 0x6fb2f2, n: 5, seed: 8, size: 0.16 }) : null
   const fsol: FinalSolution | null = isHB ? finalSolution(S, { species: fin.species ?? [], weak: true, reversible: true, seed: 5 }) : null
+  // NH₃·H₂O: капля фенолфталеина в начале «Итога» — раствор розовеет (бледнее, чем у KOH: основание слабое; О3)
+  const ind = isHB ? f.water.ionises?.indicator ?? null : null
+  const indDrop = ind ? S.atom('H', { color: 0xd6408f, sym: '' }) : null
+  const indLab = ind ? S.label(L3('фенолфталеин', 'fenolftalein', 'phenolphthalein'), { cls: 'tag', size: 17 }) : null
 
   // легенда: ионы + соотношение (в порядке легенды: катион с водой первым) + вода; вторая строка — сумма зарядов /
   // «всего на формулу 10 H₂O», когда в кадре меньше (Na₂SO₄·10H₂O)
@@ -385,7 +392,15 @@ export function buildHydration(S: Stage, sc: Scenario, T: Timeline, hooks: Hydra
           if (meltLab) { meltLab.x = samplePos[0]; meltLab.y = samplePos[1] + 1.35; meltLab.a = T.seg(t, 'final', 1.8, 2.4) }
           melt?.pose({ x: samplePos[0], y: samplePos[1] - 0.9, t: tf, k: T.seg(t, 'final', 2.2, 2.8), w: 1.0, h: 0.9 })
         }
-        fsol?.pose({ t, a: finIn, labels: T.seg(t, 'final', 0.6, 1.2) })
+        fsol?.pose({ t, a: finIn, labels: T.seg(t, 'final', 0.6, 1.2), ...(ind ? { tintTo: 'pale-pink', tintK: 0.7 * T.seg(t, 'final', 1.9, 3.0) } : {}) })
+        if (indDrop && indLab) {
+          // посередине сверху: между шапкой и уравнением HUD
+          const dx = SOL_BOX.x + 0.9, top = SOL_BOX.y + SOL_BOX.h / 2
+          // капля падает в «стакан» и тает, раствор розовеет
+          const fall = ease(T.seg(t, 'final', 1.0, 1.7)), sink = T.seg(t, 'final', 1.65, 2.2)
+          indDrop.at(dx, top + 0.5 - 1.1 * fall, 1.6).set({ a: T.seg(t, 'final', 0.95, 1.1) * (1 - sink) * 0.95, r: 0.2 * (1 - 0.6 * sink), labA: 0 })
+          indLab.x = dx + 1.75; indLab.y = top - 0.05; indLab.a = T.win(t, 'final', 0.9, 1.4, T.dur('final') - 0.6, T.dur('final'))
+        }
       }
       hooks.frame?.(t, ctx)
     },

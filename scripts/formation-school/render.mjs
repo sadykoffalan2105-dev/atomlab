@@ -347,6 +347,10 @@ function probeFrames(times) {
     const outside = (b) => b.x0 < SAFE - 1 || b.y0 < SAFE - 1 || b.x1 > W - SAFE + 1 || b.y1 > H - SAFE + 1
     const bx = (b) => `${Math.round(b.x0)},${Math.round(b.y0)}–${Math.round(b.x1)},${Math.round(b.y1)}`
     const own = labs.filter((l) => l.kind !== 'sym' && l.kind !== 'core')
+    // 0. название в шапке не обрезано (B1: «меди(I…»): ширина текста больше блока — значит, его срезало
+    document.querySelectorAll('.fs-hud .hdr .n b').forEach((b) => {
+      if (opOf(b) > 0.15 && b.scrollWidth > b.clientWidth + 1) P.push({ type: 'hdrClip', a: `название: ${text(b)}`, b: `${b.scrollWidth} > ${b.clientWidth} px` })
+    })
     // 1. подписи сцены друг с другом
     for (let i = 0; i < own.length; i++) for (let j = i + 1; j < own.length; j++) if (inter(own[i], own[j])) P.push({ type: 'overlap', a: own[i].name, b: own[j].name })
     // 2. подписи и атомы — против уравнения, ярлыков, шапки, подписи шага, сноски
@@ -368,7 +372,53 @@ function probeFrames(times) {
       for (const d of discs) if (d.i !== l.who && circ(d, d.r, l)) P.push({ type: 'onAtom', a: l.name, b: d.name })
       if (es.some((e) => circ(e, e.r + TOL, l))) P.push({ type: 'onAtom', a: l.name, b: 'электрон' })
     }
-    out.push({ t, p: P })
+    // 5. 3D-объекты сцены (все видимые меши: шарики, палочки, реквизит — кроме свечений и подложек) по проекции
+    //    bbox: за краем кадра и на ярлыках HUD справа вверху (плавающий газ у чипов — polish «Gas у HUD-чипов»)
+    //    (камера ортографическая: место — S.px по мировым x, y; шарики, электроны и реквизит — сферы и кубики; палочки
+    //    и кольца не берём — их концы и так атомы)
+    const objs = []
+    if (S.scene) {
+      S.scene.traverseVisible((o) => {
+        const gt = o.isMesh && o.geometry ? o.geometry.type : ''
+        if (gt !== 'SphereGeometry' && gt !== 'BoxGeometry') return
+        const m = Array.isArray(o.material) ? o.material[0] : o.material
+        if (!m || !(m.opacity >= 0.5) || m.depthTest === false) return
+        if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere()
+        const e = o.matrixWorld.elements, r = (o.geometry.boundingSphere?.radius ?? 1) * o.matrixWorld.getMaxScaleOnAxis() * (gt === 'BoxGeometry' ? 0.75 : 1)
+        if (!(r > 0) || r > 40) return
+        const [x, y] = S.px(e[12], e[13]), rp = r * PXZ
+        if (rp > 1.5) objs.push({ x, y, r: rp, name: gt === 'BoxGeometry' ? 'кубик' : rp < 8 ? 'точка' : 'шарик' })
+      })
+    }
+    const chipsHud = hud.filter((h) => h.name.startsWith('ярлык') || h.name.startsWith('уравнение'))
+    for (const o of objs) {
+      // за кадром: центр объекта — внутри кадра, но край выходит больше чем на четверть радиуса (частично обрезан)
+      const cut = Math.max(-(o.x - o.r), o.x + o.r - W, -(o.y - o.r), o.y + o.r - H)
+      if (cut > Math.max(2, o.r * 0.25) && o.x > 0 && o.x < W && o.y > 0 && o.y < H) P.push({ type: 'offFrame', a: `3D ${o.name}`, b: `${Math.round(o.x)},${Math.round(o.y)} r${Math.round(o.r)}` })
+      for (const h of chipsHud) if (circ(o, o.r * 0.85, h)) P.push({ type: 'onChip', a: `3D ${o.name}`, b: h.name })
+    }
+    // 6. образец вещества (acts/props Sample) отличим от фона темы: контраст заливки с фоном ≥ 1,6 или виден контур (О1)
+    if (S.scene) {
+      // цвет материала three.js уже линейный (ColorManagement): относительная яркость — без перевода из sRGB
+      const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+      const bgL = S.theme === 'dark' ? 0.009 : 0.93
+      let low = null, rim = false
+      S.scene.traverseVisible((o) => {
+        if (o.name === 'sampleRim' && o.material.opacity > 0.25) rim = true
+        if (o.name !== 'sample' || !(o.material.opacity >= 0.6)) return
+        const L = lum(o.material.color), cr = (Math.max(L, bgL) + 0.05) / (Math.min(L, bgL) + 0.05)
+        if (cr < 1.6 && (low === null || cr < low)) low = cr
+      })
+      if (low !== null && !rim) P.push({ type: 'sample', a: 'образец сливается с фоном', b: `контраст ${low.toFixed(2)} (нужно ≥ 1,6 или контур)` })
+    }
+    // 6. счётчик «отдано n = принято n» (доска / счётчик переноса): число на кадре — для проверки темпа (О8)
+    let cnt = null
+    document.querySelectorAll('.fs-labels .lab').forEach((el) => {
+      if (cnt !== null || opOf(el) < 0.35) return
+      const m = /(?:отдано|berildi|lost)\s*(\d+)\s*=/.exec(el.textContent || '')
+      if (m) cnt = Number(m[1])
+    })
+    out.push({ t, p: P, cnt })
   }
   return out
 }
@@ -391,9 +441,26 @@ async function checkScene(sc, id) {
     if (last && f.t - last[1] <= STEP + 0.31) last[1] = f.t; else g.spans.push([f.t, f.t])
     byKey.set(key, g)
   }
-  const problems = [...byKey.values()].map((g) => ({ ...g, spans: g.spans.map(([a, b]) => [Number(a.toFixed(2)), Number(b.toFixed(2))]) }))
+  // 3D за кадром / на ярлыках HUD: мелькание короче 0,45 с (камера отъезжает на смене шага, частица раствора проплывает
+  // у края) не считаем — глаз его не замечает; держится дольше — проблема
+  const brief = (g) => (g.type === 'offFrame' || g.type === 'onChip') && g.spans.every(([a, b]) => b - a < 0.45)
+  const problems = [...byKey.values()].filter((g) => !brief(g)).map((g) => ({ ...g, spans: g.spans.map(([a, b]) => [Number(a.toFixed(2)), Number(b.toFixed(2))]) }))
   const stepAt = (t) => { const s = [...info.steps].reverse().find((x) => t >= x.t0); return s ? s.id : 'intro' }
   for (const p of problems) p.steps = [...new Set(p.spans.map(([a]) => stepAt(a)))]
+  // О8: итог счётчика «отдано n = принято n» держится на экране ≥ 1,5 с до смены шага (fe3o4: 8 = 8 — на 1,6 с позже)
+  {
+    const fr = [...frames].sort((x, y) => x.t - y.t), runs = []
+    for (const f of fr) { if (f.cnt === null) { runs.push(null); continue } if (!runs.length || runs.at(-1) === null) runs.push([]); runs.at(-1).push(f) }
+    for (const run of runs) {
+      if (!run || run.length < 2) continue
+      const nMax = Math.max(...run.map((f) => f.cnt))
+      if (!(nMax > 0)) continue
+      const reach = run.find((f) => f.cnt === nMax).t, lastT = Math.max(...run.filter((f) => f.cnt === nMax).map((f) => f.t))
+      const hold = lastT - reach + (run.at(-1).t - run.at(-2).t)
+      if (hold < 1.5 - 0.06) problems.push({ type: 'tempo', a: `счётчик ${nMax} = ${nMax} держится ${hold.toFixed(2)} c`, b: 'нужно ≥ 1,5 c', spans: [[Number(reach.toFixed(2)), Number(lastT.toFixed(2))]], steps: [stepAt(reach)] })
+    }
+  }
+
   return { frames: times.length, problems }
 }
 

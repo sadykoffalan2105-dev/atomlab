@@ -1,7 +1,7 @@
 // Финальные структуры «Как образуется» (CONTRACT §3, structures/): import { ionicLattice, molecule3d, … } from '../structures'
 // Все структуры — «актёры» движка: строятся один раз в генераторе сцены, в frame(t) — только pose({...}).
 // Правила кадра (FIT) и примеры — structures/README.md.
-export { FIT, SPIN, sway, turn, extentXY, fitScale, frameBox, hlScale, sphereSize, fitsBox, rFloor } from './fit'
+export { FIT, SPIN, sway, turn, extentXY, fitScale, frameBox, hlScale, sphereSize, fitsBox, rFloor, bestView, overlapScore } from './fit'
 export type { StructView, Ball } from './fit'
 export { Struct, byShell } from './struct'
 export type { SAtomDef, SBondDef, SBondKind, SPart, SPartIn, StructPose } from './struct'

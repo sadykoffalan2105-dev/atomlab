@@ -248,6 +248,11 @@ export class Gas {
     // крупные молекулы (SiF₄, ассоциаты HF) все не влезают — молекулы фона чуть мельче (шары не мельче FIT.rMin)
     const gz = o.zoom ?? FIT.gasZoom
     this.zoom = gz
+    this.S = S
+    // угол справа вверху — уравнение и ярлыки HUD (до трёх чипов): молекула с ходом вокруг места туда не заходит
+    // (кадр 1280×720: правее 890 px и выше 175 px; в единицах сцены при zoom газа)
+    const hx = 250 / (64 * gz), hy = 141 / (64 * gz)
+    const offHud = (p: readonly number[], r: number): boolean => Math.hypot(Math.max(0, hx - p[0]), Math.max(0, hy - p[1])) >= r + 0.5
     const sMin = Math.min(1, Math.max(...items.flatMap((m) => m.atoms.map((a) => rFloor(a.el, false, gz) / elStyle(a.el).r))))
     let placed: Array<{ p: [number, number]; m: MolModel }> = [], sc = 1
     for (const s of [1, 0.9, 0.8, 0.7, 0.62].filter((x) => x >= sMin - 1e-6)) {
@@ -257,6 +262,7 @@ export class Gas {
         for (const p of grid) {
           const ex = (p[0] - K.x) / (K.rx + m.R * s), ey = (p[1] - K.y) / (K.ry + m.R * s), e = ex * ex + ey * ey
           if (e <= 1 || e >= be) continue
+          if (!offHud(p, m.R * s)) continue
           if (placed.every((q) => Math.hypot(p[0] - q.p[0], p[1] - q.p[1]) >= (m.R + q.m.R) * s + 0.2)) { be = e; best = p }
         }
         if (best) placed.push({ p: best, m })
@@ -279,13 +285,16 @@ export class Gas {
     console.assert(this.fliers.length === items.length, `gas: поместилось ${this.fliers.length} из ${items.length} молекул`)
   }
   private readonly z: number
+  private readonly S: Stage
   /** масштаб молекул фона (1 — как главная; меньше, если иначе все не влезают) */
   readonly sc: number
   /** zoom сцены, под который рассчитан газ */
   readonly zoom: number
   /** t — секунды с появления газа; a — прозрачность; labels — подписи атомов (обычно 0) */
   pose(o: { t: number; a?: number; labels?: number; dx?: number; dy?: number }): void {
-    const t = o.t, A = o.a ?? 1, s = this.sc
+    // пока камера ещё не отъехала (переход к «Итогу»), газ не виден: крупные молекулы у краёв налезали на HUD
+    const zr = this.zoom / Math.max(1e-6, this.S.view.zoom)
+    const t = o.t, A = (o.a ?? 1) * clamp((zr - 0.65) / 0.2, 0, 1), s = this.sc
     for (const M of this.fliers) {
       const c = [M.x + M.ax * Math.sin(M.fx * t + M.ph) + (o.dx ?? 0), M.y + M.ay * Math.sin(M.fy * t + M.ph * 1.7) + (o.dy ?? 0), this.z]
       M.model.atoms.forEach((a, i) => {
@@ -398,9 +407,9 @@ export function liquid(S: Stage, spec: string | MolModel, o: LiquidOpts = {}): L
 
 // ---------------------------------------------------------------- молекулярный кристалл
 export type Packing = 'herringbone' | 'stackedRings' | 'spheres' | 'cages' | 'rows'
-/** размеры укладки (молекул по x, y, z): у крупных молекул (ряды H₃PO₄, клетки P₄O₁₀) — 3–4 молекулы крупно: ряд
- *  спереди и ряд позади со сдвигом на полшага (покачивание, а не вращение — глубина не съедает кадр) */
-const PACK_DIMS: Record<Packing, V3> = { herringbone: [3, 3, 2], stackedRings: [2, 3, 1], spheres: [3, 2, 2], cages: [2, 1, 2], rows: [2, 1, 2] }
+/** размеры укладки (молекул по x, y, z): у крупных молекул (ряды H₃PO₄, клетки P₄O₁₀) — до 4 молекул крупно сеткой
+ *  2 × 2 в плоскости кадра (ревью Fable: ряд позади налезал на передний в проекции); покачивание, а не вращение */
+const PACK_DIMS: Record<Packing, V3> = { herringbone: [3, 3, 2], stackedRings: [2, 3, 1], spheres: [3, 2, 2], cages: [2, 2, 1], rows: [2, 2, 1] }
 const FLAT: ReadonlySet<Packing> = new Set(['cages', 'rows'])
 /** молекулы в узлах решётки: укладка по виду (I₂ «ёлочка», S₈ стопки колец, P₄ шары, P₄O₁₀ клетки, ряды).
  *  Вписано по FIT: если при масштабе, где шары не мельче пола, все молекулы не влезают — дальние убираются (не меньше 3). */
@@ -415,7 +424,7 @@ export function molecularCrystal(S: Stage, spec: string | MolModel, o: { packing
     const ijk: V3 = [i - (dims[0] - 1) / 2, j - (dims[1] - 1) / 2, k - (dims[2] - 1) / 2]
     // укладки: «ёлочка» и шары — соседние ряды сдвинуты на четверть шага; ряды/клетки — задний ряд на полшага
     const sx = pk === 'spheres' || pk === 'herringbone' ? ((j + k) % 2 ? 0.25 : -0.25) : FLAT.has(pk) && k === 0 && dims[2] > 1 ? 0.5 : 0
-    const dy = pk === 'stackedRings' ? thick + 0.35 * R : g
+    const dy = pk === 'stackedRings' ? thick + 0.6 * R : g
     const par = (Math.round(ijk[0] + ijk[1] + ijk[2]) % 2 + 2) % 2
     let yaw: number, pitch = 0, roll = 0
     if (pk === 'herringbone') { roll = par ? 0.62 : -0.62; yaw = 0.35 }

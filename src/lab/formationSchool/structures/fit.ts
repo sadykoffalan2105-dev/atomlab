@@ -111,5 +111,37 @@ export function fitsBox(balls: readonly Ball[], v: StructView, s: number, box = 
 export const rFloor = (el: string, labeledIon = false, zoom: number = FIT.zoom): number =>
   (labeledIon ? FIT.rLabel : el === 'H' ? FIT.rMinH : FIT.rMin) * (FIT.zoom / zoom)
 
+/** насколько шары закрывают друг друга в проекции при повороте (yaw, pitch) (как rot3: yaw вокруг вертикали, потом
+ *  наклон): сумма по парам (доля перекрытия задний шарик)², центр заднего под передним — штраф ×4; w — вес атома */
+export function overlapScore(balls: readonly Ball[], yaw: number, pitch: number, w?: readonly number[]): number {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch)
+  const P = balls.map((b) => {
+    const x = b.p[0] * cy + b.p[2] * sy, z0 = -b.p[0] * sy + b.p[2] * cy
+    return [x, b.p[1] * cp - z0 * sp, b.p[1] * sp + z0 * cp]
+  })
+  let s = 0
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+    const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]), ov = balls[i].r + balls[j].r - d
+    if (ov <= 0) continue
+    const back = P[i][2] < P[j][2] ? i : j, front = back === i ? j : i
+    const k = Math.min(1, ov / (2 * balls[back].r)), hid = d < balls[front].r ? 4 : 1
+    s += (w?.[back] ?? 1) * k * k * hid
+  }
+  return s
+}
+
+/** поворот, при котором все шары видны лучше всего (О5: «все названные атомы видны»): перебор yaw × pitch; при
+ *  покачивании ±sway берётся худший из трёх yaw. Возвращает { yaw, pitch } для pose/rot3 */
+export function bestView(balls: readonly Ball[], o: { yaw?: readonly [number, number]; pitch?: readonly [number, number]; sway?: number; w?: readonly number[]; n?: number } = {}): { yaw: number; pitch: number } {
+  const [y0, y1] = o.yaw ?? [-Math.PI, Math.PI], [p0, p1] = o.pitch ?? [-0.6, 0.6], n = o.n ?? 48, sw = o.sway ?? 0
+  let best = { yaw: 0, pitch: 0 }, bs = Infinity
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= n / 2; j++) {
+    const yaw = y0 + ((y1 - y0) * i) / n, pitch = p0 + ((p1 - p0) * j) / (n / 2)
+    const sc = Math.max(...(sw ? [-sw, 0, sw] : [0]).map((d) => overlapScore(balls, yaw + d, pitch, o.w))) + 0.002 * Math.abs(pitch)
+    if (sc < bs - 1e-9) { bs = sc; best = { yaw, pitch } }
+  }
+  return best
+}
+
 /** охват частицы: шары вокруг её центра (для обрезки по кадру) */
 export const partBalls = (atoms: readonly number[], defs: ReadonlyArray<{ p: V3; r: number }>): Ball[] => atoms.map((i) => ({ p: defs[i].p, r: defs[i].r }))

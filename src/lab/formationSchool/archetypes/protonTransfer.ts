@@ -27,8 +27,8 @@ import { ionicEquation } from '../acts/ionicEquation'
 import type { IonicEquation } from '../acts/ionicEquation'
 import { heatGlow } from '../acts/energy'
 import type { HeatGlow } from '../acts/energy'
-import { puffs, sample } from '../acts/props'
-import type { Puffs, Sample } from '../acts/props'
+import { flame, puffs, sample } from '../acts/props'
+import type { Flame, Puffs, Sample } from '../acts/props'
 import { FIT, fromFinal, ionicLattice, molModel } from '../structures'
 import type { FinalBuilt, FinalSpec, IonSpec, IonicLattice, MolModel } from '../structures'
 
@@ -319,6 +319,8 @@ export function buildProton(S: Stage, sc: Scenario, T: Timeline, hooks: ProtonHo
   const rest: Solution | null = ionAcc ? solution(S, { sources: [{ f: '', label: null, sub: null, ions: [{ f: 'Ca²⁺', n: 3 }, { f: 'OH⁻', n: 6 }] }], box, water: 9, seed: 17 }) : null
   const murk: Precipitate | null = ionAcc ? precipitate(S, { box, tint: 'white', texture: 'powder', n: 14, seed: 13 }) : null
   const ph3Up: Bubbles | null = ionAcc ? bubbles(S, { box, f: f.acceptor.becomes?.f ?? 'PH₃', n: 9, seed: 21, molecule: 'tb_ph3' }) : null
+  // PH₃ (с примесью P₂H₄) вспыхивает сам, выходя из воды: огоньки над поверхностью (ревью О3)
+  const ignite: Flame[] = ph3Up && sc.unique.beat === 'p3minusTakes3H' ? [0, 1].map(() => flame(S, { color: 0xff9a3a })) : []
   const finGas: FinalBuilt | null = fin.kind === 'gas' ? fromFinal(S, sc.id, fin) : null
 
   // ---------------------------------------------------------------- итог: кусочек вещества
@@ -557,6 +559,11 @@ export function buildProton(S: Stage, sc: Scenario, T: Timeline, hooks: ProtonHo
           const kIn = T.seg(t, 'lattice', 0.3, 1.1)
           rest.pose({ t, particles: kIn, water: kIn, labels: kIn, drift: 0.5, a: 1 - T.seg(t, 'final', 0, 0.6) })
           murk.pose({ t, form: T.seg(t, 'lattice', 1.2, 2.6), fall: T.seg(t, 'lattice', 3.0, 5.6), label: 0, a: 1 - T.seg(t, 'final', 0, 0.6) })
+          ignite.forEach((F, i) => {
+            const u = T.local(t, 'lattice') - 3.2 - 0.85 * i, ph = ((u % 1.7) + 1.7) % 1.7
+            const on = u > 0 ? Math.min(1, Math.max(0, 1 - Math.abs(ph - 0.35) / 0.35) * 1.6) * (1 - T.seg(t, 'final', 0, 0.5)) : 0
+            F.pose({ x: box.x + box.w * (i ? 0.18 : -0.12), y: box.y + box.h / 2 + 0.1, t, k: on, h: 1.25 })
+          })
           ph3Up.pose({ t: tl2, rate: T.seg(t, 'lattice', 2.0, 3.0) * (1 - T.seg(t, 'final', 0, 0.6)), label: T.win(t, 'lattice', 2.6, 3.2, T.dur('lattice') + 0.2, T.dur('lattice') + 0.6), carrier: 1, a: 1 - T.seg(t, 'final', 0, 0.6) })
         }
       }

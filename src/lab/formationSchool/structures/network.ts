@@ -3,15 +3,15 @@
 // катионами рядом), layer — слой V₂O₅ (схема: квадратные пирамиды VO₅). Рост — по счёту звеньев: pose({count: 1 → 3 → 7}).
 import { getCrystal } from '../../../chemistry/data/crystalData'
 import { chargeOf } from '../engine/equation'
-import { elStyle } from '../engine/palette'
+import { elColor, elStyle } from '../engine/palette'
 import type { Atom, Stage } from '../engine/index'
 import { SPIN, sway } from './fit'
 import type { StructView } from './fit'
-import { ionR } from './ionicLattice'
+import { ionR, mixHex } from './ionicLattice'
 import { parseElems, qText } from './ions'
 import { Struct } from './struct'
 import type { SAtomDef, SBondDef, SPartIn } from './struct'
-import { add, angleAt, centroid, cross, dist, frac2, hexa, len, mul, norm, rotAxis, sub } from './vec'
+import { add, angleAt, centroid, cross, dist, dot, frac2, hexa, len, mul, norm, rotAxis, rotFromTo, sub } from './vec'
 import type { V3 } from './vec'
 
 type Unit = { center: number; atoms: number[] }
@@ -60,23 +60,54 @@ export function network(S: Stage, o: NetworkOpts = {}): Network {
   oOf.forEach((ks, i) => ks.forEach((k) => siOfO.set(k, [...(siOfO.get(k) ?? []), i])))
   const nbSi = si.map((_, i) => [...new Set(oOf[i].flatMap((k) => (siOfO.get(k) ?? []).filter((x) => x !== i)))])
   const start = si.findIndex((p) => len(p) < 1e-6)
-  const order = bfsOrder(si.length, nbSi, start).filter((i) => oOf[i].length === 4).slice(0, o.units ?? 9)
+  // каркас читается кольцом: первыми — шесть тетраэдров кольца Si–O–Si через затравку (самое плоское из колец), затем
+  // соседи по графу; кольцо лицом в кадр (polish sio2: «клубок из 7 тетраэдров, каркас не читается»)
+  const full = (i: number): boolean => oOf[i].length === 4
+  let ring: number[] = [], flat = Infinity
+  const walk = (path: number[]): void => {
+    const last = path[path.length - 1]
+    if (path.length === 6) {
+      if (!nbSi[last].includes(start)) return
+      const c = centroid(path.map((i) => si[i]))
+      let nrm: number[] = [0, 0, 0]
+      for (let q = 0; q < 6; q++) nrm = add(nrm, cross(sub(si[path[q]], c), sub(si[path[(q + 1) % 6]], c)))
+      const n = norm(nrm), dev = path.reduce((m, i) => Math.max(m, Math.abs(dot(sub(si[i], c), n))), 0)
+      if (dev < flat - 1e-9) { flat = dev; ring = [...path] }
+      return
+    }
+    for (const y of nbSi[last]) if (!path.includes(y) && full(y)) walk([...path, y])
+  }
+  if (full(start)) walk([start])
+  const rest = bfsOrder(si.length, nbSi, start).filter((i) => full(i) && !ring.includes(i))
+  const order = [...ring, ...rest].slice(0, o.units ?? 9)
+  let face = (p: readonly number[]): V3 => [p[0], p[1], p[2]]
+  if (ring.length === 6) {
+    const c = centroid(ring.map((i) => si[i]))
+    let nrm: number[] = [0, 0, 0]
+    for (let q = 0; q < 6; q++) nrm = add(nrm, cross(sub(si[ring[q]], c), sub(si[ring[(q + 1) % 6]], c)))
+    face = rotFromTo(nrm, [0, 0, 1])
+  }
   // масштаб: Si–O (160,5 пм) → d
   const k = (o.d ?? 1.05) / (cr.cationAnionPm / 100)
   const defs: SAtomDef[] = [], bonds: SBondDef[] = [], units: Unit[] = []
   const oIdx = new Map<number, number>()
   const cen = centroid(order.map((i) => si[i]))
+  // концевые O (у фрагмента — только с одним Si) мельче и приглушены: глаз идёт по мостикам Si–O–Si
+  const inFrag = (q: number): number => (siOfO.get(q) ?? []).filter((x) => order.includes(x)).length
+  const oMuted = mixHex(elColor('O', 'light'), 0xc3cad6, 0.55)
   for (const i of order) {
     const u: Unit = { center: defs.length, atoms: [defs.length] }
-    defs.push({ el: o.el ?? 'Si', p: mul(sub(si[i], cen), k), r: elStyle(o.el ?? 'Si').r * 0.62, part: units.length, label: true })
+    defs.push({ el: o.el ?? 'Si', p: mul(face(sub(si[i], cen)), k), r: elStyle(o.el ?? 'Si').r * 0.62, part: units.length, label: true })
     for (const q of oOf[i]) {
-      if (!oIdx.has(q)) { oIdx.set(q, defs.length); u.atoms.push(defs.length); defs.push({ el: 'O', p: mul(sub(ox[q], cen), k), r: elStyle('O').r * 0.62, part: units.length, label: true }) }
+      const end = inFrag(q) < 2
+      if (!oIdx.has(q)) { oIdx.set(q, defs.length); u.atoms.push(defs.length); defs.push({ el: 'O', p: mul(face(sub(ox[q], cen)), k), r: elStyle('O').r * (end ? 0.46 : 0.62), part: units.length, label: !end, ...(end ? { color: oMuted } : {}) }) }
       bonds.push({ a: u.center, b: oIdx.get(q)!, order: 1, kind: 'bond' })
     }
     units.push(u)
   }
   const unitNb = order.map((i) => nbSi[i].map((j) => order.indexOf(j)).filter((x) => x >= 0))
-  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, (o.el ?? 'Si') + 'O₄', 0, { view: o.view, zoom: o.zoom }) as Network
+  // кольцо лицом в кадр — покачивание, а не вращение (при вращении кольцо встаёт ребром)
+  const st = unitsToStruct(S, 'network:' + (o.gen ?? 'quartz'), defs, bonds, units, unitNb, (o.el ?? 'Si') + 'O₄', 0, { view: o.view ?? (ring.length === 6 ? sway(0.2, 0.32, 0.35) : undefined), zoom: o.zoom }) as Network
   st.labelsDefault = 0
   // проверки: у каждого Si 4 атома O; мостиковый O — у двух Si; угол Si–O–Si = 143,7° (Levien 1980)
   const bridge = [...siOfO.entries()].find(([, s]) => s.length === 2 && order.includes(s[0]) && order.includes(s[1]))

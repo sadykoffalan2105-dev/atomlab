@@ -9,7 +9,7 @@
 //                 решётка Na⁺ OH⁻; в воде ионы, фенолфталеин малиновый.
 // Шаги: reactants (частицы) → charges (электроны: δ±, неподелённые пары) → attach → structure (вещество) → inWater → final.
 // Всё — из сценария: focus (oxide, water, mechanism, product, ionsInWater, reversible, indicator), final, unique.beat.
-import { arc, D, lerp, P, pose, rad, rich, seg } from '../engine'
+import { arc, D, elStyle, lerp, P, pose, rad, rich, seg } from '../engine'
 import type { Atom, Electron, L10n, Scenario, SceneGenerator, SceneRuntime, Stage, Stick, Timeline, Vec2 } from '../engine'
 import { schemeAtom } from '../acts/atoms'
 import { lonePetals } from '../acts/covalent'
@@ -20,13 +20,13 @@ import { stateMark } from '../acts/marks'
 import type { StateMark } from '../acts/marks'
 import { SOL_BOX, bubbles, solution } from '../acts/solution'
 import type { Bubbles, Solution } from '../acts/solution'
-import { puffs, sample } from '../acts/props'
-import type { Puffs, Sample } from '../acts/props'
+import { puffs, sample, strip } from '../acts/props'
+import type { Puffs, Sample, Strip } from '../acts/props'
 import { finalSolution } from '../acts/finalSolution'
 import type { FinalSolution } from '../acts/finalSolution'
 import { WATER_DS, waterScheme } from '../acts/water'
 import type { WaterScheme } from '../acts/water'
-import { FIT, fromFinal, ionicLattice, molModel, molecule3d } from '../structures'
+import { FIT, bestView, fromFinal, ionicLattice, molModel, molecule3d } from '../structures'
 import type { FinalBuilt, FinalSpec, IonicLattice, Molecule } from '../structures'
 
 // ================================================================ данные сценария
@@ -60,6 +60,7 @@ const BEATS: Readonly<Record<string, OxideWaterBeat>> = {
 const L3 = (ru: string, uz: string, en: string): L10n => ({ ru, uz, en })
 const PHENOL = L3('фенолфталеин', 'fenolftalein', 'phenolphthalein')
 const BOIL = L3('при кипячении', 'qaynatilganda', 'on boiling')
+const LITMUS = L3('лакмус', 'lakmus', 'litmus')
 const dir = (c: readonly number[], r: number, deg: number): Vec2 => [c[0] + r * Math.cos(rad(deg)), c[1] + r * Math.sin(rad(deg))]
 const sub = (f: string): string => rich(f)
 
@@ -207,6 +208,11 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
   const isS = ce === 'S'
   const mm = !cage ? molModel(sc.id) : null
   const mol: Molecule | null = cage && fin.kind === 'molecularCrystal' ? molecule3d(S, sc.id) : null
+  // вид, где атомы не закрывают друг друга (клетка P₄O₁₀ — все четыре P; H₃PO₄ — O двойной связи не за P; О5):
+  // поиск по сетке, худший из краёв покачивания ±0,22
+  const clearView = (m: Molecule | null, heavy: string): { yaw: number; pitch: number } => !m ? { yaw: 0, pitch: 0 }
+    : bestView(m.model.atoms.map((a) => ({ p: a.p, r: elStyle(a.el).r * (a.el === 'H' ? 0.75 : 1) })), { pitch: [-0.7, 0.7], sway: 0.22, w: m.model.atoms.map((a) => (a.el === heavy ? 2 : 1)) })
+  const molV = clearView(mol, 'O')
   console.assert(!mm || (mm.atoms.map((a) => a.el).join('') === `${ce}OOOHH`), `${sc.id}: карточка ${mm?.atoms.map((a) => a.el).join('')}`)
   const MAP: Array<[Atom, number]> = mm ? [[E, 0], [Ob, 1], [Oa, 2], [Ow, 3], [Ha, 4], [Hb, 5]] : []
   // у H₂SO₃ у серы остаётся неподелённая пара (пирамида): лепесток против трёх связей
@@ -221,7 +227,13 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
   const boilL = boil ? S.label(BOIL, { cls: 'tag', size: 16, fixed: true, ax: 0 }) : null
   // реагенты: клетка P₄O₁₀ шариками (частицы)
   const cageMol: Molecule | null = cage ? molecule3d(S, 'tb_p4o10') : null
+  const cageV = clearView(cageMol, 'P')
   const drops: Puffs | null = cage ? puffs(S, { kind: 'drops', color: 0x6fb2f2, n: 5, seed: 4, size: 0.2 }) : null
+  // «Почему это кислота» (H₃PO₄): молекула в воде — голубой фон, один H⁺ уходит, лакмус краснеет (focus.indicator)
+  const inWaterOH = cage && !!mol && !f.reversible
+  const lit: Strip | null = inWaterOH && f.indicator?.name === 'litmus' ? strip(S, { from: 'violet', to: f.indicator.to || 'red', label: LITMUS }) : null
+  const waterGlow = inWaterOH ? S.glow(0x6fb2f2) : null
+  const anionTag = inWaterOH && f.ionsInWater[1] ? S.label(sub(f.ionsInWater[1]), { cls: 'tag', size: 19 }) : null
   hooks.setup?.(ctx)
 
   // плоские места (единицы сцены)
@@ -241,7 +253,8 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
       const kW = T.seg(t, 'attach', 0.8, 2.6) * (1 - rev), kH = T.seg(t, 'attach', 3.6, 5.3) * (1 - rev)
       const kM = mm ? T.seg(t, 'structure', 0, 1.6) * (1 - T.seg(t, 'inWater', 0, 0.9)) : 0
       const kX = cage ? T.seg(t, 'structure', 0, 1.0) : 0                  // обрывок клетки → модель / цепь
-      const kD = T.seg(t, 'inWater', 4.4, 5.4) * (1 - T.seg(t, 'final', 0, 0.6))   // ион H⁺ уходит
+      // ион H⁺ уходит (у H₃PO₄ — в начале шага, чтобы ион и лакмус держались на экране ≥ 2 с)
+      const kD = (inWaterOH ? T.seg(t, 'inWater', 1.3, 2.5) : T.seg(t, 'inWater', 4.4, 5.4)) * (1 - T.seg(t, 'final', 0, 0.6))
       const flatOut = cage ? 1 - kX : 1 - T.seg(t, 'final', 0, 0.8)
       const yaw = 0.45 * Math.sin(Math.max(0, T.local(t, 'structure') - 0.8) * 0.5) + 0.15, pitch = 0.2
       S.view.zoom = cage ? lerp(lerp(1.0, 1.05, T.seg(t, 'charges', 0, 1.0)), FIT.zoom, kX) : lerp(1.15, 1.35, kM)
@@ -304,13 +317,13 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
       eqM?.frame(C0[0] + 1.6, C0[1] - 2.6, T.win(t, 'inWater', 1.2, 1.7, T.dur('inWater') + 0.0, T.dur('inWater') + 0.4), flatOut)
       // у цепи HPO₃ строки — внизу справа (сверху справа цепь)
       d1.html = net1; d1.x = 820; d1.y = fin.kind === 'chain' ? 476 : 250
-      d1.a = net1 ? T.win(t, 'inWater', 4.6, 5.2, T.dur('inWater') + 0.2, T.dur('inWater') + 0.6) : 0
+      d1.a = net1 ? T.win(t, 'inWater', inWaterOH ? 2.4 : 4.6, inWaterOH ? 3.0 : 5.2, T.dur('inWater') + 0.2, T.dur('inWater') + 0.6) : 0
       d2.html = boil; d2.x = 820; d2.y = 552; d2.a = boil ? T.win(t, 'inWater', 3.0, 3.6, T.dur('inWater') + 0.2, T.dur('inWater') + 0.6) : 0
       if (boilL) { boilL.x = 822; boilL.y = 524; boilL.a = d2.a }
       // реагенты-частицы: клетка P₄O₁₀ и капли воды / подписи под молекулами
       if (cageMol) {
         const kC = T.seg(t, 'reactants', 0.1, 1.0) * (1 - T.seg(t, 'charges', 0, 0.8))
-        cageMol.pose({ ...cageMol.turn(tl), c: [-2.4, 0.3, 0], scale: cageMol.fit * 0.75, a: kC, labels: 0 })
+        cageMol.pose({ yaw: cageV.yaw + 0.22 * Math.sin(tl * 0.4), pitch: cageV.pitch, c: [-2.4, 0.3, 0], scale: cageMol.fit * 0.75, a: kC, labels: 0 })
         drops?.pose({ x: 3.0, y: -0.3, t: tl, k: T.win(t, 'reactants', 2.2, 2.8, 5.2, 5.7), w: 1.4, h: 2.4 })
         labs[0].x = -2.4; labs[0].y = -2.9; labs[0].a = T.win(t, 'reactants', 0.9, 1.5, 5.3, 5.7)
         if (labs[1]) { labs[1].x = 3.0; labs[1].y = 2.5; labs[1].a = T.win(t, 'reactants', 2.2, 2.8, 5.3, 5.7) }
@@ -323,13 +336,26 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
       // вещество (клетка → H₃PO₄ / цепь): модель молекулы, в воде уходит H⁺
       if (mol && t >= T.at('structure') - 0.001 && t < T.at('final') + 0.8) {
         const tS = T.local(t, 'structure')
-        mol.pose({ ...mol.turn(tS), a: T.seg(t, 'structure', 0.4, 1.4) * (1 - T.seg(t, 'final', 0, 0.8)), labels: 1 })
+        mol.pose({ yaw: molV.yaw + 0.22 * Math.sin(tS * 0.45), pitch: molV.pitch, a: T.seg(t, 'structure', 0.4, 1.4) * (1 - T.seg(t, 'final', 0, 0.8)), labels: 1 })
         const hi = mol.model.atoms.findIndex((a) => a.el === 'H')
         if (hi >= 0 && kD > 0) {
           const H = mol.atoms[hi]
           H.x += 1.8 * kD; H.y += 0.4 * kD; H.q = '+'; H.qA = kD
-          for (const b of mol.bonds) if (b.a === hi || b.b === hi) b.s.a *= 1 - Math.min(1, kD * 1.6)
+          for (const b of mol.bonds) if (b.a === hi || b.b === hi) {
+            b.s.a *= 1 - Math.min(1, kD * 1.6)
+            // кислород, отдавший H⁺, несёт заряд остатка H₂PO₄⁻
+            if (inWaterOH) { const O = mol.atoms[b.a === hi ? b.b : b.a]; O.q = '−'; O.qA = seg(kD, 0.5, 1) }
+          }
         }
+      }
+      if (inWaterOH && mol) {
+        const kIn = T.seg(t, 'inWater', 0.1, 0.9) * (1 - T.seg(t, 'final', 0, 0.6))
+        let cx = 0, cy = 0, yLow = 9
+        const n = mol.atoms.length
+        for (const A of mol.atoms) { cx += A.x / n; cy += A.y / n; yLow = Math.min(yLow, A.y) }
+        if (waterGlow) { waterGlow.x = cx; waterGlow.y = cy; waterGlow.z = -1.5; waterGlow.s = 7.2; waterGlow.a = 0.32 * kIn }
+        lit?.pose({ x: -4.9, y: -0.1, k: kIn, turn: T.seg(t, 'inWater', 2.4, 3.6) })
+        if (anionTag) { anionTag.x = cx - 0.3; anionTag.y = yLow - 0.7; anionTag.a = seg(kD, 0.6, 1) }
       }
       if (cage && fin.kind === 'chain' && finB && t >= T.at('structure') - 0.001 && t < T.at('final')) {
         finB.pose({ tl: T.local(t, 'structure'), a: T.seg(t, 'structure', 0.4, 1.4) })

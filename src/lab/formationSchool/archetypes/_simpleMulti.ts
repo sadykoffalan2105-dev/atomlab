@@ -11,7 +11,7 @@ import { labelComplete, labelLack, labelOuter, schemeAtom } from '../acts/atoms'
 import { dativePair, lonePetals, sharedPairs, toModel } from '../acts/covalent'
 import type { LonePetals, ModelSpec } from '../acts/covalent'
 import { sparkFlash } from '../acts/energy'
-import { FIT, gas, molModel, molecularCrystal } from '../structures'
+import { FIT, gas, molModel, molecularCrystal, overlapScore } from '../structures'
 import type { MolModel } from '../structures'
 import { orientModel } from './covalentFromElements'
 
@@ -22,6 +22,7 @@ const dot3 = (a: readonly number[], b: readonly number[]): number => a[0] * b[0]
 const nrm3 = (a: readonly number[]): number[] => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l] }
 const crs3 = (a: readonly number[], b: readonly number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 const wrap = (d: number): number => ((d % 360) + 540) % 360 - 180
+const rotZ = (p: readonly number[], a: number): V3 => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a), p[2]]
 
 export function buildMulti(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
   const shape = (sc.focus as { shape: string }).shape
@@ -58,9 +59,23 @@ function buildLewisRing(S: Stage, sc: Scenario, T: Timeline, crown: boolean): Sc
   const rotP = (p: readonly number[]): V3 => { const q = sub3(p, cen); return [dot3(q, xA), dot3(q, yA), dot3(q, zA)] }
   const MP: V3[] = ord.map((i) => rotP(m0.atoms[i].p))
   const bonds: Array<[number, number]> = f.bonds.map(([i, j]) => [i, j])
+  // S₈: «корона» сбоку — вид чуть выше плоскости кольца (12–26°), зигзаг «4 вверх / 4 вниз»; поворот кольца в своей
+  // плоскости (psi) и наклон подобраны так, чтобы передние и задние атомы не закрывали друг друга (О5). Схема на
+  // плоскости — та же (без psi); модель доворачивается на psi при переходе
+  let cPsi = 0, cPitch = 0.85
+  if (crown) {
+    const rr = elStyle(el).r * 0.72
+    let bs = Infinity
+    for (let ps = 0; ps < 45; ps += 1.5) for (const sg of [1, -1]) for (let e = 12; e <= 26; e += 2) {
+      const pt = sg * rad(90 - e), B = MP.map((p) => ({ p: rotZ(p, rad(ps)), r: rr }))
+      const sco = Math.max(overlapScore(B, -0.12, pt), overlapScore(B, 0.12, pt)) + 0.001 * e
+      if (sco < bs - 1e-9) { bs = sco; cPsi = rad(ps); cPitch = pt }
+    }
+  }
+  const MPm: V3[] = MP.map((p) => rotZ(p, cPsi))
   // связи модели — в нашей нумерации (по ord)
   const spec: ModelSpec = {
-    atoms: MP.map((p) => ({ el, p })),
+    atoms: MPm.map((p) => ({ el, p })),
     bonds: m0.bonds.map(([i, j, o]) => [ord.indexOf(i), ord.indexOf(j), o || 1] as [number, number, number]),
     angle: { c: crown ? 1 : 3, p: crown ? 0 : 0, q: crown ? 2 : 1, deg: f.angle, text: String(f.angle) },
   }
@@ -125,7 +140,7 @@ function buildLewisRing(S: Stage, sc: Scenario, T: Timeline, crown: boolean): Sc
     vPitch += 0.3
   }
   const petals: LonePetals[] = (crown ? [0] : [0, 1, 2, 3]).map((i) => lonePetals(S, {
-    atom: balls[i], dirs: crown ? [[MP[i][0], MP[i][1], MP[i][2] + 0.6], [MP[i][0], MP[i][1], MP[i][2] - 0.6]] : [MP[i]],
+    atom: balls[i], dirs: crown ? [[MPm[i][0], MPm[i][1], MPm[i][2] + 0.6], [MPm[i][0], MPm[i][1], MPm[i][2] - 0.6]] : [MP[i]],
     es: eL[i],
   }))
   const crystal = molecularCrystal(S, m0, { packing: crown ? 'stackedRings' : 'spheres' })
@@ -153,7 +168,8 @@ function buildLewisRing(S: Stage, sc: Scenario, T: Timeline, crown: boolean): Sc
       })
       const aIn = (i: number): number => T.seg(t, 'meet', 0.6 + 0.12 * i, 1.4 + 0.12 * i)
       balls.forEach((B, i) => {
-        if (kM === 0) { B.at(pos[i][0], pos[i][1], 0); B.r = rB }
+        // всегда с места на схеме: кадр — функция t (Stage.reset() обнуляет места), переход в модель — от схемы, а не из центра
+        B.at(pos[i][0], pos[i][1], 0); B.r = rB
         B.set({ a: Math.max(aIn(i) * off, kM) * (1 - T.seg(t, 'final', 0.1, 0.8)) })
       })
       const dirOf = (i: number, j: number): number => Math.atan2(pos[j][1] - pos[i][1], pos[j][0] - pos[i][0]) * 180 / Math.PI
@@ -188,8 +204,9 @@ function buildLewisRing(S: Stage, sc: Scenario, T: Timeline, crown: boolean): Sc
 
       // --- модель: P₄ — тетраэдр (60°, связи «дрожат»), S₈ — корона сбоку (108°)
       const tl = T.local(t, 'nonpolar') + (t >= at('molecule') ? T.dur('nonpolar') + T.local(t, 'molecule') : 0)
-      const pitch = crown ? lerp(0, 0.85, T.seg(t, 'nonpolar', 0.4, 2.0)) + 0.1 * Math.sin(tl * 0.4) : vPitch
-      const yaw = crown ? 0.3 * Math.sin(tl * 0.35) : vYaw + 0.3 * Math.sin(Math.max(0, tl - 1.2) * 0.45)
+      // корона: сначала сверху (восьмиугольник, все 8 видны), затем поворот к виду сбоку
+      const pitch = crown ? lerp(0, cPitch, T.seg(t, 'nonpolar', 1.0, 2.8)) + 0.04 * Math.sin(tl * 0.4) : vPitch
+      const yaw = crown ? 0.12 * Math.sin(tl * 0.35) : vYaw + 0.3 * Math.sin(Math.max(0, tl - 1.2) * 0.45)
       const tremble = !crown ? 0.025 * Math.sin(t * 23) * T.win(t, 'nonpolar', 2.6, 3.0, 4.6, 5.2) : 0
       if (kM > 0) tm.frame(kM, { c: [tremble, 0.15, 0], yaw, pitch, a: 1 - T.seg(t, 'final', 0.1, 0.8), angle: T.win(t, 'nonpolar', 1.8, 2.4, T.dur('nonpolar') - 0.3, T.dur('nonpolar')) })
       if (angLab) { angLab.x = 0; angLab.y = -2.2; angLab.a = T.win(t, 'nonpolar', 2.0, 2.6, T.dur('nonpolar') - 0.3, T.dur('nonpolar')) }
@@ -218,7 +235,8 @@ function buildOzone(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
   const pairDur = T.dur('pair')
   const dat = dativePair(S, T, { donor: O1, acceptor: O2, pair: [O1.es[2], O1.es[3]], dir: 0, start: { step: 'pair', at: 2.2 }, move: 1.2, chip: null })
   console.assert(dat.t1 <= T.end('pair', -1.0) && pairDur > 4, `${sc.id}: донорно-акцепторная пара не успевает`)
-  const spark = sparkFlash(S, { kind: 'discharge', at: [3.0, 0.3], size: 2.6 })
+  // разряд: молния через O=O и крупный значок (уникальный момент не только текстом, ревью О3)
+  const spark = sparkFlash(S, { kind: 'discharge', at: [3.0, 0.3], size: 2.6, bolt: 2.6, badgeSize: 20 })
   const o2a = S.stick(O0.atom, O1.atom, 2), o2b = S.stick(O2.atom, Ox, 2)
   const lab = S.label(sc.reactants[0].label ?? 'O₂', { cls: 'muted', size: 17 })
   // модель: уголок 117° (порядок связей — по карточке), центр — O1

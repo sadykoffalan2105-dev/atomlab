@@ -467,7 +467,10 @@ export function buildCovalent(S: Stage, sc: Scenario, T: Timeline, hooks: CovHoo
   const airSticks = air ? air.bonds.map(([i, j, o]) => S.stick(airAtoms[i], airAtoms[j], o || 1)) : []
   const airGlow = air ? S.glow(beat.airProduct!.tint) : null
   const airLab = air ? S.label(air.f, { cls: 'tag', size: 18 }) : null
-  const fog: Puffs | null = beat.fog ? puffs(S, { kind: beat.fog.smoke ? 'smoke' : 'vapor', color: beat.fog.color, n: 8, seed: 5, size: 1.4 }) : null
+  // туман HCl: на светлом фоне белёсые клубы не видны — серо-голубые и плотнее; подпись, что это (ревью О3)
+  const mist = !!beat.fog && !beat.fog.smoke
+  const fog: Puffs | null = beat.fog ? puffs(S, { kind: beat.fog.smoke ? 'smoke' : 'vapor', color: mist && S.theme !== 'dark' ? 0xa9b7c9 : beat.fog.color, n: 8, seed: 5, size: 1.4, alpha: mist ? 1.5 : 1 }) : null
+  const fogLab = mist ? S.label(L3('туман — капельки кислоты', 'tuman — kislota tomchilari', 'mist — droplets of acid'), { cls: 'tag', size: 17 }) : null
   const fl: Flame | null = beat.burn && !beat.burn.flash ? flame(S, { color: beat.burn.color }) : null
   const fx: Flash | null = beat.burn?.flash ? flash(S, { color: beat.burn.color }) : null
   const spk: SparkFlash | null = beat.spark ? sparkFlash(S, { kind: 'discharge', at: [0, 0.2], size: 2.6, label: beat.spark.label ?? undefined }) : null
@@ -660,7 +663,8 @@ export function buildCovalent(S: Stage, sc: Scenario, T: Timeline, hooks: CovHoo
         airGlow.x = c[0]; airGlow.y = c[1]; airGlow.z = -0.6; airGlow.s = 3.2; airGlow.a = 0.55 * k
         airLab.x = c[0]; airLab.y = c[1] - air.R - 0.35; airLab.a = k
       }
-      fog?.pose({ x: beat.fog?.smoke ? 0 : 3.6, y: beat.fog?.smoke ? -2.4 : -1.6, t: T.local(t, 'final'), k: T.win(t, 'final', 1.6, 2.4, T.dur('final') + 1, T.dur('final') + 2), w: beat.fog?.smoke ? 8 : 4, h: 3.6 })
+      fog?.pose({ x: beat.fog?.smoke ? 0 : 6.3, y: beat.fog?.smoke ? -2.4 : -1.6, t: T.local(t, 'final'), k: T.win(t, 'final', 1.6, 2.4, T.dur('final') + 1, T.dur('final') + 2), w: beat.fog?.smoke ? 8 : 4, h: 3.6 })
+      if (fogLab) { fogLab.x = 7.4; fogLab.y = -2.45; fogLab.a = T.win(t, 'final', 2.2, 2.8, T.dur('final') + 1, T.dur('final') + 2) }
       hooks.frame?.(t, ctx)
     },
   }
