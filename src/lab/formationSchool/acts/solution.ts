@@ -135,11 +135,6 @@ const needleP: Painter = (x, y) => {
   const dd = Math.abs(x) / 0.96 + Math.abs(y) / 0.2 - 1
   return [(y > 0 ? 1 : 0.74) * (1 - 0.2 * smooth(-0.25, 0, dd)), 1 - smooth(-0.04, 0.04, dd)]
 }
-/** пластинка: шестиугольник, плоский, с каймой */
-const plateP: Painter = (x, y) => {
-  const ax = Math.abs(x), dd = Math.max(ax - 0.84, Math.abs(y) * 1.6 + ax * 0.577 - 0.9)
-  return [0.94 - 0.28 * smooth(-0.1, 0, dd), 1 - smooth(-0.02, 0.02, dd)]
-}
 /** капля (масло) */
 const dropP: Painter = (x, y) => {
   const d = Math.hypot(x, y) - 0.8
@@ -194,6 +189,191 @@ function flakeTex(S: Stage, tex: PrecipTexture, v: number): CanvasTexture {
     case 'flakes': return paint(S, 'flake' + v, 96, 96, blobP(71 + v * 5, 4, 0.02))
     default: return paint(S, 'jelly' + v, 96, 96, blobP(11 + v * 9, 5, 0.06, 1))   // jelly, gel: светлее и мягче
   }
+}
+
+// ================================================================ образец вещества (О1): единые правила вида
+// Один набор правил для всех «образцов» — 3D-кристалликов и горок (props.ts Sample), кусочков и порошка на столе
+// (bench.ts Specimen) и кристаллов из раствора (Crystals ниже):
+//   белое     — белое тело, затенённые грани холодные (не серые), тонкий холодный контур и мягкая тень;
+//   бесцветное — стекло: прозрачное холодное тело, контур с рёбрами и блики;
+//   чёрное    — в тёмной теме светлый контур и блик;
+//   цветное   — свой цвет, грани темнее того же цвета, контур темнее (в тёмной теме у тёмных — светлый).
+export type SampleKind = 'white' | 'glass' | 'dark' | 'color'
+export type SampleLook = {
+  kind: SampleKind
+  /** тело и его непрозрачность (у стекла — малая) */
+  body: number; bodyA: number
+  /** затенённые грани, рёбра и кромка: цвет и сила */
+  shade: number; shadeA: number
+  /** контур */
+  edge: number; edgeA: number
+  /** тень под образцом */
+  shadow: number; shadowA: number
+  /** блик 0…1 */
+  glint: number
+}
+/** бесцветное вещество (стекло): слово «colourless» / «clear» вместо цвета */
+export const isGlassTint = (tint: string | null | undefined): boolean => tint === 'colourless' || tint === 'clear'
+/** бесцветное твёрдое вещество по фактам сценария (facts.color: «colourless crystals») — его образец рисуется стеклом:
+ *  sample(S, { …, glass: clearSolid(sc) }) */
+export const clearSolid = (sc: { facts?: { state25?: string; color?: L10n } }): boolean =>
+  sc.facts?.state25 === 'solid' && /colou?rless/i.test(sc.facts.color?.en ?? '')
+/** цвет образца по слову (у бесцветного — почти белый, без предупреждения TINTS) */
+export const sampleColor = (tint: string): number => (isGlassTint(tint) ? 0xf4f7fb : tintColor(tint))
+const lumaOf = (c: number): number => (0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255)) / 255
+const chromaOf = (c: number): number => (Math.max((c >> 16) & 255, (c >> 8) & 255, c & 255) - Math.min((c >> 16) & 255, (c >> 8) & 255, c & 255)) / 255
+/** вид образца цвета col в теме th (glass — бесцветное стекло) */
+export function sampleLook(col: number, th: Theme, glass = false): SampleLook {
+  const dark = th === 'dark', L = lumaOf(col)
+  if (glass) return {
+    kind: 'glass', body: dark ? 0xc4dcff : 0xdfeafa, bodyA: dark ? 0.22 : 0.62,
+    shade: dark ? 0x9ec0f0 : 0x8eaad4, shadeA: dark ? 0.32 : 0.5,
+    edge: dark ? 0xb4d0ff : 0x5f7aa6, edgeA: 0.95,
+    shadow: dark ? 0x000000 : 0x5a6a86, shadowA: dark ? 0.35 : 0.22, glint: 1,
+  }
+  if (L > 0.84 && chromaOf(col) < 0.12) return {
+    kind: 'white', body: dark ? col : mixHex(col, 0xffffff, 0.7), bodyA: 1,
+    shade: dark ? 0x8d9cba : 0x9fb0cd, shadeA: dark ? 0.5 : 0.46,
+    edge: dark ? 0x0a1020 : 0x7d8daa, edgeA: dark ? 0.45 : 0.9,
+    shadow: dark ? 0x000000 : 0x5a6578, shadowA: dark ? 0.5 : 0.36, glint: 0,
+  }
+  if (L < 0.21) return {
+    kind: 'dark', body: col, bodyA: 1,
+    shade: 0x000000, shadeA: dark ? 0.3 : 0.4,
+    edge: dark ? 0xb6c4e2 : mixHex(col, 0x000000, 0.35), edgeA: 0.95,
+    shadow: 0x000000, shadowA: dark ? 0.5 : 0.28, glint: dark ? 0.75 : 0.5,
+  }
+  return {
+    kind: 'color', body: col, bodyA: 1,
+    shade: mixHex(col, 0x10141f, 0.55), shadeA: 0.42,
+    edge: dark ? (L < 0.42 ? 0xaab7cf : 0x0a1020) : L > 0.6 ? mixHex(col, 0x2a3346, 0.6) : mixHex(col, 0x000000, 0.45), edgeA: dark ? 0.7 : 0.9,
+    shadow: dark ? 0x000000 : 0x5a6578, shadowA: dark ? 0.45 : 0.3, glint: 0.42,
+  }
+}
+
+/** форма кусочка образца: кристаллик-кубик, игла, пластинка, неровный кусочек, горка порошка */
+export type GrainShape = 'cube' | 'needle' | 'plate' | 'lump' | 'dome'
+type GrainGeo = {
+  /** знаковое расстояние до края (< 0 — внутри) */
+  d: (x: number, y: number) => number
+  /** затенение 0…1 (грани, рёбра, кромка) */
+  shade: (x: number, y: number) => number
+  /** блик 0…1 */
+  glint: (x: number, y: number) => number
+  /** рёбра внутри силуэта (стекло): 0…1 */
+  ridge?: (x: number, y: number) => number
+  /** доп. непрозрачность вне силуэта (крупинки у подножия горки) */
+  extra?: (x: number, y: number) => number
+  /** размер текстуры */
+  tw: number; th: number
+}
+const win = (a: number, b: number, x: number, e = 0.08): number => smooth(a - e, a + e, x) * (1 - smooth(b - e, b + e, x))
+/** расстояние до отрезка ab и параметр проекции 0…1 */
+const segDist = (x: number, y: number, ax: number, ay: number, bx: number, by: number): [number, number] => {
+  const vx = bx - ax, vy = by - ay, t = clamp(((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy))
+  return [Math.hypot(x - ax - vx * t, y - ay - vy * t), t]
+}
+const CUBE_R = 0.86
+const cubeGeo: GrainGeo = {
+  tw: 96, th: 96,
+  d: (x, y) => { const ax = Math.abs(x); return Math.max(ax - CUBE_R * 0.866, Math.abs(y) + ax * 0.577 - CUBE_R) },
+  shade: (x, y) => {
+    const R = CUBE_R, ax = Math.abs(x), th = Math.atan2(y, x) * (180 / Math.PI)
+    const face = th >= 30 && th <= 150 ? 0 : th < 30 && th >= -90 ? 1 : 0.48
+    const rd = y >= 0 ? Math.abs(y - ax * 0.577) * 0.866 : ax
+    const d = Math.max(ax - R * 0.866, Math.abs(y) + ax * 0.577 - R)
+    return clamp(face + 0.7 * (1 - smooth(0.012, 0.04, rd)) + 0.3 * smooth(-0.14, 0, d))
+  },
+  ridge: (x, y) => { const ax = Math.abs(x), rd = y >= 0 ? Math.abs(y - ax * 0.577) * 0.866 : ax; return 1 - smooth(0.014, 0.045, rd) },
+  glint: (x, y) => {
+    const R = CUBE_R, [d1, t1] = segDist(x, y, -0.866 * R, 0.5 * R, 0, R)
+    const s1 = Math.exp(-((d1 - 0.11) ** 2) / 0.0016) * win(0.18, 0.78, t1)
+    const s2 = Math.exp(-((x + 0.866 * R - 0.15) ** 2) / 0.0014) * win(-0.32, 0.3, y)
+    const sp = Math.exp(-((x + 0.08) ** 2 + (y - 0.72) ** 2) / 0.004)
+    return clamp(s1 + 0.55 * s2 + 0.8 * sp) * (y > 0.08 * Math.abs(x) - 0.5 ? 1 : 0)
+  },
+}
+const needleGeo: GrainGeo = {
+  tw: 128, th: 32,
+  d: (x, y) => (Math.abs(x) / 0.96 + Math.abs(y) / 0.86 - 1) * 0.3,
+  shade: (x, y) => clamp((y < 0 ? 0.85 : 0) + 0.7 * (1 - smooth(0.04, 0.14, Math.abs(y))) * 0.5 + 0.35 * smooth(-0.06, 0, (Math.abs(x) / 0.96 + Math.abs(y) / 0.86 - 1) * 0.3)),
+  ridge: (_x, y) => 1 - smooth(0.05, 0.16, Math.abs(y)),
+  glint: (x, y) => Math.exp(-((y - 0.38) ** 2) / 0.02) * win(-0.62, 0.38, x, 0.12),
+}
+const plateGeo: GrainGeo = {
+  tw: 96, th: 96,
+  d: (x, y) => { const ax = Math.abs(x); return Math.max(ax - 0.84, Math.abs(y) * 1.6 + ax * 0.577 - 0.9) },
+  shade: (x, y) => { const ax = Math.abs(x), d = Math.max(ax - 0.84, Math.abs(y) * 1.6 + ax * 0.577 - 0.9); return clamp(0.12 + 0.5 * smooth(0.3, -0.6, y) + 0.45 * smooth(-0.14, 0, d)) },
+  glint: (x, y) => { const [d1, t1] = segDist(x, y, -0.84, 0.04, -0.3, 0.43); return Math.exp(-((d1 - 0.1) ** 2) / 0.0016) * win(0.15, 0.85, t1) },
+}
+const lumpRad = (seed: number): ((th: number) => number) => {
+  const r = rng(seed), p1 = r() * 6.28, p2 = r() * 6.28, a1 = 0.08 + r() * 0.06, a2 = 0.04 + r() * 0.04
+  return (th) => 0.8 + a1 * Math.sin(3 * th + p1) + a2 * Math.sin(5 * th + p2)
+}
+const lumpGeo = (seed: number): GrainGeo => {
+  const R = lumpRad(seed), d = (x: number, y: number): number => Math.hypot(x, y * 1.12) - R(Math.atan2(y, x))
+  return {
+    tw: 96, th: 96, d,
+    shade: (x, y) => clamp(0.75 * smooth(-0.3, 0.9, (x - y) * 0.6) + 0.4 * smooth(-0.16, -0.01, d(x, y))),
+    glint: (x, y) => Math.exp(-((x + 0.3) ** 2 / 0.03 + (y - 0.36) ** 2 / 0.012)),
+  }
+}
+const domeRad = (th: number): number => 1 + 0.04 * Math.sin(7 * th) + 0.03 * Math.sin(13 * th + 1)
+const domeDist = (x: number, y: number): number => { const yy = (y + 0.7) / 1.2; return Math.hypot(x / 0.94, Math.max(0, yy)) - domeRad(Math.atan2(Math.max(0, yy), x)) }
+const domeGrains = (x: number, y: number, k = 1): number => {
+  const g = (cx: number, cy: number, r: number): number => 1 - smooth(r * 0.6 * k, r * k, Math.hypot(x - cx, y - cy))
+  return Math.max(g(-0.98, -0.72, 0.05), g(0.99, -0.74, 0.045), g(-0.86, -0.78, 0.035), g(0.8, -0.8, 0.04))
+}
+const domeGeo: GrainGeo = {
+  tw: 96, th: 96,
+  d: (x, y) => (y < -0.7 ? Math.max(domeDist(x, y), -0.7 - y) : domeDist(x, y)),
+  shade: (x, y) => clamp(0.65 * smooth(-0.2, 1, x * 0.7 - y * 0.3) + 0.35 * Math.max(0, Math.sin(x * 47 + y * 13) * Math.sin(y * 41 - x * 9)) + 0.4 * smooth(-0.12, -0.01, domeDist(x, y))),
+  glint: (x, y) => Math.exp(-((x + 0.32) ** 2 / 0.04 + (y - 0.05) ** 2 / 0.012)) * 0.5,
+  extra: (x, y) => domeGrains(x, y),
+}
+const grainGeo = (shape: GrainShape, seed: number): GrainGeo =>
+  shape === 'cube' ? cubeGeo : shape === 'needle' ? needleGeo : shape === 'plate' ? plateGeo : shape === 'lump' ? lumpGeo(seed) : domeGeo
+/** мягкая тень-эллипс под образцом */
+const grainShadowP: Painter = (x, y) => [1, Math.exp(-(x * x * 2.6 + y * y * 9))]
+
+/** один кусочек образца: тень, контур (силуэт за телом), тело, грани, рёбра стекла, блик — по правилам sampleLook */
+export class Grain {
+  private readonly shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | null
+  private readonly edge: Mesh<PlaneGeometry, MeshBasicMaterial>
+  private readonly body: Mesh<PlaneGeometry, MeshBasicMaterial>
+  private readonly shade: Mesh<PlaneGeometry, MeshBasicMaterial>
+  private readonly ring: Mesh<PlaneGeometry, MeshBasicMaterial>
+  private readonly glint: Mesh<PlaneGeometry, MeshBasicMaterial>
+  readonly shape: GrainShape
+  constructor(S: Stage, shape: GrainShape, o: { seed?: number; shadow?: boolean } = {}) {
+    this.shape = shape
+    const seed = o.seed ?? 0, G = grainGeo(shape, seed), key = `grain-${shape}${shape === 'lump' ? seed : ''}`
+    const inside = (x: number, y: number): number => Math.max(1 - smooth(-0.02, 0.02, G.d(x, y)), G.extra ? G.extra(x, y) : 0)
+    this.shadow = o.shadow === false ? null : quad(S, paint(S, 'grain-shadow', 64, 32, grainShadowP))
+    this.edge = quad(S, paint(S, key + '-sil', G.tw, G.th, (x, y) => [1, inside(x, y)]))
+    this.body = quad(S, paint(S, key + '-body', G.tw, G.th, (x, y) => [1, inside(x, y)]))
+    this.shade = quad(S, paint(S, key + '-shade', G.tw, G.th, (x, y) => [1, G.shade(x, y) * inside(x, y)]))
+    this.ring = quad(S, paint(S, key + '-ring', G.tw, G.th, (x, y) => {
+      const d = G.d(x, y), band = 1 - smooth(0.025, 0.06, Math.abs(d + 0.035))
+      return [1, Math.max(band, (G.ridge ? G.ridge(x, y) * 0.75 : 0) * (1 - smooth(-0.04, 0, d)))]
+    }))
+    this.glint = quad(S, paint(S, key + '-glint', G.tw, G.th, (x, y) => [1, G.glint(x, y) * (1 - smooth(-0.06, -0.02, G.d(x, y)))]))
+  }
+  /** x, y — центр; w, h — размер; rot — поворот в плоскости кадра; edgeW — толщина контура (единицы сцены);
+   *  shadow — тень под кусочком (по умолчанию да, если создана) */
+  show(o: { x: number; y: number; z: number; w: number; h: number; a: number; look: SampleLook; rot?: number; edgeW?: number; shadow?: number }): void {
+    const { x, y, z, w, h, look: L } = o, a = clamp(o.a), rot = o.rot ?? 0, t = o.edgeW ?? 0.04, glass = L.kind === 'glass'
+    if (this.shadow) {
+      const sw = Math.max(w, h * 0.6) * 1.2, sy = y - h * (this.shape === 'dome' ? 0.36 : this.shape === 'needle' ? 0.9 : 0.47)
+      showQuad(this.shadow, x + w * 0.04, sy, z - 0.2, sw, sw * 0.26, L.shadow, a * L.shadowA * (o.shadow ?? 1))
+    }
+    showQuad(this.edge, x, y, z - 0.05, w + 2 * t, h + 2 * t, L.edge, glass ? 0 : a * L.edgeA, rot)
+    showQuad(this.body, x, y, z, w, h, L.body, a * L.bodyA, rot)
+    showQuad(this.shade, x, y, z + 0.01, w, h, L.shade, a * L.shadeA, rot)
+    showQuad(this.ring, x, y, z + 0.015, w, h, L.edge, glass ? a * L.edgeA : 0, rot)
+    showQuad(this.glint, x, y, z + 0.02, w, h, 0xffffff, a * L.glint * (this.shape === 'dome' ? 0.5 : 1), rot)
+  }
+  hide(): void { for (const m of [this.shadow, this.edge, this.body, this.shade, this.ring, this.glint]) if (m) m.visible = false }
 }
 
 // ================================================================ частица раствора: ион или молекула
@@ -321,6 +501,8 @@ export class SolParticle {
   rep = false
   // состояние на кадр (после pose — можно поправить и вызвать apply())
   x = 0; y = 0; z = 0; a = 0; s = 1; yaw = 0; pitch = 0; hot = 0; strike = 0; tagA = 0; labA = 1; haloA = 1
+  /** поворот вокруг оси частицы (z шаблона) до yaw / pitch — сцена ставит сама (пирамида ClO₃⁻ «треногой») */
+  roll = 0
 
   constructor(S: Stage, f: string, o: { sp?: number; i?: number; src?: number; tint?: string | null; complex?: ComplexSpec | null } = {}) {
     this.S = S
@@ -349,7 +531,7 @@ export class SolParticle {
   apply(): void {
     const S = this.S, a = this.a, s = this.s, c: Vec3 = [this.x, this.y, this.z]
     this.def.atoms.forEach((d, k) => {
-      const at = this.atoms[k], q = place([d.p[0] * s, d.p[1] * s, d.p[2] * s], c, this.yaw, this.pitch)
+      const at = this.atoms[k], q = place([d.p[0] * s, d.p[1] * s, d.p[2] * s], c, this.yaw, this.pitch, this.roll)
       at.at(q[0], q[1], q[2])
       at.a = a; at.r = d.r * s; at.labA = d.label ? this.labA : 0
       if (d.q) { at.q = d.q; at.qA = 1 }
@@ -573,13 +755,13 @@ export type SolutionPose = {
 
 type CloudLook = { m: Mesh<PlaneGeometry, MeshBasicMaterial>; lab: FreeLabel | null }
 /** контур стакана: левая стенка, дно, правая стенка, поверхность жидкости (SVG поверх сцены, тонко и бледно) */
-type Glass = [Arrow, Arrow, Arrow, Arrow]
-function glassOf(S: Stage): Glass {
+export type Glass = [Arrow, Arrow, Arrow, Arrow]
+export function glassOf(S: Stage): Glass {
   const g = (w: number): Arrow => S.arrow({ tone: 'muted', w, head: 'none' })
   return [g(1.6), g(1.6), g(1.6), g(1.3)]
 }
 /** стакан вокруг коробки b: стенки чуть выше жидкости, дно — по низу коробки; уровень жидкости — level (0…1) */
-function poseGlass(G: Glass, b: Box, level: number, a: number): void {
+export function poseGlass(G: Glass, b: Box, level: number, a: number): void {
   const x0 = b.x - b.w * 0.52, x1 = b.x + b.w * 0.52, y0 = b.y - b.h / 2 + 0.02, top = b.y + b.h / 2 + 0.3
   const ys = b.y - b.h / 2 + Math.max(0.5, b.h * level)
   const set = (A: Arrow, xa: number, ya: number, xb: number, yb: number, al: number): void => { A.x0 = xa; A.y0 = ya; A.x1 = xb; A.y1 = yb; A.a = al; A.k = 1 }
@@ -1084,6 +1266,8 @@ export type CrystalsOpts = {
   tint?: string
   /** форма: кубики (NaCl), иглы (KNO₃), пластинки */
   shape?: 'cube' | 'needle' | 'plate'
+  /** бесцветные кристаллы — стеклянные (то же, что tint: 'colourless') */
+  glass?: boolean
   n?: number
   seed?: number
   /** фрагмент решётки для «крупно» */
@@ -1093,36 +1277,32 @@ export class Crystals {
   readonly S: Stage
   readonly box: Box
   readonly lattice: IonicLattice | null
-  private readonly cs: Array<{ m: Mesh<PlaneGeometry, MeshBasicMaterial>; e?: Mesh<PlaneGeometry, MeshBasicMaterial>; x: number; y: number; s: number; rot: number; on: number }> = []
+  private readonly cs: Array<{ g: Grain; x: number; y: number; s: number; rot: number; on: number }> = []
   private readonly zoomer: LatticeZoom | null
   private readonly o: CrystalsOpts
   constructor(S: Stage, o: CrystalsOpts) {
     this.S = S; this.o = o; this.box = { ...o.box }
     const rnd = rng(o.seed ?? 37), n = o.n ?? 8, b = this.box, shape = o.shape ?? 'cube'
-    const tex = shape === 'needle' ? paint(S, 'needle', 128, 32, needleP) : shape === 'plate' ? paint(S, 'plate', 64, 64, plateP) : paint(S, 'cube', 64, 64, cubeP)
     for (let j = 0; j < n; j++) {
       const x = b.x + ((j + 0.5) / n - 0.5) * b.w * 0.74 + (rnd() - 0.5) * 0.3
-      this.cs.push({ m: quad(S, tex), e: isWhite(o.tint ?? 'white') ? quad(S, tex) : undefined, x, y: boxBottom(b) + 0.42 + rnd() * 0.25, s: (shape === 'needle' ? 0.9 : 0.42) + rnd() * 0.25, rot: shape === 'needle' ? (rnd() - 0.5) * 1.4 : (rnd() - 0.5) * 0.3, on: (j * 0.61) % 1 * 0.6 })
+      this.cs.push({ g: new Grain(S, shape, { shadow: shape !== 'needle' }), x, y: boxBottom(b) + 0.42 + rnd() * 0.25, s: (shape === 'needle' ? 0.9 : 0.42) + rnd() * 0.25, rot: shape === 'needle' ? (rnd() - 0.5) * 1.4 : (rnd() - 0.5) * 0.3, on: (j * 0.61) % 1 * 0.6 })
     }
     this.zoomer = o.lattice ? new LatticeZoom(S, o.lattice, b) : null
     this.lattice = this.zoomer ? this.zoomer.lat : null
-    S.onReset(() => { for (const c of this.cs) { c.m.visible = false; if (c.e) c.e.visible = false } })
   }
   legend(th: Theme = this.S.theme): string { return this.lattice ? this.lattice.legend(th) : '' }
   /** grow — кристаллы растут на дне; zoom — крупно фрагмент решётки;
    *  keep — кристаллы не гаснут при крупном плане, а собираются под решёткой (рядом ещё один стакан, ревью Fable) */
   pose(o: { t: number; a?: number; grow?: number; zoom?: number; zoomAt?: Vec2; latticePose?: StructPose; keep?: boolean }): void {
-    const th = this.S.theme, A = o.a ?? 1, grow = clamp(o.grow ?? 0), zoom = clamp(o.zoom ?? 0), b = this.box
-    const tint = this.o.tint ?? 'white', col0 = tintColor(tint)
-    const wl = th === 'light' && isWhite(tint)
-    const col = wl ? mixHex(col0, 0xc9d2e0, 0.16) : col0
+    const A = o.a ?? 1, grow = clamp(o.grow ?? 0), zoom = clamp(o.zoom ?? 0), b = this.box
+    const tint = this.o.tint ?? 'white', look = sampleLook(sampleColor(tint), this.S.theme, this.o.glass || isGlassTint(tint))
     const needle = this.o.shape === 'needle', keep = !!o.keep, ez = ease(zoom), zx = (o.zoomAt ?? [b.x, 0])[0]
     const fade = keep ? 1 : 1 - zoom
     for (const c of this.cs) {
       const k = seg(grow, c.on, c.on + 0.4), s = c.s * lerp(0.15, 1, k)
       const x = keep ? lerp(c.x, zx + (c.x - b.x) * 0.6, ez) : c.x
-      if (c.e) showQuad(c.e, x, c.y + (needle ? 0 : s * 0.3), -1.02, (needle ? s * 1.9 : s) * 1.16, (needle ? s * 0.42 : s) * (needle ? 1.5 : 1.16), WHITE_EDGE, wl ? A * k * fade * 0.85 : 0, c.rot)
-      showQuad(c.m, x, c.y + (needle ? 0 : s * 0.3), -1.0, needle ? s * 1.9 : s, needle ? s * 0.42 : s, col, A * k * fade, c.rot)
+      // образец (О1): белые — белые с холодной тенью граней и контуром, бесцветные — стекло, тёмные — со светлым контуром
+      c.g.show({ x, y: c.y + (needle ? 0 : s * 0.3), z: -1.0, w: needle ? s * 1.9 : s, h: needle ? s * 0.13 : s, a: A * k * fade, look, rot: c.rot, edgeW: 0.035 * lerp(0.3, 1, k) })
     }
     if (this.zoomer) this.zoomer.pose(zoom, o.t, o.zoomAt ?? [b.x, b.y + 0.1], A, { c: [b.x, boxBottom(b) + 0.6], scale: 0.3 }, o.latticePose)
   }

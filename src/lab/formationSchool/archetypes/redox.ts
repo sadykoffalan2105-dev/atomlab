@@ -5,12 +5,12 @@
 // раствор, газ, жидкость). Всё — из сценария: focus (pattern, reducer, oxidizer, halfReactions, electrons, covalent,
 // spectators, gas, colorChange, products, isolate, condition), final, шаги, unique.beat; HUD (уравнение, плашки,
 // сноски) рисует mount. Особое — в scenes/<id>.ts через buildRedox(S, sc, T, hooks).
-import { clamp, eqTokens, lerp, rich, seg } from '../engine'
+import { clamp, eqTokens, lerp, rich, seg, tintColor } from '../engine'
 import type { Atom, L10n, Scenario, SceneGenerator, SceneRuntime, Stage, Timeline, Vec2 } from '../engine'
 import { balanceBoard, oxChips } from '../acts/redox'
 import type { BalanceBoard, BalanceRow, OxChipSpec } from '../acts/redox'
-import { SOL_BOX, boxBottom, boxTop, bubbles, crystals, solution, steam } from '../acts/solution'
-import type { Box, Bubbles, Crystals, SolParticle, SolSource, Solution, Steam } from '../acts/solution'
+import { SOL_BOX, boxBottom, boxTop, bubbles, clearSolid, crystals, glassOf, mixHex, paint, poseGlass, quad, showQuad, solution, steam } from '../acts/solution'
+import type { Box, Bubbles, Crystals, Glass, Painter, SolParticle, SolSource, Solution, Steam } from '../acts/solution'
 import { finalSolution } from '../acts/finalSolution'
 import type { FinalSolution } from '../acts/finalSolution'
 import { FLAME, flame, puffs, sample } from '../acts/props'
@@ -19,7 +19,7 @@ import { catalystChip, heatGlow, sparkFlash } from '../acts/energy'
 import type { CatalystChip, HeatGlow, SparkFlash } from '../acts/energy'
 import { GasCloud, Haze, IonPatch, MetalChunk } from '../acts/redoxKit'
 import type { ChunkShape, GasSpecies } from '../acts/redoxKit'
-import { FIT, fromFinal } from '../structures'
+import { FIT, fromFinal, ionTpl } from '../structures'
 import type { FinalBuilt, FinalSpec } from '../structures'
 import { buildMicro, parseHalf } from './_redoxMicro'
 import type { Micro, MicroBeat, RedoxFocus } from './_redoxMicro'
@@ -55,7 +55,36 @@ const NO_AIR = L3('без воздуха', 'havosiz', 'no air')
 const BOTH = (el: string): L10n => L3(`${el} — и восстановитель, и окислитель`, `${el} — ham qaytaruvchi, ham oksidlovchi`, `${el} is both the reducing and the oxidising agent`)
 const ONLY_COLD = L3('синяя жидкость — только на сильном холоде', 'koʻk suyuqlik — faqat kuchli sovuqda', 'a blue liquid only when very cold')
 const AT25 = L3('при 25 °C — смесь газов NO и NO₂', '25 °C da — NO va NO₂ gazlari aralashmasi', 'at 25 °C: a mixture of NO and NO₂ gases')
+/** итог-решётка в узком кадре: сдвиг влево-вниз (ед. сцены) и масштаб — ниже столбика ярлыков HUD */
+const NARROW_FIN = { dx: 1.6, dy: 1.1, k: 0.8 }
+/** во сколько раз крупнее главный многоатомный ион соли в «стакане» (ClO₃⁻ рядом с K⁺ и Cl⁻ — не «мелочь») */
+const BIG_ION = 1.75
 const COOL_CRYST = L3('при охлаждении — кристаллы', 'sovitilganda — kristallar', 'crystals form on cooling')
+
+// ================================================================ цветная жидкость в итоге (N₂O₃)
+/** жидкость своего цвета вокруг молекул итога: заливка, яркая линия поверхности и тонкий контур сосуда — видна и в
+ *  тёмной теме (раньше — мягкая дымка, на тёмном фоне синяя жидкость пропадала, ревью Fable О6) */
+const poolP: Painter = (x, y) => [1, (1 - seg(Math.abs(x), 0.95, 0.995)) * (1 - seg(Math.abs(y), 0.94, 0.995)) * (0.8 + 0.2 * (1 - (y + 1) / 2))]
+const lineP: Painter = (_x, y) => [1, Math.exp(-y * y * 6)]
+class LiquidPool {
+  private readonly S: Stage
+  private readonly fill: ReturnType<typeof quad>
+  private readonly surf: ReturnType<typeof quad>
+  private readonly G: Glass
+  constructor(S: Stage) {
+    this.S = S
+    this.fill = quad(S, paint(S, 'rx-pool', 128, 128, poolP))
+    this.surf = quad(S, paint(S, 'rx-pool-line', 64, 16, lineP))
+    this.G = glassOf(S)
+  }
+  pose(b: Box, tint: string, a: number): void {
+    if (a <= 0.003) return
+    const dark = this.S.theme === 'dark', c = tintColor(tint), top = boxTop(b)
+    showQuad(this.fill, b.x, b.y, -9.4, b.w, b.h, dark ? mixHex(c, 0xffffff, 0.16) : c, a * (dark ? 0.5 : 0.38))
+    showQuad(this.surf, b.x, top - 0.04, -9.3, b.w * 0.97, 0.16, dark ? mixHex(c, 0xffffff, 0.55) : mixHex(c, 0x0b1a33, 0.25), a * (dark ? 0.9 : 0.75))
+    poseGlass(this.G, { ...b, h: b.h + 0.04 }, 1, a * (dark ? 1 : 0.85))
+  }
+}
 
 // ================================================================ контекст «частицы»
 type Sp = GasSpecies & { tint?: string | null }
@@ -199,6 +228,10 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
     solA = solution(S, { sources: [src(spec.A, spec.tintA)], box, water: spec.A.some((x) => x.f === 'H₂O') ? 9 : 10, seed: 5 + sc.id.length, reserve, scale })
     solB = solution(S, { sources: [src(spec.B, spec.tintB)], box, water: 0, seed: 11 + sc.id.length, reserve, scale })
   }
+  // главный многоатомный ион соли в «стакане» продуктов — один (ClO₃⁻ в KClO₃): показываем крупно
+  const finF = new Set(((sc.final as { ions?: Array<{ f: string }> }).ions ?? []).map((x) => x.f))
+  const bigIons: SolParticle[] = solB && spec.B.some((x) => x.n === 1 && finF.has(x.f))
+    ? solB.parts.filter((p) => p.kind === 'group' && p.charge < 0 && p.atoms.length >= 4 && finF.has(p.f) && spec.B.find((x) => x.f === p.f)?.n === 1) : []
   // без «стакана»: кусочек кристалла слева, газ / кусочек справа
   const FA: Box = spec.patchA ? { x: 3.3, y: 0.4, w: 5.4, h: 4.6 } : { x: 0, y: 0.35, w: 11.5, h: 5.6 }
   const gasA = !spec.sol && spec.A.length ? new GasCloud(S, { species: spec.A, box: FA, seed: 3 + sc.id.length }) : null
@@ -228,6 +261,8 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
   const cool: HeatGlow | null = cold || f.condition?.crystallizeOnCooling ? heatGlow(S, { mode: 'cool', box: heatBox, badge: [heatBox.x - heatBox.w / 2 + 0.2, boxBottom(heatBox) - 0.5] }) : null
   const cat: CatalystChip | null = f.condition?.catalyst ? catalystChip(S, { f: f.condition.catalyst, at: [0, -3.55] }) : null
   const arc: SparkFlash | null = f.condition?.furnace ? sparkFlash(S, { kind: 'discharge', at: [3.4, 1.0], badge: [3.4, 3.0], size: 3.4 }) : null
+  // узкий кадр: подпись разряда — под дугой (над ней — столбик ярлыков HUD)
+  const arcN: SparkFlash | null = f.condition?.furnace ? sparkFlash(S, { kind: 'discharge', at: [3.4, 1.0], badge: [3.8, -1.15], size: 3.4 }) : null
 
   // ---------------------------------------------------------------- чипы степеней окисления
   // частица-герой повёрнута так, чтобы над атомом с чипом не было других атомов (кадр — функция t: поворот постоянный)
@@ -289,7 +324,7 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
   // ---------------------------------------------------------------- итог
   const evap = fin.kind === 'ionicLattice' && spec.sol
   const latOpts = fin.kind === 'ionicLattice' ? { kind: fin.lattice ?? 'schema', ions: fin.ions ?? [], cn: (fin.cn ?? null) as Array<number | null> | null } : null
-  const cryst: Crystals | null = evap && latOpts ? crystals(S, { box, tint: beat.crystTint ?? fin.tint ?? 'white', shape: 'cube', n: 7, seed: 9, lattice: latOpts }) : null
+  const cryst: Crystals | null = evap && latOpts ? crystals(S, { box, tint: beat.crystTint ?? fin.tint ?? 'white', glass: !beat.crystTint && clearSolid(sc), shape: 'cube', n: 7, seed: 9, lattice: latOpts }) : null
   const stm: Steam | null = evap && !f.condition?.crystallizeOnCooling ? steam(S, { box }) : null
   const finSol: FinalSolution | null = fin.kind === 'solution'
     ? finalSolution(S, { species: (fin.species ?? []) as never, tint: fin.tint ?? null, weak: !!fin.weak, reversible: !!fin.reversible || !!f.condition?.reversible, box })
@@ -300,8 +335,16 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
   const coldTag = fin.onlyCold || (cold && fin.kind === 'liquid') ? S.label(ONLY_COLD, { cls: 'tag', size: 17 }) : null
   const at25 = coldTag && sc.id === 'tb_n2o3' ? S.label(AT25, { cls: 'muted', size: 16 }) : null
   const coolTag = f.condition?.crystallizeOnCooling ? S.label(COOL_CRYST, { cls: 'tag', size: 17 }) : null
-  const finHaze: Haze | null = built && (built.kind === 'gas' || built.kind === 'liquid') && fin.tint ? new Haze(S) : null
-  const finCool: HeatGlow | null = coldTag ? heatGlow(S, { mode: 'cool', box: { x: 0, y: -0.4, w: 9, h: 5 }, badge: false }) : null
+  const finHaze: Haze | null = built && built.kind === 'gas' && fin.tint ? new Haze(S) : null
+  const pool: LiquidPool | null = built && built.kind === 'liquid' && fin.tint ? new LiquidPool(S) : null
+  // сосуд вокруг молекул жидкости: границы — по положению частиц в начале итога (с запасом на покачивание)
+  const poolBox: Box | null = pool && built ? ((): Box => {
+    built.pose({ tl: 0, a: 1 })
+    const xs = built.st.atoms.map((A) => A.x), ys = built.st.atoms.map((A) => A.y)
+    const x0 = Math.min(...xs) - 0.75, x1 = Math.max(...xs) + 0.75, y0 = Math.min(...ys) - 0.6, y1 = Math.max(...ys) + 0.55
+    return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }
+  })() : null
+  const finCool: HeatGlow | null = coldTag ? heatGlow(S, { mode: 'cool', box: poolBox ?? { x: 0, y: -0.4, w: 9, h: 5 }, badge: false }) : null
 
   const ctx: RedoxCtx = { S, sc, T, f, beat, micro, spec }
   hooks.setup?.(ctx)
@@ -349,6 +392,13 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
         const waterOn = Math.max(0, fromMicro) * (1 - zoomK)
         solA.pose({ t, a: aA + waterOn * (1 - aA), clouds: 1, particles: 1 - fromMicro, water: 1, labels: labK * (1 - toMicro), dim, hl, tint: spec.tintA ?? null, tintTo: spec.tintB !== undefined ? spec.tintB : spec.tintA ?? null, tintK, evap: evK, level: 1 - 0.7 * evK, drift: 0.6 })
         solB.pose({ t, a: aB * (1 - zoomK), clouds: 0, particles: 1 - T.seg(t, 'final', 0.4, 1.2), water: 0, labels: T.seg(t, 'products', 1.2, 1.8) * (1 - T.seg(t, 'final', 0, 0.5)), sink: T.seg(t, 'final', 0.3, 1.9), drift: 0.6 })
+        // единственный многоатомный ион соли (ClO₃⁻): крупнее и в ракурсе, где видна форма — пирамида вершиной Cl вверх,
+        // чуть сверху, один O к нам и два по бокам позади («тренога»); медленно поворачивается вокруг своей оси
+        for (const p of bigIons) {
+          p.s *= BIG_ION
+          if (ionTpl(p.f).shape === 'pyramid') { p.yaw = 0; p.pitch = -1.36; p.roll = Math.PI / 6 + 0.35 * Math.sin(t * 0.45) }
+          p.apply()
+        }
       }
       if (haze) haze.pose({ x: 0, y: 0.35, w: 12.5, h: 6.6, a: Math.max(aA, aB * (1 - kF)), tint: spec.tintA ?? null, tintTo: spec.tintB !== undefined ? spec.tintB : spec.tintA ?? null, k: tintK })
       if (gasA) gasA.pose({ t, a: aA, labels: labK, dim, hl })
@@ -373,13 +423,16 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       if (brown) brown.pose({ x: chunkAt[0] + 1.3, y: boxTop(box) - 0.25, t, w: 3.0, h: 0.9, k: gOn, rate: 1 })
       if (smoke && gasLab) {
         // CO уходит справа от дуги (подпись разряда — над ней)
-        smoke.pose({ x: arc ? 5.6 : 3.6, y: arc ? 1.4 : 2.1, t, w: 2.4, h: 1.3, k: gOn * (coMol ? 0.5 : 1), rate: 1 })
-        gasLab.x = arc ? 6.4 : 4.6; gasLab.y = arc ? 2.5 : 3.0; gasLab.a = gOn
+        // в узком кадре — ниже: справа вверху столбик ярлыков HUD
+        const lo = narrow ? 0.85 : 0
+        smoke.pose({ x: arc ? 5.6 : 3.6, y: (arc ? 1.4 : 2.1) - lo, t, w: 2.4, h: 1.3 - lo * 0.4, k: gOn * (coMol ? 0.5 : 1), rate: 1 })
+        gasLab.x = arc ? (narrow ? 5.5 : 6.4) : 4.6; gasLab.y = narrow && arc ? 0.2 : (arc ? 2.5 : 3.0) - lo
+        gasLab.a = gOn * (narrow && coMol ? T.seg(t, 'products', 2.5, 3.0) : 1)
       }
       if (coMol) {
         // молекула CO выходит из расплава и уходит вверх вправо, под подпись «CO↑»
         const u = T.seg(t, 'products', 0.8, 2.8), e = u * u * (3 - 2 * u), bob = 0.06 * Math.sin(t * 2.2)
-        const x = lerp(2.6, 4.9, e), y = lerp(0.1, 1.75, e) + bob, w = 0.64
+        const x = lerp(2.6, 4.9, e), y = lerp(0.1, narrow ? 0.95 : 1.75, e) + bob, w = 0.64
         coMol.c.at(x - w, y - 0.12, 0.4).set({ a: gOn, r: 0.42 })
         coMol.o.at(x + w, y + 0.12, 0.4).set({ a: gOn, r: 0.4 })
         coMol.s.a = gOn
@@ -393,7 +446,12 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       if (cool && !f.condition?.crystallizeOnCooling) cool.pose({ t, k: Math.max(aA, aB * (1 - kF)), badge: condA })
       if (cool && f.condition?.crystallizeOnCooling) cool.pose({ t, k: T.seg(t, 'final', 0.2, 1.0) * (1 - zoomK), badge: T.seg(t, 'final', 0.2, 1.0) * (1 - zoomK) })
       if (cat) cat.pose({ a: Math.max(aA, aB * (1 - kF), aM), active: T.win(t, 'transfer', 0.4, 0.9, 3.5, 4.2) })
-      if (arc) { const on = Math.max(aA, aB * (1 - kF)); arc.pose({ flash: on * clamp(Math.sin(t * 5.3) * 1.6 - 0.4) * (0.6 + 0.4 * Math.sin(t * 17)), k: on, a: 1 }) }
+      if (arc && arcN) {
+        const on = Math.max(aA, aB * (1 - kF)), fl0 = on * clamp(Math.sin(t * 5.3) * 1.6 - 0.4) * (0.6 + 0.4 * Math.sin(t * 17))
+        // подпись под дугой — только с шага продуктов (раньше столбик ярлыков короче, а под дугой — кокс)
+        const low = narrow ? T.seg(t, 'products', 0, 0.5) : 0
+        arc.pose({ flash: fl0 * (1 - low), k: on * (1 - low), a: 1 }); arcN.pose({ flash: fl0 * low, k: on * low, a: 1 })
+      }
 
       // ---------------- уровень «электроны»
       micro.frame(t, aM, kV)
@@ -422,14 +480,20 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       if (coolTag) { coolTag.x = box.x; coolTag.y = boxTop(box) - 0.5; coolTag.a = T.win(t, 'final', 0.4, 0.9, 2.0, 2.4) }
       if (finSol) finSol.pose({ t, a: kF, labels: T.seg(t, 'final', 0.8, 1.4), cloud: 1, water: 1 })
       if (built) {
-        built.pose({ tl: t - T.at('final'), a: aFin, grow: aFin, labels: T.seg(t, 'final', 1.0, 1.6), tags: 0 })
+        // узкий кадр (телефон): столбик ярлыков справа вверху занимает треть высоты — решётка мельче, ниже и левее,
+        // чтобы не заходить под ярлыки (как подписи ролей на шаге электронов)
+        const nf = narrow && built.kind === 'ionicLattice' ? { c: [FIT.c[0] - NARROW_FIN.dx, FIT.c[1] - NARROW_FIN.dy, FIT.c[2]], scale: built.st.fit * NARROW_FIN.k } : {}
+        built.pose({ tl: t - T.at('final'), a: aFin, grow: aFin, labels: T.seg(t, 'final', 1.0, 1.6), tags: 0, ...nf })
         if (built.legend) { legend.html = built.legend(S.theme); legend.x = 62; legend.y = 508; legend.a = T.seg(t, 'final', 1.2, 1.8) }
       }
       if (smp) smp.pose({ x: 9.05, y: -2.1, k: T.seg(t, 'final', 1.4, 2.2), t })
       if (finCool) finCool.pose({ t, k: kF })
       if (finHaze) finHaze.pose({ x: 0, y: 0.1, w: 11, h: 6.4, a: aFin, tint: fin.tint ?? null })
-      if (coldTag) { coldTag.x = 0; coldTag.y = -3.7; coldTag.a = T.seg(t, 'final', 1.0, 1.6) }
-      if (at25) { at25.x = 0; at25.y = -4.25; at25.a = T.seg(t, 'final', 2.2, 2.8) }
+      if (pool && poolBox && fin.tint) pool.pose(poolBox, fin.tint, aFin)
+      // подписи холода — под сосудом жидкости (если он есть), не ближе 0,42 ед. к его дну
+      const tagX = poolBox ? poolBox.x : 0, tagY = poolBox ? Math.min(-3.7, boxBottom(poolBox) - 0.45) : -3.7
+      if (coldTag) { coldTag.x = tagX; coldTag.y = tagY; coldTag.a = T.seg(t, 'final', 1.0, 1.6) }
+      if (at25) { at25.x = tagX; at25.y = tagY - 0.55; at25.a = T.seg(t, 'final', 2.2, 2.8) }
       hooks.frame?.(t, ctx)
     },
   }

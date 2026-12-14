@@ -9,7 +9,7 @@
 import { clamp, lerp, rad, rng, seg, tintColor } from '../engine'
 import type { Cap, Electron, Glow, Stage, Vec2 } from '../engine'
 import type { Struct } from '../structures'
-import { paint, quad, showQuad } from './solution'
+import { Grain, isGlassTint, paint, quad, sampleColor, sampleLook, showQuad } from './solution'
 import type { Painter } from './solution'
 import { flame } from './props'
 import type { Flame } from './props'
@@ -63,116 +63,59 @@ export function shakeStruct(st: Struct, t: number, amp: number): void {
 }
 
 // ================================================================ кусочки вещества (читаются на любом фоне)
-/** кусочек: неровный округлый многоугольник; объём — лёгкая тень к правому нижнему краю, тёмная кайма.
- *  Тело почти не темнеет (≥ 0,86): белое вещество остаётся белым, читается контуром и тенью */
-const lumpR = (seed: number): ((th: number) => number) => {
-  const r = rng(seed), p1 = r() * 6.28, p2 = r() * 6.28, a1 = 0.08 + r() * 0.06, a2 = 0.04 + r() * 0.04
-  return (th) => 0.8 + a1 * Math.sin(3 * th + p1) + a2 * Math.sin(5 * th + p2)
-}
-function lumpP(seed: number): Painter {
-  const R = lumpR(seed)
-  return (x, y) => {
-    const d = Math.hypot(x, y * 1.12) - R(Math.atan2(y, x))
-    const light = 1 - 0.12 * sm(-0.3, 0.9, (x - y) * 0.6) + 0.02 * Math.sin(x * 23 + y * 17)
-    return [clamp(light) * (1 - 0.22 * sm(-0.12, -0.02, d)), 1 - sm(-0.02, 0.03, d)]
-  }
-}
-/** силуэт кусочка (контур): та же форма, чуть толще */
-function lumpS(seed: number): Painter {
-  const R = lumpR(seed)
-  return (x, y) => [1, 1 - sm(0.035, 0.085, Math.hypot(x, y * 1.12) - R(Math.atan2(y, x)))]
-}
-/** горка порошка: неровный купол, зернистая поверхность, крупинки у подножия */
-const domeR = (th: number): number => 1 + 0.04 * Math.sin(7 * th) + 0.03 * Math.sin(13 * th + 1)
-const domeD = (x: number, y: number): number => { const yy = (y + 0.7) / 1.2; return Math.hypot(x / 0.94, Math.max(0, yy)) - domeR(Math.atan2(Math.max(0, yy), x)) }
-const domeP: Painter = (x, y) => {
-  const d = domeD(x, y), grain = 0.06 * Math.sin(x * 47 + y * 13) * Math.sin(y * 41 - x * 9)
-  const light = 1 - 0.1 * sm(-0.2, 1, x * 0.7 - y * 0.3) + grain
-  // крупинки у подножия
-  const g = (cx: number, cy: number, r: number): number => 1 - sm(r * 0.6, r, Math.hypot(x - cx, y - cy))
-  const grains = Math.max(g(-0.98, -0.72, 0.05), g(0.99, -0.74, 0.045), g(-0.86, -0.78, 0.035), g(0.8, -0.8, 0.04))
-  const body = y < -0.7 ? 0 : 1 - sm(-0.02, 0.03, d)
-  return [clamp(light) * (1 - 0.22 * sm(-0.1, -0.01, d)), Math.max(body, grains)]
-}
-const domeS: Painter = (x, y) => {
-  const g = (cx: number, cy: number, r: number): number => 1 - sm(r * 0.9, r * 1.6, Math.hypot(x - cx, y - cy))
-  const grains = Math.max(g(-0.98, -0.72, 0.05), g(0.99, -0.74, 0.045), g(-0.86, -0.78, 0.035), g(0.8, -0.8, 0.04))
-  return [1, Math.max(y < -0.76 ? 0 : 1 - sm(0.035, 0.085, domeD(x, y)), grains)]
-}
-/** кристаллик-кубик в изометрии (верх светлее, правая грань темнее) и его силуэт; рёбра граней — тонкие линии */
-const cubeD = (x: number, y: number): number => { const R = 0.84, ax = Math.abs(x); return Math.max(ax - R * 0.866, Math.abs(y) + ax * 0.577 - R) }
-const cubeP: Painter = (x, y) => {
-  const d = cubeD(x, y), th = Math.atan2(y, x) * (180 / Math.PI)
-  const face = th >= 30 && th <= 150 ? 1 : th < 30 && th >= -90 ? 0.84 : 0.93
-  // рёбра от центра: к верхней-левой, верхней-правой и нижней вершинам
-  const rd = y >= 0 ? Math.abs(y - Math.abs(x) * 0.577) : Math.abs(x)
-  const ridge = 1 - 0.14 * (1 - sm(0.012, 0.035, rd))
-  return [face * ridge * (1 - 0.25 * sm(-0.09, -0.01, d)), 1 - sm(-0.02, 0.02, d)]
-}
-const cubeS: Painter = (x, y) => [1, 1 - sm(0.035, 0.08, cubeD(x, y))]
-/** мягкая тень-эллипс */
-const shadowP: Painter = (x, y) => [1, Math.exp(-(x * x * 2.6 + y * y * 9))]
-
+// Вид — общие правила образца (solution.ts sampleLook + Grain, О1): белое остаётся белым (холодная тень граней,
+// контур, мягкая тень), бесцветное — стекло, тёмное в тёмной теме — светлый контур и блик.
 export type SpecimenKind = 'lumps' | 'powder' | 'crystals'
 export type SpecimenOpts = {
   /** lumps — несколько кусочков (известь, мел); powder — горка порошка; crystals — кристаллики-кубики */
   kind?: SpecimenKind
-  /** цвет — слово из TINTS (director §3.0) */
+  /** цвет — слово из TINTS (director §3.0); «colourless» — бесцветное (стекло) */
   tint: string
   /** сколько кусочков / кристалликов (по умолчанию 4) */
   n?: number
   seed?: number
   /** ширина, единицы сцены (по умолчанию 1,6) */
   size?: number
+  /** бесцветное вещество — стеклянный вид (то же, что tint: 'colourless') */
+  glass?: boolean
 }
-type Bit = { body: ReturnType<typeof quad>; edge: ReturnType<typeof quad>; dx: number; dy: number; s: number; rot: number; z: number }
+type Bit = { g: Grain; dx: number; dy: number; s: number; rot: number; z: number }
 
-/** кусочек вещества своего цвета: контур (тёмный на светлом фоне, светлый у тёмного вещества на тёмном), тень,
- *  объём; плавная смена цвета (tintTo) и растворение (melt: кусочки уменьшаются и исчезают) */
+/** кусочек вещества своего цвета (общие правила образца, О1); плавная смена цвета (tintTo) и растворение
+ *  (melt: кусочки уменьшаются и исчезают) */
 export class Specimen {
   readonly S: Stage
   private readonly bits: Bit[] = []
-  private readonly shadow: ReturnType<typeof quad>
   private readonly o: SpecimenOpts
   constructor(S: Stage, o: SpecimenOpts) {
     this.S = S; this.o = o
     const kind = o.kind ?? 'lumps', n = kind === 'powder' ? 1 : o.n ?? 4, R = rng(o.seed ?? 3)
-    this.shadow = quad(S, paint(S, 'b-shadow', 64, 32, shadowP))
     for (let i = 0; i < n; i++) {
       const v = (o.seed ?? 3) * 7 + i
-      const [bp, sp] = kind === 'powder' ? [domeP, domeS] : kind === 'crystals' ? [cubeP, cubeS] : [lumpP(v), lumpS(v)]
-      const key = kind === 'lumps' ? `b-lump${v}` : `b-${kind}`
-      const body = quad(S, paint(S, key, 96, 96, bp)), edge = quad(S, paint(S, key + 's', 96, 96, sp))
+      const g = new Grain(S, kind === 'powder' ? 'dome' : kind === 'crystals' ? 'cube' : 'lump', { seed: v })
       // раскладка: самый крупный — в середине, остальные по бокам и чуть сзади
       const side = i === 0 ? 0 : (i % 2 ? -1 : 1) * Math.ceil(i / 2)
       const s = kind === 'powder' ? 1 : (i === 0 ? 0.62 : 0.5 - 0.06 * Math.ceil(i / 2)) * (0.92 + 0.16 * R())
-      this.bits.push({ body, edge, dx: side * 0.3 + (R() - 0.5) * 0.06, dy: kind === 'powder' ? 0.45 : s * 0.42 + (i ? 0.05 : 0), s, rot: kind === 'crystals' ? (R() - 0.5) * 0.4 : (R() - 0.5) * 0.8, z: i === 0 ? 0.02 : -0.01 * i })
+      this.bits.push({ g, dx: side * 0.3 + (R() - 0.5) * 0.06, dy: kind === 'powder' ? 0.45 : s * 0.42 + (i ? 0.05 : 0), s, rot: kind === 'crystals' ? (R() - 0.5) * 0.4 : (R() - 0.5) * 0.8, z: i === 0 ? 0.02 : -0.01 * i })
     }
   }
   /** x, y — середина основания; k — появление; melt — растворение 0…1; tintTo / tintK — смена цвета */
   pose(o: { x: number; y: number; k?: number; a?: number; size?: number; melt?: number; tintTo?: string | null; tintK?: number; z?: number }): void {
-    const th = this.S.theme, k = clamp(o.k ?? 1), A = k * (o.a ?? 1), melt = clamp(o.melt ?? 0)
+    const k = clamp(o.k ?? 1), A = k * (o.a ?? 1), melt = clamp(o.melt ?? 0)
     if (A <= 0.003) return
     const size = (o.size ?? this.o.size ?? 1.6) * lerp(0.85, 1, k), z0 = o.z ?? 1.2
-    const c0 = tintColor(this.o.tint), col = o.tintTo ? mix(c0, tintColor(o.tintTo), clamp(o.tintK ?? 0)) : c0
-    const L = luma(col), dark = th === 'dark'
-    // контур: на светлом фоне — тёмно-серый (у белого вещества — заметнее), на тёмном фоне у тёмного вещества — светлый
-    // белое вещество на светлом фоне: контур темнее и толще, тень плотнее — иначе читается как серые крошки
-    const white = !dark && L > 0.85
-    const edge = dark ? (L < 0.42 ? 0xaab7cf : 0x0a1020) : (white ? 0x56627a : L > 0.6 ? 0x6f7b90 : mix(col, 0x000000, 0.45))
-    const ek = white ? 1.07 : 1
-    const body = col
-    const shrink = 1 - melt
-    showQuad(this.shadow, o.x, o.y + 0.02, z0 - 0.2, size * 1.25 * Math.max(0.2, shrink), size * 0.32 * Math.max(0.2, shrink), dark ? 0x000000 : 0x5a6578, A * (dark ? 0.45 : white ? 0.5 : 0.3) * (1 - seg(melt, 0.7, 1)))
+    const c0 = sampleColor(this.o.tint), col = o.tintTo ? mix(c0, tintColor(o.tintTo), clamp(o.tintK ?? 0)) : c0
+    const look = sampleLook(col, this.S.theme, (this.o.glass || isGlassTint(this.o.tint)) && !(o.tintTo && (o.tintK ?? 0) > 0.5))
+    const powder = this.o.kind === 'powder'
     this.bits.forEach((b, i) => {
       // растворение: сначала мелкие кусочки, потом крупный
       const m = seg(melt, i === 0 ? 0.25 : 0.05 * i, i === 0 ? 1 : 0.55 + 0.05 * i)
       const s = b.s * size * (1 - 0.85 * m), a = A * (1 - seg(m, 0.75, 1))
       if (a <= 0.003) return
-      const w = this.o.kind === 'powder' ? size : s, h = this.o.kind === 'powder' ? size * 0.62 * (1 - 0.8 * m) : s
-      const x = o.x + b.dx * size, y = o.y + (this.o.kind === 'powder' ? h * 0.34 : b.dy * size * (1 - 0.85 * m))
-      showQuad(b.edge, x, y, z0 + b.z - 0.05, w * ek, h * ek, edge, a, b.rot)
-      showQuad(b.body, x, y, z0 + b.z, w, h, body, a, b.rot)
+      const w = powder ? size : s, h = powder ? size * 0.62 * (1 - 0.8 * m) : s
+      const x = o.x + b.dx * size, y = o.y + (powder ? h * 0.34 : b.dy * size * (1 - 0.85 * m))
+      // тень — только под передним (главным) кусочком и горкой, шире группы
+      b.g.show({ x, y, z: z0 + b.z, w, h, a, look, rot: b.rot, edgeW: 0.04, shadow: i === 0 ? 1 : 0.55 })
     })
   }
 }

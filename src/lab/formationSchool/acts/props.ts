@@ -7,9 +7,11 @@
 //   const fl = flame(S, { color: FLAME.K });                          fl.pose({ x: 9, y: -3, k, t })
 //   const st = puffs(S, { kind: 'vapor', color: 0x8d5cc8, n: 6 });   st.pose({ x, y, w: 2, h: 2.5, t, k })
 //   const fx = flash(S, { color: 0xffffff });                         fx.pose({ x, y, f: T.pulse(t, 'transfer', 3, 3.8) })
-import { BackSide, BoxGeometry, CylinderGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, SphereGeometry, TorusGeometry } from 'three'
+import { BackSide, BoxGeometry, CylinderGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, SphereGeometry } from 'three'
 import { clamp, lerp, rng, seg, tintColor } from '../engine'
 import type { Atom, Glow, Stage } from '../engine'
+import { isGlassTint, paint, quad, sampleColor, sampleLook, showQuad } from './solution'
+import type { Painter } from './solution'
 
 /** цвета пламени солей (справочные: K — фиолетовое, Li — карминово-красное, Na — жёлтое, Ca — кирпично-красное,
  *  Ba — жёлто-зелёное, Cu — зелёное) */
@@ -20,17 +22,29 @@ export const FLAME: Readonly<Record<string, number>> = {
 const smooth = (k: number): number => k * k * (3 - 2 * k)
 
 // ================================================================ кусочек вещества
+// Вид — общие правила образца (solution.ts sampleLook, О1): белое — белое тело (лёгкое свечение, чтобы грани не
+// серели), холодный контур и мягкая тень; бесцветное (tint «colourless» или glass) — стекло: прозрачное холодное
+// тело, контур и блик; чёрное в тёмной теме — светлый контур и блик; цветное — как было (контур только у тёмных).
 export type SampleShape = 'cubes' | 'heap' | 'wire'
 export type SampleOpts = {
   /** cubes — несколько кристалликов-кубиков; heap — горка порошка; wire — кусок проволоки */
   shape?: SampleShape
-  /** цвет — слово из TINTS (director §3.0) */
+  /** цвет — слово из TINTS (director §3.0); «colourless» — бесцветное (стекло) */
   tint: string
   /** размер, единицы сцены (по умолчанию 1,5) */
   size?: number
   /** металлический блеск (PbS, проволока) */
   metallic?: boolean
+  /** бесцветное вещество — стеклянный вид (то же, что tint: 'colourless') */
+  glass?: boolean
 }
+
+/** блик: короткий мягкий штрих с яркой точкой (на ребре кристаллика / на горке) */
+const glintP: Painter = (x, y) => {
+  const d = Math.abs(y - x * 0.55) / 1.14, along = Math.hypot(x, y)
+  return [1, Math.max(Math.exp(-(d * d) / 0.012) * Math.max(0, 1 - along * along), Math.exp(-(x * x + y * y) / 0.03))]
+}
+const shadowP: Painter = (x, y) => [1, Math.exp(-(x * x * 2.6 + y * y * 9))]
 
 /** кусочек вещества своего цвета: медленно поворачивается; цвет может плавно смениться (CuO: красная медь → чёрная) */
 export class Sample {
@@ -39,13 +53,17 @@ export class Sample {
   /** контур (обратные грани чуть крупнее): белый образец на светлом фоне и чёрный на тёмном не сливаются с фоном (О1) */
   private readonly rims: Array<Mesh<BoxGeometry | SphereGeometry | CylinderGeometry, MeshBasicMaterial>> = []
   private readonly place: Array<{ p: [number, number, number]; s: [number, number, number]; r: [number, number, number] }> = []
+  private readonly shadow: ReturnType<typeof quad>
+  private readonly glint: ReturnType<typeof quad>
   private readonly o: SampleOpts
   constructor(S: Stage, o: SampleOpts) {
     this.S = S; this.o = o
     const shape = o.shape ?? 'cubes', mat = (): MeshPhysicalMaterial => new MeshPhysicalMaterial({
-      color: tintColor(o.tint), roughness: shape === 'heap' ? 0.85 : o.metallic ? 0.28 : 0.4, metalness: o.metallic ? 0.55 : 0,
+      color: sampleColor(o.tint), roughness: shape === 'heap' ? 0.85 : o.metallic ? 0.28 : 0.4, metalness: o.metallic ? 0.55 : 0,
       clearcoat: shape === 'heap' ? 0 : 0.5, transparent: true,
     })
+    this.shadow = quad(S, paint(S, 'sample-shadow', 64, 32, shadowP))
+    this.glint = quad(S, paint(S, 'sample-glint', 64, 64, glintP))
     const add = (g: BoxGeometry | SphereGeometry | CylinderGeometry, p: [number, number, number], s: [number, number, number], r: [number, number, number]): void => {
       const m = new Mesh(g, mat())
       m.visible = false; m.name = 'sample'
@@ -81,83 +99,55 @@ export class Sample {
   pose(o: { x: number; y: number; k?: number; a?: number; t?: number; tintTo?: string | null; tintK?: number; size?: number }): void {
     const k = clamp(o.k ?? 1), a = k * (o.a ?? 1)
     const size = (o.size ?? this.o.size ?? 1.5) * lerp(0.82, 1, smooth(k)), yaw = 0.5 + 0.22 * (o.t ?? 0)
-    const c0 = tintColor(this.o.tint), c1 = o.tintTo ? tintColor(o.tintTo) : c0, tk = clamp(o.tintK ?? 0)
+    const c0 = sampleColor(this.o.tint), c1 = o.tintTo ? tintColor(o.tintTo) : c0, tk = clamp(o.tintK ?? 0)
     const col = [16, 8, 0].reduce((s, sh) => s | (Math.round(((c0 >> sh) & 255) * (1 - tk) + ((c1 >> sh) & 255) * tk) << sh), 0)
-    const cy = Math.cos(yaw), sy = Math.sin(yaw)
-    // контур по теме: на светлом фоне — у почти белых и бесцветных, на тёмном — у тёмных (чёрный, тёмно-серый)
-    // относительная яркость (WCAG): контур, когда контраст с фоном темы мал (светлый фон ≈ 0,93, тёмный ≈ 0,01)
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), shape = this.o.shape ?? 'cubes', heap = shape === 'heap'
+    const dark = this.S.theme === 'dark'
+    const L = sampleLook(col, this.S.theme, (this.o.glass || isGlassTint(this.o.tint)) && tk < 0.5 && !this.o.metallic)
+    // контур: у белого, бесцветного и тёмного — по правилам образца; у цветного — как раньше, только когда контраст
+    // с фоном темы мал (относительная яркость WCAG: светлый фон ≈ 0,93, тёмный ≈ 0,01)
     const lin = (v: number): number => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
     const lum = 0.2126 * lin((col >> 16) & 255) + 0.7152 * lin((col >> 8) & 255) + 0.0722 * lin(col & 255)
-    const dark = this.S.theme === 'dark'
-    const rimA = dark ? clamp((0.1 - lum) / 0.05) * 0.75 : clamp((lum - 0.42) / 0.12) * 0.5
-    const rimC = dark ? 0xa9b8d8 : 0x7d8aa3
+    const rimA = L.kind === 'color' ? (dark ? clamp((0.1 - lum) / 0.05) * 0.75 : clamp((lum - 0.42) / 0.12) * 0.5) * 0.9
+      : L.kind === 'dark' && !dark ? 0 : L.edgeA * (L.kind === 'white' && dark ? 0 : 0.85)
+    const rimC = L.kind === 'color' ? (dark ? 0xa9b8d8 : 0x7d8aa3) : L.edge
+    const glass = L.kind === 'glass', white = L.kind === 'white'
     this.ms.forEach((m, i) => {
       m.visible = a > 0.003
       const rim = this.rims[i]
       rim.visible = m.visible && rimA > 0.01
       if (!m.visible) return
-      const P = this.place[i], heap = this.o.shape === 'heap'
+      const P = this.place[i]
       // горка не вращается (только крупинки чуть «дышат»), кристаллики и проволока — медленно вокруг вертикали
       const px = heap ? P.p[0] : P.p[0] * cy + P.p[2] * sy, pz = heap ? P.p[2] : -P.p[0] * sy + P.p[2] * cy
       m.position.set(o.x + px * size, o.y + P.p[1] * size, 1.5 + pz * size)
       m.scale.set(P.s[0] * size, P.s[1] * size, P.s[2] * size)
       m.rotation.set(P.r[0], P.r[1] + (heap ? 0 : yaw), P.r[2])
-      m.material.color.setHex(col); m.material.opacity = a; m.material.depthWrite = a > 0.6
+      const mt = m.material
+      // белое: лёгкое собственное свечение — затенённые грани не уходят в серое; стекло — прозрачное холодное тело
+      mt.color.setHex(glass ? L.body : col)
+      mt.emissive.setHex(white ? (dark ? 0x3a4252 : 0x5d6577) : glass ? 0x203048 : 0x000000)
+      mt.opacity = a * (glass ? 0.42 : 1); mt.depthWrite = !glass && a > 0.6
+      mt.roughness = glass ? 0.12 : heap ? 0.85 : this.o.metallic ? 0.28 : 0.4
+      mt.clearcoat = glass ? 1 : heap ? 0 : 0.5
       if (rim.visible) {
         // толщина контура ~0,035 единицы сцены независимо от размера детали
-        const g = 0.035
+        const g = glass ? 0.045 : 0.035
         rim.position.copy(m.position); rim.rotation.copy(m.rotation)
         const gg = m.geometry.type === 'BoxGeometry' ? 2 * g : g
         rim.scale.set(m.scale.x + gg, m.scale.y + gg, m.scale.z + gg)
         rim.material.color.setHex(rimC); rim.material.opacity = a * rimA
       }
     })
+    // мягкая тень под образцом (кроме проволоки) и блик — у стекла и тёмного (в тёмной теме — заметнее)
+    const low = heap ? -0.62 : -0.52
+    showQuad(this.shadow, o.x + 0.05 * size, o.y + low * size, 1.0, size * (heap ? 1.75 : 1.5), size * 0.34, L.shadow, shape === 'wire' ? 0 : a * L.shadowA)
+    const gA = glass ? 0.95 : L.kind === 'dark' ? L.glint : L.kind === 'color' && !heap ? 0.3 : 0
+    showQuad(this.glint, o.x + (heap ? -0.2 : -0.12) * size, o.y + (heap ? 0.12 : 0.2) * size, 2.4, size * (heap ? 0.34 : 0.4), size * (heap ? 0.34 : 0.4), 0xffffff, a * gA * (heap ? 0.6 : 1))
   }
 }
 
 export function sample(S: Stage, o: SampleOpts): Sample { return new Sample(S, o) }
-
-// ================================================================ магнит
-/** подковообразный магнит (красная дуга, серебристые полюса, проём вниз) и крупинки образца, что подпрыгивают
- *  к полюсам (Fe₃O₄ «притягивается магнитом», О3) */
-export class Magnet {
-  private readonly parts: Array<{ m: Mesh<TorusGeometry | BoxGeometry, MeshPhysicalMaterial>; p: [number, number] }> = []
-  private readonly grains: Atom[]
-  constructor(S: Stage, o: { grains?: number; grainColor?: number } = {}) {
-    const add = (g: TorusGeometry | BoxGeometry, color: number, p: [number, number], metal: number): void => {
-      const m = new Mesh(g, new MeshPhysicalMaterial({ color, roughness: 0.35, metalness: metal, clearcoat: 0.4, transparent: true }))
-      m.visible = false
-      S.add(m); S.own(g); S.own(m.material)
-      this.parts.push({ m, p })
-    }
-    add(new TorusGeometry(0.42, 0.14, 14, 28, Math.PI), 0xd9453b, [0, 0], 0)
-    for (const sx of [-1, 1]) {
-      add(new BoxGeometry(0.28, 0.42, 0.28), 0xd9453b, [sx * 0.42, -0.21], 0)
-      add(new BoxGeometry(0.28, 0.2, 0.28), 0xc8d0dc, [sx * 0.42, -0.52], 0.6)
-    }
-    this.grains = Array.from({ length: o.grains ?? 4 }, () => S.atom('H', { color: o.grainColor ?? 0x2a2d33, sym: '' }))
-    S.onReset(() => { for (const P of this.parts) P.m.visible = false })
-  }
-  /** x, y — центр дуги; k — появление (магнит опускается сверху); pull 0…1 — крупинки с from прыгают к полюсам */
-  pose(o: { x: number; y: number; k: number; pull: number; from: [number, number]; size?: number }): void {
-    const k = clamp(o.k), s = o.size ?? 1, y = o.y + 0.9 * (1 - smooth(k))
-    for (const P of this.parts) {
-      P.m.visible = k > 0.003
-      if (!P.m.visible) continue
-      P.m.position.set(o.x + P.p[0] * s, y + P.p[1] * s, 1.7); P.m.scale.setScalar(s)
-      P.m.material.opacity = k; P.m.material.depthWrite = k > 0.6
-    }
-    const n = this.grains.length
-    this.grains.forEach((g, i) => {
-      const e = smooth(clamp((o.pull - i * 0.14) / 0.45)), side = i % 2 ? 1 : -1
-      const fx = o.from[0] + (i - (n - 1) / 2) * 0.22, fy = o.from[1] + 0.05 * (i % 2)
-      const tx = o.x + side * 0.42 * s + (i > 1 ? 0.08 : -0.06) * side, ty = y - 0.66 * s - 0.1 * Math.floor(i / 2)
-      g.at(lerp(fx, tx, e), lerp(fy, ty, e) + 0.35 * Math.sin(Math.PI * e), 1.75)
-      g.set({ a: k * (o.pull > 0 ? 1 : 0), r: 0.075 * s, labA: 0 })
-    })
-  }
-}
-export function magnet(S: Stage, o: { grains?: number; grainColor?: number } = {}): Magnet { return new Magnet(S, o) }
 
 // ================================================================ пламя
 /** язычок пламени из мягких свечений: внизу ярче и уже, кверху шире и бледнее; лёгкое дрожание по t */
@@ -261,45 +251,3 @@ export class Flash {
 }
 
 export function flash(S: Stage, o: { color: number }): Flash { return new Flash(S, o) }
-
-// ================================================================ полоска индикатора
-const mixHex = (c0: number, c1: number, k: number): number => [16, 8, 0].reduce((s, sh) => s | (Math.round(((c0 >> sh) & 255) * (1 - k) + ((c1 >> sh) & 255) * k) << sh), 0)
-
-/** полоска индикаторной бумаги (лакмус): нижняя половина «смочена» и плавно меняет цвет from → to, верх остаётся
- *  прежним — школьник видит и исходный, и новый цвет; подпись — название индикатора под полоской */
-export class Strip {
-  private readonly dry: Mesh<BoxGeometry, MeshPhysicalMaterial>
-  private readonly wet: Mesh<BoxGeometry, MeshPhysicalMaterial>
-  private readonly c0: number
-  private readonly c1: number
-  readonly label: ReturnType<Stage['label']>
-  constructor(S: Stage, o: { from: string; to: string; label: Parameters<Stage['label']>[0] }) {
-    this.c0 = tintColor(o.from); this.c1 = tintColor(o.to)
-    const mk = (): Mesh<BoxGeometry, MeshPhysicalMaterial> => {
-      const g = new BoxGeometry(1, 1, 1), m = new Mesh(g, new MeshPhysicalMaterial({ color: this.c0, roughness: 0.9, transparent: true }))
-      m.visible = false
-      S.add(m); S.own(g); S.own(m.material)
-      return m
-    }
-    this.dry = mk(); this.wet = mk()
-    this.label = S.label(o.label, { cls: 'tag', size: 16 })
-    S.onReset(() => { this.dry.visible = this.wet.visible = false })
-  }
-  /** x, y — центр полоски (единицы сцены); k — появление; turn — смена цвета 0…1; h — высота полоски */
-  pose(o: { x: number; y: number; k: number; turn: number; h?: number }): void {
-    const k = clamp(o.k), h = o.h ?? 2.0, w = 0.46, tilt = 0.12
-    const on = k > 0.003
-    this.dry.visible = this.wet.visible = on
-    this.label.x = o.x; this.label.y = o.y - h / 2 - 0.45; this.label.a = k
-    if (!on) return
-    const put = (m: Mesh<BoxGeometry, MeshPhysicalMaterial>, cy: number, hh: number, col: number): void => {
-      m.position.set(o.x - Math.sin(tilt) * cy, o.y + Math.cos(tilt) * cy, 1.4)
-      m.rotation.set(0, 0, tilt); m.scale.set(w, hh, 0.04)
-      m.material.color.setHex(col); m.material.opacity = k; m.material.depthWrite = k > 0.6
-    }
-    put(this.dry, h / 4, h / 2, this.c0)
-    put(this.wet, -h / 4, h / 2, mixHex(this.c0, this.c1, smooth(clamp(o.turn))))
-  }
-}
-
-export function strip(S: Stage, o: { from: string; to: string; label: Parameters<Stage['label']>[0] }): Strip { return new Strip(S, o) }

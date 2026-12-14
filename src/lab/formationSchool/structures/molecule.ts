@@ -413,7 +413,13 @@ const PACK_DIMS: Record<Packing, V3> = { herringbone: [3, 3, 2], stackedRings: [
 const FLAT: ReadonlySet<Packing> = new Set(['cages', 'rows'])
 /** молекулы в узлах решётки: укладка по виду (I₂ «ёлочка», S₈ стопки колец, P₄ шары, P₄O₁₀ клетки, ряды).
  *  Вписано по FIT: если при масштабе, где шары не мельче пола, все молекулы не влезают — дальние убираются (не меньше 3). */
-export function molecularCrystal(S: Stage, spec: string | MolModel, o: { packing?: Packing; dims?: V3; gap?: number; zoom?: number; view?: StructView } = {}): Struct {
+export function molecularCrystal(S: Stage, spec: string | MolModel, o: {
+  packing?: Packing; dims?: V3; gap?: number; zoom?: number; view?: StructView
+  /** все молекулы в одном повороте [yaw, pitch, roll] (ракурс, где видны все атомы, — bestView), а не по укладке */
+  rot?: readonly [number, number, number]
+  /** у клеток подписывать только атомы этого элемента (P у P₄O₁₀) */
+  labelEl?: string
+} = {}): Struct {
   const model = asModel(spec), pk = o.packing ?? 'rows', R = model.R
   const dims = o.dims ?? PACK_DIMS[pk]
   // шаг: молекулы почти касаются; стопка колец S₈ — по толщине кольца
@@ -432,6 +438,7 @@ export function molecularCrystal(S: Stage, spec: string | MolModel, o: { packing
     else if (pk === 'spheres') { yaw = par * 0.7 + i * 0.3; pitch = j * 0.4 }
     else if (pk === 'cages') { yaw = par * Math.PI / 4 }
     else { yaw = par ? Math.PI : 0; roll = par ? 0.3 : -0.3 }
+    if (o.rot) [yaw, pitch, roll] = o.rot
     cells.push({ ijk, c: [(ijk[0] + sx) * g, ijk[1] * dy, ijk[2] * g], pts: [], rot: [yaw, pitch, roll] })
   }
   const place2 = (): void => {
@@ -442,18 +449,20 @@ export function molecularCrystal(S: Stage, spec: string | MolModel, o: { packing
   // масштаб: всё в кадре; шары не мельче пола FIT (H 0,26, прочие 0,32) — иначе убрать дальние молекулы
   const view = o.view ?? (FLAT.has(pk) ? sway(0, 0.3, 0.3) : SPIN), box = frameBox(o.zoom)
   const sMin = Math.min(1, Math.max(...model.atoms.map((a) => rFloor(a.el, false, o.zoom) / elStyle(a.el).r)))
-  let s = Math.min(1, fitScale(cells.flatMap((x) => x.pts), view, box))
+  // ряд молекул в одном ракурсе (rot) — крупнее натуральной величины, пока влезает в кадр (клетки P₄O₁₀ читаются)
+  const sMax = o.rot ? 1.4 : 1
+  let s = Math.min(sMax, fitScale(cells.flatMap((x) => x.pts), view, box))
   while (s < sMin && cells.length > 3) {
     cells.sort((x, y) => len(x.c) - len(y.c))
     cells = cells.slice(0, cells.length - 1)
     place2()
-    s = Math.min(1, fitScale(cells.flatMap((x) => x.pts), view, box))
+    s = Math.min(sMax, fitScale(cells.flatMap((x) => x.pts), view, box))
   }
   const defs: SAtomDef[] = [], bonds: SBondDef[] = [], parts: SPartIn[] = []
   cells.forEach((cell, pi) => {
     const [i, j, k] = cell.ijk
     const atoms: number[] = []
-    model.atoms.forEach((a, n) => { atoms.push(defs.length); defs.push({ el: a.el, p: cell.pts[n].p as V3, r: elStyle(a.el).r, part: pi, label: pk !== 'cages' }) })
+    model.atoms.forEach((a, n) => { atoms.push(defs.length); defs.push({ el: a.el, p: cell.pts[n].p as V3, r: elStyle(a.el).r, part: pi, label: pk !== 'cages' || a.el === o.labelEl }) })
     model.bonds.forEach(([a, b, ord]) => bonds.push({ a: atoms[a], b: atoms[b], order: ord || 1, kind: ord ? 'bond' : 'dash' }))
     parts.push({ i: pi, f: model.f, role: 'mol', charge: 0, c: cell.c, atoms, nb: [], key: ((i * 7 + j * 3 + k * 5 + 20) % 6) / 6 })
   })

@@ -13,7 +13,7 @@
 // частицы, счёт зарядов, крупная модель, вид твёрдого вещества. Особое — через hooks (scenes/<id>.ts).
 import { clamp, ease, lerp, rich, seg } from '../engine'
 import type { FreeLabel, L10n, Scenario, SceneGenerator, SceneRuntime, Stage, Timeline, Vec2 } from '../engine'
-import { SOL_BOX, SolParticle, boxBottom, boxTop, bubbles, crystals, precipitate, solution, steam } from '../acts/solution'
+import { SOL_BOX, SolParticle, boxBottom, boxTop, bubbles, clearSolid, crystals, precipitate, solution, steam } from '../acts/solution'
 import type { Box, ComplexSpec, PrecipTexture, Precipitate, Solution } from '../acts/solution'
 import { ionicEquation } from '../acts/ionicEquation'
 import { finalSolution } from '../acts/finalSolution'
@@ -445,7 +445,7 @@ export function buildExchange(S: Stage, sc: Scenario, T: Timeline, hooks: Exchan
     : null
   const fromSolution = fin.kind === 'ionicLattice' && fin.habit === 'crystalFromSolution'
   const cr = fromSolution && latOpts
-    ? crystals(S, { box, tint: fin.tint ?? 'white', shape: fx.product.texture === 'needles' ? 'needle' : 'cube', n: 7, seed: 9, lattice: { ...latOpts, cn: latOpts.cn as Array<number | null> | null } })
+    ? crystals(S, { box, tint: fin.tint ?? 'white', glass: clearSolid(sc), shape: fx.product.texture === 'needles' ? 'needle' : 'cube', n: 7, seed: 9, lattice: { ...latOpts, cn: latOpts.cn as Array<number | null> | null } })
     : fin.thenCrystal ? crystals(S, { box: { x: 0, y: -0.2, w: 7.4, h: 5.4 }, tint: fin.tint ?? 'pale-green', shape: 'needle', n: 6, seed: 4 }) : null
   const stm = fromSolution ? steam(S, { box }) : null
   // пробирка итога у осадка: раствор и слой осадка; «послесловие»

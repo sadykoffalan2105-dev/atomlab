@@ -11,9 +11,9 @@ import type { ElementSymbol } from '../../../chemistry/data/atomicData'
 import { labelShells, schemeAtom } from '../acts/atoms'
 import { toModel } from '../acts/covalent'
 import type { ModelSpec } from '../acts/covalent'
-import { flash, puffs } from '../acts/props'
+import { flash, puffs, sample } from '../acts/props'
 import { num } from '../acts/_util'
-import { FIT, bestView, molModel, molecularCrystal } from '../structures'
+import { FIT, bestView, molModel, molecularCrystal, sway } from '../structures'
 
 const L3 = (ru: string, uz: string, en: string): L10n => ({ ru, uz, en })
 const en = (el: string): number => getElement(el as ElementSymbol).electronegativity ?? 2
@@ -152,7 +152,11 @@ export function buildCage(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
   const BV = bestView(spec.atoms.map((a, i) => ({ p: a.p, r: rM[i] })), { pitch: [-0.75, 0.75], sway: 0.2, w: atoms.map((_, i) => (i < 4 ? 2 : 1)) })
   const ZM = clamp(2.9 / m0.R, 0.9, 1.6)
   const MC = [0, 0.05, 0]
-  const crystal = molecularCrystal(S, m0, { packing: 'cages' })
+  // итог (О5): все клетки в том же ракурсе, что на шаге «Молекула-клетка» (видны все четыре P), блок лицом к нам и
+  // лишь покачивается; средняя клетка — крупно в фокусе с подписями P, соседи приглушены; рядом — белый порошок (О1)
+  const crystal = molecularCrystal(S, { ...m0, atoms: m0.atoms.map((a) => ({ ...a, p: rotP(a.p) })) }, { packing: 'cages', dims: [3, 1, 1], gap: -0.3, rot: [BV.yaw, BV.pitch, 0], view: sway(0, 0, 0.12), labelEl: 'P' })
+  const hlCage = crystal.hlCenter
+  const powder = sample(S, { shape: 'heap', tint: 'white', size: 1.3 })
 
   // ---------------------------------------------------------------- кадр
   const hiI = [0, 4, 5, 10] // P0 и его O: мостики P0–P1, P0–P2 и вершина (у мостика к центру δ не помещается — пары рядом)
@@ -301,7 +305,11 @@ export function buildCage(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
       })
 
       // --- итог: белые кристаллы из клеток (у P₂O₅ ещё белый дым)
-      if (kG > 0) crystal.pose({ c: FIT.c, ...crystal.turn(T.local(t, 'final')), a: T.seg(t, 'final', 0.15, 1.2), grow: T.lin(t, 'final', 0.2, 1.8) })
+      if (kG > 0) {
+        const hlK = T.seg(t, 'final', 1.6, 2.4)
+        crystal.pose({ c: FIT.c, ...crystal.turn(T.local(t, 'final')), a: T.seg(t, 'final', 0.15, 1.2), grow: T.lin(t, 'final', 0.2, 1.8), hl: hlK, hlParts: [hlCage], dim: 0.4, labels: 0 })
+      }
+      powder.pose({ x: 9.05, y: -2.1, k: T.seg(t, 'final', 1.4, 2.2), t })
       smoke?.pose({ x: 0, y: -2.6, t: T.local(t, 'final'), k: T.win(t, 'final', 1.6, 2.4, T.dur('final') + 1, T.dur('final') + 2), w: 8, h: 3.6 })
     },
   }

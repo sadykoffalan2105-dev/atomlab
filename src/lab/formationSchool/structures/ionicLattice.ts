@@ -103,8 +103,6 @@ export const mixHex = (a: number, b: number, k: number): number =>
 export const groupR = (el: string): number => elStyle(el).r * (el === 'H' ? 0.55 : 0.52)
 /** степень окисления для чипа: 2 → «+2», −1 → «−1» */
 export const oxText = (z: number): string => (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z)
-/** «серый каркас» анионов в шпинели (director §6: O²⁻ серым каркасом) */
-const FRAME_GREY = 0xa7afbd
 /** гантели, которые в кристалле параллельны друг другу (тип CaC₂ — «вытянутый NaCl»: CaC₂, KO₂, BaO₂, Na₂O₂ …);
  *  S₂²⁻ пирита смотрит по четырём диагоналям куба */
 const DUMB_PARALLEL = new Set(['C₂²⁻', 'O₂²⁻', 'O₂⁻'])
@@ -154,8 +152,9 @@ function assemble(F: Fragment, spOf: (p: FragPart) => LatticeSpecies, spColor: M
     const C = mul(p.c, k)
     let tag: string | undefined
     // компактная схема: лиганды многогранника ближе к центру и мельче; «подробный» анион — крупнее, с подписями атомов
-    const cp = !!o.compact && isPoly(sp.tpl), det = cp && pi === o.detail
-    const lk = !cp ? 1 : det ? 1.3 : 0.86, rk = !cp ? 1 : det ? 1.25 : 0.8
+    // двойной тетраэдр Cr₂O₇²⁻ длиннее шага узлов — у него лиганды ещё ближе и мельче (между ионами — зазор, ревью Fable)
+    const cp = !!o.compact && isPoly(sp.tpl), det = cp && pi === o.detail, di = sp.tpl.shape === 'ditetrahedron'
+    const lk = !cp ? 1 : det ? (di ? 0.95 : 1.3) : di ? 0.64 : 0.86, rk = !cp ? 1 : det ? (di ? 1.05 : 1.25) : di ? 0.7 : 0.8
     if (p.atoms?.length) {
       // настоящие атомы группы (кальцит, барит): центр + лиганды, кратности — по школьной формуле иона
       const c0 = mul(p.atoms[0].p, k)
@@ -280,13 +279,13 @@ export function ionicLattice(S: Stage, o: IonicLatticeOpts): IonicLattice {
   if (compact) for (const p of F.parts) { const T = spOf(p).tpl; if (isPoly(T) && !p.atoms?.length) { p.dir = POLY_DIR[T.shape]; p.spin = 0 } }
   // гантели типа CaC₂ — параллельно (вертикально в кадре); S₂²⁻ пирита — по диагоналям куба (как задала решётка)
   for (const p of F.parts) if (spOf(p).tpl.shape === 'dumbbell' && DUMB_PARALLEL.has(spOf(p).f)) { p.dir = [0, 1, 0]; p.spin = 0 }
-  // цвета: два вида ионов одного элемента (Fe²⁺ и Fe³⁺) — второй светлее; у шпинели O²⁻ — приглушённый красный каркас
-  // (был серым — цвет кислорода менялся посреди ролика, ревью fe3o4)
+  // цвета: два вида ионов одного элемента (Fe²⁺ и Fe³⁺) — второй светлее; O²⁻ шпинели — тот же красный, что на шаге
+  // частиц (был серым, потом бледно-розовым — цвет кислорода менялся посреди ролика, ревью fe3o4)
   const seenEl = new Map<string, number>()
   const spColor = new Map(species.map((s) => {
     const el = s.tpl.atoms[0].el, n = seenEl.get(el) ?? 0
     seenEl.set(el, n + 1)
-    const own = n && s.tpl.shape === 'mono' ? mixHex(elColor(el, 'light'), 0xffffff, 0.42) : spinel && s.role === 'anion' ? mixHex(elColor(el, 'light'), FRAME_GREY, 0.35) : undefined
+    const own = n && s.tpl.shape === 'mono' ? mixHex(elColor(el, 'light'), 0xffffff, 0.42) : undefined
     return [s, own] as const
   }))
 
