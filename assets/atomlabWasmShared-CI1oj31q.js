@@ -1,0 +1,1 @@
+var e=null,t=null;function n(){i()}function r(){return e}async function i(){return t||=(async()=>null)(),t}export{r as n,n as r,i as t};
