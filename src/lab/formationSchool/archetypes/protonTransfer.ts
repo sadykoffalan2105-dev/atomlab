@@ -21,7 +21,7 @@ import type { LonePetals, SharedPairs, ToModel } from '../acts/covalent'
 import { protonTransfer } from '../acts/proton'
 import type { ProtonTransfer } from '../acts/proton'
 import { ionBrackets } from '../acts/marks'
-import { SOL_BOX, SolParticle, boxBottom, bubbles, crystals, precipitate, smoke, solution, steam } from '../acts/solution'
+import { SOL_BOX, SolParticle, boxBottom, bubbles, clearSolid, crystals, precipitate, smoke, solution, steam } from '../acts/solution'
 import type { Box, Bubbles, Crystals, Precipitate, Smoke, Solution } from '../acts/solution'
 import { ionicEquation } from '../acts/ionicEquation'
 import type { IonicEquation } from '../acts/ionicEquation'
@@ -312,7 +312,7 @@ export function buildProton(S: Stage, sc: Scenario, T: Timeline, hooks: ProtonHo
   const sol2: Solution | null = fromSol
     ? solution(S, { sources: [{ f: sc.formula, label: null, sub: null, tint: fin.tint && fin.tint !== 'white' ? fin.tint : null, ions: latIons.map((i) => ({ f: i.f, n: i.n, tint: i.f === f.anion.f ? f.anion.tint ?? null : null })) }], box, water: 11, seed: 11 })
     : null
-  const cr: Crystals | null = fromSol ? crystals(S, { box, tint: fin.tint ?? 'white', shape: 'cube', n: 7, seed: 9, lattice: { kind: fin.lattice ?? 'schema', ions: latIons, cn: fin.cn ?? null } }) : null
+  const cr: Crystals | null = fromSol ? crystals(S, { box, tint: fin.tint ?? 'white', glass: clearSolid(sc), shape: 'cube', n: 7, seed: 9, lattice: { kind: fin.lattice ?? 'schema', ions: latIons, cn: fin.cn ?? null } }) : null
   const stm = fromSol && !cool ? steam(S, { box }) : null
   const coolG: HeatGlow | null = fromSol && cool ? heatGlow(S, { mode: 'cool', box, badge: true }) : null
   // PH₃: что осталось — Ca²⁺ и OH⁻ мутью, фосфин пузырьками вверх

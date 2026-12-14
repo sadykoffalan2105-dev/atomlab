@@ -14,7 +14,7 @@
 // solutionTint), final, шаги, labels. Уникальный момент (BEATS по unique.beat) — параметрами; особое — hooks.
 import { chargeOf, clamp, ease, eqTokens, lerp, rich, seg } from '../engine'
 import type { Glow, L10n, Scenario, SceneGenerator, SceneRuntime, Stage, Timeline, Vec2 } from '../engine'
-import { SOL_BOX, SolParticle, boxBottom, boxTop, conductivityBulb, crystals, precipitate, solution, splitBox, steam } from '../acts/solution'
+import { SOL_BOX, SolParticle, boxBottom, boxTop, clearSolid, conductivityBulb, crystals, precipitate, solution, splitBox, steam } from '../acts/solution'
 import type { Box, Bulb, Crystals, PrecipTexture, Precipitate, SolSource, Solution } from '../acts/solution'
 import { eqSides, ionicEquation } from '../acts/ionicEquation'
 import { heatGlow } from '../acts/energy'
@@ -231,7 +231,7 @@ export function buildNeutralization(S: Stage, sc: Scenario, T: Timeline, hooks: 
     ? precipitate(S, { box, tint: fin.tint ?? 'white', texture: pTex, from: M, n: 14, seed: 7, label: clean(sc.formula) + '↓', lattice: latOpts })
     : null
   const cryst: Crystals | null = precipFinal ? null
-    : crystals(S, { box, tint: beat.crystalTint ?? fin.tint ?? 'white', shape: needles ? 'needle' : 'cube', n: 7, seed: 9, lattice: latOpts })
+    : crystals(S, { box, tint: beat.crystalTint ?? fin.tint ?? 'white', glass: !beat.crystalTint && clearSolid(sc), shape: needles ? 'needle' : 'cube', n: 7, seed: 9, lattice: latOpts })
   const stm = precipFinal ? null : steam(S, { box })
   const heatE = precipFinal ? null : heatGlow(S, { mode: 'heat', box, badge: false })
   const coolG = beat.cool ? heatGlow(S, { mode: 'cool', box, badge: [box.x - box.w / 2 + 0.2, boxTop(box) - 0.5] }) : null
@@ -265,7 +265,7 @@ export function buildNeutralization(S: Stage, sc: Scenario, T: Timeline, hooks: 
   const tubeCr = precipFinal ? null
     : beat.hydrate ? precipitate(S, { box: TB, tint: fin.tint ?? 'white', texture: 'powder', n: 10, seed: 42 })
       : null
-  const tubeCr2 = precipFinal || beat.hydrate ? null : crystals(S, { box: TB, tint: fin.tint ?? 'white', shape: needles ? 'needle' : 'cube', n: 5, seed: 41 })
+  const tubeCr2 = precipFinal || beat.hydrate ? null : crystals(S, { box: TB, tint: fin.tint ?? 'white', glass: clearSolid(sc), shape: needles ? 'needle' : 'cube', n: 5, seed: 41 })
   const hydCr = beat.hydrate ? crystals(S, { box: TB2, tint: beat.hydrate.tint, shape: 'cube', n: 4, seed: 43 }) : null
   const hotSol = beat.heatTo ? solution(S, { sources: [{ f: '', label: null, tint: tintAfter, ions: [] }], box: TB2, water: 4, seed: 44 }) : null
   const hotG = beat.heatTo ? heatGlow(S, { mode: 'heat', box: TB2, badge: [TB2.x - 0.9, boxBottom(TB2) - 0.45] }) : null
