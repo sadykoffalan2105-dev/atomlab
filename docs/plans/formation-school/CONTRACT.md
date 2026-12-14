@@ -152,6 +152,11 @@ CrO₃/HPO₃/H₂SiO₃/силикаты (цепи тетраэдров), N₂O
 и старых сцен с этими решениями — на этапе W3 (встройка). До тех пор источник пути и уравнения для сценариста и
 моделировщика — поле `equation` в `plan.json`, а не `route` из `formationScripts.ts`.
 
+**W3 (14.12.2026): синхронизировано.** Строки `n2o5`, `salt_nh4_cr2o7`, `salt_pb_i`, `salt_pb_cl`, `tb_kclo` (только раствор) в
+`formation200-rules.md` → `formationScripts.ts` (пересборка `scripts/build-formation-scripts.mts`), уравнения в
+`formationEquation.ts` и способы получения в `catalogObtaining200.ts` совпадают с `plan.json`; старый движок лаборатории
+показывает `2HNO₃ + P₂O₅` своей сценой конденсации.
+
 | id | Было (таблица правил) | Стало (план) | Почему | Счёт |
 |---|---|---|---|---|
 | `n2o5` | `4NO₂ + O₂ → 2N₂O₅`, redox | `2HNO₃ + P₂O₅ → N₂O₅ + 2HPO₃`, `dehydration` (как `tb_cl2o7`) | кислород не окисляет NO₂ до N₂O₅; в учебниках такого уравнения нет | redox 25 → 24, dehydration 5 → 6 |

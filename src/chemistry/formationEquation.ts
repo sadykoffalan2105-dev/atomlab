@@ -115,6 +115,8 @@ const NOT_DIRECT = new Set([
   'cl2o', 'clo2', 'tb_cl2o', 'tb_clo2', 'mn2o7', 'tb_mn2o7', 'cuo2', 'tb_cu2o', 'sio2_none',
   // галогениды серебра в школе получают только обменом в растворе (карточка: AgNO₃ + NaCl / KBr / KI)
   'salt_ag_cl', 'salt_ag_br', 'salt_ag_i',
+  // PbI₂ и PbCl₂ — путь «Как образуется» заменён на обмен в растворе (CONTRACT.md формационной школы, § 4.1)
+  'salt_pb_i', 'salt_pb_cl',
 ])
 
 /** Лабораторные / промышленные способы (школьные), где в 200 основных реакциях нет реакции с этим продуктом. */
@@ -148,7 +150,7 @@ const LAB: Record<string, string> = {
   hno2: '2NaNO₂ + H₂SO₄ → Na₂SO₄ + 2HNO₂',
   tb_cac2: 'CaO + 3C → CaC₂ + CO',
   h2sio3: 'Na₂SiO₃ + 2HCl → 2NaCl + H₂SiO₃',
-  n2o5: '4NO₂ + O₂ → 2N₂O₅',
+  n2o5: '2HNO₃ + P₂O₅ → N₂O₅ + 2HPO₃', // кислород не окисляет NO₂ до N₂O₅ (решение 03.12.2026)
   salt_ca_no3: 'CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + H₂O + CO₂',
   na2o: 'Na₂O₂ + 2Na → 2Na₂O',
   k2o: 'K₂O₂ + 2K → 2K₂O',
@@ -200,7 +202,9 @@ const LAB: Record<string, string> = {
   tb_bao2: '2BaO + O₂ → 2BaO₂',
   tb_h4p2o7: '2H₃PO₄ → H₄P₂O₇ + H₂O',
   salt_k_so3: 'SO₂ + 2KOH → K₂SO₃ + H₂O',
-  salt_nh4_cr2o7: 'K₂Cr₂O₇ + 2NH₄Cl → (NH₄)₂Cr₂O₇ + 2KCl',
+  salt_nh4_cr2o7: '2NH₃ + 2CrO₃ + H₂O → (NH₄)₂Cr₂O₇', // обмен K₂Cr₂O₇ + NH₄Cl до конца не идёт
+  salt_pb_i: 'Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃',
+  salt_pb_cl: 'Pb(NO₃)₂ + 2NaCl → PbCl₂ + 2NaNO₃',
   tb_mg3po42: '3MgSO₄ + 2Na₃PO₄ → Mg₃(PO₄)₂ + 3Na₂SO₄',
   cu2o: '4CuO → 2Cu₂O + O₂',
   salt_na_br: 'NaOH + HBr → NaBr + H₂O',

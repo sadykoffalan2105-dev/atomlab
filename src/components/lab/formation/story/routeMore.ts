@@ -411,10 +411,11 @@ export function buildMoreScene(k: SceneKit, script: FormationScript, plan: Forma
         `${route}: qizdirilganda bir OH⁻ ionining H⁺ protoni boshqa OH⁻ ga oʻtadi — H₂O molekulasi hosil boʻlib, bugʻ boʻlib chiqadi. O²⁻ ioni ${M}²⁺ bilan qoladi — bu ${f} oksidi.`,
       ])
     }
-    // Конденсация: X–OH + HO–X → X–O–X + H₂O (2H₃PO₄ → H₄P₂O₇; 2HClO₄ → Cl₂O₇, воду отнимает P₂O₅).
-    const mx = /2H(₃)?(P|Cl)O₄/.exec(route)
+    // Конденсация: X–OH + HO–X → X–O–X + H₂O (2H₃PO₄ → H₄P₂O₇; 2HClO₄ → Cl₂O₇ и 2HNO₃ → N₂O₅, воду отнимает P₂O₅).
+    const mx = /2H(₃)?(P|Cl)O₄|2H(N)O₃/.exec(route)
     if (mx) {
-      const X = mx[2]!
+      const X = (mx[2] ?? mx[3])!
+      const acidF = X === 'P' ? 'H₃PO₄' : X === 'N' ? 'HNO₃' : 'HClO₄'
       const l = k.bl(X, 'O')
       const xL = -1.05 * l
       const xR = 1.05 * l
@@ -423,13 +424,19 @@ export function buildMoreScene(k: SceneKit, script: FormationScript, plan: Forma
       const right = k.A(X, [[0, xR + 1.0, 0], [2.0, xR, 0]])
       const others = (cx0: number, cx1: number, sx: number, withH: number) => {
         const ids: number[] = []
-        const dirs: [number, number, number][] = [
-          [0, 1, 0],
-          [0, -0.5, 0.86],
-          [0, -0.5, -0.86],
-        ]
+        // N (HNO₃) — плоский треугольник: два других O под 120° к связи N–OH; P, Cl — тетраэдр (три других O)
+        const dirs: [number, number, number][] = X === 'N'
+          ? [
+              [0, 0.87, 0],
+              [0, -0.87, 0],
+            ]
+          : [
+              [0, 1, 0],
+              [0, -0.5, 0.86],
+              [0, -0.5, -0.86],
+            ]
         dirs.forEach((d, i) => {
-          const dx = sx * 0.33
+          const dx = sx * (X === 'N' ? 0.5 : 0.33)
           const o = k.A('O', [[0, cx0 + dx * l, d[1] * l, d[2] * l], [2.0, cx1 + dx * l, d[1] * l, d[2] * l]])
           k.S(sx < 0 ? left : right, o, -1, -1)
           ids.push(o)
@@ -458,14 +465,14 @@ export function buildMoreScene(k: SceneKit, script: FormationScript, plan: Forma
       k.S(ob, hb, -1, -1, 2.8)
       k.S(ow, hb, 3.4, 3.9)
       k.S(left, ob, 4.4, 5.0)
-      k.L(X === 'P' ? 'H₃PO₄' : 'HClO₄', [left, ...oL, ow, hw], 0.3, 3.0)
-      k.L(X === 'P' ? 'H₃PO₄' : 'HClO₄', [right, ...oR, ob, hb], 0.3, 3.0)
+      k.L(acidF, [left, ...oL, ow, hw], 0.3, 3.0)
+      k.L(acidF, [right, ...oR, ob, hb], 0.3, 3.0)
       k.L(X === 'P' ? 'H₂O↑' : 'H₂O → P₂O₅', [ow, hw, hb], 4.2, E)
       k.L(`${X}–O–${X}`, [left, ob, right], 5.0, E)
       return res('dehydration', [
-        `${route}: группа O–H одной молекулы и атом H другой дают молекулу H₂O, она уходит${X === 'Cl' ? ' (её связывает P₂O₅ — водоотнимающее вещество)' : ''}. Оставшийся кислород становится мостиком ${X}–O–${X} — получается ${f}.`,
-        `${route}: an O–H group of one molecule and an H atom of the other give an H₂O molecule that leaves${X === 'Cl' ? ' (P₂O₅, a dehydrating agent, binds it)' : ''}. The remaining oxygen becomes an ${X}–O–${X} bridge — ${f} forms.`,
-        `${route}: bir molekulaning O–H guruhi va boshqasining H atomi H₂O molekulasini beradi, u chiqib ketadi${X === 'Cl' ? ' (uni suv tortuvchi P₂O₅ bogʻlaydi)' : ''}. Qolgan kislorod ${X}–O–${X} koʻprigiga aylanadi — ${f} hosil boʻladi.`,
+        `${route}: группа O–H одной молекулы и атом H другой дают молекулу H₂O, она уходит${X !== 'P' ? ' (её связывает P₂O₅ — водоотнимающее вещество)' : ''}. Оставшийся кислород становится мостиком ${X}–O–${X} — получается ${f}.`,
+        `${route}: an O–H group of one molecule and an H atom of the other give an H₂O molecule that leaves${X !== 'P' ? ' (P₂O₅, a dehydrating agent, binds it)' : ''}. The remaining oxygen becomes an ${X}–O–${X} bridge — ${f} forms.`,
+        `${route}: bir molekulaning O–H guruhi va boshqasining H atomi H₂O molekulasini beradi, u chiqib ketadi${X !== 'P' ? ' (uni suv tortuvchi P₂O₅ bogʻlaydi)' : ''}. Qolgan kislorod ${X}–O–${X} koʻprigiga aylanadi — ${f} hosil boʻladi.`,
       ])
     }
   }

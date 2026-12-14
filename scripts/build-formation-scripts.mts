@@ -26,6 +26,8 @@ const KIND_OVERRIDE: Record<string, Kind> = {
   tb_naalo2: 'baseAcidOxide', tb_na2zno2: 'baseAcidOxide',
   h2o2: 'exchange', salt_k2cr2o7: 'exchange', hno2: 'exchange', h2sio3: 'exchange', cro3: 'exchange', hclo4: 'exchange', tb_mn2o7: 'exchange',
   tb_cl2o7: 'dehydration', tb_h4p2o7: 'dehydration', tb_mno: 'dehydration', feo: 'dehydration', tb_cro: 'dehydration',
+  // пути по решению 03.12.2026 (docs/plans/formation-school/CONTRACT.md § 4.1): как в src/lab/formationSchool/plan/plan.json
+  n2o5: 'dehydration', salt_nh4_cr2o7: 'protonTransfer',
 }
 const SIMPLE = /^(\d*)(H₂|O₂|O₃|N₂|F₂|Cl₂|Br₂|I₂|S|S₈|P|P₄|C|Si|[A-Z][a-z]?)$/
 const isMetalSym = (s: string) => /^(Li|Na|K|Rb|Cs|Be|Mg|Ca|Sr|Ba|Al|Zn|Fe|Cu|Ag|Au|Hg|Pb|Sn|Cr|Mn|Ni|Co|Ti|V|W|Mo|Cd)$/.test(s)
