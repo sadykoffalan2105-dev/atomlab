@@ -21,6 +21,8 @@ import { flame, flash, puffs } from '../acts/props'
 import { sparkFlash } from '../acts/energy'
 import type { SparkFlash } from '../acts/energy'
 import type { Flame, Flash, Puffs } from '../acts/props'
+import { fumingBottle } from '../acts/props2'
+import type { FumingBottle } from '../acts/props2'
 import { num } from '../acts/_util'
 import { FIT, gas, hfZigzag, liquid, molModel, molecularCrystal } from '../structures'
 import type { Gas, MolModel, Struct } from '../structures'
@@ -56,8 +58,9 @@ export type CovBeat = {
   reversible?: { back: string[] }
   /** «Итог»: рядом с газом на 1,5 с появляется бурая молекула (NO → NO₂ на воздухе) */
   airProduct?: { id: string; tint: number }
-  /** «Итог»: белый туман / дым над газом (HCl во влажном воздухе, дым P₂O₅) */
-  fog?: { color: number; smoke?: boolean }
+  /** «Итог»: белый туман / дым над газом (HCl во влажном воздухе, дым P₂O₅); bottle — туман над открытой склянкой
+   *  с этой подписью: газ встречает пары воды воздуха, в тумане — капельки кислоты (ревью О3) */
+  fog?: { color: number; smoke?: boolean; bottle?: string }
   /** реагенты: вспышка искры / электрического разряда между реагентами (label null — подпись по умолчанию: разряд) */
   spark?: { label: L10n | null }
   /** реагенты: пламя над твёрдым веществом (цвет) или яркая вспышка (горение фосфора) */
@@ -72,7 +75,7 @@ const BEATS: Readonly<Record<string, CovBeat>> = {
   oddElectronNO: { spark: { label: null }, airProduct: { id: 'no2', tint: 0xa0522d } },
   bent1045: { spark: { label: L3('искра', 'uchqun', 'spark') } },
   tetraSiF4: { burn: { color: 0xffe08a } },
-  pairShiftCl: { fog: { color: 0xdfe6ee } },
+  pairShiftCl: { fog: { color: 0xdfe6ee, bottle: 'HCl' } },
   excitedS4: { burn: { color: 0x4f7dff } },
   whiteSmokeP: { burn: { color: 0xfff2c0, flash: true }, fog: { color: 0xf2f2f2, smoke: true } },
 }
@@ -469,7 +472,8 @@ export function buildCovalent(S: Stage, sc: Scenario, T: Timeline, hooks: CovHoo
   const airLab = air ? S.label(air.f, { cls: 'tag', size: 18 }) : null
   // туман HCl: на светлом фоне белёсые клубы не видны — серо-голубые и плотнее; подпись, что это (ревью О3)
   const mist = !!beat.fog && !beat.fog.smoke
-  const fog: Puffs | null = beat.fog ? puffs(S, { kind: beat.fog.smoke ? 'smoke' : 'vapor', color: mist && S.theme !== 'dark' ? 0xa9b7c9 : beat.fog.color, n: 8, seed: 5, size: 1.4, alpha: mist ? 1.5 : 1 }) : null
+  const bottle: FumingBottle | null = beat.fog?.bottle ? fumingBottle(S, { label: beat.fog.bottle }) : null
+  const fog: Puffs | null = beat.fog && !bottle ? puffs(S, { kind: beat.fog.smoke ? 'smoke' : 'vapor', color: mist && S.theme !== 'dark' ? 0xa9b7c9 : beat.fog.color, n: 8, seed: 5, size: 1.4, alpha: mist ? 1.5 : 1 }) : null
   const fogLab = mist ? S.label(L3('туман — капельки кислоты', 'tuman — kislota tomchilari', 'mist — droplets of acid'), { cls: 'tag', size: 17 }) : null
   const fl: Flame | null = beat.burn && !beat.burn.flash ? flame(S, { color: beat.burn.color }) : null
   const fx: Flash | null = beat.burn?.flash ? flash(S, { color: beat.burn.color }) : null
@@ -664,7 +668,13 @@ export function buildCovalent(S: Stage, sc: Scenario, T: Timeline, hooks: CovHoo
         airLab.x = c[0]; airLab.y = c[1] - air.R - 0.35; airLab.a = k
       }
       fog?.pose({ x: beat.fog?.smoke ? 0 : 6.3, y: beat.fog?.smoke ? -2.4 : -1.6, t: T.local(t, 'final'), k: T.win(t, 'final', 1.6, 2.4, T.dur('final') + 1, T.dur('final') + 2), w: beat.fog?.smoke ? 8 : 4, h: 3.6 })
-      if (fogLab) { fogLab.x = 7.4; fogLab.y = -2.45; fogLab.a = T.win(t, 'final', 2.2, 2.8, T.dur('final') + 1, T.dur('final') + 2) }
+      // склянка справа от газа: туман над горлышком, капельки; подпись — над столбом тумана
+      const BX: Vec2 = [8.3, -2.2]
+      bottle?.pose({ x: BX[0], y: BX[1], size: 1.3, h: 2.6, t: T.local(t, 'final'), k: T.seg(t, 'final', 0.8, 1.6), fog: T.seg(t, 'final', 1.5, 2.6) })
+      if (fogLab) {
+        fogLab.x = bottle ? BX[0] : 7.4; fogLab.y = bottle ? 1.95 : -2.45
+        fogLab.a = T.win(t, 'final', bottle ? 2.4 : 2.2, bottle ? 3.0 : 2.8, T.dur('final') + 1, T.dur('final') + 2)
+      }
       hooks.frame?.(t, ctx)
     },
   }

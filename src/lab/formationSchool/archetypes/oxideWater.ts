@@ -20,8 +20,10 @@ import { stateMark } from '../acts/marks'
 import type { StateMark } from '../acts/marks'
 import { SOL_BOX, bubbles, solution } from '../acts/solution'
 import type { Bubbles, Solution } from '../acts/solution'
-import { puffs, sample, strip } from '../acts/props'
-import type { Puffs, Sample, Strip } from '../acts/props'
+import { puffs, sample } from '../acts/props'
+import type { Puffs, Sample } from '../acts/props'
+import { litmusCup } from '../acts/props2'
+import type { LitmusCup } from '../acts/props2'
 import { finalSolution } from '../acts/finalSolution'
 import type { FinalSolution } from '../acts/finalSolution'
 import { WATER_DS, waterScheme } from '../acts/water'
@@ -231,7 +233,8 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
   const drops: Puffs | null = cage ? puffs(S, { kind: 'drops', color: 0x6fb2f2, n: 5, seed: 4, size: 0.2 }) : null
   // «Почему это кислота» (H₃PO₄): молекула в воде — голубой фон, один H⁺ уходит, лакмус краснеет (focus.indicator)
   const inWaterOH = cage && !!mol && !f.reversible
-  const lit: Strip | null = inWaterOH && f.indicator?.name === 'litmus' ? strip(S, { from: 'violet', to: f.indicator.to || 'red', label: LITMUS }) : null
+  // лакмус — в стаканчике раствора кислоты (ревью О3): опущенная часть полоски краснеет, в растворе — ионы H⁺
+  const lit: LitmusCup | null = inWaterOH && f.indicator?.name === 'litmus' ? litmusCup(S, { from: 'violet', to: f.indicator.to || 'red', label: LITMUS, ions: 2 }) : null
   const waterGlow = inWaterOH ? S.glow(0x6fb2f2) : null
   const anionTag = inWaterOH && f.ionsInWater[1] ? S.label(sub(f.ionsInWater[1]), { cls: 'tag', size: 19 }) : null
   hooks.setup?.(ctx)
@@ -354,7 +357,7 @@ export function buildOxideWater(S: Stage, sc: Scenario, T: Timeline, hooks: Oxid
         const n = mol.atoms.length
         for (const A of mol.atoms) { cx += A.x / n; cy += A.y / n; yLow = Math.min(yLow, A.y) }
         if (waterGlow) { waterGlow.x = cx; waterGlow.y = cy; waterGlow.z = -1.5; waterGlow.s = 7.2; waterGlow.a = 0.32 * kIn }
-        lit?.pose({ x: -4.9, y: -0.1, k: kIn, turn: T.seg(t, 'inWater', 2.4, 3.6) })
+        lit?.pose({ x: -5.0, y: -0.5, size: 1.25, k: kIn, turn: T.seg(t, 'inWater', 2.4, 3.6), ions: T.seg(t, 'inWater', 1.9, 2.6), t: T.local(t, 'inWater') })
         if (anionTag) { anionTag.x = cx - 0.3; anionTag.y = yLow - 0.7; anionTag.a = seg(kD, 0.6, 1) }
       }
       if (cage && fin.kind === 'chain' && finB && t >= T.at('structure') - 0.001 && t < T.at('final')) {

@@ -19,8 +19,10 @@ import type { SharedPairs } from '../acts/covalent'
 import { balanceBoard, oxChips } from '../acts/redox'
 import type { BalanceBoard, BalanceRow, OxChips } from '../acts/redox'
 import { attraction } from '../acts/marks'
-import { FLAME, flame, flash, magnet, puffs, sample } from '../acts/props'
-import type { Flame, Flash, Magnet, Puffs, Sample, SampleShape } from '../acts/props'
+import { FLAME, flame, flash, puffs, sample } from '../acts/props'
+import type { Flame, Flash, Puffs, Sample, SampleShape } from '../acts/props'
+import { horseMagnet } from '../acts/props2'
+import type { HorseMagnet } from '../acts/props2'
 import { FIT, ionicLattice } from '../structures'
 import type { IonicLattice } from '../structures'
 
@@ -427,7 +429,8 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
   const [eqL, eqR] = sc.equation.text.split('→').map((x) => x.trim())
   const revLab = beat.reverse && eqR ? S.label(`<b>t°↑</b>&nbsp;&nbsp;${rich(eqR)} → ${rich(eqL)}`, { cls: 'tag', size: 18 }) : null
   const pool = S.glow()
-  const mag: Magnet | null = beat.magnet ? magnet(S, { grains: 4, grainColor: S.theme === 'dark' ? 0x4a505c : 0x2a2d33 }) : null
+  // крупный магнит: восемь крупинок окалины прыгают с горки к полюсам и висят на них, магнит приподнимается с ними
+  const mag: HorseMagnet | null = beat.magnet ? horseMagnet(S, { grains: 8, grainColor: S.theme === 'dark' ? 0x4a505c : 0x2a2d33 }) : null
   const dop = beat.doped ? sample(S, { shape: 'cubes', tint: beat.doped.tint, size: 0.95 }) : null
   const dopLab = beat.doped ? S.label(`+&thinsp;${rich(beat.doped.ion)}`, { cls: 'tag', size: 17 }) : null
 
@@ -544,6 +547,14 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
       // --- переход электронов
       // a — пометки переноса (счётчик, «половина пары» и скобки O₂⁻ / O₂²⁻): гаснут, когда ионы уходят в решётку
       tx.frame(t, 1 - T.seg(t, 'lattice', 0.6, 1.2))
+      // валентный режим с предпоследним слоем (Fe₃O₄): опустело внешнее кольцо — сразу виден слой из 14 (13) электронов;
+      // иначе Fe²⁺ до раскрытия слоя у Fe³⁺ остаётся голым шариком «без оболочки» (polish 14.12)
+      tx.donors.forEach((d, i) => {
+        const A = d.sa.atom
+        if (A.penRing < 0 || A.mode !== 'valence') return
+        const tl = Math.max(...tx.flights.filter((x) => x.from === i && !x.inner).map((x) => x.t0))
+        if (Number.isFinite(tl)) A.fold = Math.min(A.fold, 1 - seg(t, tl + 0.3, tl + 1.2))
+      })
       board?.frame(t, 1)
       if (mode === 'pair' && !board) {
         // как в эталоне NaCl: «внешний слой завершён» у обоих после перехода
@@ -666,7 +677,7 @@ export function buildIonic(S: Stage, sc: Scenario, T: Timeline, hooks: IonicHook
         const hot = sb.hot ? T.win(t, 'final', 1.9, 2.6, 3.7, 4.5) : 0
         smp.pose({ x: samplePos[0], y: samplePos[1], k: kSmp, t: tf, tintTo: sb.hot ?? (sb.from ? fin.tint : null), tintK: sb.hot ? hot : sb.from ? T.seg(t, 'final', 1.8, 3.2) : 0 })
       }
-      mag?.pose({ x: samplePos[0], y: samplePos[1] + 1.55, k: T.seg(t, 'final', 1.7, 2.5), pull: T.seg(t, 'final', 2.6, 3.9), from: [samplePos[0], samplePos[1] + 0.1] })
+      mag?.pose({ x: samplePos[0], y: samplePos[1] + 2.45, k: T.seg(t, 'final', 1.6, 2.4), pull: T.lin(t, 'final', 2.5, 3.9), lift: T.seg(t, 'final', 4.0, 4.8), from: [samplePos[0], samplePos[1] + 0.22], spread: 1.0, size: 1.55 })
       fl?.pose({ x: samplePos[0], y: samplePos[1] + 0.7, t, k: T.win(t, 'final', 2.0, 2.6, 5.0, 5.5), h: 2.0 })
       drops?.pose({ x: samplePos[0], y: samplePos[1] + 0.45, t: tf, k: T.win(t, 'final', 1.8, 2.2, 4.8, 5.3), w: 1.4, h: 2.2 })
       smoke?.pose({ x: samplePos[0], y: samplePos[1] + 0.9, t: tf, k: T.win(t, 'final', 1.6, 2.2, 4.9, 5.5), w: 1.2, h: 2.2 })

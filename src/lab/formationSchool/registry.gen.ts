@@ -225,6 +225,7 @@ export const SCENE_LOADERS: Readonly<Record<string, Loader<SceneModule>>> = {
   nh3: () => import('./scenes/nh3'),
   salt_fe2_s: () => import('./scenes/salt_fe2_s'),
   tb_cl2: () => import('./scenes/tb_cl2'),
+  tb_cuoh2co3: () => import('./scenes/tb_cuoh2co3'),
 }
 
 export const ARCHETYPE_LOADERS: Readonly<Record<string, Loader<SceneModule>>> = {

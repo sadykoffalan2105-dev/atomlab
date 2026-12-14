@@ -11,6 +11,7 @@ import { labelComplete, labelLack, labelOuter, schemeAtom } from '../acts/atoms'
 import { dativePair, lonePetals, sharedPairs, toModel } from '../acts/covalent'
 import type { LonePetals, ModelSpec } from '../acts/covalent'
 import { sparkFlash } from '../acts/energy'
+import { ozonizer } from '../acts/props2'
 import { FIT, gas, molModel, molecularCrystal, overlapScore } from '../structures'
 import type { MolModel } from '../structures'
 import { orientModel } from './covalentFromElements'
@@ -143,7 +144,24 @@ function buildLewisRing(S: Stage, sc: Scenario, T: Timeline, crown: boolean): Sc
     atom: balls[i], dirs: crown ? [[MPm[i][0], MPm[i][1], MPm[i][2] + 0.6], [MPm[i][0], MPm[i][1], MPm[i][2] - 0.6]] : [MP[i]],
     es: eL[i],
   }))
-  const crystal = molecularCrystal(S, m0, { packing: crown ? 'stackedRings' : 'spheres' })
+  // P₄ — молекулярный кристалл (шары, вращение); S₈ — «стопки корон» (ревью О5): та же корона сбоку, что на шаге
+  // «Кольцо в форме короны» (вид подобран без закрытых атомов), две стопки по три, лёгкое покачивание
+  const crystal = crown ? null : molecularCrystal(S, m0, { packing: 'spheres' })
+  const NST = 2, NLV = 3
+  // вид — тот же, что у одной короны на шагах «корона» и «молекула» (школьник узнаёт её в стопке)
+  const sPitch = cPitch
+  const P0 = MPm.map((p) => rot3(p, 0, sPitch))
+  const bx = [Math.min(...P0.map((p) => p[0])), Math.max(...P0.map((p) => p[0]))], by = [Math.min(...P0.map((p) => p[1])), Math.max(...P0.map((p) => p[1]))]
+  // масштаб: корона ≤ 3,4 ед. в ширину; три короны с шариками (как у модели) и зазором 0,3 — в рабочей зоне (|y| ≤ FIT.boxV)
+  const rM = elStyle(el).r * 0.72
+  const csc = Math.min(3.4 / (bx[1] - bx[0]), (2 * FIT.boxV - 0.2 - (NLV - 1) * 0.3) / (NLV * (by[1] - by[0] + 2 * rM)))
+  const rC = rM * csc, CW = (bx[1] - bx[0]) * csc, CH = (by[1] - by[0]) * csc
+  const DX = CW + 2 * rC + 0.8, DY = CH + 2 * rC + 0.3, pc = [(bx[0] + bx[1]) / 2, (by[0] + by[1]) / 2]
+  console.assert(!crown || (NLV * DY - 0.3 <= 2 * FIT.boxV + 1e-6 && NST * DX < 2 * FIT.boxH), `${sc.id}: стопки корон не влезают в кадр`)
+  const crowns = crown ? Array.from({ length: NST * NLV }, () => {
+    const at = MPm.map(() => S.atom(el))
+    return { at, st: spec.bonds.map(([i, j]) => S.stick(at[i], at[j], 1)) }
+  }) : []
   const fin = sc.final as { tint?: string }
   const glowGreen = !crown ? S.glow(0x9dffb0) : null
   const ZF = 1.0
@@ -213,7 +231,21 @@ function buildLewisRing(S: Stage, sc: Scenario, T: Timeline, crown: boolean): Sc
       const kPet = T.win(t, 'molecule', 0.6, 1.4, T.dur('molecule') - 0.3, T.dur('molecule') + 0.2)
       petals.forEach((p) => p.frame(kM > 0 ? kPet : 0, { yaw, pitch, a: kPet }))
       // --- итог
-      if (kG > 0) crystal.pose({ c: FIT.c, ...crystal.turn(T.local(t, 'final')), a: T.seg(t, 'final', 0.15, 1.2), grow: T.lin(t, 'final', 0.2, 1.8) })
+      if (kG > 0 && crystal) crystal.pose({ c: FIT.c, ...crystal.turn(T.local(t, 'final')), a: T.seg(t, 'final', 0.15, 1.2), grow: T.lin(t, 'final', 0.2, 1.8) })
+      if (kG > 0 && crowns.length) {
+        // короны появляются по очереди снизу вверх, стопка за стопкой
+        const yawC = 0.1 * Math.sin(T.local(t, 'final') * 0.35)
+        crowns.forEach((c, q) => {
+          const st = q % NST, lv = Math.floor(q / NST)
+          const cx = FIT.c[0] + (st - (NST - 1) / 2) * DX, cy = FIT.c[1] + (lv - (NLV - 1) / 2) * DY
+          const a = T.seg(t, 'final', 0.3 + 0.14 * (lv * NST + st), 0.9 + 0.14 * (lv * NST + st))
+          c.at.forEach((A, i) => {
+            const p = rot3(MPm[i], yawC, sPitch)
+            A.at(cx + (p[0] - pc[0]) * csc, cy + (p[1] - pc[1]) * csc, p[2] * csc).set({ a, r: rC * lerp(0.75, 1, a), labA: 0 })
+          })
+          for (const sk of c.st) sk.a = a
+        })
+      }
       if (fin.tint && fin.tint !== 'white') { S.tint.color = tintColor(fin.tint); S.tint.a = 0.16 * kG }
       if (glowGreen) { glowGreen.x = 0; glowGreen.y = 0.2; glowGreen.z = -2; glowGreen.s = 9; glowGreen.a = 0.28 * T.win(t, 'final', 2.4, 3.2, T.dur('final') + 1, T.dur('final') + 2) * (0.8 + 0.2 * Math.sin(t * 2.2)) }
     },
@@ -235,8 +267,11 @@ function buildOzone(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
   const pairDur = T.dur('pair')
   const dat = dativePair(S, T, { donor: O1, acceptor: O2, pair: [O1.es[2], O1.es[3]], dir: 0, start: { step: 'pair', at: 2.2 }, move: 1.2, chip: null })
   console.assert(dat.t1 <= T.end('pair', -1.0) && pairDur > 4, `${sc.id}: донорно-акцепторная пара не успевает`)
-  // разряд: молния через O=O и крупный значок (уникальный момент не только текстом, ревью О3)
-  const spark = sparkFlash(S, { kind: 'discharge', at: [3.0, 0.3], size: 2.6, bolt: 2.6, badgeSize: 20 })
+  // разряд — озонатором (ревью О3): пластины-электроды вокруг правой O₂, тихий разряд (сиреневое свечение, искорки);
+  // вспышка — маленькая, только у молекулы; значок «электрический разряд» — над верхней пластиной, не на подписях
+  const OZ: Vec2 = [3.4, 0.2]
+  const oz = ozonizer(S, { sparks: 4 })
+  const spark = sparkFlash(S, { kind: 'discharge', at: [3.0, 0.2], size: 1.5, badge: [OZ[0], OZ[1] + 2.05], badgeSize: 17 })
   const o2a = S.stick(O0.atom, O1.atom, 2), o2b = S.stick(O2.atom, Ox, 2)
   const lab = S.label(sc.reactants[0].label ?? 'O₂', { cls: 'muted', size: 17 })
   // модель: уголок 117° (порядок связей — по карточке), центр — O1
@@ -273,8 +308,11 @@ function buildOzone(S: Stage, sc: Scenario, T: Timeline): SceneRuntime {
       O2.at(p2[0], p2[1]).view(kMe * off, aIn)
       Ox.at(3.0 + dOO / 2 + 1.6 * kSp, cy - 0.6 * kSp).set({ a: aIn * (1 - T.seg(t, 'atom', 3.6, 4.6)) })
       o2a.a = aIn * (1 - kMe); o2b.a = aIn * (1 - kSp)
-      spark.pose({ flash: T.pulse(t, 'atom', 2.0, 3.2), k: T.win(t, 'atom', 1.8, 2.3, 4.6, 5.2) })
-      lab.x = 0; lab.y = cy - 1.3; lab.a = T.win(t, 'atom', 1.0, 1.6, 5.6, 6.1)
+      oz.pose({ x: OZ[0], y: OZ[1], w: 4.3, gap: 2.5, t, k: T.win(t, 'atom', 1.0, 1.6, 5.0, 5.6), on: T.win(t, 'atom', 1.6, 2.0, 4.0, 4.6),
+        hot: { at: (3.0 - OZ[0]) / 4.3, k: T.pulse(t, 'atom', 2.0, 3.3) } })
+      spark.pose({ flash: 0.8 * T.pulse(t, 'atom', 2.3, 3.1), k: T.win(t, 'atom', 1.6, 2.1, 5.0, 5.6) })
+      // подпись — под левой молекулой (справа озонатор)
+      lab.x = -3.0; lab.y = cy - 1.3; lab.a = T.win(t, 'atom', 1.0, 1.6, 5.6, 6.1)
       // --- двойная связь O₂ уже есть; у акцептора неспаренные спариваются (освобождают место)
       dbl.frame(t, off)
       const kPair = T.seg(t, 'pair', 0.9, 1.7)
