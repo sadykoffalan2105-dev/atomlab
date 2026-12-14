@@ -20,6 +20,8 @@ export async function getAtomlabWasmInstance(): Promise<WebAssembly.Instance | n
   if (wasmInstance) return wasmInstance
   if (!wasmLoad) {
     wasmLoad = (async () => {
+      /* .wasm собирается только для Electron (npm run wasm:build); на сайте его нет — не ходим за 404, работает JS-путь. */
+      if (!import.meta.env.VITE_ELECTRON) return null
       try {
         const res = await fetch(wasmUrl())
         if (!res.ok) return null
