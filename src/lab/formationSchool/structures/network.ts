@@ -41,8 +41,16 @@ export type NetworkOpts = {
   view?: StructView
   /** элемент в центре тетраэдров (по умолчанию Si; Al — каркас алюмината): геометрия та же, меняется подпись */
   el?: string
+  /** false — объёмный фрагмент (кольцо лицом в кадр); по умолчанию — проекция вдоль оси c: кольца Si–O–Si читаются */
+  proj?: boolean
 }
-export type Network = Struct & { /** число Si и O во фрагменте и угол Si–O–Si (проверка) */ counts: { Si: number; O: number }; bridgeAngle: number }
+export type Network = Struct & {
+  /** число Si и O во фрагменте и угол Si–O–Si (проверка) */
+  counts: { Si: number; O: number }
+  bridgeAngle: number
+  /** проекция вдоль c: номера атомов «узла» — Si и его четыре O (подсветка «1 Si : 2 O»), иначе [] */
+  nodeAtoms: number[]
+}
 export function network(S: Stage, o: NetworkOpts = {}): Network {
   const cr = getCrystal(o.gen ?? 'quartz')!
   const cell = hexa(cr.cellPm.a / 100, cr.cellPm.c! / 100)
@@ -60,6 +68,7 @@ export function network(S: Stage, o: NetworkOpts = {}): Network {
   oOf.forEach((ks, i) => ks.forEach((k) => siOfO.set(k, [...(siOfO.get(k) ?? []), i])))
   const nbSi = si.map((_, i) => [...new Set(oOf[i].flatMap((k) => (siOfO.get(k) ?? []).filter((x) => x !== i)))])
   const start = si.findIndex((p) => len(p) < 1e-6)
+  if (o.proj !== false) return projected(S, o, { si, ox, oOf, siOfO, o0 })
   // каркас читается кольцом: первыми — шесть тетраэдров кольца Si–O–Si через затравку (самое плоское из колец), затем
   // соседи по графу; кольцо лицом в кадр (polish sio2: «клубок из 7 тетраэдров, каркас не читается»)
   const full = (i: number): boolean => oOf[i].length === 4
@@ -113,7 +122,85 @@ export function network(S: Stage, o: NetworkOpts = {}): Network {
   const bridge = [...siOfO.entries()].find(([, s]) => s.length === 2 && order.includes(s[0]) && order.includes(s[1]))
   st.bridgeAngle = bridge ? angleAt(ox[bridge[0]], si[bridge[1][0]], si[bridge[1][1]]) : 0
   st.counts = { Si: units.length, O: oIdx.size }
+  st.nodeAtoms = []
   console.assert(order.every((i) => oOf[i].length === 4) && Math.abs(st.bridgeAngle - 143.7) < 0.6, `network: тетраэдры SiO₄ и угол Si–O–Si ${st.bridgeAngle.toFixed(1)}°`)
+  return st
+}
+
+// ---------------------------------------------------------------- каркас в проекции вдоль c
+/**
+ * Каркас кварца в проекции вдоль оси c (рисунок «кварц сверху»): атомы одного столбца совпадают, и каркас читается
+ * плоской сеткой — шестичленные кольца Si–O–Si вокруг каналов и треугольники винтовых цепочек. Координаты xy —
+ * настоящие (проекция по данным Levien 1980), глубина — 0: покачивание даёт объём, кольца не ломаются. Сначала
+ * шесть тетраэдров кольца вокруг канала, затем вершины соседних треугольников. O, второй Si которого не во
+ * фрагменте, — концевой: мельче и приглушён («связь продолжается»). У каждого Si — четыре O, каждый O — общий для двух
+ * Si: на один Si — два O (узел для подсветки — st.nodeAtoms).
+ */
+function projected(S: Stage, o: NetworkOpts, g: { si: V3[]; ox: V3[]; oOf: number[][]; siOfO: Map<number, number[]>; o0: V3 }): Network {
+  const { si, ox, oOf, siOfO } = g
+  const key = (p: readonly number[]): string => `${Math.round(p[0] * 20)},${Math.round(p[1] * 20)}`
+  // ось канала — через узел решётки (0, 0); начало координат здесь — Si базиса[0]
+  const ch = mul(g.o0, -1)
+  const siP = new Map<string, V3>(), oP = new Map<string, V3>()
+  const siO = new Map<string, Set<string>>(), oSi = new Map<string, Set<string>>()
+  si.forEach((p, i) => {
+    const a = key(p)
+    if (!siP.has(a)) siP.set(a, [p[0] - ch[0], p[1] - ch[1], 0])
+    for (const q of oOf[i]) {
+      const b = key(ox[q])
+      if (!oP.has(b)) oP.set(b, [ox[q][0] - ch[0], ox[q][1] - ch[1], 0])
+      ;(siO.get(a) ?? siO.set(a, new Set()).get(a)!).add(b)
+      ;(oSi.get(b) ?? oSi.set(b, new Set()).get(b)!).add(a)
+    }
+  })
+  // фрагмент: кольцо (6 ближайших к каналу Si) по кругу, затем вершины треугольников — тоже по кругу от первого Si
+  const ang = (p: readonly number[], a0: number): number => (((Math.atan2(p[1], p[0]) - a0) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)
+  const byD = [...siP.keys()].filter((k) => (siO.get(k)?.size ?? 0) === 4).sort((x, y) => len(siP.get(x)!) - len(siP.get(y)!))
+  const a0 = Math.atan2(siP.get(byD[0])![1], siP.get(byD[0])![0]) - 0.05
+  const hexK = byD.slice(0, 6).sort((x, y) => ang(siP.get(x)!, a0) - ang(siP.get(y)!, a0))
+  const outK = byD.slice(6, 12).sort((x, y) => ang(siP.get(x)!, a0) - ang(siP.get(y)!, a0))
+  const order = [...hexK, ...outK].slice(0, o.units ?? 12)
+  const inFrag = new Set(order)
+  // кольцо — Si соседей через общий O: проверка, что шесть Si кольца идут по кругу связанными
+  const linked = (x: string, y: string): boolean => [...(siO.get(x) ?? [])].some((b) => oSi.get(b)?.has(y))
+  console.assert(hexK.every((x, i) => linked(x, hexK[(i + 1) % 6])), 'network(proj): кольцо из шести тетраэдров')
+  // масштаб: Si–O (160,5 пм) → d; в проекции связи короче (112 и 147 пм), поэтому d крупнее, чем у объёмного
+  const cr = getCrystal(o.gen ?? 'quartz')!
+  const k = (o.d ?? 1.45) / (cr.cationAnionPm / 100)
+  // кольцо — вершиной вверх (первый Si — сверху)
+  const rot = rotAxis([0, 0, 1], Math.PI / 2 - Math.atan2(siP.get(hexK[0])![1], siP.get(hexK[0])![0]))
+  const P = (p: V3): V3 => mul(rot(p), k)
+  const el = o.el ?? 'Si', oMuted = mixHex(elColor('O', 'light'), 0xc3cad6, 0.55)
+  const defs: SAtomDef[] = [], bonds: SBondDef[] = [], units: Unit[] = []
+  const oIdx = new Map<string, number>()
+  for (const sk of order) {
+    const u: Unit = { center: defs.length, atoms: [defs.length] }
+    defs.push({ el, p: P(siP.get(sk)!), r: elStyle(el).r * 0.6, part: units.length, label: true })
+    for (const ok of siO.get(sk)!) {
+      const end = [...(oSi.get(ok) ?? [])].filter((x) => inFrag.has(x)).length < 2
+      if (!oIdx.has(ok)) {
+        oIdx.set(ok, defs.length); u.atoms.push(defs.length)
+        defs.push({ el: 'O', p: P(oP.get(ok)!), r: elStyle('O').r * (end ? 0.46 : 0.62), part: units.length, label: !end, ...(end ? { color: oMuted } : {}) })
+      }
+      bonds.push({ a: u.center, b: oIdx.get(ok)!, order: 1, kind: 'bond' })
+    }
+    units.push(u)
+  }
+  const unitNb = order.map((x) => order.map((y, j) => (y !== x && linked(x, y) ? j : -1)).filter((j) => j >= 0))
+  // рост — по кругу кольца (затравка — всё кольцо, порядок — по номеру), потом вершины треугольников
+  const parts: SPartIn[] = units.map((u, i) => ({ i, f: el + 'O₄', role: 'unit', charge: 0, c: defs[u.center].p, atoms: u.atoms, nb: unitNb[i], key: i / units.length }))
+  const st = new Struct(S, 'network:' + (o.gen ?? 'quartz'), defs, parts, bonds,
+    { center: 0, partner: -1, seed: units.map((_, i) => i).filter((i) => i < 6), view: o.view ?? sway(0, 0.2, 0.22), zoom: o.zoom }) as Network
+  st.labelsDefault = 0
+  // угол Si–O–Si — по объёмной структуре (в проекции углы искажены)
+  const bridge = [...siOfO.entries()].find(([, s]) => s.length === 2)
+  st.bridgeAngle = bridge ? angleAt(ox[bridge[0]], si[bridge[1][0]], si[bridge[1][1]]) : 0
+  st.counts = { Si: units.length, O: oIdx.size }
+  // узел «1 Si : 2 O» — первый Si кольца: все его четыре O — мостики внутри фрагмента
+  const nodeO = [...siO.get(hexK[0])!].map((b) => oIdx.get(b)!)
+  st.nodeAtoms = [units[0].center, ...nodeO]
+  console.assert(order.every((x) => siO.get(x)!.size === 4) && [...oIdx.keys()].every((b) => (oSi.get(b)?.size ?? 0) === 2) && Math.abs(st.bridgeAngle - 143.7) < 0.6,
+    `network(proj): у Si по 4 O, у O по 2 Si, угол Si–O–Si ${st.bridgeAngle.toFixed(1)}°`)
   return st
 }
 

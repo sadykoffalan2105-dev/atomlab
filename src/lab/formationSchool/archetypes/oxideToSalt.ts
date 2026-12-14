@@ -308,12 +308,13 @@ function particlesAct(S: Stage, T: Timeline, f: OxideSaltFocus): Act {
       S.view.zoom = 1.0
       const L = left, R = right
       if (L) {
-        const sc = leftKind === 'row' ? 0.72 : leftKind === 'net' ? 0.85 : 0.6
+        // каркас в проекции и компактная решётка (слой 4 × 3) шире прежних — мельче, чтобы не заходить на «+»
+        const sc = leftKind === 'row' ? 0.72 : leftKind === 'net' ? 0.62 : 0.6 * ((L as { compact?: boolean }).compact ? 0.8 : 1)
         L.pose({ ...L.turn(tl), c: [-2.9, 0.3, 0], scale: L.fit * sc, a, labels: 1, tags: leftKind === 'row' ? 1 : 0 })
         if (leftKind === 'row') for (const T2 of L.tagLabels) if (T2) { T2.x += 0.3; T2.y += 0.3 }
       }
       if (R) {
-        const sc = rightKind === 'row' ? 0.72 : rightKind === 'lattice' ? 0.5 : 0.62
+        const sc = rightKind === 'row' ? 0.72 : rightKind === 'lattice' ? 0.5 * ((R as { compact?: boolean }).compact ? 0.8 : 1) : 0.62
         R.pose({ ...R.turn(tl), c: [2.9, 0.3, 0], scale: R.fit * sc, a, labels: 1, tags: rightKind === 'row' ? 1 : 0 })
         // заряд иона — чуть дальше от вращающегося иона (у тетраэдра SO₄²⁻ кислород проходит под ярлыком)
         if (rightKind === 'row') for (const T2 of R.tagLabels) if (T2) { T2.x += 0.3; T2.y += 0.3 }
@@ -751,7 +752,8 @@ function bridgeAnion(S: Stage, T: Timeline, f: OxideSaltFocus, fw: Framework | n
 // ================================================================ каркас AlO₄ с ионами Na⁺ в пустотах (NaAlO₂)
 type Framework = { pose(tl: number, a: number, grow: number, hl: number, cations?: boolean): void }
 function framework(S: Stage, el: string, catF: string): Framework {
-  const net = network(S, { el, units: 6 })
+  // объёмный фрагмент (не проекция): ионы Na⁺ сидят в пустотах каркаса
+  const net = network(S, { el, units: 6, proj: false })
   // пустоты: точки модели, дальние от всех атомов; по одной на тетраэдр (Na : Al = 1 : 1)
   const ps = net.defs.map((d) => d.p)
   const lo = [0, 1, 2].map((k) => Math.min(...ps.map((p) => p[k]))), hi = [0, 1, 2].map((k) => Math.max(...ps.map((p) => p[k])))

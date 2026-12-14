@@ -223,14 +223,23 @@
     {
       "steps": [
         "unit",
-        "link",
-        "grow",
-        "final"
+        "link"
       ],
       "text": {
         "ru": "Модель: показан маленький фрагмент каркаса кварца",
         "uz": "Model: kvars karkasining kichik bir boʻlagi koʻrsatilgan",
         "en": "Model: only a small fragment of the quartz framework is shown"
+      }
+    },
+    {
+      "steps": [
+        "grow",
+        "final"
+      ],
+      "text": {
+        "ru": "Модель: фрагмент каркаса кварца, вид вдоль оси кристалла",
+        "uz": "Model: kvars karkasining boʻlagi, kristall oʻqi boʻylab koʻrinish",
+        "en": "Model: a fragment of the quartz framework viewed along the crystal axis"
       }
     }
   ],

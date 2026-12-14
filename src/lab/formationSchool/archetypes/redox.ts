@@ -330,7 +330,10 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       const dimK = T.win(t, 'states', 0.3, 0.9, 5.0, 5.5)
       const labK = T.seg(t, 'reactants', 0.9, 1.5)
       // ---------------- zoom: контекст → схемы → контекст → итог
-      const zMic = lerp(zoomCtx, micro.zoom, T.seg(t, 'balance', 0, 1.1))
+      // узкий кадр (телефон): подписи HUD крупнее относительно сцены — схемы атомов чуть мельче, чипы верхних атомов не
+      // заходят на название и уравнение
+      const narrow = S.root.classList.contains('fs-compact')
+      const zMic = lerp(zoomCtx, micro.zoom * (narrow ? 0.86 : 1), T.seg(t, 'balance', 0, 1.1))
       const zBack = lerp(zMic, zoomCtx, T.seg(t, 'products', 0.1, 1.0))
       S.view.zoom = evap ? zBack : lerp(zBack, built?.kind === 'gas' ? FIT.gasZoom : FIT.zoom, kF)
 
@@ -397,11 +400,13 @@ export function buildRedox(S: Stage, sc: Scenario, T: Timeline, hooks: RedoxHook
       chipsA.frame(t, 1)
       for (const c of chipsM) c.frame(t, 1)
       board.frame(t, 1)
+      // узкий кадр: подписи ролей под атомами налезают на доску баланса — роли и так стоят в её столбце
       for (const { r, lab } of roleLabs) {
         const p = r.at(), on = roleOn(r.role)
-        lab.x = p[0]; lab.y = p[1]; lab.a = aM * seg(t, on, on + 0.45)
+        lab.x = p[0]; lab.y = p[1]; lab.a = narrow ? 0 : aM * seg(t, on, on + 0.45)
       }
-      if (same) { same.x = 46; same.y = 478; same.a = T.win(t, 'balance', 3.6, 4.1, T.dur('balance') + T.dur('transfer') - 0.3, T.dur('balance') + T.dur('transfer') + 0.2) }
+      // в узком кадре «Cl — и восстановитель, и окислитель» ложится на доску: там обе роли и так подписаны у строк
+      if (same) { same.x = 46; same.y = 478; same.a = narrow ? 0 : T.win(t, 'balance', 3.6, 4.1, T.dur('balance') + T.dur('transfer') - 0.3, T.dur('balance') + T.dur('transfer') + 0.2) }
 
       // ---------------- итог
       // заряды многоатомных ионов в решётке не подписываем (гантели C₂²⁻, S₂²⁻, O₂²⁻ — в легенде)

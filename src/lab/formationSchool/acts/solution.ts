@@ -12,7 +12,7 @@ import {
   SRGBColorSpace, Vector3,
 } from 'three'
 import { CSS_VARS, chargeOf, clamp, ease, elColor, elStyle, lerp, pose as place, rich, rng, seg, tintColor } from '../engine'
-import type { Atom, FreeLabel, Glow, L10n, Stage, Stick, Theme, Vec2, Vec3 } from '../engine'
+import type { Arrow, Atom, FreeLabel, Glow, L10n, Stage, Stick, Theme, Vec2, Vec3 } from '../engine'
 import { compoundById } from '../../../data/compounds'
 import { ionicLattice, ionR, ionTpl, latticeFragment, latticeKind, molModel, parseElems, qText } from '../structures'
 import type { IonicLattice, IonicLatticeOpts, StructPose } from '../structures'
@@ -88,6 +88,15 @@ const cloudP: Painter = (x, y) => {
 }
 /** мягкая полоса (свечение у дна, слой осадка): по вертикали — гаусс, по горизонтали — мягкие концы */
 const bandP: Painter = (x, y) => [1, Math.exp(-y * y * 3.2) * (1 - smooth(0.55, 1, Math.abs(x)))]
+/** слой белого осадка на дне: бугристый верх, тонкий холодный контур по верху и бокам, чуть темнее книзу (объём) */
+const sedimentP: Painter = (x, y) => {
+  const top = 0.42 + 0.08 * Math.sin(x * 8.3 + 0.7) + 0.05 * Math.sin(x * 21 + 2) - 0.35 * x ** 8, bot = -0.85
+  const side = (0.985 - Math.abs(x)) * 14, dTop = top - y
+  const inside = Math.min(dTop, y - bot, side)
+  const rim = 1 - smooth(0.05, 0.16, Math.min(dTop, side))
+  const v = 0.9 + 0.1 * smooth(bot, top, y)
+  return [v - (v - 0.52) * rim * 0.85, smooth(-0.035, 0.035, inside)]
+}
 /** хлопок: неровное пятно из кружков, тёмная кайма (видно и белое на белом), лёгкий блик; base — яркость середины */
 function blobP(seed: number, lumps: number, soft: number, base = 0.9): Painter {
   const r = rng(seed), cs: Array<[number, number, number]> = [[0, 0, 0.46]]
@@ -558,9 +567,25 @@ export type SolutionPose = {
   evap?: number
   /** множитель медленного движения (по умолчанию 1) */
   drift?: number
+  /** 0…1 — тонкий контур стакана и линия поверхности (ревью Fable О6; по умолчанию как clouds) */
+  glass?: number
 }
 
 type CloudLook = { m: Mesh<PlaneGeometry, MeshBasicMaterial>; lab: FreeLabel | null }
+/** контур стакана: левая стенка, дно, правая стенка, поверхность жидкости (SVG поверх сцены, тонко и бледно) */
+type Glass = [Arrow, Arrow, Arrow, Arrow]
+function glassOf(S: Stage): Glass {
+  const g = (w: number): Arrow => S.arrow({ tone: 'muted', w, head: 'none' })
+  return [g(1.6), g(1.6), g(1.6), g(1.3)]
+}
+/** стакан вокруг коробки b: стенки чуть выше жидкости, дно — по низу коробки; уровень жидкости — level (0…1) */
+function poseGlass(G: Glass, b: Box, level: number, a: number): void {
+  const x0 = b.x - b.w * 0.52, x1 = b.x + b.w * 0.52, y0 = b.y - b.h / 2 + 0.02, top = b.y + b.h / 2 + 0.3
+  const ys = b.y - b.h / 2 + Math.max(0.5, b.h * level)
+  const set = (A: Arrow, xa: number, ya: number, xb: number, yb: number, al: number): void => { A.x0 = xa; A.y0 = ya; A.x1 = xb; A.y1 = yb; A.a = al; A.k = 1 }
+  set(G[0], x0, top, x0, y0, a * 0.5); set(G[1], x0, y0, x1, y0, a * 0.5); set(G[2], x1, y0, x1, top, a * 0.5)
+  set(G[3], x0 + 0.12, ys, x1 - 0.12, ys, a * 0.3)
+}
 
 export class Solution {
   readonly S: Stage
@@ -573,6 +598,9 @@ export class Solution {
   private readonly water: WaterBg
   private readonly clouds: CloudLook[] = []
   private readonly merged: Mesh<PlaneGeometry, MeshBasicMaterial>
+  /** контуры стаканов: свои (до слияния) и общий */
+  private readonly glasses: Glass[] = []
+  private readonly glassM: Glass
   private singleLab: FreeLabel | null = null
   private readonly mixTint: string | null | undefined
   private readonly meetCache = new Map<string, Map<SolParticle, Vec2>>()
@@ -647,6 +675,8 @@ export class Solution {
       for (const src of o.sources) this.clouds.push({ m: quad(S, cloudTex), lab: src.label === null ? null : S.label('', { size: 20, ay: 0 }) })
     } else this.singleLab = o.sources[0] && o.sources[0].label !== null ? S.label('', { size: 20, ay: 0 }) : null
     this.merged = quad(S, cloudTex)
+    if (this.boxes.length > 1) for (let k = 0; k < o.sources.length; k++) this.glasses.push(glassOf(S))
+    this.glassM = glassOf(S)
     S.onReset(() => { this.merged.visible = false; for (const c of this.clouds) c.m.visible = false })
   }
 
@@ -691,18 +721,22 @@ export class Solution {
       const h = Math.max(0.5, b.h * level), y = b.y - b.h / 2 + h / 2
       showQuad(m, b.x, y, -9, b.w * CLOUD_K, h * CLOUD_K, color, a)
     }
-    const kGo = seg(kM, 0.05, 0.85), kX = seg(kM, 0.7, 1)
+    const kGo = seg(kM, 0.05, 0.85), kX = seg(kM, 0.7, 1), gl = A * (o.glass ?? o.clouds ?? 1)
     if (two) {
       this.sources.forEach((src, s) => {
         const c = this.clouds[s]
         const b = lerpBox(this.boxes[s], this.box, kGo)
         const col = mixHex(solutionColor(src.tint, th), mixC, seg(kM, 0.3, 0.9))
         if (!src.solid) cloudAt(c.m, b, col, cl * (1 - kX) * cloudAlpha(src.tint, th))
+        // у твёрдого «источника» (кусочек, порошок) стакана нет
+        poseGlass(this.glasses[s], b, level, src.solid ? 0 : gl * (1 - seg(kM, 0, 0.45)))
         this.cloudLabel(c.lab, src, b, cl * (o.cloudLabels ?? 1) * (1 - seg(kM, 0, 0.35)))
       })
       cloudAt(this.merged, this.box, mC, cl * kX * mA)
+      poseGlass(this.glassM, this.box, level, gl * seg(kM, 0.55, 1))
     } else {
       if (!this.sources[0]?.solid) cloudAt(this.merged, this.box, mC, cl * mA)
+      poseGlass(this.glassM, this.box, level, this.sources[0]?.solid ? 0 : gl)
       this.cloudLabel(this.singleLab, this.sources[0], this.box, cl * (o.cloudLabels ?? 1))
     }
     // --- частицы
@@ -791,7 +825,9 @@ class LatticeZoom {
     if (k <= 0.003 || a <= 0.003) return
     const e = ease(k), sc = from ? lerp(from.scale, 1, e) : lerp(0.55, 1, e)
     const cx = from ? lerp(from.c[0], c[0], e) : c[0], cy = from ? lerp(from.c[1], c[1], e) : c[1]
-    this.lat.pose({ c: [cx, cy, 0], yaw: -0.55 + 0.18 * t, pitch: 0.38, a: a * seg(k, 0, 0.5), scale: sc, ...extra })
+    // решётка с покачиванием (компактная схема солей с многоатомными ионами) — по её виду, иначе медленный оборот
+    const rot = this.lat.compact ? this.lat.turn(t) : { yaw: -0.55 + 0.18 * t, pitch: 0.38 }
+    this.lat.pose({ c: [cx, cy, 0], ...rot, a: a * seg(k, 0, 0.5), scale: sc, ...extra })
   }
 }
 
@@ -844,6 +880,8 @@ export class Precipitate {
   private readonly bed: Mesh<PlaneGeometry, MeshBasicMaterial>
   /** белый осадок: тёмный контур под слоем и хлопьями (на светлом фоне белое иначе не видно) */
   private readonly bedE: Mesh<PlaneGeometry, MeshBasicMaterial> | null
+  /** белый осадок: лёгкая муть над слоем */
+  private readonly haze: Mesh<PlaneGeometry, MeshBasicMaterial> | null
   private readonly zoomer: LatticeZoom | null
   private readonly lab: FreeLabel | null
   private readonly filt: FreeLabel | null
@@ -871,8 +909,11 @@ export class Precipitate {
         spin: (rnd() - 0.5) * 1.2, ph: rnd() * 6.283, on: j === 0 && o.from ? 0 : 0.12 + (0.88 * j) / n, d: rnd() * 0.35,
       })
     })
-    this.murk = quad(S, paint(S, 'cloud', 128, 128, cloudP)); this.bed = quad(S, bandTexture(S))
+    this.murk = quad(S, paint(S, 'cloud', 128, 128, cloudP))
+    // белый осадок — плотный слой с контуром (ревью Fable: «серые крошки»), остальные — мягкая полоса цвета осадка
+    this.bed = quad(S, isWhite(o.tint) ? paint(S, 'sediment', 256, 64, sedimentP) : bandTexture(S))
     this.bedE = isWhite(o.tint) ? quad(S, bandTexture(S)) : null
+    this.haze = isWhite(o.tint) && tex !== 'jelly' && tex !== 'gel' ? quad(S, bandTexture(S)) : null
     this.zoomer = o.lattice ? new LatticeZoom(S, o.lattice, b) : null
     this.lattice = this.zoomer ? this.zoomer.lat : null
     // подпись «Cu(OH)₂↓» — справа от слоя осадка, у края «стакана» (не под строкой уравнения внизу по центру)
@@ -893,12 +934,16 @@ export class Precipitate {
     const fc = wl ? (this.bedE ? mixHex(col, 0xc9d3e2, 0.16) : mixHex(col, 0xb9c3d3, 0.45)) : jelly ? mixHex(col, 0xffffff, 0.22) : col
     // фильтрование: осадок съезжает вниз на 1,6 и тает — ниже начинается подпись шага
     const dy = -out * 1.6, keep = A * (1 - zoom) * (1 - seg(out, 0.25, 0.95))
-    // муть: раствор мутнеет, пока хлопья не осели
+    // муть: раствор мутнеет, пока хлопья не осели; над белым слоем лёгкая муть остаётся (мелкий осадок оседает долго)
+    const wh = isWhite(this.tint)
     showQuad(this.murk, b.x, b.y + dy, -8.5, b.w * CLOUD_K, b.h * CLOUD_K, wl ? WHITE_MURK : col, keep * (wl ? 0.34 : 0.26) * seg(form, 0, 0.6) * (1 - seg(fall, 0.35, 0.95)))
-    // слой осадка на дне
+    // слой осадка на дне; белый — сплошной белый слой с мягким холодным контуром-тенью (не серые крошки)
     const bedA = keep * seg(fall, 0.45, 1)
-    if (this.bedE) showQuad(this.bedE, b.x, boxBottom(b) + 0.38 + dy, -1.62, b.w * 1.0, 1.1, wl ? WHITE_EDGE : fc, bedA * (wl ? 0.75 : 0))
-    showQuad(this.bed, b.x, boxBottom(b) + 0.38 + dy, -1.6, b.w * 0.98, 0.95, fc, bedA * 0.9)
+    if (this.bedE) showQuad(this.bedE, b.x, boxBottom(b) + 0.3 + dy, -1.62, b.w * 1.02, 1.0, wl ? WHITE_EDGE : 0xffffff, bedA * (wl ? 0.32 : 0.16))
+    // лёгкая белая муть над слоем (мелкие крупинки оседают последними)
+    if (this.haze) showQuad(this.haze, b.x, boxBottom(b) + 1.05 + dy, -1.65, b.w * 0.96, 1.5, wl ? WHITE_MURK : 0xffffff, bedA * (wl ? 0.3 : 0.12))
+    if (wh) showQuad(this.bed, b.x, boxBottom(b) + 0.46 + dy, -1.6, b.w * 0.94, 0.92, th === 'light' ? 0xffffff : 0xeef2f8, bedA)
+    else showQuad(this.bed, b.x, boxBottom(b) + 0.38 + dy, -1.6, b.w * 0.98, 0.95, fc, bedA * 0.9)
     for (const F of this.flakes) {
       const on = seg(form, F.on, Math.min(1, F.on + 0.18)), kf = seg(fall, F.d, F.d + 0.62)
       const sway = 0.16 * Math.sin(kf * 7 + F.ph) * (1 - kf) * (kf > 0 ? 1 : 0)
@@ -906,8 +951,10 @@ export class Precipitate {
       const s = F.s * lerp(0.4, 1, on), rot = F.rot + F.spin * (t * 0.3 + kf * 2)
       const w = this.texture === 'needles' ? s * 2.2 : s, h = this.texture === 'needles' ? s * 0.55 : s
       // белые хлопья — с серой тенью-подложкой чуть ниже (крупинка читается белой, а не серой)
-      if (F.e) showQuad(F.e, x + 0.012, y - 0.035, -1.22, w * 1.06, h * 1.06, WHITE_EDGE, wl ? keep * on * 0.8 : 0, rot)
-      showQuad(F.m, x, y, -1.2, w, h, fc, keep * on * (jelly ? 0.8 : 1), rot)
+      // белые хлопья на дне сливаются со слоем: контур бледнеет, остаются мягкие бугорки
+      const settle = wh ? 1 - seg(kf, 0.8, 1) : 1
+      if (F.e) showQuad(F.e, x + 0.012, y - 0.035, -1.22, w * 1.06, h * 1.06, WHITE_EDGE, wl ? keep * on * 0.8 * settle : 0, rot)
+      showQuad(F.m, x, y, -1.2, w, h, wl && kf > 0.85 ? mixHex(fc, 0xffffff, 0.6 * seg(kf, 0.85, 1)) : fc, keep * on * (jelly ? 0.8 : 1) * (wh ? 1 - 0.8 * seg(kf, 0.8, 1) : 1), rot)
     }
     if (this.lab) {
       this.lab.html = S.txt(this.o.label ?? '')
@@ -1062,17 +1109,20 @@ export class Crystals {
     S.onReset(() => { for (const c of this.cs) { c.m.visible = false; if (c.e) c.e.visible = false } })
   }
   legend(th: Theme = this.S.theme): string { return this.lattice ? this.lattice.legend(th) : '' }
-  /** grow — кристаллы растут на дне; zoom — крупно фрагмент решётки */
-  pose(o: { t: number; a?: number; grow?: number; zoom?: number; zoomAt?: Vec2; latticePose?: StructPose }): void {
+  /** grow — кристаллы растут на дне; zoom — крупно фрагмент решётки;
+   *  keep — кристаллы не гаснут при крупном плане, а собираются под решёткой (рядом ещё один стакан, ревью Fable) */
+  pose(o: { t: number; a?: number; grow?: number; zoom?: number; zoomAt?: Vec2; latticePose?: StructPose; keep?: boolean }): void {
     const th = this.S.theme, A = o.a ?? 1, grow = clamp(o.grow ?? 0), zoom = clamp(o.zoom ?? 0), b = this.box
     const tint = this.o.tint ?? 'white', col0 = tintColor(tint)
     const wl = th === 'light' && isWhite(tint)
     const col = wl ? mixHex(col0, 0xc9d2e0, 0.16) : col0
-    const needle = this.o.shape === 'needle'
+    const needle = this.o.shape === 'needle', keep = !!o.keep, ez = ease(zoom), zx = (o.zoomAt ?? [b.x, 0])[0]
+    const fade = keep ? 1 : 1 - zoom
     for (const c of this.cs) {
       const k = seg(grow, c.on, c.on + 0.4), s = c.s * lerp(0.15, 1, k)
-      if (c.e) showQuad(c.e, c.x, c.y + (needle ? 0 : s * 0.3), -1.02, (needle ? s * 1.9 : s) * 1.16, (needle ? s * 0.42 : s) * (needle ? 1.5 : 1.16), WHITE_EDGE, wl ? A * k * (1 - zoom) * 0.85 : 0, c.rot)
-      showQuad(c.m, c.x, c.y + (needle ? 0 : s * 0.3), -1.0, needle ? s * 1.9 : s, needle ? s * 0.42 : s, col, A * k * (1 - zoom), c.rot)
+      const x = keep ? lerp(c.x, zx + (c.x - b.x) * 0.6, ez) : c.x
+      if (c.e) showQuad(c.e, x, c.y + (needle ? 0 : s * 0.3), -1.02, (needle ? s * 1.9 : s) * 1.16, (needle ? s * 0.42 : s) * (needle ? 1.5 : 1.16), WHITE_EDGE, wl ? A * k * fade * 0.85 : 0, c.rot)
+      showQuad(c.m, x, c.y + (needle ? 0 : s * 0.3), -1.0, needle ? s * 1.9 : s, needle ? s * 0.42 : s, col, A * k * fade, c.rot)
     }
     if (this.zoomer) this.zoomer.pose(zoom, o.t, o.zoomAt ?? [b.x, b.y + 0.1], A, { c: [b.x, boxBottom(b) + 0.6], scale: 0.3 }, o.latticePose)
   }

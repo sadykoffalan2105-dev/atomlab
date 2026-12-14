@@ -412,7 +412,6 @@ export function buildExchange(S: Stage, sc: Scenario, T: Timeline, hooks: Exchan
   const model: ExModel | null = beat.model ?? null
   let big: Struct | null = null
   let bigP: SolParticle | null = null
-  const oxLabs: FreeLabel[] = []
   const polLabs: Array<{ l: FreeLabel; ai: number }> = []
   let petals: ReturnType<typeof lonePetals> | null = null
   let bigMol: ReturnType<typeof molecule3d> | null = null
@@ -421,9 +420,13 @@ export function buildExchange(S: Stage, sc: Scenario, T: Timeline, hooks: Exchan
   else if (model?.kind === 'mol') { bigMol = molecule3d(S, compoundIdByFormula(model.f, sc.id) ?? sc.id, { angle: !!model.angle }); big = bigMol }
   else if (model?.kind === 'complex' && fin.complex) bigP = new SolParticle(S, '[Zn(OH)₄]²⁻'.replace('Zn', fin.complex.center.replace(/[⁰-⁹⁺⁻]+$/, '')), { complex: fin.complex })
   const bigBr = bigP ? S.bracket(bigP.atoms, '2−') : null
-  const chargeLab = model?.kind === 'ion' ? S.label((model.f.match(/[⁰-⁹]*[⁺⁻]$/)?.[0] ?? '').replace(/[⁰-⁹]/g, (c) => String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).replace('⁻', '−').replace('⁺', '+'), { cls: 'tag', size: 22, ax: 0 }) : null
+  // заряд иона — скобкой вокруг всего иона («[Cr₂O₇]²⁻»; был отдельный знак справа, и «²» терялась: ² — не в U+2070…2079)
+  const qOf = (f: string): string => (f.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]$/)?.[0] ?? '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).replace('⁻', '−').replace('⁺', '+')
+  const ionBr = big && model?.kind === 'ion' ? S.bracket(big.atoms, qOf(model.f)) : null
+  // степень окисления — чипом над моделью (не на шариках: у Cr сверху стоят O), полной яркости (ревью: «+6 почти невидимы»)
   const oxSpec = model && 'ox' in model ? model.ox : undefined
-  if (big && oxSpec) big.defs.forEach((d) => { if (d.el === oxSpec.el) oxLabs.push(S.label(oxSpec.text, { cls: 'tag', size: 18 })) })
+  const oxLabs: FreeLabel[] = []
+  if (big && oxSpec) big.defs.forEach((d) => { if (d.el === oxSpec.el) oxLabs.push(S.label(oxSpec.text, { cls: 'chip', size: 17 })) })
   if (big && model?.kind === 'mol' && model.polarity) big.defs.forEach((d, ai) => { const q = model.polarity?.[d.el]; if (q) polLabs.push({ l: S.label(q, { cls: 'tag', size: 17 }), ai }) })
   if (big && model?.kind === 'ion' && model.lone) {
     const ci = big.defs.findIndex((d) => d.el !== 'O')
@@ -647,14 +650,13 @@ export function buildExchange(S: Stage, sc: Scenario, T: Timeline, hooks: Exchan
         }
         if (bigMol && model?.kind === 'mol' && model.angle) bigMol.pose({ ...pose, angle: T.win(t, 'structure', 2.4, 3.0, 3.9, 4.3) })
         else big.pose(pose)
-        // верх и правый край модели: заряд иона и степени окисления — над моделью, не на шариках
-        const top = Math.max(...big.atoms.map((q) => q.y + q.r)), right = Math.max(...big.atoms.map((q) => q.x + q.r))
-        if (chargeLab) { chargeLab.x = right + 0.35; chargeLab.y = top - 0.1; chargeLab.a = bigA }
+        if (ionBr) ionBr.a = bigA * T.seg(t, 'structure', 1.0, 1.6)
+        const top = Math.max(...big.atoms.map((q) => q.y + q.r))
         let oi = 0
         big.defs.forEach((d, ai) => {
           if (!oxSpec || d.el !== oxSpec.el) return
           const l = oxLabs[oi++]
-          l.x = big!.atoms[ai].x; l.y = top + 0.42; l.a = bigA * T.seg(t, 'structure', 2.8, 3.4)
+          l.x = big!.atoms[ai].x; l.y = top + 0.5; l.a = bigA * T.seg(t, 'structure', 1.6, 2.2)
         })
         // заряды δ — от центра молекулы наружу (после дуги угла)
         const mx = big.atoms.reduce((x, q) => x + q.x, 0) / big.atoms.length, my = big.atoms.reduce((x, q) => x + q.y, 0) / big.atoms.length
@@ -692,7 +694,7 @@ export function buildExchange(S: Stage, sc: Scenario, T: Timeline, hooks: Exchan
       if (cr) {
         const grow = fromSolution ? T.seg(t, 'final', 1.0, 2.4) : T.seg(t, 'final', 3.6, 5.0)
         const crZ = fromSolution ? T.seg(t, 'final', 2.2, 3.4) : 0
-        cr.pose({ t, a: fromSolution ? 1 : T.seg(t, 'final', 3.4, 3.8), grow, zoom: crZ, zoomAt: [beat.revDrop || fl ? -2.6 : 0, 0.25] })
+        cr.pose({ t, a: fromSolution ? 1 : T.seg(t, 'final', 3.4, 3.8), grow, zoom: crZ, zoomAt: [beat.revDrop || fl ? -2.6 : 0, 0.25], keep: !!beat.revDrop })
         if (fromSolution) { legend.html = cr.legend(S.theme) + `&nbsp;&nbsp;=&nbsp;&nbsp;${(fin.ions ?? []).map((i) => i.n).join(' : ')}`; legend.x = 62; legend.y = 508; legend.a = T.seg(t, 'final', 2.8, 3.3) }
       }
       if (stm) stm.pose({ t: tfl, k: T.win(t, 'final', 0.2, 0.7, 1.8, 2.4), level: 1 - 0.75 * evapK, label: T.win(t, 'final', 0.8, 1.2, 1.8, 2.3) })

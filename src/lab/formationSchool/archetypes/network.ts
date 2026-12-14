@@ -12,7 +12,7 @@ import { toModel } from '../acts/covalent'
 import type { ModelSpec } from '../acts/covalent'
 import { D } from '../engine'
 import { FIT, layer, network } from '../structures'
-import type { Struct } from '../structures'
+import type { Network, Struct } from '../structures'
 
 type NetFocus = {
   center: { el: string; mode: 'full' | 'core'; shells: number[]; valence: number; fromOuter?: number; fromInner?: number }
@@ -80,7 +80,9 @@ export function buildNetwork(S: Stage, sc: Scenario, T: Timeline): SceneRuntime 
     angle: isV ? undefined : { c: 0, p: 1, q: 2, deg: 109.5, text: '109,5' },
   }
   const tm = toModel(S, [center.atom, ...ligs.map((l) => l.atom)], unitSpec, { angle: !isV, r: unitEl.map((el) => (el === 'O' ? 0.42 : Math.min(0.62, elStyle(el).r))) })
-  const st: Struct = isV ? layer(S) : network(S, { gen: 'quartz', units: 7 })
+  // каркас — в проекции вдоль c: кольцо из шести тетраэдров и вершины соседних треугольников (рост 1 → 3 → 7, в итоге — 12)
+  const st: Struct = isV ? layer(S) : network(S, { gen: 'quartz', units: 12 })
+  const node = isV ? [] : (st as Network).nodeAtoms
   // угол у мостика: у кварца — из структуры (≈ 144°, подписывается числом); у V₂O₅ в слое мостики разные, плана
   // с числом нет — подпись без градусов (B2), а 125° здесь только раскладка второй пирамиды в кадре
   const bAng = isV ? 125 : Math.round((st as Struct & { bridgeAngle?: number }).bridgeAngle || 144)
@@ -104,6 +106,8 @@ export function buildNetwork(S: Stage, sc: Scenario, T: Timeline): SceneRuntime 
   const shifted = S.label(isV ? L3('5 электронов смещены к O', '5 ta elektron O tomon siljigan', '5 electrons shifted towards O') : '', { cls: 'tag', size: 17 })
   const bridgeLab = S.label(isV ? L3(`мостик ${C.el}–O–${C.el}`, `${C.el}–O–${C.el} koʻprigi`, `${C.el}–O–${C.el} bridge`) : `${C.el}–O–${C.el} · ${bAng}°`, { cls: 'tag', size: 20 })
   const ratio = S.label(`${C.el} : O = ${f.ratio}`, { size: 30, ax: 1 })
+  // узел каркаса: у Si четыре O, каждый O — общий для двух Si → 4 · ½ = 2 (подсветка одного Si с его O)
+  const nodeLab = S.label(isV ? '' : L3('четыре O, каждый — на двоих: <b>4 · ½ = 2</b>', 'toʻrtta O, har biri ikkitaga umumiy: <b>4 · ½ = 2</b>', 'four O, each shared by two: <b>4 · ½ = 2</b>'), { cls: 'sub', size: 17, ax: 1 })
   // реагенты: кусочек твёрдого вещества и молекулы O₂
   const rC = Math.min(0.62, elStyle(C.el).r), rO = Math.min(0.62, elStyle('O').r)
   const heap: Vec2[] = [[0, 0], [1, 0], [-1, 0], [0.5, 0.87], [-0.5, 0.87], [0.5, -0.87], [-0.5, -0.87]].map(([x, y]) => [-3.7 + x * 2 * rC * 0.97, 0.2 + y * 2 * rC * 0.97])
@@ -196,10 +200,13 @@ export function buildNetwork(S: Stage, sc: Scenario, T: Timeline): SceneRuntime 
 
       // --- рост 1 → 3 → 7, соотношение; итог
       const gr = f.growth
-      const count = gr[0] + (gr[1] - gr[0]) * T.seg(t, 'grow', 0.8, 2.2) + (gr[2] - gr[1]) * T.seg(t, 'grow', 2.6, 4.2)
+      const all = st.parts.length
+      const count = gr[0] + (gr[1] - gr[0]) * T.seg(t, 'grow', 0.8, 2.2) + (gr[2] - gr[1]) * T.seg(t, 'grow', 2.6, 4.2) + (all - gr[2]) * T.seg(t, 'final', 0, 1.6)
       const tg = T.local(t, 'grow') + (t >= at('final') ? T.dur('grow') + T.local(t, 'final') : 0)
-      if (kG > 0) st.pose({ c: FIT.c, ...st.turn(tg), a: kG, count: t < at('final') ? count : undefined })
+      const kN = node.length ? win(t, at('grow', 4.4), at('grow', 5.0), at('final', -0.3), at('final', 0.2)) : 0
+      if (kG > 0) st.pose({ c: FIT.c, ...st.turn(tg), a: kG, fly: 0.35, count: count < all ? count : undefined, ...(kN > 0 ? { hlAtoms: node, hl: kN, dim: 0.3 } : {}) })
       ratio.x = -3.6; ratio.y = 0.2; ratio.a = win(t, at('grow', 4.6), at('grow', 5.2), at('final', -0.3), at('final', 0.1))
+      nodeLab.x = -3.6; nodeLab.y = -0.6; nodeLab.a = Math.min(ratio.a, kN)
       if (fin.tint) S.tint.a = 0.16 * kF
     },
   }

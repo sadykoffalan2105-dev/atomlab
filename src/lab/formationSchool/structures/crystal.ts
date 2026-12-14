@@ -424,23 +424,27 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
  * упорядоченные вакансии, так что во фрагменте ТОЧНО nCat : nAn формульных единиц. cat / an — числа ионов каждого
  * вида на формульную единицу (Fe²⁺ 1 + Fe³⁺ 2 : O²⁻ 4; Cu²⁺ 2 : OH⁻ 2 + CO₃²⁻ 1).
  */
-export function schemaFragment(cat: number[], an: number[], d = 2.8): Fragment {
+export function schemaFragment(cat: number[], an: number[], d = 2.8, dims: SchemaDims = [3, 3, 3]): Fragment {
   // делим на общий делитель ВСЕХ видов, чтобы число ионов каждого вида во фрагменте было целым
   const g = [...cat, ...an].reduce((x, y) => gcd(x, y), 0) || 1
   const P = cat.reduce((x, y) => x + y, 0) / g, Q = an.reduce((x, y) => x + y, 0) / g
   // центр — ион меньшинства; если так точного соотношения не выходит (1 : 3, 3 : 1 — каждому аниону нужен сосед-катион),
   // центр — ион большинства
   const minor: Role = P <= Q ? 'cation' : 'anion', major: Role = minor === 'cation' ? 'anion' : 'cation'
-  const a = schemaTry(cat, an, d, g, P, Q, minor)
-  return a.ok ? a.F : schemaTry(cat, an, d, g, P, Q, major).F
+  const a = schemaTry(cat, an, d, g, P, Q, minor, dims)
+  return a.ok ? a.F : schemaTry(cat, an, d, g, P, Q, major, dims).F
 }
-function schemaTry(cat: number[], an: number[], d: number, g: number, P: number, Q: number, cenRole: Role): { F: Fragment; ok: boolean } {
+/** узлов по x, y, z: 3 × 3 × 3 (по умолчанию) или меньше — 3 × 2 × 2 у солей с многоатомными ионами (меньше узлов,
+ *  крупнее ионы); центр фрагмента — узел (0, 0, 0), блок отцентрован */
+export type SchemaDims = readonly [number, number, number]
+function schemaTry(cat: number[], an: number[], d: number, g: number, P: number, Q: number, cenRole: Role, dims: SchemaDims): { F: Fragment; ok: boolean } {
   // куб 3 × 3 × 3 с центром на ионе cenRole (у 1 : 1 — на катионе, без одного углового аниона: 13 + 13);
   // у центра все 6 соседей на месте
   const flat = false
   type G = { i: number; j: number; k: number; role: Role; on: boolean; sh: number }
   const grid: G[] = []
-  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = flat ? 0 : -1; k <= 1; k++) {
+  const lo = dims.map((n) => -Math.floor((n - 1) / 2)), hi = dims.map((n, q) => lo[q] + n - 1)
+  for (let i = lo[0]; i <= hi[0]; i++) for (let j = lo[1]; j <= hi[1]; j++) for (let k = flat ? 0 : lo[2]; k <= hi[2]; k++) {
     const even = (((i + j + k) % 2) + 2) % 2 === 0
     const role: Role = even === (cenRole === 'cation') ? 'cation' : 'anion'
     grid.push({ i, j, k, role, on: true, sh: Math.abs(i) + Math.abs(j) + Math.abs(k) })
@@ -484,13 +488,14 @@ function schemaTry(cat: number[], an: number[], d: number, g: number, P: number,
     return m
   }
   const spC = assign('cation', cat), spA = assign('anion', an)
-  const zc = flat ? 0.5 : 0
+  // середина блока (у чётного числа узлов — между слоями)
+  const mid = lo.map((l, q) => (l + hi[q]) / 2), zc = flat ? 0.5 : mid[2]
   const parts: FragPart[] = on.map((x) => {
     // ориентация многоатомных частиц: по диагоналям куба, как гантели в пирите (четыре подрешётки своей роли)
     const ev = (((x.i + x.j + x.k) % 2) + 2) % 2 === 0
     const dir = pyriteDir([(x.i + (ev ? 1 : 0)) / 2, x.j / 2, x.k / 2])
     return {
-      role: x.role, sp: (x.role === 'cation' ? spC : spA).get(x) ?? 0, c: [x.i * d, x.j * d, (x.k - zc) * d], dir,
+      role: x.role, sp: (x.role === 'cation' ? spC : spA).get(x) ?? 0, c: [(x.i - mid[0]) * d, (x.j - mid[1]) * d, (x.k - zc) * d], dir,
       spin: (((x.i + 2 * x.j + 3 * x.k) % 2) + 2) % 2 ? Math.PI / 3 : 0, key: hash3(x.i, x.j, x.k, 9),
     }
   })
@@ -504,9 +509,9 @@ function schemaTry(cat: number[], an: number[], d: number, g: number, P: number,
 }
 
 /** фрагмент решётки по виду (синонимы director.md понимаются) */
-export function latticeFragment(kind0: string, o: { cat?: number[]; an?: number[]; centerRole?: Role } & KindOpts = {}): Fragment {
+export function latticeFragment(kind0: string, o: { cat?: number[]; an?: number[]; centerRole?: Role; dims?: SchemaDims } & KindOpts = {}): Fragment {
   const kind = latticeKind(kind0)
-  if (kind === 'schema') return schemaFragment(o.cat ?? [1], o.an ?? [1])
+  if (kind === 'schema') return schemaFragment(o.cat ?? [1], o.an ?? [1], undefined, o.dims)
   if (kind === 'chainCuCl2') return chainCuCl2()
   if (kind === 'chainHgO') return chainHgO()
   if (kind === 'dimerM2X6') return dimerM2X6()

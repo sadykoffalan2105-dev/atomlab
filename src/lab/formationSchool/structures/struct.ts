@@ -25,6 +25,8 @@ export type SAtomDef = {
   sym?: string
   /** степень окисления для чипа над шаром («+2», «−1»): показывает pose({ ox }) */
   ox?: string
+  /** подпись видна всегда (не только при labels / подсветке): «подробный» анион компактной решётки */
+  labAlways?: boolean
 }
 export type SBondKind = 'bond' | 'link' | 'dash'
 /** order: 1, 2, 3 или 1,5 (надпероксид O₂⁻: вторая линия бледная) */
@@ -75,6 +77,8 @@ export type StructPose = {
   hlParts?: readonly number[]
   /** подсветить все частицы этой формулы («Fe²⁺» в шпинели) */
   hlSpecies?: string
+  /** подсветить отдельные атомы (номера в st.atoms): «Si и его четыре O» в каркасе; частицы тогда не подсвечиваются */
+  hlAtoms?: readonly number[]
   /** до какой доли гаснут неподсвеченные (по умолчанию 0,13 — как в эскизе NaCl) */
   dim?: number
   /** 0…1 — подписи символов у всех подписываемых атомов (у подсвеченных — не меньше hl) */
@@ -170,7 +174,8 @@ export class Struct {
     this.last = { c, yaw, pitch, roll, scale: sc }
     const hl = clamp(o.hl ?? 0), hp = o.hlPart ?? this.hlCenter, dim = o.dim ?? 0.13, fly = o.fly ?? 1.3
     const lab = o.labels ?? this.labelsDefault, tg = o.tags ?? lab, ox = clamp(o.ox ?? 0), oxRole = o.oxRole ?? 'all'
-    const hs = o.hlParts ? new Set(o.hlParts) : o.hlSpecies ? new Set(this.parts.filter((p) => p.f === o.hlSpecies).map((p) => p.i)) : this.hlSet(hp)
+    const ha = o.hlAtoms ? new Set(o.hlAtoms) : null
+    const hs = ha ? new Set<number>() : o.hlParts ? new Set(o.hlParts) : o.hlSpecies ? new Set(this.parts.filter((p) => p.f === o.hlSpecies).map((p) => p.i)) : this.hlSet(hp)
     const N = Math.max(1, this.shells)
     for (const P of this.parts) {
       let ka = 1
@@ -181,7 +186,8 @@ export class Struct {
       if (o.count !== undefined) ka = Math.min(ka, clamp(o.count - P.order))
       this.partA[P.i] = ka
       const f = 1 + (1 - ka) * fly, inHl = hs.has(P.i)
-      const a = A * ka * (inHl ? 1 : lerp(1, dim, hl))
+      const aOf = (on: boolean): number => A * ka * (on ? 1 : lerp(1, dim, hl))
+      const a = aOf(inHl)
       const oxOn = ox > 0 && (oxRole === 'all' || oxRole === P.role)
       for (const ai of P.atoms) {
         const d = this.defs[ai], at = this.atoms[ai]
@@ -189,7 +195,8 @@ export class Struct {
         const m = [(P.c[0] * f + d.p[0] - P.c[0]) * sc, (P.c[1] * f + d.p[1] - P.c[1]) * sc, (P.c[2] * f + d.p[2] - P.c[2]) * sc]
         const w = place(m, c, yaw, pitch, roll)
         at.at(w[0], w[1], w[2])
-        at.set({ a, r: d.r * sc, labA: d.label ? Math.max(lab, inHl ? hl : 0) : 0 })
+        const inA = ha ? ha.has(ai) : inHl
+        at.set({ a: ha ? aOf(inA) : a, r: d.r * sc, labA: d.label ? Math.max(lab, inA ? hl : 0, d.labAlways ? 1 : 0) : 0 })
         if (d.q) { at.q = d.q; at.qA = 1 }
         if (d.ox && oxOn) { at.ox = d.ox; at.oxA = ox }
       }

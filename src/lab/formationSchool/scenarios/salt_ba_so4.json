@@ -115,10 +115,10 @@
   },
   "final": {
     "kind": "ionicLattice",
-    "lattice": "barite",
+    "lattice": "schema",
     "gen": "barite",
     "cn": [
-      12,
+      null,
       null
     ],
     "ions": [
@@ -284,9 +284,9 @@
       "at": 0.7,
       "until": 0,
       "text": {
-        "ru": "Модель: фрагмент кристалла; ионы уменьшены, чтобы был виден порядок",
-        "uz": "Model: kristall boʻlagi; tartib koʻrinsin deb ionlar kichraytirilgan",
-        "en": "Model: a piece of the crystal; the ions are shrunk so the order is visible"
+        "ru": "Схема: показано соотношение ионов 1 : 1; настоящий порядок в кристалле сложнее",
+        "uz": "Sxema: ionlar nisbati 1 : 1 koʻrsatilgan; kristalldagi haqiqiy tartib murakkabroq",
+        "en": "Diagram: shows the 1 : 1 ratio of ions; the real order in the crystal is more complex"
       }
     }
   ],
